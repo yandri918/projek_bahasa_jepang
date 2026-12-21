@@ -284,8 +284,9 @@ export async function POST(request: Request) {
         "\nKembalikan HANYA JSON valid tanpa markdown fence.",
       ].join("\n");
 
+      const modelName = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
       const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },

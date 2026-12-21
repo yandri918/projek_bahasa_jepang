@@ -399,7 +399,7 @@ export default function SenseiPage() {
               <div className="mt-2.5 border-t border-[#192741]/10 pt-2">
                 <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#08665B]">
                   <Database className="h-3 w-3" /> Sumber RAG Terverifikasi ({m.ragSources.length})
-                  {m.mode === "gemini" ? " · Gemini 2.5 Flash Live" : " · RAG Lokal"}
+                  {m.mode === "gemini" ? " · Gemini Live + RAG" : " · RAG Lokal"}
                 </div>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {m.ragSources.map((src) => (
