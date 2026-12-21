@@ -4,10 +4,12 @@ import React, { useState } from "react";
 import { FileSpreadsheet } from "lucide-react";
 import { KkJepangGenerator } from "@/components/KkJepangGenerator";
 import { OfficialDocGenerator } from "@/components/OfficialDocGenerator";
+import { IsaTgPackGenerator } from "@/components/IsaTgPackGenerator";
 
-type DocTab = "kk" | "akta" | "nikah" | "ijazah";
+type DocTab = "isa-tg" | "kk" | "akta" | "nikah" | "ijazah";
 
 const DOC_TABS: { id: DocTab; label: string; jp: string }[] = [
+  { id: "isa-tg", label: "Paket Imigrasi TG (11 Form)", jp: "出入国在留管理庁 参考様式" },
   { id: "kk", label: "Kartu Keluarga (KK)", jp: "戸籍謄本" },
   { id: "akta", label: "Akta Kelahiran", jp: "出生証明書" },
   { id: "nikah", label: "Surat / Buku Nikah", jp: "婚姻証明書" },
@@ -15,26 +17,25 @@ const DOC_TABS: { id: DocTab; label: string; jp: string }[] = [
 ];
 
 export default function KkJepangPage() {
-  const [activeDoc, setActiveDoc] = useState<DocTab>("kk");
+  const [activeDoc, setActiveDoc] = useState<DocTab>("isa-tg");
 
   return (
     <div className="space-y-6">
       <div className="rounded-3xl border border-[#192741]/10 bg-white p-6 shadow-sm print:hidden">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-xs font-bold text-[#08665B]">
-          <FileSpreadsheet className="h-3.5 w-3.5" /> Dokumen Administrasi Visa &amp; Fuyou Koujo (扶養控除)
+          <FileSpreadsheet className="h-3.5 w-3.5" /> Dokumen Administrasi Visa TG &amp; Fuyou Koujo (扶養控除)
         </span>
         <h1 className="mt-2.5 text-2xl font-bold text-[#192741]">
           Generator Dokumen Resmi Versi Bahasa Jepang
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-[#192741]/70">
-          Susun terjemahan bahasa Jepang untuk <strong>Kartu Keluarga (戸籍謄本)</strong>,{" "}
-          <strong>Akta Kelahiran (出生証明書)</strong>,{" "}
-          <strong>Surat/Buku Nikah (婚姻証明書)</strong>, dan{" "}
-          <strong>Ijazah (卒業証明書)</strong> lengkap dengan kotak pernyataan penerjemah (
-          <code>翻訳者証明</code>) siap cetak PDF untuk Imigrasi &amp; Kantor Pajak Jepang.
+          Susun <strong>11 Formulir Resmi Imigrasi Jepang TG (参考様式第1-3〜5-8号)</strong> serta
+          terjemahan <strong>KK (戸籍謄本)</strong>, <strong>Akta Kelahiran (出生証明書)</strong>,{" "}
+          <strong>Surat Nikah (婚姻証明書)</strong>, dan <strong>Ijazah (卒業証明書)</strong> siap
+          cetak PDF.
         </p>
 
-        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
           {DOC_TABS.map((t) => (
             <button
               key={t.id}
@@ -59,7 +60,9 @@ export default function KkJepangPage() {
         </div>
       </div>
 
-      {activeDoc === "kk" ? (
+      {activeDoc === "isa-tg" ? (
+        <IsaTgPackGenerator />
+      ) : activeDoc === "kk" ? (
         <KkJepangGenerator />
       ) : (
         <OfficialDocGenerator kind={activeDoc} />
