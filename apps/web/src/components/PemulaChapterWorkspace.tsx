@@ -29,6 +29,7 @@ interface PemulaChapterWorkspaceProps {
   onNext: () => void;
   hasPrev: boolean;
   hasNext: boolean;
+  maxChapterNum?: number;
   onBackMobile?: () => void;
 }
 
@@ -50,6 +51,7 @@ export function PemulaChapterWorkspace({
   onNext,
   hasPrev,
   hasNext,
+  maxChapterNum = 25,
   onBackMobile,
 }: PemulaChapterWorkspaceProps) {
   const [activeTab, setActiveTab] = useState<LessonTab>("vocab");
@@ -141,7 +143,7 @@ export function PemulaChapterWorkspace({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#08665B] px-3 py-0.5 text-xs font-bold text-white">
-                Bab {chapter.chapter} / 25
+                Bab {chapter.chapter} / {maxChapterNum}
               </span>
               <span className="rounded-full bg-[#FAF8F3] px-2.5 py-0.5 text-[11px] font-semibold text-[#192741]/75">
                 {chapter.moduleGroup}
@@ -263,7 +265,7 @@ export function PemulaChapterWorkspace({
                   title={item.ja}
                   reading={item.reading}
                   meaningId={item.id}
-                  jlptLevel={5}
+                  jlptLevel={chapter.jlptTarget}
                   extra={`Kosakata Bab ${chapter.chapter} (${chapter.titleId}) - kategori ${item.category}`}
                   compact
                 />
@@ -334,7 +336,7 @@ export function PemulaChapterWorkspace({
                 title={p.pattern}
                 reading={p.reading}
                 meaningId={p.meaningId}
-                jlptLevel={5}
+                jlptLevel={chapter.jlptTarget}
                 extra={`Rumus: ${p.formula}. Catatan: ${p.noteId}. Contoh: ${p.exampleJa} (${p.exampleId})`}
               />
             </div>

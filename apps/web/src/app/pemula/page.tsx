@@ -142,6 +142,12 @@ export default function PaketPemulaPage() {
             <BookOpen className="h-3.5 w-3.5" /> Bank Kotoba N5
           </Link>
           <Link
+            href="/lanjutan"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-white/20 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/30"
+          >
+            <Sparkles className="h-3.5 w-3.5" /> Lanjut ke Paket Lanjutan (Bab 26–50)
+          </Link>
+          <Link
             href="/jft-basic"
             className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
           >

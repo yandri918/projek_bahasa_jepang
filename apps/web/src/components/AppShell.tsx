@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Award,
   BarChart3,
   BookMarked,
   BookOpen,
@@ -28,6 +29,7 @@ import {
 const NAV_ITEMS = [
   { href: "/", label: "Hari Ini", icon: CalendarCheck },
   { href: "/pemula", label: "Paket Pemula", icon: GraduationCap },
+  { href: "/lanjutan", label: "Paket Lanjutan", icon: Award },
   { href: "/belajar", label: "Belajar", icon: BookOpen },
   { href: "/kotoba", label: "Kotoba", icon: Layers },
   { href: "/bunpou", label: "Bunpou", icon: BookMarked },

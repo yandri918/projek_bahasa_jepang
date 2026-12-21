@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
+import { LANJUTAN_CHAPTERS } from "@/data/lanjutanCurriculum";
 import { PEMULA_CHAPTERS } from "@/data/pemulaCurriculum";
 import type { GrammarPoint, KanjiEntry, RagSourceCard, VocabEntry } from "@/types/learning";
 
@@ -217,10 +218,11 @@ export function retrieveCurriculumContext(
     }
   }
 
-  // 5. Score Paket Pemula (Minna no Nihongo Shokyuu 1, Bab 1–25)
-  for (const ch of PEMULA_CHAPTERS) {
+  // 5. Score Paket Pemula & Paket Lanjutan (Minna no Nihongo Shokyuu 1 & 2, Bab 1–50)
+  for (const ch of [...PEMULA_CHAPTERS, ...LANJUTAN_CHAPTERS]) {
     let score = 0;
-    const hay = `bab ${ch.chapter} minna pemula shokyuu ${ch.titleJa} ${ch.titleId} ${ch.goalId} ${ch.patterns
+    const isLanjutan = ch.chapter >= 26;
+    const hay = `bab ${ch.chapter} minna ${isLanjutan ? "lanjutan honsatsu n4" : "pemula n5"} shokyuu ${ch.titleJa} ${ch.titleId} ${ch.goalId} ${ch.patterns
       .map((p) => `${p.pattern} ${p.meaningId}`)
       .join(" ")} ${ch.vocab.map((v) => `${v.ja} ${v.reading} ${v.id}`).join(" ")}`.toLowerCase();
     for (const tok of tokens) {
@@ -228,7 +230,7 @@ export function retrieveCurriculumContext(
     }
     if (
       qLower.includes("minna") ||
-      qLower.includes("pemula") ||
+      (isLanjutan ? qLower.includes("lanjutan") || qLower.includes("keigo") : qLower.includes("pemula")) ||
       qLower.includes(`bab ${ch.chapter}`)
     ) {
       score += 4;
@@ -237,9 +239,9 @@ export function retrieveCurriculumContext(
       scored.push({
         score,
         card: {
-          id: `PEMULA-BAB${ch.chapter}`,
+          id: `${isLanjutan ? "LANJUTAN" : "PEMULA"}-BAB${ch.chapter}`,
           kind: "bunpou",
-          jlpt_level: 5,
+          jlpt_level: ch.jlptTarget,
           title: `Bab ${ch.chapter}: ${ch.titleId} (${ch.titleJa})`,
           summary_id: `${ch.goalId} | Pola: ${ch.patterns.map((p) => p.pattern).join(", ")}`,
           example_ja: ch.patterns[0]?.exampleJa,

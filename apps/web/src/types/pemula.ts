@@ -5,6 +5,13 @@ export type PemulaModuleGroup =
   | "Bentuk-Nai, Kamus & Ta (Bab 16–20)"
   | "Bentuk Biasa & Pengandaian (Bab 21–25)";
 
+export type LanjutanModuleGroup =
+  | "Potensial & Keadaan (Bab 26–30)"
+  | "Niat, Saran & Syarat (Bab 31–35)"
+  | "Pasif, Alasan & Tanya (Bab 36–40)"
+  | "Tujuan, Dugaan & Kontras (Bab 41–45)"
+  | "Kausatif & Keigo Bisnis (Bab 46–50)";
+
 export interface PemulaVocab {
   ja: string;
   reading: string;
@@ -41,10 +48,10 @@ export interface PemulaQuizQuestion {
 
 export interface PemulaChapter {
   chapter: number;
-  moduleGroup: PemulaModuleGroup;
+  moduleGroup: PemulaModuleGroup | LanjutanModuleGroup;
   titleJa: string;
   titleId: string;
-  jlptTarget: 5;
+  jlptTarget: 4 | 5;
   goalId: string;
   vocab: PemulaVocab[];
   patterns: PemulaPattern[];
