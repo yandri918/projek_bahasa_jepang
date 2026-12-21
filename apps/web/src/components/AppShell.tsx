@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -15,8 +15,10 @@ import {
   Layers,
   Menu,
   MessageCircle,
+  Moon,
   PenTool,
   ShieldCheck,
+  Sun,
   UserCircle2,
   X,
 } from "lucide-react";
@@ -46,6 +48,38 @@ const MOBILE_PRIMARY_TABS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("ai_sensei_theme");
+      if (saved === "dark") {
+        setDarkMode(true);
+        document.documentElement.classList.add("dark");
+      }
+    } catch {
+      // ignore
+    }
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js").catch(() => {
+        // ignore SW registration failure in unsupported environments
+      });
+    }
+  }, []);
+
+  const toggleDarkMode = () => {
+    setDarkMode((prev) => {
+      const next = !prev;
+      document.documentElement.classList.toggle("dark", next);
+      try {
+        window.localStorage.setItem("ai_sensei_theme", next ? "dark" : "light");
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
 
   const activeItem =
     NAV_ITEMS.find((i) => i.href === pathname) ??
@@ -67,14 +101,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="text-[10px] font-medium text-[#08665B]">{activeItem.label}</div>
           </div>
         </Link>
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          aria-label="Buka semua menu"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/12 bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#192741]"
-        >
-          <Menu className="h-4 w-4 text-[#08665B]" /> Menu
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            aria-label="Ubah tema siang atau malam"
+            className="rounded-xl border border-[#192741]/12 bg-[#FAF8F3] p-2 text-[#192741]"
+          >
+            {darkMode ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4 text-[#08665B]" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            aria-label="Buka semua menu"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/12 bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#192741]"
+          >
+            <Menu className="h-4 w-4 text-[#08665B]" /> Menu
+          </button>
+        </div>
       </header>
 
       {/* Mobile Full-Menu Slide-Over Drawer */}
@@ -180,6 +228,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="mt-4 space-y-2">
+          <button
+            type="button"
+            onClick={toggleDarkMode}
+            className="flex w-full items-center justify-between rounded-xl border border-[#192741]/12 bg-[#FAF8F3] px-3 py-2 text-xs font-semibold text-[#192741]/85 transition hover:border-[#08665B]/40"
+          >
+            <span className="inline-flex items-center gap-2">
+              {darkMode ? (
+                <Sun className="h-4 w-4 text-amber-400" />
+              ) : (
+                <Moon className="h-4 w-4 text-[#08665B]" />
+              )}
+              {darkMode ? "Mode Siang" : "Mode Malam"}
+            </span>
+            <span className="text-[10px] opacity-65">{darkMode ? "Dark" : "Light"}</span>
+          </button>
           <Link
             href="/admin"
             className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${

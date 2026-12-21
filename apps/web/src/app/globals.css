@@ -20,3 +20,61 @@ body {
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
 }
+
+/* ============================================================================
+   DARK MODE (Mode Malam) — disabled automatically when printing PDFs!
+   ============================================================================ */
+@media screen {
+  html.dark,
+  html.dark body {
+    background-color: #0b1220;
+    color: #e2e8f0;
+  }
+
+  html.dark .bg-\[\#FAF8F3\] {
+    background-color: #111a2e !important;
+  }
+
+  html.dark .bg-white,
+  html.dark .bg-white\/90,
+  html.dark .bg-white\/95 {
+    background-color: #182338 !important;
+  }
+
+  html.dark .text-\[\#192741\],
+  html.dark .text-\[\#192741\]\/90,
+  html.dark .text-\[\#192741\]\/85,
+  html.dark .text-\[\#192741\]\/80 {
+    color: #f1f5f9 !important;
+  }
+
+  html.dark .text-\[\#192741\]\/75,
+  html.dark .text-\[\#192741\]\/70,
+  html.dark .text-\[\#192741\]\/65,
+  html.dark .text-\[\#192741\]\/60,
+  html.dark .text-\[\#192741\]\/55 {
+    color: #94a3b8 !important;
+  }
+
+  html.dark .border-\[\#192741\]\/10,
+  html.dark .border-\[\#192741\]\/12,
+  html.dark .border-\[\#192741\]\/15,
+  html.dark .border-\[\#192741\]\/20 {
+    border-color: rgba(148, 163, 184, 0.22) !important;
+  }
+
+  html.dark .text-\[\#08665B\] {
+    color: #34d399 !important;
+  }
+
+  html.dark input,
+  html.dark select,
+  html.dark textarea {
+    color: #f8fafc;
+  }
+
+  html.dark input::placeholder,
+  html.dark textarea::placeholder {
+    color: #64748b;
+  }
+}
