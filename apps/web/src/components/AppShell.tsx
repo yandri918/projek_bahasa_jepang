@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   { href: "/kanji", label: "Kanji", icon: PenTool },
   { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
   { href: "/karier", label: "Karier", icon: Briefcase },
-  { href: "/kk-jepang", label: "KK Jepang", icon: FileSpreadsheet },
+  { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
   { href: "/simulasi", label: "Simulasi", icon: FileCheck2 },
   { href: "/sensei", label: "Sensei", icon: MessageCircle },
   { href: "/progres", label: "Progres", icon: BarChart3 },
