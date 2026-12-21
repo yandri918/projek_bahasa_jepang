@@ -16,7 +16,6 @@ import {
   MessageCircle,
   PenTool,
   ShieldCheck,
-  Sprout,
   UserCircle2,
 } from "lucide-react";
 
@@ -27,7 +26,6 @@ const NAV_ITEMS = [
   { href: "/bunpou", label: "Bunpou", icon: BookMarked },
   { href: "/kanji", label: "Kanji", icon: PenTool },
   { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
-  { href: "/asat-pertanian", label: "ASAT Tani/Ternak", icon: Sprout },
   { href: "/karier", label: "Karier", icon: Briefcase },
   { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
   { href: "/simulasi", label: "Simulasi", icon: FileCheck2 },
