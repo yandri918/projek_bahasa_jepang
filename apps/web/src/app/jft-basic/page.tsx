@@ -1,0 +1,573 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  BookOpenCheck,
+  CheckCircle2,
+  Compass,
+  Eye,
+  GraduationCap,
+  Search,
+  Volume2,
+  XCircle,
+} from "lucide-react";
+import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
+import {
+  JFT_PRACTICE_QUESTIONS,
+  JFT_SECTION_GUIDES,
+  type JftSectionId,
+} from "@/data/jftBasicData";
+import { addUserXpCloud } from "@/lib/accountSync";
+
+const IRODORI_DONE_KEY = "ai_sensei_irodori_done_v1";
+
+function speakJapanese(text: string) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "ja-JP";
+  utter.rate = 0.88;
+  window.speechSynthesis.speak(utter);
+}
+
+export default function JftBasicPage() {
+  const [mode, setMode] = useState<"irodori" | "materi" | "latihan">("irodori");
+
+  // Irodori 36-lesson state
+  const [irodoriBook, setIrodoriBook] = useState<"A2-1" | "A2-2">("A2-1");
+  const [irodoriQuery, setIrodoriQuery] = useState("");
+  const [selectedLessonId, setSelectedLessonId] = useState(IRODORI_A2_LESSONS[0].id);
+  const [doneLessons, setDoneLessons] = useState<string[]>([]);
+
+  // JFT 4-section & practice state
+  const [section, setSection] = useState<JftSectionId>("moji_goi");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [showScripts, setShowScripts] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(IRODORI_DONE_KEY);
+      if (raw) setDoneLessons(JSON.parse(raw) as string[]);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const toggleLessonDone = (lessonId: string) => {
+    setDoneLessons((prev) => {
+      const exists = prev.includes(lessonId);
+      const next = exists ? prev.filter((id) => id !== lessonId) : [...prev, lessonId];
+      try {
+        window.localStorage.setItem(IRODORI_DONE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      if (!exists) void addUserXpCloud(10);
+      return next;
+    });
+  };
+
+  const filteredIrodori = useMemo(() => {
+    return IRODORI_A2_LESSONS.filter((l) => {
+      if (l.book !== irodoriBook) return false;
+      if (!irodoriQuery.trim()) return true;
+      const q = irodoriQuery.toLowerCase();
+      return (
+        l.topicId.toLowerCase().includes(q) ||
+        l.titleJa.includes(q) ||
+        l.titleId.toLowerCase().includes(q) ||
+        l.canDo.toLowerCase().includes(q) ||
+        l.grammarFocus.some((g) => g.toLowerCase().includes(q))
+      );
+    });
+  }, [irodoriBook, irodoriQuery]);
+
+  const activeLesson =
+    filteredIrodori.find((l) => l.id === selectedLessonId) ??
+    filteredIrodori[0] ??
+    IRODORI_A2_LESSONS[0];
+
+  const activeGuide = useMemo(
+    () => JFT_SECTION_GUIDES.find((g) => g.id === section) ?? JFT_SECTION_GUIDES[0],
+    [section]
+  );
+
+  const sectionQuestions = useMemo(
+    () => JFT_PRACTICE_QUESTIONS.filter((q) => q.section === section),
+    [section]
+  );
+
+  const handleCheckQuestion = (qId: string, correctAnswer: string) => {
+    if (!answers[qId] || revealed[qId]) return;
+    setRevealed((prev) => ({ ...prev, [qId]: true }));
+    if (answers[qId] === correctAnswer) {
+      void addUserXpCloud(15);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="rounded-3xl border border-[#192741]/10 bg-white p-6 shadow-sm">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-xs font-bold text-[#08665B]">
+              <Compass className="h-3.5 w-3.5" /> Irodori A2 (36 Bab) · JFT-Basic &amp; SSW 1
+            </span>
+            <h1 className="mt-2.5 text-2xl font-bold text-[#192741]">
+              Materi &amp; Pembahasan JFT-Basic (Referensi Irodori A2)
+            </h1>
+            <p className="mt-1 max-w-2xl text-sm text-[#192741]/70">
+              Kurikulum lengkap <strong>36 Bab Irodori A2-1 &amp; A2-2</strong> (target resmi
+              JFT-Basic CEFR A2 / skor lulus ≥ 200/250), strategi 4 bagian ujian, dan{" "}
+              <strong>28 soal pembahasan</strong> lengkap dengan audio Choukai.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#FAF8F3] p-1 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => setMode("irodori")}
+              className={`rounded-lg px-3.5 py-2 transition ${
+                mode === "irodori"
+                  ? "bg-[#08665B] text-white shadow-xs"
+                  : "text-[#192741]/70 hover:text-[#192741]"
+              }`}
+            >
+              Kurikulum Irodori (36 Bab)
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("materi")}
+              className={`rounded-lg px-3.5 py-2 transition ${
+                mode === "materi"
+                  ? "bg-[#08665B] text-white shadow-xs"
+                  : "text-[#192741]/70 hover:text-[#192741]"
+              }`}
+            >
+              4 Bagian JFT
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("latihan")}
+              className={`rounded-lg px-3.5 py-2 transition ${
+                mode === "latihan"
+                  ? "bg-[#08665B] text-white shadow-xs"
+                  : "text-[#192741]/70 hover:text-[#192741]"
+              }`}
+            >
+              Latihan ({JFT_PRACTICE_QUESTIONS.length} Soal)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* MODE 1: KURIKULUM IRODORI A2 (36 BAB LENGKAP) */}
+      {mode === "irodori" && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#192741]/10 bg-white p-3.5 shadow-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIrodoriBook("A2-1")}
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  irodoriBook === "A2-1"
+                    ? "bg-[#08665B] text-white"
+                    : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
+                }`}
+              >
+                Irodori Elementary 1 / A2-1 (Bab 1–18)
+              </button>
+              <button
+                type="button"
+                onClick={() => setIrodoriBook("A2-2")}
+                className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  irodoriBook === "A2-2"
+                    ? "bg-[#08665B] text-white"
+                    : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
+                }`}
+              >
+                Irodori Elementary 2 / A2-2 (Bab 1–18)
+              </button>
+              <span className="rounded-full bg-[#08665B]/10 px-3 py-1 text-xs font-bold text-[#08665B]">
+                Selesai: {doneLessons.length} / {IRODORI_A2_LESSONS.length} Bab
+              </span>
+            </div>
+
+            <div className="relative w-full sm:w-64">
+              <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#192741]/45" />
+              <input
+                type="text"
+                value={irodoriQuery}
+                onChange={(e) => setIrodoriQuery(e.target.value)}
+                placeholder="Cari topik, bab, atau pola..."
+                className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] py-2 pr-3 pl-9 text-xs text-[#192741] outline-none focus:border-[#08665B]"
+              />
+            </div>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+            {/* Left Lesson List */}
+            <div className="flex max-h-[76vh] flex-col gap-2 overflow-y-auto pr-1">
+              {filteredIrodori.map((lesson) => {
+                const isSelected = lesson.id === activeLesson.id;
+                const isDone = doneLessons.includes(lesson.id);
+                return (
+                  <button
+                    key={lesson.id}
+                    type="button"
+                    onClick={() => setSelectedLessonId(lesson.id)}
+                    className={`rounded-2xl border p-3.5 text-left transition ${
+                      isSelected
+                        ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+                        : "border-[#192741]/12 bg-white text-[#192741] hover:border-[#08665B]/40"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-[10px] font-bold">
+                      <span
+                        className={`rounded-full px-2 py-0.5 ${
+                          isSelected
+                            ? "bg-white/20 text-white"
+                            : "bg-[#FAF8F3] text-[#08665B]"
+                        }`}
+                      >
+                        {lesson.book} · Bab {lesson.lessonNumber}
+                      </span>
+                      <span className={isSelected ? "text-white/85" : "text-[#192741]/55"}>
+                        {isDone ? "✓ Selesai" : lesson.topicId}
+                      </span>
+                    </div>
+                    <div className="mt-1.5 text-sm font-bold">{lesson.titleJa}</div>
+                    <div
+                      className={`mt-0.5 text-xs ${
+                        isSelected ? "text-white/85" : "text-[#192741]/65"
+                      }`}
+                    >
+                      {lesson.titleId}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Right Lesson Detail */}
+            <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="rounded-full bg-[#08665B]/12 px-3 py-1 text-xs font-bold text-[#08665B]">
+                    Irodori {activeLesson.book} · Bab {activeLesson.lessonNumber}
+                  </span>
+                  <span className="rounded-full bg-[#FAF8F3] px-3 py-1 text-xs font-semibold text-[#192741]/70">
+                    Topik: {activeLesson.topicId}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => toggleLessonDone(activeLesson.id)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                    doneLessons.includes(activeLesson.id)
+                      ? "bg-[#08665B] text-white"
+                      : "border border-[#08665B] text-[#08665B] hover:bg-[#08665B]/10"
+                  }`}
+                >
+                  <CheckCircle2 className="h-4 w-4" />
+                  {doneLessons.includes(activeLesson.id)
+                    ? "Bab Selesai (+10 XP)"
+                    : "Tandai Bab Selesai"}
+                </button>
+              </div>
+
+              <div className="mt-4 flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-2xl font-bold text-[#192741]">{activeLesson.titleJa}</h2>
+                  <p className="mt-1 text-sm font-semibold text-[#08665B]">
+                    {activeLesson.titleId}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => speakJapanese(activeLesson.titleJa)}
+                  className="shrink-0 rounded-xl border border-[#192741]/12 bg-[#FAF8F3] p-2.5 text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                  title="Dengar judul bab"
+                >
+                  <Volume2 className="h-5 w-5" />
+                </button>
+              </div>
+
+              {/* Can-Do Target */}
+              <div className="mt-4 rounded-2xl bg-[#08665B]/5 p-4">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[#08665B]">
+                  <GraduationCap className="h-4 w-4" /> Target Can-Do (Kompetensi Nyata)
+                </div>
+                <p className="mt-1 text-sm text-[#192741]/90">{activeLesson.canDo}</p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {activeLesson.grammarFocus.map((gf) => (
+                    <span
+                      key={gf}
+                      className="rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-[#192741] shadow-2xs"
+                    >
+                      {gf}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Key Phrases with Audio */}
+              <div className="mt-5">
+                <div className="text-xs font-bold uppercase tracking-wide text-[#192741]/60">
+                  Ungkapan Kunci &amp; Audio Pelafalan
+                </div>
+                <div className="mt-2.5 space-y-2.5">
+                  {activeLesson.keyPhrases.map((p, idx) => (
+                    <div
+                      key={idx}
+                      className="flex items-start justify-between gap-3 rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4"
+                    >
+                      <div>
+                        <div className="text-base font-bold text-[#192741]">{p.ja}</div>
+                        <div className="mt-0.5 text-xs text-[#192741]/60">{p.reading}</div>
+                        <div className="mt-1 text-xs font-semibold text-[#08665B]">{p.id}</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => speakJapanese(p.ja)}
+                        className="shrink-0 rounded-xl bg-white p-2 text-[#08665B] shadow-2xs hover:bg-[#08665B] hover:text-white"
+                        title="Putar audio"
+                      >
+                        <Volume2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* JFT-Basic Exam Tip */}
+              <div className="mt-5 rounded-2xl border border-[#E77960]/30 bg-[#E77960]/8 p-4">
+                <div className="text-xs font-bold text-[#b8462c]">
+                  Tips Ujian JFT-Basic untuk Bab Ini
+                </div>
+                <p className="mt-1 text-sm leading-relaxed text-[#192741]/90">
+                  {activeLesson.jftTip}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 4 Official Section Selector for Mode 2 & 3 */}
+      {(mode === "materi" || mode === "latihan") && (
+        <div className="grid gap-2 sm:grid-cols-4">
+          {JFT_SECTION_GUIDES.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => setSection(g.id)}
+              className={`rounded-2xl border p-3 text-left transition ${
+                section === g.id
+                  ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+                  : "border-[#192741]/12 bg-white text-[#192741] hover:border-[#08665B]/40"
+              }`}
+            >
+              <div className="text-xs font-bold">{g.title}</div>
+              <div
+                className={`mt-0.5 text-[11px] ${
+                  section === g.id ? "text-white/80" : "text-[#192741]/60"
+                }`}
+              >
+                {g.jpTitle}
+              </div>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* MODE 2: STRATEGI 4 BAGIAN JFT */}
+      {mode === "materi" && (
+        <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
+          <div className="text-xs font-bold uppercase tracking-wide text-[#08665B]">
+            {activeGuide.jpTitle}
+          </div>
+          <h2 className="mt-1 text-xl font-bold text-[#192741]">{activeGuide.title}</h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#192741]/85">{activeGuide.summary}</p>
+
+          <div className="mt-4 rounded-2xl border border-[#E77960]/30 bg-[#E77960]/8 p-4">
+            <div className="text-xs font-bold text-[#b8462c]">Strategi Lulus JFT-Basic</div>
+            <p className="mt-1 text-sm leading-relaxed text-[#192741]/90">
+              {activeGuide.strategyTip}
+            </p>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {activeGuide.expressions.map((ex) => (
+              <div
+                key={ex.ja}
+                className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4"
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <div className="text-base font-bold text-[#192741]">{ex.ja}</div>
+                    <div className="text-xs text-[#192741]/60">{ex.reading}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speakJapanese(ex.ja)}
+                    className="rounded-xl bg-white p-2 text-[#08665B] shadow-2xs hover:bg-[#08665B] hover:text-white"
+                  >
+                    <Volume2 className="h-4 w-4" />
+                  </button>
+                </div>
+                <div className="mt-2 text-sm font-bold text-[#08665B]">{ex.id}</div>
+                <p className="mt-1 text-xs leading-relaxed text-[#192741]/70">{ex.note}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 flex justify-end">
+            <button
+              type="button"
+              onClick={() => setMode("latihan")}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#065249]"
+            >
+              <BookOpenCheck className="h-4 w-4" /> Latih Soal Bagian Ini →
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* MODE 3: LATIHAN & PEMBAHASAN (28 SOAL) */}
+      {mode === "latihan" && (
+        <div className="space-y-4">
+          {sectionQuestions.map((q, idx) => {
+            const picked = answers[q.id];
+            const isRevealed = Boolean(revealed[q.id]);
+            const isCorrect = isRevealed && picked === q.correctAnswer;
+
+            return (
+              <div
+                key={q.id}
+                className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="rounded-full bg-[#08665B]/10 px-3 py-1 font-bold text-[#08665B]">
+                    Soal {idx + 1} · {q.situation}
+                  </span>
+                  <span className="text-[#192741]/55">{activeGuide.jpTitle}</span>
+                </div>
+
+                {q.audioScriptJa && (
+                  <div className="mt-4 rounded-2xl border border-[#08665B]/20 bg-[#08665B]/5 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        onClick={() => speakJapanese(q.audioScriptJa!)}
+                        className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
+                      >
+                        <Volume2 className="h-4 w-4" /> Putar Audio Choukai (ja-JP)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setShowScripts((prev) => ({ ...prev, [q.id]: !prev[q.id] }))
+                        }
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#192741]/70 hover:text-[#08665B]"
+                      >
+                        <Eye className="h-3.5 w-3.5" />
+                        {showScripts[q.id] ? "Sembunyikan Skrip" : "Lihat Skrip Audio"}
+                      </button>
+                    </div>
+                    {showScripts[q.id] && (
+                      <p className="mt-3 rounded-xl bg-white p-3 text-sm leading-relaxed text-[#192741]">
+                        {q.audioScriptJa}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {q.contextJa && (
+                  <div className="mt-4 rounded-2xl bg-[#FAF8F3] p-4">
+                    <div className="whitespace-pre-line text-base font-bold leading-relaxed text-[#192741]">
+                      {q.contextJa}
+                    </div>
+                    {q.contextReading && (
+                      <div className="mt-1 text-xs text-[#192741]/60">{q.contextReading}</div>
+                    )}
+                  </div>
+                )}
+
+                <p className="mt-4 text-sm font-semibold text-[#08665B]">{q.promptId}</p>
+
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {q.options.map((opt) => {
+                    const isSelected = picked === opt;
+                    let cls =
+                      "border-[#192741]/12 bg-[#FAF8F3] text-[#192741] hover:border-[#08665B]/50";
+                    if (isRevealed && opt === q.correctAnswer) {
+                      cls = "border-[#08665B] bg-[#08665B]/12 text-[#08665B]";
+                    } else if (isRevealed && isSelected && opt !== q.correctAnswer) {
+                      cls = "border-[#E77960] bg-[#E77960]/12 text-[#b8462c]";
+                    } else if (isSelected) {
+                      cls = "border-[#08665B] bg-[#08665B] text-white";
+                    }
+
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        disabled={isRevealed}
+                        onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt }))}
+                        className={`rounded-xl border-2 px-4 py-3 text-left text-sm font-bold transition ${cls}`}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {!isRevealed ? (
+                  <button
+                    type="button"
+                    disabled={!picked}
+                    onClick={() => handleCheckQuestion(q.id, q.correctAnswer)}
+                    className="mt-4 rounded-xl bg-[#08665B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-40"
+                  >
+                    Periksa &amp; Buka Pembahasan
+                  </button>
+                ) : (
+                  <div
+                    className={`mt-4 rounded-2xl border p-4 text-xs leading-relaxed ${
+                      isCorrect
+                        ? "border-[#08665B]/30 bg-[#08665B]/8"
+                        : "border-[#E77960]/35 bg-[#E77960]/10"
+                    }`}
+                  >
+                    <div className="flex items-center gap-1.5 text-sm font-bold">
+                      {isCorrect ? (
+                        <>
+                          <CheckCircle2 className="h-4 w-4 text-[#08665B]" />
+                          <span className="text-[#08665B]">Benar! (+15 XP)</span>
+                        </>
+                      ) : (
+                        <>
+                          <XCircle className="h-4 w-4 text-[#c9563c]" />
+                          <span className="text-[#c9563c]">
+                            Belum tepat · Kunci: {q.correctAnswer}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                    <p className="mt-2 text-[#192741]">{q.explanationId}</p>
+                    <p className="mt-1.5 text-[#192741]/70">
+                      <strong>Catatan jebakan:</strong> {q.distractorNote}
+                    </p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

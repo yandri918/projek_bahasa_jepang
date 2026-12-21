@@ -1,0 +1,552 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import {
+  BookMarked,
+  CheckCircle2,
+  Database,
+  Search,
+  Send,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
+import { BUNPOU_STARTER_DATA } from "@/data/bunpouStarter";
+import { getSupabaseClient } from "@/lib/supabase";
+import type { GrammarExample, GrammarPoint, SenseiStructuredResponse } from "@/types/learning";
+
+type JlptLevel = 5 | 4 | 3 | 2 | 1;
+
+interface SupabaseGrammarRow {
+  id: number;
+  external_id: string;
+  jlpt_level: number;
+  pattern: string;
+  formation: string | null;
+  politeness_level: GrammarPoint["politeness_level"];
+  meaning_id: string;
+  meaning_en: string;
+  explanation_id: string;
+  examples: GrammarExample[] | null;
+  confused_with: string[] | null;
+}
+
+const POLITENESS_LABEL: Record<GrammarPoint["politeness_level"], string> = {
+  casual: "Kasual",
+  neutral: "Netral",
+  polite: "Sopan (Teineigo)",
+  keigo: "Keigo / Bisnis",
+  written: "Bahasa Tulis / Formal",
+};
+
+const BASE_LEVEL_TOTALS: Record<JlptLevel, number> = {
+  5: 81,
+  4: 98,
+  3: 101,
+  2: 123,
+  1: 123,
+};
+
+const bunpouCache = new Map<JlptLevel, GrammarPoint[]>();
+
+function normalizePatternKey(p: string): string {
+  return p
+    .replace(/[〜~・\s()（）/／]/g, "")
+    .toLowerCase();
+}
+
+export default function BunpouPage() {
+  const [level, setLevel] = useState<JlptLevel>(5);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [grammarList, setGrammarList] = useState<GrammarPoint[]>(
+    BUNPOU_STARTER_DATA.filter((g) => g.jlpt_level === 5)
+  );
+  const [selectedId, setSelectedId] = useState<string>(BUNPOU_STARTER_DATA[0].external_id);
+  const [showFurigana, setShowFurigana] = useState(true);
+  const [loadingLevel, setLoadingLevel] = useState(false);
+  const [dataSourceLabel, setDataSourceLabel] = useState<string>("Memuat JLPT N5...");
+
+  // Quick quiz state
+  const [quizChoice, setQuizChoice] = useState<string | null>(null);
+  const [quizSubmitted, setQuizSubmitted] = useState(false);
+
+  // AI Sensei sentence practice state
+  const [studentSentence, setStudentSentence] = useState("");
+  const [senseiLoading, setSenseiLoading] = useState(false);
+  const [senseiReply, setSenseiReply] = useState<SenseiStructuredResponse | null>(null);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadLevel(targetLevel: JlptLevel) {
+      if (bunpouCache.has(targetLevel)) {
+        const cached = bunpouCache.get(targetLevel)!;
+        setGrammarList(cached);
+        setSelectedId((prev) =>
+          cached.some((g) => g.external_id === prev) ? prev : cached[0]?.external_id ?? ""
+        );
+        setDataSourceLabel(`JLPT N${targetLevel} · ${cached.length} pola bunpou`);
+        return;
+      }
+
+      setLoadingLevel(true);
+      try {
+        const starterByExt = new Map(BUNPOU_STARTER_DATA.map((g) => [g.external_id, g]));
+
+        // 1. Load curated Indonesian Bunpou from Supabase
+        const sbList: GrammarPoint[] = [];
+        const sb = getSupabaseClient();
+        if (sb) {
+          const { data } = await sb
+            .from("grammar_points")
+            .select(
+              "id, external_id, jlpt_level, pattern, formation, politeness_level, meaning_id, meaning_en, explanation_id, examples, confused_with"
+            )
+            .eq("jlpt_level", targetLevel)
+            .eq("is_published", true)
+            .order("id", { ascending: true })
+            .limit(500);
+
+          if (data) {
+            for (const row of data as SupabaseGrammarRow[]) {
+              const starter = starterByExt.get(row.external_id);
+              sbList.push({
+                id: row.id,
+                external_id: row.external_id,
+                jlpt_level: targetLevel,
+                pattern: row.pattern,
+                formation: row.formation ?? "",
+                politeness_level: row.politeness_level ?? "neutral",
+                meaning_id: row.meaning_id,
+                meaning_en: row.meaning_en,
+                explanation_id: row.explanation_id,
+                examples: Array.isArray(row.examples) ? row.examples : [],
+                confused_with: row.confused_with ?? [],
+                quickQuiz: starter?.quickQuiz,
+              });
+            }
+          }
+        }
+
+        // 2. Load complete OpenJLPT N5-N1 grammar bundle
+        const res = await fetch(`/data/bunpou-n${targetLevel}.json`);
+        const openList: GrammarPoint[] = res.ok ? ((await res.json()) as GrammarPoint[]) : [];
+
+        // Merge with curated Indonesian entries first, deduplicating identical patterns
+        const seen = new Set<string>();
+        const combined: GrammarPoint[] = [];
+
+        for (const item of sbList) {
+          seen.add(normalizePatternKey(item.pattern));
+          combined.push(item);
+        }
+        for (const item of openList) {
+          const key = normalizePatternKey(item.pattern);
+          if (!seen.has(key)) {
+            seen.add(key);
+            combined.push(item);
+          }
+        }
+
+        if (!active) return;
+        const finalRows =
+          combined.length > 0
+            ? combined
+            : BUNPOU_STARTER_DATA.filter((g) => g.jlpt_level === targetLevel);
+
+        bunpouCache.set(targetLevel, finalRows);
+        setGrammarList(finalRows);
+        setSelectedId(finalRows[0]?.external_id ?? "");
+        setDataSourceLabel(
+          `JLPT N${targetLevel} · ${finalRows.length} pola (${
+            sbList.length > 0 ? "Supabase ID + OpenJLPT" : "OpenJLPT Lengkap"
+          })`
+        );
+      } catch {
+        if (!active) return;
+        const fallback = BUNPOU_STARTER_DATA.filter((g) => g.jlpt_level === targetLevel);
+        setGrammarList(fallback);
+        setSelectedId(fallback[0]?.external_id ?? "");
+        setDataSourceLabel(`Starter N${targetLevel} (${fallback.length} pola)`);
+      } finally {
+        if (active) setLoadingLevel(false);
+      }
+    }
+
+    loadLevel(level);
+    return () => {
+      active = false;
+    };
+  }, [level]);
+
+  const filteredList = useMemo(() => {
+    if (!searchQuery.trim()) return grammarList;
+    const q = searchQuery.toLowerCase();
+    return grammarList.filter(
+      (g) =>
+        g.pattern.toLowerCase().includes(q) ||
+        g.meaning_id.toLowerCase().includes(q) ||
+        g.meaning_en.toLowerCase().includes(q) ||
+        g.explanation_id.toLowerCase().includes(q)
+    );
+  }, [grammarList, searchQuery]);
+
+  const activeGrammar =
+    filteredList.find((g) => g.external_id === selectedId) ??
+    filteredList[0] ??
+    BUNPOU_STARTER_DATA[0];
+
+  useEffect(() => {
+    setQuizChoice(null);
+    setQuizSubmitted(false);
+    setStudentSentence("");
+    setSenseiReply(null);
+  }, [activeGrammar.external_id]);
+
+  const handleCheckSentenceWithSensei = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!studentSentence.trim() || senseiLoading) return;
+    setSenseiLoading(true);
+    try {
+      const res = await fetch("/api/sensei", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: `Koreksi kalimat saya menggunakan pola ${activeGrammar.pattern}: "${studentSentence.trim()}"`,
+          contextType: "bunpou_help",
+          bunpouContext: {
+            externalId: activeGrammar.external_id,
+            pattern: activeGrammar.pattern,
+            jlptLevel: activeGrammar.jlpt_level,
+            formation: activeGrammar.formation,
+            meaningId: activeGrammar.meaning_id,
+            confusedWith: activeGrammar.confused_with,
+            studentSentence: studentSentence.trim(),
+          },
+        }),
+      });
+      const data = (await res.json()) as SenseiStructuredResponse;
+      setSenseiReply(data);
+    } catch {
+      setSenseiReply({
+        feedback_id: `err-${Date.now()}`,
+        corrected_ja: studentSentence.trim(),
+        reason_id: `Pastikan sambungannya mengikuti rumus: ${activeGrammar.formation}.`,
+        source_ids: [`BUNPOU-N${activeGrammar.jlpt_level}-${activeGrammar.external_id}`],
+        next_exercise_id: null,
+        confidence: 0.85,
+        mode: "editorial_fallback",
+      });
+    } finally {
+      setSenseiLoading(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
+            <BookMarked className="h-6 w-6 text-[#08665B]" />
+            Bunpou / Tata Bahasa Lengkap (526+ Pola · JLPT N5–N1)
+          </h1>
+          <p className="mt-1 text-sm text-[#192741]/70">
+            Katalog tata bahasa lengkap JLPT N5–N1 dengan rumus sambungan, contoh ber-furigana,
+            dan latihan kalimat bersama AI Sensei.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowFurigana((prev) => !prev)}
+            className="rounded-full border border-[#192741]/12 bg-white px-3 py-1.5 text-xs font-semibold text-[#192741]"
+          >
+            Furigana: {showFurigana ? "Aktif" : "Mati"}
+          </button>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#192741]/12 bg-white px-3 py-1.5 text-xs font-medium text-[#192741]/75">
+            <Database className="h-3.5 w-3.5 text-[#08665B]" />
+            {loadingLevel ? "Memuat..." : dataSourceLabel}
+          </div>
+        </div>
+      </div>
+
+      {/* Filter & Search */}
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#192741]/10 bg-white p-3.5 shadow-sm">
+        <div className="flex flex-wrap gap-1.5">
+          {([5, 4, 3, 2, 1] as const).map((lvl) => (
+            <button
+              key={lvl}
+              type="button"
+              onClick={() => {
+                setLevel(lvl);
+                setSearchQuery("");
+              }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                level === lvl
+                  ? "bg-[#08665B] text-white"
+                  : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
+              }`}
+            >
+              JLPT N{lvl} ({bunpouCache.get(lvl)?.length ?? `${BASE_LEVEL_TOTALS[lvl]}+`})
+            </button>
+          ))}
+        </div>
+
+        <div className="relative w-full sm:w-64">
+          <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#192741]/45" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={`Cari di ${grammarList.length} pola N${level}...`}
+            className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] py-2 pr-3 pl-9 text-xs text-[#192741] outline-none focus:border-[#08665B]"
+          />
+        </div>
+      </div>
+
+      {/* Main Split View */}
+      <div className="grid gap-6 lg:grid-cols-[310px_1fr]">
+        {/* Left Scrollable List */}
+        <div className="flex max-h-[76vh] flex-col gap-2 overflow-y-auto pr-1">
+          {filteredList.map((g) => {
+            const isSelected = g.external_id === activeGrammar.external_id;
+            const isCuratedId = !g.external_id.startsWith("openjlpt-");
+            return (
+              <button
+                key={g.external_id}
+                type="button"
+                onClick={() => setSelectedId(g.external_id)}
+                className={`rounded-2xl border p-3.5 text-left transition ${
+                  isSelected
+                    ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+                    : "border-[#192741]/12 bg-white text-[#192741] hover:border-[#08665B]/40"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                      isSelected
+                        ? "bg-white/20 text-white"
+                        : isCuratedId
+                          ? "bg-[#08665B]/12 text-[#08665B]"
+                          : "bg-[#FAF8F3] text-[#192741]/70"
+                    }`}
+                  >
+                    N{g.jlpt_level} {isCuratedId ? "· ID Kurasi" : ""}
+                  </span>
+                  <span
+                    className={`text-[10px] ${
+                      isSelected ? "text-white/80" : "text-[#192741]/55"
+                    }`}
+                  >
+                    {POLITENESS_LABEL[g.politeness_level]}
+                  </span>
+                </div>
+                <div className="mt-1.5 text-sm font-bold">{g.pattern}</div>
+                <div
+                  className={`mt-0.5 line-clamp-1 text-xs ${
+                    isSelected ? "text-white/85" : "text-[#192741]/65"
+                  }`}
+                >
+                  {g.meaning_id}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right Detail Card */}
+        <div className="space-y-5">
+          <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-full bg-[#08665B]/12 px-3 py-0.5 text-xs font-bold text-[#08665B]">
+                JLPT N{activeGrammar.jlpt_level}
+              </span>
+              <span className="rounded-full bg-[#FAF8F3] px-3 py-0.5 text-xs font-medium text-[#192741]/70">
+                {POLITENESS_LABEL[activeGrammar.politeness_level]}
+              </span>
+            </div>
+
+            <h2 className="mt-3 text-2xl font-bold text-[#192741]">{activeGrammar.pattern}</h2>
+            <p className="mt-1 text-sm font-semibold text-[#08665B]">
+              Arti: {activeGrammar.meaning_id}
+            </p>
+
+            {/* Rumus Sambungan */}
+            {activeGrammar.formation && (
+              <div className="mt-4 rounded-xl border border-[#08665B]/20 bg-[#08665B]/5 p-3.5">
+                <div className="text-[11px] font-bold uppercase tracking-wide text-[#08665B]">
+                  Rumus Sambungan
+                </div>
+                <div className="mt-1 text-sm font-semibold text-[#192741]">
+                  {activeGrammar.formation}
+                </div>
+              </div>
+            )}
+
+            {/* Penjelasan */}
+            <p className="mt-4 text-sm leading-relaxed text-[#192741]/90">
+              {activeGrammar.explanation_id}
+            </p>
+
+            {/* Contoh Kalimat */}
+            {activeGrammar.examples.length > 0 && (
+              <div className="mt-5">
+                <div className="text-xs font-bold uppercase tracking-wide text-[#192741]/60">
+                  Contoh Kalimat
+                </div>
+                <div className="mt-2 space-y-2.5">
+                  {activeGrammar.examples.map((ex, i) => (
+                    <div
+                      key={i}
+                      className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-3.5"
+                    >
+                      <div className="text-base font-bold text-[#192741]">{ex.ja}</div>
+                      {showFurigana && ex.reading && (
+                        <div className="mt-0.5 text-xs text-[#192741]/60">{ex.reading}</div>
+                      )}
+                      <div className="mt-1 text-xs font-medium text-[#08665B]">{ex.id}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Pola Sering Tertukar */}
+            {activeGrammar.confused_with.length > 0 && (
+              <div className="mt-4 flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-semibold text-[#192741]/65">Sering tertukar dengan:</span>
+                {activeGrammar.confused_with.map((cw) => (
+                  <span
+                    key={cw}
+                    className="rounded-lg border border-[#E77960]/30 bg-[#E77960]/8 px-2.5 py-1 font-medium text-[#b8462c]"
+                  >
+                    {cw}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {/* Mini Quick Quiz */}
+          {activeGrammar.quickQuiz && (
+            <div className="rounded-2xl border border-[#192741]/12 bg-white p-5 shadow-sm">
+              <div className="text-xs font-bold uppercase tracking-wide text-[#08665B]">
+                Kuis Cepat 1 Soal
+              </div>
+              <div className="mt-2 text-lg font-bold text-[#192741]">
+                {activeGrammar.quickQuiz.promptJa}
+              </div>
+              <div className="mt-0.5 text-xs text-[#192741]/65">
+                {activeGrammar.quickQuiz.promptId}
+              </div>
+
+              <div className="mt-4 grid gap-2 sm:grid-cols-3">
+                {activeGrammar.quickQuiz.options.map((opt) => {
+                  const isPicked = quizChoice === opt;
+                  let cls =
+                    "border-[#192741]/15 bg-[#FAF8F3] text-[#192741] hover:border-[#08665B]/50";
+                  if (quizSubmitted && opt === activeGrammar.quickQuiz?.correctAnswer) {
+                    cls = "border-[#08665B] bg-[#08665B]/12 text-[#08665B]";
+                  } else if (
+                    quizSubmitted &&
+                    isPicked &&
+                    opt !== activeGrammar.quickQuiz?.correctAnswer
+                  ) {
+                    cls = "border-[#E77960] bg-[#E77960]/12 text-[#b8462c]";
+                  } else if (isPicked) {
+                    cls = "border-[#08665B] bg-[#08665B] text-white";
+                  }
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      disabled={quizSubmitted}
+                      onClick={() => setQuizChoice(opt)}
+                      className={`rounded-xl border-2 px-3 py-2.5 text-sm font-bold transition ${cls}`}
+                    >
+                      {opt}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {!quizSubmitted ? (
+                <button
+                  type="button"
+                  disabled={!quizChoice}
+                  onClick={() => setQuizSubmitted(true)}
+                  className="mt-3 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#065249] disabled:opacity-40"
+                >
+                  Periksa Jawaban
+                </button>
+              ) : (
+                <div className="mt-3 rounded-xl bg-[#FAF8F3] p-3 text-xs leading-relaxed text-[#192741]">
+                  <div className="flex items-center gap-1.5 font-bold">
+                    {quizChoice === activeGrammar.quickQuiz.correctAnswer ? (
+                      <>
+                        <CheckCircle2 className="h-4 w-4 text-[#08665B]" />
+                        <span className="text-[#08665B]">Benar!</span>
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="h-4 w-4 text-[#c9563c]" />
+                        <span className="text-[#c9563c]">
+                          Belum tepat (Kunci: {activeGrammar.quickQuiz.correctAnswer})
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <p className="mt-1">{activeGrammar.quickQuiz.explanationId}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* AI Sensei Sentence Practice */}
+          <div className="rounded-2xl border border-[#E77960]/25 bg-white p-5 shadow-sm">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#192741]">
+              <Sparkles className="h-4 w-4 text-[#E77960]" />
+              Latih Buat Kalimat dengan AI Sensei
+            </div>
+            <p className="mt-1 text-xs text-[#192741]/70">
+              Coba buat 1 kalimat bahasa Jepang memakai pola{" "}
+              <strong>{activeGrammar.pattern}</strong>, lalu biarkan AI Sensei mengoreksinya.
+            </p>
+            <form onSubmit={handleCheckSentenceWithSensei} className="mt-3 flex gap-2">
+              <input
+                type="text"
+                value={studentSentence}
+                onChange={(e) => setStudentSentence(e.target.value)}
+                placeholder="Tulis kalimatmu di sini..."
+                className="flex-1 rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#192741] outline-none focus:border-[#08665B]"
+              />
+              <button
+                type="submit"
+                disabled={senseiLoading || !studentSentence.trim()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#065249] disabled:opacity-40"
+              >
+                <Send className="h-3.5 w-3.5" />
+                {senseiLoading ? "Mengecek..." : "Koreksi"}
+              </button>
+            </form>
+
+            {senseiReply && (
+              <div className="mt-3 rounded-xl bg-[#FAF8F3] p-3.5 text-sm">
+                {senseiReply.corrected_ja && (
+                  <div className="font-bold text-[#192741]">{senseiReply.corrected_ja}</div>
+                )}
+                <p className="mt-1 text-xs leading-relaxed text-[#192741]/85">
+                  {senseiReply.reason_id}
+                </p>
+                <div className="mt-1.5 text-[11px] text-[#192741]/55">
+                  Rujukan: {senseiReply.source_ids.join(", ")}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  --bg-ivory: #FAF8F3;
+  --text-indigo: #192741;
+  --brand-green: #08665B;
+  --accent-coral: #E77960;
+}
+
+body {
+  background-color: var(--bg-ivory);
+  color: var(--text-indigo);
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
