@@ -11,13 +11,14 @@ import {
   Wand2,
 } from "lucide-react";
 import type { SenseiStructuredResponse } from "@/types/learning";
+import {
+  IsaForm11Preview,
+  type HistoryRow,
+  type PastInternRow,
+} from "@/components/IsaForm11Preview";
 
 export type VisaTemplateType = "magang" | "tg" | "gijinkoku";
-
-interface HistoryRow {
-  period: string;
-  detail: string;
-}
+export type TgSubMode = "mensetsu" | "imigrasi";
 
 interface FamilyRow {
   relation: string;
@@ -44,8 +45,8 @@ const TEMPLATE_META: Record<
   tg: {
     badge: "TG / SSW (Tokutei Ginou)",
     title: "Template TG / 特定技能",
-    jpTitle: "特定技能 履歴書",
-    desc: "Format pekerja berketerampilan khusus: fokus pada status visa/eks-magang, sertifikat JFT-Basic/JLPT & SSW bidang, serta kesiapan kerja.",
+    jpTitle: "特定技能 履歴書（厚労省様式例 ／ 参考様式第1-1号）",
+    desc: "Tersedia 2 standar resmi pemerintah Jepang: Mode Wawancara Perusahaan (厚生労働省履歴書様式例) & Mode Resmi Imigrasi Jepang (出入国在留管理庁 参考様式第1-1号 JP–ID).",
   },
   gijinkoku: {
     badge: "Gijinkoku (Engineer/Specialist)",
@@ -57,11 +58,13 @@ const TEMPLATE_META: Record<
 
 export function RirekishoGenerator() {
   const [template, setTemplate] = useState<VisaTemplateType>("tg");
+  const [tgSubMode, setTgSubMode] = useState<TgSubMode>("imigrasi");
 
   // Common Personal Data
   const [photoDataUrl, setPhotoDataUrl] = useState<string | null>(null);
   const [fullName, setFullName] = useState("");
   const [katakanaName, setKatakanaName] = useState("");
+  const [kanjiName, setKanjiName] = useState("");
   const [birthDate, setBirthDate] = useState("");
   const [gender, setGender] = useState("男性 (Laki-laki)");
   const [nationality, setNationality] = useState("インドネシア (Indonesia)");
@@ -91,6 +94,9 @@ export function RirekishoGenerator() {
   const [langCert, setLangCert] = useState("JFT-Basic A2 合格");
   const [skillCert, setSkillCert] = useState("特定技能1号評価試験（宿泊）合格");
   const [availableDate, setAvailableDate] = useState("内定後、ビザ取得次第すぐ");
+  const [fluentLanguages, setFluentLanguages] = useState("インドネシア語、日本語");
+  const [otherLicenses, setOtherLicenses] = useState("");
+  const [pastInternRows, setPastInternRows] = useState<PastInternRow[]>([]);
 
   // Gijinkoku-specific fields
   const [universityMajor, setUniversityMajor] = useState("");
@@ -151,6 +157,9 @@ export function RirekishoGenerator() {
       setVisaStatus("新規来日（Baru dari Indonesia）");
       setLangCert("JFT-Basic A2 合格（2025年11月）");
       setSkillCert("宿泊業技能測定試験 合格（2026年1月）");
+      setFluentLanguages("インドネシア語、日本語（日常会話・業務レベル）");
+      setOtherLicenses("普通自動車運転免許（インドネシアSIM A）");
+      setPersonalRequest("貴社の規定に従います。");
       setEduRows([
         { period: "2016年7月〜2019年6月", detail: "SMK Pariwisata Bandung（ホテル科）卒業" },
       ]);
@@ -310,6 +319,11 @@ export function RirekishoGenerator() {
               >
                 <option value="男性 (Laki-laki)">男性 (Laki-laki)</option>
                 <option value="女性 (Perempuan)">女性 (Perempuan)</option>
+                {!(template === "tg" && tgSubMode === "imigrasi") && (
+                  <option value="未記載（任意 / Opsional MHLW）">
+                    未記載（Opsional / Standar MHLW）
+                  </option>
+                )}
               </select>
             </label>
             <label className="text-xs font-semibold text-[#192741]">
@@ -543,78 +557,296 @@ export function RirekishoGenerator() {
 
           {template === "tg" && (
             <div className="space-y-3 rounded-2xl border border-[#08665B]/20 bg-[#FAF8F3] p-4">
-              <div className="text-xs font-bold text-[#08665B]">
-                Data Khusus TG / Tokutei Ginou (特定技能)
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-xs font-bold text-[#08665B]">
+                  Pilih Standar Resmi TG / Tokutei Ginou (特定技能)
+                </div>
+                <span className="rounded-full bg-[#08665B]/10 px-2.5 py-0.5 text-[10px] font-bold text-[#08665B]">
+                  {tgSubMode === "imigrasi"
+                    ? "ISA moj.go.jp · 参考様式第1-1号"
+                    : "MHLW · 厚生労働省履歴書様式例"}
+                </span>
               </div>
-              <div className="grid gap-2.5 sm:grid-cols-2">
-                <label className="text-[11px] font-semibold">
-                  Bidang SSW (特定産業分野)
-                  <select
-                    value={tgField}
-                    onChange={(e) => setTgField(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+
+              {/* 2 Official TG Sub-modes */}
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setTgSubMode("imigrasi")}
+                  className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                    tgSubMode === "imigrasi"
+                      ? "border-[#08665B] bg-[#08665B] text-white"
+                      : "border-[#192741]/15 bg-white text-[#192741] hover:border-[#08665B]/50"
+                  }`}
+                >
+                  <div className="text-[11px] font-bold">
+                    1. Resmi Imigrasi Jepang (参考様式第1-1号)
+                  </div>
+                  <div
+                    className={`mt-0.5 text-[10px] ${
+                      tgSubMode === "imigrasi" ? "text-white/85" : "text-[#192741]/60"
+                    }`}
                   >
-                    <option value="宿泊（Perhotelan）">宿泊（Perhotelan）</option>
-                    <option value="介護（Kaigo / Perawatan Lansia）">介護（Kaigo / Perawatan Lansia）</option>
-                    <option value="外食業（Restoran）">外食業（Restoran）</option>
-                    <option value="飲食料品製造業（Pengolahan Makanan）">飲食料品製造業（Pengolahan Makanan）</option>
-                    <option value="農業（Pertanian）">農業（Pertanian）</option>
-                    <option value="製造業（Manufaktur）">製造業（Manufaktur）</option>
-                    <option value="建設（Konstruksi）">建設（Konstruksi）</option>
-                  </select>
-                </label>
-                <label className="text-[11px] font-semibold">
-                  Jalur Masuk TG
-                  <select
-                    value={tgRoute}
-                    onChange={(e) => setTgRoute(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    Untuk pengajuan Visa/COE · Dwibahasa JP–ID · 9 Kolom Resmi ISA
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTgSubMode("mensetsu")}
+                  className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                    tgSubMode === "mensetsu"
+                      ? "border-[#08665B] bg-[#08665B] text-white"
+                      : "border-[#192741]/15 bg-white text-[#192741] hover:border-[#08665B]/50"
+                  }`}
+                >
+                  <div className="text-[11px] font-bold">
+                    2. Wawancara / Mensetsu (厚生労働省様式例)
+                  </div>
+                  <div
+                    className={`mt-0.5 text-[10px] ${
+                      tgSubMode === "mensetsu" ? "text-white/85" : "text-[#192741]/60"
+                    }`}
                   >
-                    <option value="試験合格ルート（Jalur Lulus Ujian SSW）">
-                      Jalur Lulus Ujian (JFT/JLPT + SSW)
-                    </option>
-                    <option value="技能実習2号良好修了（Eks-Magang 3 Tahun）">
-                      Eks-Magang 3 Tahun (Ginou Jisshuu 2-gou)
-                    </option>
-                  </select>
-                </label>
-                <label className="text-[11px] font-semibold">
-                  Status Visa / Lokasi Saat Ini
-                  <input
-                    type="text"
-                    value={visaStatus}
-                    onChange={(e) => setVisaStatus(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
-                  />
-                </label>
-                <label className="text-[11px] font-semibold">
-                  Kapan Bisa Mulai Kerja (入社可能日)
-                  <input
-                    type="text"
-                    value={availableDate}
-                    onChange={(e) => setAvailableDate(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
-                  />
-                </label>
-                <label className="text-[11px] font-semibold">
-                  Sertifikat Bahasa (JFT-Basic / JLPT)
-                  <input
-                    type="text"
-                    value={langCert}
-                    onChange={(e) => setLangCert(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
-                  />
-                </label>
-                <label className="text-[11px] font-semibold">
-                  Sertifikat Keterampilan SSW
-                  <input
-                    type="text"
-                    value={skillCert}
-                    onChange={(e) => setSkillCert(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
-                  />
-                </label>
+                    Untuk melamar ke perusahaan · Foto 3×4 · 志望動機 &amp; 自己PR
+                  </div>
+                </button>
               </div>
+
+              {tgSubMode === "imigrasi" ? (
+                <div className="space-y-3 pt-1">
+                  <div className="grid gap-2.5 sm:grid-cols-2">
+                    <label className="text-[11px] font-semibold">
+                      ① Nama Kanji (Opsional, kosongkan jika tidak ada)
+                      <input
+                        type="text"
+                        value={kanjiName}
+                        onChange={(e) => setKanjiName(e.target.value)}
+                        placeholder="Kosongkan untuk WNI tanpa nama Kanji"
+                        className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                      />
+                    </label>
+                    <label className="text-[11px] font-semibold">
+                      ⑤ Bahasa yang Dikuasai (十分に理解できる言語)
+                      <input
+                        type="text"
+                        value={fluentLanguages}
+                        onChange={(e) => setFluentLanguages(e.target.value)}
+                        placeholder="インドネシア語、日本語"
+                        className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                      />
+                    </label>
+                    <label className="text-[11px] font-semibold">
+                      ⑧ Sertifikat Bahasa (JFT-Basic / JLPT)
+                      <input
+                        type="text"
+                        value={langCert}
+                        onChange={(e) => setLangCert(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                      />
+                    </label>
+                    <label className="text-[11px] font-semibold">
+                      ⑧ Sertifikat Keterampilan SSW
+                      <input
+                        type="text"
+                        value={skillCert}
+                        onChange={(e) => setSkillCert(e.target.value)}
+                        className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                      />
+                    </label>
+                  </div>
+                  <label className="block text-[11px] font-semibold">
+                    ⑧ Lisensi Tambahan (Opsional, mis. SIM / Sertifikat Profesi)
+                    <input
+                      type="text"
+                      value={otherLicenses}
+                      onChange={(e) => setOtherLicenses(e.target.value)}
+                      placeholder="Mis. 普通自動車運転免許（インドネシアSIM A）"
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    />
+                  </label>
+
+                  {/* ⑨ Past Technical Intern History in Japan */}
+                  <div className="pt-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-[#192741]">
+                        ⑨ Riwayat Eks-Magang di Jepang (kosongkan jika belum pernah)
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPastInternRows((prev) => [
+                            ...prev,
+                            {
+                              period: "",
+                              status: "技能実習1号ロ〜2号ロ",
+                              organization: "",
+                              supervisingOrg: "",
+                            },
+                          ])
+                        }
+                        className="inline-flex items-center gap-1 text-[11px] font-bold text-[#08665B]"
+                      >
+                        <Plus className="h-3 w-3" /> Tambah Riwayat Magang
+                      </button>
+                    </div>
+                    {pastInternRows.length > 0 && (
+                      <div className="mt-2 space-y-2">
+                        {pastInternRows.map((row, i) => (
+                          <div
+                            key={i}
+                            className="grid gap-1.5 rounded-xl border border-[#192741]/12 bg-white p-2 sm:grid-cols-2"
+                          >
+                            <input
+                              placeholder="年・月 (mis. 2021年4月〜2024年3月)"
+                              value={row.period}
+                              onChange={(e) =>
+                                setPastInternRows((prev) =>
+                                  prev.map((r, idx) =>
+                                    idx === i ? { ...r, period: e.target.value } : r
+                                  )
+                                )
+                              }
+                              className="rounded-lg border border-[#192741]/15 px-2 py-1 text-xs"
+                            />
+                            <input
+                              placeholder="在留資格 (mis. 技能実習2号ロ)"
+                              value={row.status}
+                              onChange={(e) =>
+                                setPastInternRows((prev) =>
+                                  prev.map((r, idx) =>
+                                    idx === i ? { ...r, status: e.target.value } : r
+                                  )
+                                )
+                              }
+                              className="rounded-lg border border-[#192741]/15 px-2 py-1 text-xs"
+                            />
+                            <input
+                              placeholder="所属機関等 (Nama Perusahaan Penerima)"
+                              value={row.organization}
+                              onChange={(e) =>
+                                setPastInternRows((prev) =>
+                                  prev.map((r, idx) =>
+                                    idx === i ? { ...r, organization: e.target.value } : r
+                                  )
+                                )
+                              }
+                              className="rounded-lg border border-[#192741]/15 px-2 py-1 text-xs"
+                            />
+                            <div className="flex gap-1.5">
+                              <input
+                                placeholder="監理団体 (Nama Kumiai / Pengawas)"
+                                value={row.supervisingOrg}
+                                onChange={(e) =>
+                                  setPastInternRows((prev) =>
+                                    prev.map((r, idx) =>
+                                      idx === i ? { ...r, supervisingOrg: e.target.value } : r
+                                    )
+                                  )
+                                }
+                                className="w-full rounded-lg border border-[#192741]/15 px-2 py-1 text-xs"
+                              />
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setPastInternRows((prev) =>
+                                    prev.filter((_, idx) => idx !== i)
+                                  )
+                                }
+                                className="flex items-center justify-center px-1.5 text-[#c9563c]"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="grid gap-2.5 pt-1 sm:grid-cols-2">
+                  <label className="text-[11px] font-semibold">
+                    Bidang SSW (特定産業分野)
+                    <select
+                      value={tgField}
+                      onChange={(e) => setTgField(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    >
+                      <option value="宿泊（Perhotelan）">宿泊（Perhotelan）</option>
+                      <option value="介護（Kaigo / Perawatan Lansia）">
+                        介護（Kaigo / Perawatan Lansia）
+                      </option>
+                      <option value="外食業（Restoran）">外食業（Restoran）</option>
+                      <option value="飲食料品製造業（Pengolahan Makanan）">
+                        飲食料品製造業（Pengolahan Makanan）
+                      </option>
+                      <option value="農業（Pertanian）">農業（Pertanian）</option>
+                      <option value="製造業（Manufaktur）">製造業（Manufaktur）</option>
+                      <option value="建設（Konstruksi）">建設（Konstruksi）</option>
+                    </select>
+                  </label>
+                  <label className="text-[11px] font-semibold">
+                    Jalur Masuk TG
+                    <select
+                      value={tgRoute}
+                      onChange={(e) => setTgRoute(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    >
+                      <option value="試験合格ルート（Jalur Lulus Ujian SSW）">
+                        Jalur Lulus Ujian (JFT/JLPT + SSW)
+                      </option>
+                      <option value="技能実習2号良好修了（Eks-Magang 3 Tahun）">
+                        Eks-Magang 3 Tahun (Ginou Jisshuu 2-gou)
+                      </option>
+                    </select>
+                  </label>
+                  <label className="text-[11px] font-semibold">
+                    Status Visa / Lokasi Saat Ini
+                    <input
+                      type="text"
+                      value={visaStatus}
+                      onChange={(e) => setVisaStatus(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    />
+                  </label>
+                  <label className="text-[11px] font-semibold">
+                    Kapan Bisa Mulai Kerja (入社可能日)
+                    <input
+                      type="text"
+                      value={availableDate}
+                      onChange={(e) => setAvailableDate(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    />
+                  </label>
+                  <label className="text-[11px] font-semibold">
+                    Sertifikat Bahasa (JFT-Basic / JLPT)
+                    <input
+                      type="text"
+                      value={langCert}
+                      onChange={(e) => setLangCert(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    />
+                  </label>
+                  <label className="text-[11px] font-semibold">
+                    Sertifikat Keterampilan SSW
+                    <input
+                      type="text"
+                      value={skillCert}
+                      onChange={(e) => setSkillCert(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    />
+                  </label>
+                  <label className="text-[11px] font-semibold sm:col-span-2">
+                    Permintaan Khusus (本人希望記入欄 — Standar MHLW)
+                    <input
+                      type="text"
+                      value={personalRequest}
+                      onChange={(e) => setPersonalRequest(e.target.value)}
+                      className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-white px-2.5 py-1.5 text-xs"
+                    />
+                  </label>
+                </div>
+              )}
             </div>
           )}
 
@@ -791,48 +1023,55 @@ export function RirekishoGenerator() {
             </div>
           </div>
 
-          {/* AI Motivation Generator */}
-          <div className="space-y-2">
-            <label className="block text-xs font-semibold text-[#192741]">
-              Kekuatan Utama (untuk AI Generator)
-              <input
-                type="text"
-                value={strengths}
-                onChange={(e) => setStrengths(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-xs"
+          {/* AI Motivation Generator (hidden on ISA Form 1-1 which has no motivation box) */}
+          {!(template === "tg" && tgSubMode === "imigrasi") && (
+            <div className="space-y-2">
+              <label className="block text-xs font-semibold text-[#192741]">
+                Kekuatan Utama (untuk AI Generator)
+                <input
+                  type="text"
+                  value={strengths}
+                  onChange={(e) => setStrengths(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-xs"
+                />
+              </label>
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold text-[#192741]">
+                  {template === "magang"
+                    ? "Tujuan ke Jepang (日本へ行く目的)"
+                    : "Alasan Melamar & Promosi Diri (志望動機・自己PR)"}
+                </span>
+                <button
+                  type="button"
+                  disabled={generatingAi}
+                  onClick={handleGenerateAiMotivation}
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#08665B] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#065249] disabled:opacity-50"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {generatingAi ? "Menyusun..." : "Generate AI Sensei"}
+                </button>
+              </div>
+              <textarea
+                rows={4}
+                value={motivationJa}
+                onChange={(e) => setMotivationJa(e.target.value)}
+                placeholder="Klik 'Generate AI Sensei' atau ketik sendiri dalam bahasa Jepang..."
+                className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] p-3 text-xs"
               />
-            </label>
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#192741]">
-                {template === "magang"
-                  ? "Tujuan ke Jepang (日本へ行く目的)"
-                  : "Alasan Melamar & Promosi Diri (志望動機・自己PR)"}
-              </span>
-              <button
-                type="button"
-                disabled={generatingAi}
-                onClick={handleGenerateAiMotivation}
-                className="inline-flex items-center gap-1 rounded-lg bg-[#08665B] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#065249] disabled:opacity-50"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                {generatingAi ? "Menyusun..." : "Generate AI Sensei"}
-              </button>
             </div>
-            <textarea
-              rows={4}
-              value={motivationJa}
-              onChange={(e) => setMotivationJa(e.target.value)}
-              placeholder="Klik 'Generate AI Sensei' atau ketik sendiri dalam bahasa Jepang..."
-              className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] p-3 text-xs"
-            />
-          </div>
+          )}
         </div>
 
         {/* RIGHT: LIVE PRINTABLE JAPANESE RIREKISHO PREVIEW */}
         <div className="space-y-3">
           <div className="flex items-center justify-between print:hidden">
             <div className="text-xs font-bold uppercase tracking-wide text-[#08665B]">
-              Hasil Generate · {meta.jpTitle}
+              Hasil Generate ·{" "}
+              {template === "tg"
+                ? tgSubMode === "imigrasi"
+                  ? "参考様式第1-1号（出入国在留管理庁 特定技能申請用）"
+                  : "特定技能 履歴書（厚生労働省履歴書様式例 準拠）"
+                : meta.jpTitle}
             </div>
             <button
               type="button"
@@ -843,6 +1082,24 @@ export function RirekishoGenerator() {
             </button>
           </div>
 
+          {template === "tg" && tgSubMode === "imigrasi" ? (
+            <IsaForm11Preview
+              fullName={fullName}
+              kanjiName={kanjiName}
+              gender={gender}
+              birthDate={birthDate}
+              nationality={nationality}
+              fluentLanguages={fluentLanguages}
+              address={address}
+              phone={phone}
+              eduRows={eduRows}
+              workRows={workRows}
+              langCert={langCert}
+              skillCert={skillCert}
+              otherLicenses={otherLicenses}
+              pastInternRows={pastInternRows}
+            />
+          ) : (
           <div className="rounded-2xl border-2 border-[#192741] bg-white p-6 text-xs text-[#192741] shadow-sm print:rounded-none print:border print:shadow-none">
             {/* Title Header */}
             <div className="flex items-end justify-between border-b-2 border-[#192741] pb-2">
@@ -1010,7 +1267,7 @@ export function RirekishoGenerator() {
                 </div>
               )}
 
-              {template === "gijinkoku" && (
+              {(template === "gijinkoku" || (template === "tg" && tgSubMode === "mensetsu")) && (
                 <div className="border-t border-[#192741]/25 pt-2">
                   <div className="font-bold">本人希望記入欄（Permintaan Khusus）</div>
                   <p className="mt-0.5">{personalRequest}</p>
@@ -1018,6 +1275,7 @@ export function RirekishoGenerator() {
               )}
             </div>
           </div>
+          )}
         </div>
       </div>
     </div>
