@@ -100,6 +100,7 @@ export const ISA_MISSING_FORMS: IsaFormMeta[] = [
 ];
 
 export interface IsaSharedProfile {
+  visaType: "tg1" | "tg2";
   workerName: string;
   gender: "male" | "female";
   birthDate: string;
@@ -158,6 +159,7 @@ export interface Form13Data {
 }
 
 export interface Form16Data {
+  contractTermType: "fixed" | "indefinite";
   startDate: string;
   endDate: string;
   entryDate: string;
@@ -166,6 +168,7 @@ export interface Form16Data {
   fieldId: string;
   categoryJa: string;
   categoryId: string;
+  supervisoryDutiesJa: string;
   workStart: string;
   workEnd: string;
   dailyHours: string;

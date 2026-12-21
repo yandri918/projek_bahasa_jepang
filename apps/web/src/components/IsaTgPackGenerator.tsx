@@ -39,6 +39,7 @@ export function IsaTgPackGenerator() {
   const [activeForm, setActiveForm] = useState<IsaFormCode>("1-3");
 
   const [profile, setProfile] = useState<IsaSharedProfile>({
+    visaType: "tg1",
     workerName: "",
     gender: "male",
     birthDate: "",
@@ -97,6 +98,7 @@ export function IsaTgPackGenerator() {
   });
 
   const [f16, setF16] = useState<Form16Data>({
+    contractTermType: "fixed",
     startDate: TODAY,
     endDate: "",
     entryDate: TODAY,
@@ -105,6 +107,7 @@ export function IsaTgPackGenerator() {
     fieldId: "Pertanian",
     categoryJa: "畑作・野菜",
     categoryId: "Ladang / Sayuran",
+    supervisoryDutiesJa: "複数作業員への作業指示・工程管理・安全衛生指導",
     workStart: "08:00",
     workEnd: "16:30",
     dailyHours: "7.0",
@@ -210,7 +213,8 @@ export function IsaTgPackGenerator() {
   });
 
   const handleLoadSample = () => {
-    setProfile({
+    setProfile((prev) => ({
+      ...prev,
       workerName: "BUDI SANTOSO",
       gender: "male",
       birthDate: "1998-05-14",
@@ -234,7 +238,7 @@ export function IsaTgPackGenerator() {
       picTitleJa: "支援担当者（部長）",
       picTitleId: "Kepala Bagian Bantuan",
       docDate: TODAY,
-    });
+    }));
     setF13((prev) => ({
       ...prev,
       age: "28",
@@ -291,7 +295,38 @@ export function IsaTgPackGenerator() {
           </button>
         </div>
 
-        <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-[#08665B]/20 bg-[#FAF8F3] p-3">
+          <span className="text-xs font-bold text-[#08665B]">
+            Jenis Visa Kontrak Kerja (1-5 &amp; 1-6):
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              setProfile((prev) => ({ ...prev, visaType: "tg1" }));
+              setF16((prev) => ({ ...prev, contractTermType: "fixed" }));
+            }}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              profile.visaType === "tg1"
+                ? "bg-[#08665B] text-white"
+                : "bg-white text-[#192741]/75 hover:text-[#192741]"
+            }`}
+          >
+            特定技能1号 (TG-1)
+          </button>
+          <button
+            type="button"
+            onClick={() => setProfile((prev) => ({ ...prev, visaType: "tg2" }))}
+            className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+              profile.visaType === "tg2"
+                ? "bg-[#08665B] text-white"
+                : "bg-white text-[#192741]/75 hover:text-[#192741]"
+            }`}
+          >
+            特定技能2号 (TG-2 · Bisa Kontrak Tetap / Pengawas)
+          </button>
+        </div>
+
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           <label className="text-[11px] font-semibold">
             Nama Pemohon (Paspor)
             <input
@@ -533,6 +568,34 @@ export function IsaTgPackGenerator() {
 
           {activeForm === "1-6" && (
             <div className="grid gap-2.5 sm:grid-cols-2">
+              <label className="text-[11px] font-semibold sm:col-span-2">
+                Jenis Masa Kontrak (雇用契約期間)
+                <select
+                  value={f16.contractTermType}
+                  onChange={(e) =>
+                    setF16({
+                      ...f16,
+                      contractTermType: e.target.value as "fixed" | "indefinite",
+                    })
+                  }
+                  className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-[#FAF8F3] px-2.5 py-1.5 text-xs"
+                >
+                  <option value="fixed">有期雇用 (Kontrak Berjangka — 1〜3 Tahun)</option>
+                  <option value="indefinite">
+                    無期雇用 (Kontrak Tetap / Tanpa Batas Waktu — Umum di TG-2)
+                  </option>
+                </select>
+              </label>
+              {profile.visaType === "tg2" && (
+                <label className="text-[11px] font-semibold sm:col-span-2">
+                  Tugas Pengawas / Manajemen TG-2 (熟練技能・管理業務)
+                  <input
+                    value={f16.supervisoryDutiesJa}
+                    onChange={(e) => setF16({ ...f16, supervisoryDutiesJa: e.target.value })}
+                    className="mt-1 w-full rounded-lg border border-[#192741]/15 bg-[#FAF8F3] px-2.5 py-1.5 text-xs"
+                  />
+                </label>
+              )}
               <label className="text-[11px] font-semibold">
                 Mulai Kontrak
                 <input

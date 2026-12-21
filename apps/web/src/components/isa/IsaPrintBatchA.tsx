@@ -236,15 +236,26 @@ export function PrintForm13({
    参考様式第1-5号: 特定技能雇用契約書
    ============================================================================ */
 export function PrintForm15({ p }: { p: IsaSharedProfile }) {
+  const isTg2 = p.visaType === "tg2";
   return (
     <div className={SHEET_CLS}>
-      <div className="text-[10px]">
-        <div>参考様式第１－５号</div>
-        <div>Format Referensi 1-5</div>
+      <div className="flex justify-between text-[10px]">
+        <div>
+          <div>参考様式第１－５号</div>
+          <div>Format Referensi 1-5</div>
+        </div>
+        <div className="rounded bg-[#08665B]/10 px-2 py-0.5 font-bold text-[#08665B]">
+          {isTg2 ? "特定技能2号（TG-2）用" : "特定技能1号（TG-1）用"}
+        </div>
       </div>
       <div className="mt-2 text-center">
-        <div className="text-base font-bold tracking-[0.2em]">特定技能雇用契約書</div>
-        <div className="text-xs">Perjanjian Kerja Pekerja Berketerampilan Khusus</div>
+        <div className="text-base font-bold tracking-[0.2em]">
+          特定技能雇用契約書（{isTg2 ? "特定技能2号" : "特定技能1号"}）
+        </div>
+        <div className="text-xs">
+          Perjanjian Kerja Pekerja Berketerampilan Khusus{" "}
+          {isTg2 ? "2 (TG-2 / Level Terampil & Pengawas)" : "1 (TG-1)"}
+        </div>
       </div>
 
       <div className="mt-4 space-y-3 text-[10.5px] leading-relaxed">
@@ -277,12 +288,24 @@ export function PrintForm15({ p }: { p: IsaSharedProfile }) {
           </span>
         </p>
         <p>
-          本雇用契約は、乙が、在留資格「特定技能1号」又は「特定技能2号」により本邦に入国して、特定産業分野であって法務大臣が指定するものに属する法務省令で定める技能を要する業務に従事する活動を開始する時点をもって効力を生じるものとする。
+          {isTg2 ? (
+            <>
+              本雇用契約は、乙が、在留資格<strong>「特定技能2号」</strong>
+              の許可を受けて、特定産業分野であって法務大臣が指定するものに属する法務省令で定める
+              <strong>熟練した技能を要する業務</strong>
+              に従事する活動を開始する時点をもって効力を生じるものとする。
+            </>
+          ) : (
+            <>
+              本雇用契約は、乙が、在留資格<strong>「特定技能1号」</strong>
+              により本邦に入国（又は在留資格変更・更新）して、特定産業分野であって法務大臣が指定するものに属する法務省令で定める技能を要する業務に従事する活動を開始する時点をもって効力を生じるものとする。
+            </>
+          )}
           <br />
           <span className="text-[#192741]/75">
-            Perjanjian kerja ini berlaku saat Pihak Kedua masuk ke Jepang dengan izin tinggal
-            &quot;Pekerja Berketerampilan Khusus 1&quot; atau &quot;2&quot; dan mulai melakukan
-            aktivitas kerja sesuai bidang industri tertentu yang ditetapkan Kementerian Hukum.
+            {isTg2
+              ? 'Perjanjian kerja ini berlaku saat Pihak Kedua memperoleh izin tinggal "Pekerja Berketerampilan Khusus 2 (TG-2)" dan mulai menjalankan pekerjaan yang memerlukan keterampilan mahir/pengawasan sesuai bidang industri yang ditetapkan Kementerian Hukum (tanpa batas kumulatif 5 tahun).'
+              : 'Perjanjian kerja ini berlaku saat Pihak Kedua masuk ke Jepang atau memperoleh izin tinggal "Pekerja Berketerampilan Khusus 1 (TG-1)" dan mulai menjalankan aktivitas kerja sesuai bidang industri tertentu.'}
           </span>
         </p>
         <p>
@@ -364,12 +387,19 @@ export function PrintForm16({
   return (
     <div className="space-y-4">
       <div className={SHEET_CLS}>
-        <div className="text-[10px]">
-          <div>参考様式第１－６号</div>
-          <div>Format Referensi 1-6</div>
+        <div className="flex justify-between text-[10px]">
+          <div>
+            <div>参考様式第１－６号</div>
+            <div>Format Referensi 1-6</div>
+          </div>
+          <div className="rounded bg-[#08665B]/10 px-2 py-0.5 font-bold text-[#08665B]">
+            {p.visaType === "tg2" ? "特定技能2号（TG-2）" : "特定技能1号（TG-1）"}
+          </div>
         </div>
         <div className="mt-1 text-center">
-          <div className="text-base font-bold tracking-[0.25em]">雇用条件書</div>
+          <div className="text-base font-bold tracking-[0.25em]">
+            雇用条件書（{p.visaType === "tg2" ? "特定技能2号" : "特定技能1号"}）
+          </div>
           <div className="text-xs">Syarat Kerja</div>
         </div>
 
@@ -398,18 +428,26 @@ export function PrintForm16({
                 <div className="text-[9px] font-normal">Periode Perjanjian Kerja</div>
               </th>
               <td className="border border-[#192741] px-2 py-1.5">
-                <div>
-                  期間: <strong>{fmtJaDate(d.startDate)} 〜 {fmtJaDate(d.endDate)}</strong> ／
-                  入国予定日: {fmtJaDate(d.entryDate)}
-                </div>
-                <div className="mt-1">
-                  更新 (Pembaruan):{" "}
-                  {d.renewalType === "auto"
-                    ? "☑ 自動的に更新する (Diperbarui otomatis)"
-                    : d.renewalType === "possible"
-                      ? "☑ 更新する場合があり得る (Dapat diperbarui)"
-                      : "☑ 契約の更新はしない (Tidak diperbarui)"}
-                </div>
+                {d.contractTermType === "indefinite" ? (
+                  <div>
+                    <strong>☑ 期間の定めなし（無期雇用 / Kontrak Tetap — mulai {fmtJaDate(d.startDate)}）</strong>
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      期間: <strong>{fmtJaDate(d.startDate)} 〜 {fmtJaDate(d.endDate)}</strong> ／
+                      入国・開始予定日: {fmtJaDate(d.entryDate)}
+                    </div>
+                    <div className="mt-1">
+                      更新 (Pembaruan):{" "}
+                      {d.renewalType === "auto"
+                        ? "☑ 自動的に更新する (Diperbarui otomatis)"
+                        : d.renewalType === "possible"
+                          ? "☑ 更新する場合があり得る (Dapat diperbarui)"
+                          : "☑ 契約の更新はしない (Tidak diperbarui)"}
+                    </div>
+                  </>
+                )}
               </td>
             </tr>
             <tr>
@@ -429,6 +467,13 @@ export function PrintForm16({
               <td className="border border-[#192741] px-2 py-1.5">
                 1. 分野 (Bidang): <strong>{d.fieldJa}</strong> ({d.fieldId})<br />
                 2. 業務区分 (Kategori): <strong>{d.categoryJa}</strong> ({d.categoryId})
+                {p.visaType === "tg2" && d.supervisoryDutiesJa && (
+                  <>
+                    <br />
+                    3. 熟練技能・管理業務 (Tugas Pengawas TG-2):{" "}
+                    <strong>{d.supervisoryDutiesJa}</strong>
+                  </>
+                )}
               </td>
             </tr>
             <tr>
