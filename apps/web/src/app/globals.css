@@ -7,8 +7,16 @@
   --accent-coral: #E77960;
 }
 
+html,
 body {
   background-color: var(--bg-ivory);
   color: var(--text-indigo);
   font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth horizontal scrolling for wide Japanese document previews on mobile */
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
 }

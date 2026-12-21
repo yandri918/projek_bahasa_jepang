@@ -1,0 +1,10 @@
+{
+  "name": "AI Sensei — Belajar Bahasa Jepang (JLPT N5–N1)",
+  "short_name": "AI Sensei",
+  "description": "Platform belajar bahasa Jepang personal berbasis Gemini AI + RAG, FSRS, Kanji Canvas, dan Dokumen Resmi Jepang.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#08665B",
+  "orientation": "portrait-primary"
+}

@@ -988,7 +988,7 @@ export function IsaTgPackGenerator() {
         </div>
 
         {/* RIGHT: LIVE OFFICIAL ISA PRINT PREVIEW */}
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3 overflow-x-auto">
           <div className="flex items-center justify-between print:hidden">
             <div className="text-xs font-bold uppercase tracking-wide text-[#08665B]">
               Pratinjau Resmi · {currentMeta.refJa}

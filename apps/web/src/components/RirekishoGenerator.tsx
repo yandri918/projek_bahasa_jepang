@@ -479,7 +479,7 @@ export function RirekishoGenerator() {
                 </div>
                 <div className="mt-2 space-y-1.5">
                   {familyRows.map((row, i) => (
-                    <div key={i} className="grid grid-cols-[1fr_1fr_60px_1fr_28px] gap-1.5">
+                    <div key={i} className="grid grid-cols-2 gap-1.5 sm:grid-cols-[1fr_1fr_60px_1fr_28px]">
                       <input
                         placeholder="Hubungan"
                         value={row.relation}
@@ -933,7 +933,7 @@ export function RirekishoGenerator() {
             </div>
             <div className="mt-2 space-y-1.5">
               {eduRows.map((r, i) => (
-                <div key={i} className="grid grid-cols-[140px_1fr_28px] gap-1.5">
+                <div key={i} className="grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr_28px]">
                   <input
                     placeholder="2018年〜2022年"
                     value={r.period}
@@ -986,7 +986,7 @@ export function RirekishoGenerator() {
             </div>
             <div className="mt-2 space-y-1.5">
               {workRows.map((r, i) => (
-                <div key={i} className="grid grid-cols-[140px_1fr_28px] gap-1.5">
+                <div key={i} className="grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr_28px]">
                   <input
                     placeholder="2022年〜現在"
                     value={r.period}
@@ -1063,7 +1063,7 @@ export function RirekishoGenerator() {
         </div>
 
         {/* RIGHT: LIVE PRINTABLE JAPANESE RIREKISHO PREVIEW */}
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <div className="flex items-center justify-between print:hidden">
             <div className="text-xs font-bold uppercase tracking-wide text-[#08665B]">
               Hasil Generate ·{" "}
