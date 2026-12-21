@@ -6,6 +6,7 @@ const BASE_URL =
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "",
+    "/pemula",
     "/belajar",
     "/kotoba",
     "/bunpou",

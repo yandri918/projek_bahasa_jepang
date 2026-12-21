@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
+import { PEMULA_CHAPTERS } from "@/data/pemulaCurriculum";
 import type { GrammarPoint, KanjiEntry, RagSourceCard, VocabEntry } from "@/types/learning";
 
 interface CorpusCache {
@@ -211,6 +212,37 @@ export function retrieveCurriculumContext(
           title: `${lesson.titleJa} (${lesson.titleId})`,
           summary_id: lesson.canDo,
           example_ja: lesson.keyPhrases[0]?.ja,
+        },
+      });
+    }
+  }
+
+  // 5. Score Paket Pemula (Minna no Nihongo Shokyuu 1, Bab 1–25)
+  for (const ch of PEMULA_CHAPTERS) {
+    let score = 0;
+    const hay = `bab ${ch.chapter} minna pemula shokyuu ${ch.titleJa} ${ch.titleId} ${ch.goalId} ${ch.patterns
+      .map((p) => `${p.pattern} ${p.meaningId}`)
+      .join(" ")} ${ch.vocab.map((v) => `${v.ja} ${v.reading} ${v.id}`).join(" ")}`.toLowerCase();
+    for (const tok of tokens) {
+      if (hay.includes(tok)) score += 4;
+    }
+    if (
+      qLower.includes("minna") ||
+      qLower.includes("pemula") ||
+      qLower.includes(`bab ${ch.chapter}`)
+    ) {
+      score += 4;
+    }
+    if (score > 0) {
+      scored.push({
+        score,
+        card: {
+          id: `PEMULA-BAB${ch.chapter}`,
+          kind: "bunpou",
+          jlpt_level: 5,
+          title: `Bab ${ch.chapter}: ${ch.titleId} (${ch.titleJa})`,
+          summary_id: `${ch.goalId} | Pola: ${ch.patterns.map((p) => p.pattern).join(", ")}`,
+          example_ja: ch.patterns[0]?.exampleJa,
         },
       });
     }

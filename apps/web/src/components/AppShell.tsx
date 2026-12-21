@@ -12,6 +12,7 @@ import {
   Compass,
   FileCheck2,
   FileSpreadsheet,
+  GraduationCap,
   Layers,
   Menu,
   MessageCircle,
@@ -26,6 +27,7 @@ import {
 
 const NAV_ITEMS = [
   { href: "/", label: "Hari Ini", icon: CalendarCheck },
+  { href: "/pemula", label: "Paket Pemula", icon: GraduationCap },
   { href: "/belajar", label: "Belajar", icon: BookOpen },
   { href: "/kotoba", label: "Kotoba", icon: Layers },
   { href: "/bunpou", label: "Bunpou", icon: BookMarked },
