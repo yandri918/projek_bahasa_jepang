@@ -138,6 +138,21 @@ export interface AdaptiveQuizItem {
   explanation_id: string;
 }
 
+export interface DeepExplainExample {
+  situation: string;
+  ja: string;
+  reading: string;
+  id: string;
+}
+
+export interface DeepExplainResult {
+  overview_id: string;
+  nuance_and_usage_id: string;
+  mnemonic_or_tip_id: string;
+  examples: DeepExplainExample[];
+  related_notes: string[];
+}
+
 export interface SenseiStructuredResponse {
   feedback_id: string;
   corrected_ja: string;
@@ -147,6 +162,7 @@ export interface SenseiStructuredResponse {
   roleplay_reply_ja?: string;
   roleplay_reply_id?: string;
   quiz_items?: AdaptiveQuizItem[];
+  deep_explain?: DeepExplainResult;
   next_exercise_id: string | null;
   confidence: number;
   mode: "gemini" | "editorial_fallback";

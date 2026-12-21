@@ -10,6 +10,7 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
+import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { BUNPOU_STARTER_DATA } from "@/data/bunpouStarter";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { GrammarExample, GrammarPoint, SenseiStructuredResponse } from "@/types/learning";
@@ -426,6 +427,17 @@ export default function BunpouPage() {
                 ))}
               </div>
             )}
+
+            {/* AI + RAG Deep-Dive Explanation for Active Bunpou */}
+            <AiDeepExplainPanel
+              itemKind="bunpou"
+              itemKey={activeGrammar.external_id}
+              title={activeGrammar.pattern}
+              reading={activeGrammar.formation}
+              meaningId={activeGrammar.meaning_id}
+              jlptLevel={activeGrammar.jlpt_level}
+              extra={`Kesopanan: ${POLITENESS_LABEL[activeGrammar.politeness_level]}, Sering tertukar dengan: ${activeGrammar.confused_with.join(", ") || "-"}`}
+            />
           </div>
 
           {/* Mini Quick Quiz */}

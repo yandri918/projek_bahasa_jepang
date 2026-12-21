@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { Database, Search } from "lucide-react";
+import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { KanjiCanvas } from "@/components/KanjiCanvas";
 import { KANJI_STARTER_DATA } from "@/data/kanjiStarter";
 import { recordKanjiAttemptCloud } from "@/lib/accountSync";
@@ -263,6 +264,26 @@ export default function KanjiPage() {
 
       {/* Interactive Canvas */}
       <KanjiCanvas kanji={activeKanji} onAttemptComplete={handleAttemptComplete} />
+
+      {/* AI + RAG Deep-Dive Explanation for Active Kanji */}
+      <div className="rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-sm">
+        <div className="text-sm font-bold text-[#192741]">
+          Penjelasan Luas Kanji「{activeKanji.character}」(N{activeKanji.jlpt_level}) · AI + RAG
+        </div>
+        <p className="mt-0.5 text-xs text-[#192741]/65">
+          Dapatkan bedah radikal, cerita mnemonik, kata majemuk (jukugo), kanji mirip, dan 3 contoh
+          kalimat lengkap dengan audio Jepang.
+        </p>
+        <AiDeepExplainPanel
+          itemKind="kanji"
+          itemKey={activeKanji.character}
+          title={activeKanji.character}
+          reading={[...activeKanji.onyomi, ...activeKanji.kunyomi].join(" / ")}
+          meaningId={activeKanji.meanings_id.join(", ")}
+          jlptLevel={activeKanji.jlpt_level}
+          extra={`Goresan: ${activeKanji.stroke_count}, Radikal: ${activeKanji.radical || "-"}, Kanji mirip: ${activeKanji.similar_kanji.join(", ") || "-"}`}
+        />
+      </div>
 
       {/* Full Kanji Grid Picker */}
       <div className="rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-sm">

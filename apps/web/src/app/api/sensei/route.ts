@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { retrieveCurriculumContext } from "@/lib/ragRetriever";
 import type {
   AdaptiveQuizItem,
+  DeepExplainResult,
   RagSourceCard,
   SenseiStructuredResponse,
 } from "@/types/learning";
@@ -17,10 +18,18 @@ interface SenseiRequestBody {
     | "sakubun"
     | "roleplay"
     | "adaptive_quiz"
+    | "deep_explain"
     | "dialog";
   targetLevel?: 1 | 2 | 3 | 4 | 5;
   scenario?: string;
   history?: Array<{ role: "user" | "assistant"; text: string }>;
+  deepExplainContext?: {
+    itemKind: "vocab" | "kanji" | "bunpou";
+    title: string;
+    reading?: string;
+    meaningId: string;
+    extra?: string;
+  };
   kanjiContext?: {
     character: string;
     jlptLevel: number;
@@ -194,6 +203,40 @@ function buildEditorialFallback(
     };
   }
 
+  if (body.contextType === "deep_explain" && body.deepExplainContext) {
+    const dc = body.deepExplainContext;
+    const related = ragCards
+      .slice(0, 4)
+      .map((c) => `${c.title}${c.reading ? ` (${c.reading})` : ""} [N${c.jlpt_level}]: ${c.summary_id}`);
+    return {
+      feedback_id: feedbackId,
+      corrected_ja: dc.title,
+      reason_id: `Penjelasan dasar ${dc.title}: ${dc.meaningId}.`,
+      source_ids: ragIds,
+      rag_sources: ragCards,
+      deep_explain: {
+        overview_id: `${dc.title}${dc.reading ? ` (${dc.reading})` : ""} termasuk materi JLPT N${body.targetLevel ?? 4} yang berarti "${dc.meaningId}". ${dc.extra || ""}`.trim(),
+        nuance_and_usage_id:
+          "Perhatikan konteks kesopanan (です/ます saat berbicara dengan atasan atau orang baru) serta partikel yang menyertainya.",
+        mnemonic_or_tip_id:
+          "Ucapkan lantang 3 kali sambil membayangkan situasi nyata di Jepang, lalu buat 1 kalimat sendiri di menu AI Sensei.",
+        examples: ragCards
+          .filter((c) => c.example_ja)
+          .slice(0, 2)
+          .map((c) => ({
+            situation: `Referensi N${c.jlpt_level}`,
+            ja: c.example_ja!,
+            reading: c.reading || "",
+            id: c.summary_id,
+          })),
+        related_notes: related,
+      },
+      next_exercise_id: null,
+      confidence: 0.85,
+      mode: "editorial_fallback",
+    };
+  }
+
   // Default RAG-grounded Tutor / Sakubun fallback
   const top = ragCards[0];
   const summaryLines = ragCards
@@ -224,7 +267,9 @@ export async function POST(request: Request) {
     }
 
     const targetLevel = body.targetLevel ?? 4;
-    const ragQuery = `${body.scenario ?? ""} ${body.prompt}`.trim();
+    const ragQuery = body.deepExplainContext
+      ? `${body.deepExplainContext.title} ${body.deepExplainContext.reading ?? ""} ${body.deepExplainContext.meaningId}`
+      : `${body.scenario ?? ""} ${body.prompt}`.trim();
     const { cards: ragCards, promptBlock: ragBlock } = retrieveCurriculumContext(
       ragQuery,
       targetLevel,
@@ -249,6 +294,27 @@ export async function POST(request: Request) {
             ? `MODE KOREKSI SAKUBUN / KALIMAT (Target JLPT N${targetLevel}):
 - Evaluasi partikel, konjugasi, kealamian, dan tingkat kesopanan (です/ます vs biasa).
 - Kembalikan JSON: {"corrected_ja": "kalimat bahasa Jepang yang sudah diperbaiki (lengkap)", "reason_id": "penjelasan detail kesalahan dan perbaikannya dalam bahasa Indonesia", "confidence": 0.95}.`
+            : body.contextType === "deep_explain" && body.deepExplainContext
+              ? `MODE PENJELASAN VERSI LUAS AI + RAG (${body.deepExplainContext.itemKind.toUpperCase()} JLPT N${targetLevel}):
+- Item yang dijelaskan: ${body.deepExplainContext.title} | Bacaan: ${body.deepExplainContext.reading || "-"} | Arti: ${body.deepExplainContext.meaningId} | Info tambahan: ${body.deepExplainContext.extra || "-"}.
+- Jelaskan secara LUAS, MENDALAM, dan PRAKTIS dalam bahasa Indonesia, memanfaatkan REFERENSI KURIKULUM RAG di bawah (kata turunan/jukugo, pola bunpou terkait, dan pemakaian di Jepang).
+- Kembalikan JSON valid persis format ini:
+{
+  "corrected_ja": "${body.deepExplainContext.title}",
+  "reason_id": "ringkasan 1 kalimat",
+  "deep_explain": {
+    "overview_id": "Penjelasan lengkap (3-5 kalimat): makna inti, logika/asal-usul, dan pemakaian nyata di kehidupan/kerja Jepang",
+    "nuance_and_usage_id": "Nuansa kesopanan (kasual vs sopan/kerja), kolokasi alami, dan perbedaan dengan kata/kanji/pola yang sering tertukar",
+    "mnemonic_or_tip_id": "Trik cepat hafal / cerita mnemonik kreatif dalam bahasa Indonesia",
+    "examples": [
+      {"situation": "Sehari-hari (Kasual/Teman)", "ja": "...", "reading": "hiragana lengkap", "id": "arti Indonesia"},
+      {"situation": "Sopan / Tempat Kerja Jepang", "ja": "...", "reading": "hiragana lengkap", "id": "arti Indonesia"},
+      {"situation": "Konteks Ujian JLPT N${targetLevel}", "ja": "...", "reading": "hiragana lengkap", "id": "arti Indonesia"}
+    ],
+    "related_notes": ["Kata majemuk / kolokasi / pola terkait 1 + artinya", "Terkait 2 + artinya", "Terkait 3 + artinya"]
+  },
+  "confidence": 0.96
+}`
             : body.contextType === "adaptive_quiz"
               ? `MODE GENERATOR SOAL ADAPTIF (Target JLPT N${targetLevel}):
 - Buat 3 soal pilihan ganda (masing-masing 3 opsi) yang 100% berdasar pada REFERENSI KURIKULUM RAG di bawah.
@@ -295,7 +361,7 @@ export async function POST(request: Request) {
             contents: [{ role: "user", parts: [{ text: fullPrompt }] }],
             generationConfig: {
               temperature: 0.35,
-              maxOutputTokens: 900,
+              maxOutputTokens: body.contextType === "deep_explain" ? 1300 : 900,
               responseMimeType: "application/json",
             },
           }),
@@ -322,6 +388,7 @@ export async function POST(request: Request) {
         roleplay_reply_ja?: string;
         roleplay_reply_id?: string;
         quiz_items?: AdaptiveQuizItem[];
+        deep_explain?: DeepExplainResult;
         confidence?: number;
       };
 
@@ -332,6 +399,7 @@ export async function POST(request: Request) {
         roleplay_reply_ja: parsed.roleplay_reply_ja,
         roleplay_reply_id: parsed.roleplay_reply_id,
         quiz_items: Array.isArray(parsed.quiz_items) ? parsed.quiz_items : undefined,
+        deep_explain: parsed.deep_explain,
         source_ids:
           ragCards.length > 0 ? ragCards.map((c) => c.id) : ["AI-Sensei-JLPT"],
         rag_sources: ragCards,

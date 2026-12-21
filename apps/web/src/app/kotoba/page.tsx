@@ -9,6 +9,7 @@ import {
   Search,
   Volume2,
 } from "lucide-react";
+import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { KOTOBA_STARTER_DATA } from "@/data/kotobaStarter";
 import { recordFsrsCardCloud } from "@/lib/accountSync";
 import {
@@ -398,6 +399,20 @@ export default function KotobaPage() {
                     </div>
                   )}
 
+                  <AiDeepExplainPanel
+                    itemKind="vocab"
+                    itemKey={currentVocab.external_id}
+                    title={currentVocab.word}
+                    reading={currentVocab.reading}
+                    meaningId={currentVocab.meanings_id.join(", ")}
+                    jlptLevel={currentVocab.jlpt_level}
+                    extra={
+                      currentVocab.part_of_speech.length > 0
+                        ? `Kelas kata: ${currentVocab.part_of_speech.join(", ")}`
+                        : undefined
+                    }
+                  />
+
                   <div>
                     <div className="mb-2 text-center text-xs font-medium text-[#192741]/60">
                       Seberapa mudah kamu mengingat kata ini? (Jadwal FSRS)
@@ -528,6 +543,16 @@ export default function KotobaPage() {
                       {v.example_id && <div className="mt-0.5 text-[#192741]/65">{v.example_id}</div>}
                     </div>
                   )}
+
+                  <AiDeepExplainPanel
+                    compact
+                    itemKind="vocab"
+                    itemKey={v.external_id}
+                    title={v.word}
+                    reading={v.reading}
+                    meaningId={v.meanings_id.join(", ")}
+                    jlptLevel={v.jlpt_level}
+                  />
                 </div>
               );
             })}
