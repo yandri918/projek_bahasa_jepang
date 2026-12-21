@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kk-jepang",
     "/simulasi",
     "/sensei",
+    "/sumber-belajar",
     "/progres",
     "/tes-awal",
   ];

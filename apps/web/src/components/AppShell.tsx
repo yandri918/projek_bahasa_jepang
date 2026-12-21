@@ -21,6 +21,7 @@ import {
   Sun,
   UserCircle2,
   X,
+  Youtube,
 } from "lucide-react";
 
 const NAV_ITEMS = [
@@ -34,6 +35,7 @@ const NAV_ITEMS = [
   { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
   { href: "/simulasi", label: "Simulasi", icon: FileCheck2 },
   { href: "/sensei", label: "Sensei", icon: MessageCircle },
+  { href: "/sumber-belajar", label: "Sumber & YT", icon: Youtube },
   { href: "/progres", label: "Progres", icon: BarChart3 },
   { href: "/akun", label: "Profil", icon: UserCircle2 },
 ];
