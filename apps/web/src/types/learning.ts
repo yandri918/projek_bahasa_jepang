@@ -120,11 +120,33 @@ export interface FsrsCardState {
   last_review_at: string | null;
 }
 
+export interface RagSourceCard {
+  id: string;
+  kind: "bunpou" | "vocab" | "kanji" | "irodori";
+  jlpt_level: number;
+  title: string;
+  reading?: string;
+  summary_id: string;
+  example_ja?: string;
+}
+
+export interface AdaptiveQuizItem {
+  prompt_ja: string;
+  prompt_id: string;
+  options: string[];
+  correct_index: number;
+  explanation_id: string;
+}
+
 export interface SenseiStructuredResponse {
   feedback_id: string;
   corrected_ja: string;
   reason_id: string;
   source_ids: string[];
+  rag_sources?: RagSourceCard[];
+  roleplay_reply_ja?: string;
+  roleplay_reply_id?: string;
+  quiz_items?: AdaptiveQuizItem[];
   next_exercise_id: string | null;
   confidence: number;
   mode: "gemini" | "editorial_fallback";

@@ -1,9 +1,26 @@
 import { NextResponse } from "next/server";
-import type { SenseiStructuredResponse } from "@/types/learning";
+import { retrieveCurriculumContext } from "@/lib/ragRetriever";
+import type {
+  AdaptiveQuizItem,
+  RagSourceCard,
+  SenseiStructuredResponse,
+} from "@/types/learning";
 
 interface SenseiRequestBody {
   prompt: string;
-  contextType?: "kanji_help" | "bunpou_help" | "mensetsu" | "rirekisho" | "tutor" | "dialog";
+  contextType?:
+    | "kanji_help"
+    | "bunpou_help"
+    | "mensetsu"
+    | "rirekisho"
+    | "tutor"
+    | "sakubun"
+    | "roleplay"
+    | "adaptive_quiz"
+    | "dialog";
+  targetLevel?: 1 | 2 | 3 | 4 | 5;
+  scenario?: string;
+  history?: Array<{ role: "user" | "assistant"; text: string }>;
   kanjiContext?: {
     character: string;
     jlptLevel: number;
@@ -36,17 +53,42 @@ interface SenseiRequestBody {
   };
 }
 
-function buildEditorialFallback(body: SenseiRequestBody): SenseiStructuredResponse {
+function buildRagFallbackQuiz(cards: RagSourceCard[]): AdaptiveQuizItem[] {
+  const items: AdaptiveQuizItem[] = [];
+  for (const c of cards.slice(0, 3)) {
+    const distractors = cards
+      .filter((o) => o.id !== c.id)
+      .map((o) => o.summary_id)
+      .slice(0, 2);
+    while (distractors.length < 2) {
+      distractors.push(
+        distractors.length === 0 ? "Menunjukkan waktu lampau formal" : "Digunakan khusus bahasa tulisan"
+      );
+    }
+    items.push({
+      prompt_ja: `「${c.title}」の意味として最も適切なものはどれですか？`,
+      prompt_id: `Apa arti/fungsi yang paling tepat dari 「${c.title}」 (N${c.jlpt_level})?`,
+      options: [c.summary_id, distractors[0], distractors[1]],
+      correct_index: 0,
+      explanation_id: `Berdasarkan kurikulum ${c.id}: ${c.title}${c.reading ? ` (${c.reading})` : ""} berarti "${c.summary_id}".${
+        c.example_ja ? ` Contoh: ${c.example_ja}` : ""
+      }`,
+    });
+  }
+  return items;
+}
+
+function buildEditorialFallback(
+  body: SenseiRequestBody,
+  ragCards: RagSourceCard[]
+): SenseiStructuredResponse {
   const feedbackId = `fb-${Date.now()}`;
+  const ragIds = ragCards.map((c) => c.id);
 
   if (body.contextType === "mensetsu" && body.careerContext) {
     const c = body.careerContext;
     const ans = c.studentAnswer?.trim() || "";
     const usesPolite = /ます|です|いたします|申します|ございます/.test(ans);
-    const feedback = usesPolite
-      ? `Struktur jawabanmu untuk bidang ${c.fieldId} sudah menggunakan bentuk sopan (です/ます). Pastikan kamu mengucapkan kalimat pembuka dengan jelas, jaga kontak mata, dan tutup dengan よろしくお願いいたします.`
-      : `Jawabanmu bagus secara isi, namun untuk wawancara kerja di Jepang (${c.fieldId}) pastikan seluruh akhiran kalimat memakai bentuk sopan (〜です / 〜ます) atau bentuk merendah (〜と申します / 〜いたします).`;
-
     return {
       feedback_id: feedbackId,
       corrected_ja:
@@ -55,7 +97,9 @@ function buildEditorialFallback(body: SenseiRequestBody): SenseiStructuredRespon
             ? ans
             : `${ans}（語尾を「〜です・〜ます」の丁寧語に整えましょう）`
           : "よろしくお願いいたします。",
-      reason_id: feedback,
+      reason_id: usesPolite
+        ? `Struktur jawabanmu untuk bidang ${c.fieldId} sudah memakai bentuk sopan (です/ます). Pastikan intonasi jelas dan tutup dengan よろしくお願いいたします.`
+        : `Jawabanmu bagus secara isi, namun untuk wawancara kerja Jepang (${c.fieldId}) pastikan memakai bentuk sopan (〜です/〜ます) atau Keigo (〜と申します/〜いたします).`,
       source_ids: [`KAR-MENSETSU-${c.fieldId}`],
       next_exercise_id: null,
       confidence: 0.9,
@@ -69,12 +113,11 @@ function buildEditorialFallback(body: SenseiRequestBody): SenseiStructuredRespon
     const expNote = c.hasExperience
       ? "これまでの経験を活かし、"
       : "未経験ではありますが、学ぶ意欲を大切にし、";
-
     return {
       feedback_id: feedbackId,
       corrected_ja: `私は${c.fieldJa}の分野で日本の丁寧な仕事や技術を学びたく、貴社を志望いたしました。私の強みは「${strengthNote}」です。${expNote}チームで協力しながら一日も早く貢献できるよう努力いたします。`,
       reason_id:
-        "Draf 志望動機 (Shibou Douki) & 自己PR di atas disusun dengan bahasa formal standar Rirekisho Jepang (貴社, 〜いたしました). Silakan sesuaikan bagian kekuatanmu sebelum mencetak PDF.",
+        "Draf 志望動機 & 自己PR disusun dengan bahasa formal standar Rirekisho Jepang (貴社, 〜いたしました).",
       source_ids: ["KAR-RIREKISHO-JIS"],
       next_exercise_id: null,
       confidence: 0.92,
@@ -84,19 +127,14 @@ function buildEditorialFallback(body: SenseiRequestBody): SenseiStructuredRespon
 
   if (body.contextType === "bunpou_help" && body.bunpouContext) {
     const b = body.bunpouContext;
-    const confusedNote =
-      b.confusedWith.length > 0
-        ? ` Jangan tertukar dengan: ${b.confusedWith.join(", ")}.`
-        : "";
-    const sentenceNote = b.studentSentence?.trim()
-      ? `Kalimatmu "${b.studentSentence.trim()}" sudah bagus untuk latihan! Pastikan sambungannya mengikuti rumus: ${b.formation}.`
-      : `Rumus sambungan pola ${b.pattern} (JLPT N${b.jlptLevel}): ${b.formation}. Artinya: "${b.meaningId}".`;
-
     return {
       feedback_id: feedbackId,
       corrected_ja: b.studentSentence?.trim() || b.pattern,
-      reason_id: `${sentenceNote}${confusedNote} (Aktifkan GEMINI_API_KEY di .env.local untuk koreksi kalimat bebas secara mendalam.)`,
-      source_ids: [`BUNPOU-N${b.jlptLevel}-${b.externalId}`],
+      reason_id: `Rumus pola ${b.pattern} (N${b.jlptLevel}): ${b.formation}. Arti: "${b.meaningId}".${
+        b.confusedWith.length > 0 ? ` Hati-hati tertukar dengan: ${b.confusedWith.join(", ")}.` : ""
+      }`,
+      source_ids: [`BUNPOU-N${b.jlptLevel}-${b.externalId}`, ...ragIds.slice(0, 2)],
+      rag_sources: ragCards.slice(0, 3),
       next_exercise_id: null,
       confidence: 0.91,
       mode: "editorial_fallback",
@@ -108,19 +146,13 @@ function buildEditorialFallback(body: SenseiRequestBody): SenseiStructuredRespon
     const strokeNote =
       typeof k.strokeAccuracy === "number"
         ? k.drawnStrokes !== k.expectedStrokes
-          ? `Jumlah goresan kamu (${k.drawnStrokes}) belum sama dengan target (${k.expectedStrokes} goresan). Coba aktifkan animasi urutan goresan lalu ikuti dari atas ke bawah, kiri ke kanan.`
-          : `Akurasi goresanmu ${Math.round(k.strokeAccuracy)}%. Pertahankan keseimbangan proporsi di dalam kotak grid 4 kuadran.`
-        : `Kanji ${k.character} (JLPT N${k.jlptLevel}) memiliki ${k.expectedStrokes ?? "?"} goresan dengan radikal ${k.radical || "utama"}.`;
-
-    const similarNote =
-      k.similarKanji.length > 0
-        ? ` Hati-hati tertukar dengan kanji mirip: ${k.similarKanji.join(", ")}.`
-        : "";
-
+          ? `Jumlah goresanmu (${k.drawnStrokes}) belum sama dengan target (${k.expectedStrokes} goresan).`
+          : `Akurasi goresanmu ${Math.round(k.strokeAccuracy)}%.`
+        : `Kanji ${k.character} (N${k.jlptLevel}) memiliki ${k.expectedStrokes ?? "?"} goresan.`;
     return {
       feedback_id: feedbackId,
       corrected_ja: `${k.character}（${k.meaningsId.join(" / ")}）`,
-      reason_id: `${strokeNote} Cara mudah mengingatnya: ${k.mnemonicId}${similarNote}`,
+      reason_id: `${strokeNote} ${k.mnemonicId || ""}`,
       source_ids: [`KANJI-N${k.jlptLevel}-${k.character}`, "KanjiVG-CC-BY-SA-3.0"],
       next_exercise_id: null,
       confidence: 0.92,
@@ -128,28 +160,58 @@ function buildEditorialFallback(body: SenseiRequestBody): SenseiStructuredRespon
     };
   }
 
-  const lower = body.prompt.toLowerCase();
-  if (lower.includes("学校で行きます") || (lower.includes("に") && lower.includes("で"))) {
+  if (body.contextType === "adaptive_quiz") {
+    const quizItems = buildRagFallbackQuiz(ragCards);
     return {
       feedback_id: feedbackId,
-      corrected_ja: "学校に行きます。 / 学校で勉強します。",
+      corrected_ja: `N${body.targetLevel ?? 4} ミニテスト（${quizItems.length}問）`,
       reason_id:
-        "Partikel に dipakai untuk tujuan perpindahan (行きます = pergi ke). Sedangkan partikel で dipakai untuk tempat berlangsungnya kegiatan (勉強します = belajar di, 読みます = membaca di). Sekarang coba buat 1 kalimat tentang ke mana kamu pergi besok!",
-      source_ids: ["U04-v1", "N5-PARTICLE-NI-DE"],
-      next_exercise_id: "u04-q1",
-      confidence: 0.95,
+        "Latihan adaptif berhasil disusun dari kartu kurikulum RAG yang cocok dengan topikmu! Kerjakan soal di bawah (tambahkan GEMINI_API_KEY di Railway Variables untuk variasi soal tak terbatas dari Gemini 2.5 Flash).",
+      source_ids: ragIds,
+      rag_sources: ragCards,
+      quiz_items: quizItems,
+      next_exercise_id: null,
+      confidence: 0.9,
       mode: "editorial_fallback",
     };
   }
 
+  if (body.contextType === "roleplay") {
+    const first = ragCards[0];
+    return {
+      feedback_id: feedbackId,
+      corrected_ja: body.prompt,
+      roleplay_reply_ja:
+        first?.example_ja || "いらっしゃいませ！今日はどのようなご用件でしょうか？",
+      roleplay_reply_id:
+        "Selamat datang! Ada keperluan apa hari ini? (Tambahkan GEMINI_API_KEY untuk percakapan bebas interaktif real-time bersama Gemini Agent.)",
+      reason_id: `Roleplay skenario "${body.scenario || "Kehidupan di Jepang"}" menggunakan ${ragCards.length} referensi RAG kurikulum. Balas dalam bahasa Jepang sopan (です/ます)!`,
+      source_ids: ragIds,
+      rag_sources: ragCards,
+      next_exercise_id: null,
+      confidence: 0.88,
+      mode: "editorial_fallback",
+    };
+  }
+
+  // Default RAG-grounded Tutor / Sakubun fallback
+  const top = ragCards[0];
+  const summaryLines = ragCards
+    .slice(0, 3)
+    .map((c) => `• ${c.title}${c.reading ? ` (${c.reading})` : ""} [N${c.jlpt_level}]: ${c.summary_id}`)
+    .join("\n");
+
   return {
     feedback_id: feedbackId,
-    corrected_ja: "一緒に練習しましょう！(Mari berlatih bersama!)",
+    corrected_ja: top?.example_ja || top?.title || "一緒に練習しましょう！",
     reason_id:
-      "Sensei siap membantu menjelaskan partikel N5–N1 (misalnya perbedaan に dan で), memecah radikal & mnemonik Kanji, atau simulasi dialog pendek. Coba tulis kalimat bahasa Jepangmu atau tanyakan kanji yang sedang kamu pelajari!",
-    source_ids: ["U04-v1"],
+      ragCards.length > 0
+        ? `RAG menemukan ${ragCards.length} referensi kurikulum yang relevan:\n${summaryLines}\n\n(Aktifkan GEMINI_API_KEY di Railway Variables agar Gemini 2.5 Flash menyusun penjelasan mendalam & koreksi kalimat bebas dari referensi di atas.)`
+        : "Sensei siap membantu! Tulis kalimat bahasa Jepangmu untuk dikoreksi atau tanyakan pola Bunpou/Kanji JLPT N5–N1.",
+    source_ids: ragIds.length > 0 ? ragIds : ["AI-Sensei-RAG"],
+    rag_sources: ragCards,
     next_exercise_id: null,
-    confidence: 0.88,
+    confidence: 0.89,
     mode: "editorial_fallback",
   };
 }
@@ -158,48 +220,81 @@ export async function POST(request: Request) {
   try {
     const body = (await request.json()) as SenseiRequestBody;
     if (!body?.prompt || typeof body.prompt !== "string" || body.prompt.trim().length === 0) {
-      return NextResponse.json(
-        { error: "Prompt tidak boleh kosong." },
-        { status: 422 }
-      );
+      return NextResponse.json({ error: "Prompt tidak boleh kosong." }, { status: 422 });
     }
+
+    const targetLevel = body.targetLevel ?? 4;
+    const ragQuery = `${body.scenario ?? ""} ${body.prompt}`.trim();
+    const { cards: ragCards, promptBlock: ragBlock } = retrieveCurriculumContext(
+      ragQuery,
+      targetLevel,
+      6
+    );
 
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) {
-      return NextResponse.json(buildEditorialFallback(body));
+      return NextResponse.json(buildEditorialFallback(body, ragCards));
     }
 
-    // Grounded Gemini call with 10-second timeout per PRD v1.1 budget & latency guard
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
 
     try {
-      const systemPrompt = [
-        "Kamu adalah AI Sensei bahasa Jepang untuk pelajar Indonesia (JLPT N5–N1 & SSW).",
-        "Jawab SINGKAT, jelas, ramah, dalam bahasa Indonesia yang natural.",
-        "Jangan mengarang aturan; selalu beri contoh kalimat bahasa Jepang yang akurat beserta furigana/artinya.",
-        "Kembalikan HANYA JSON valid dengan format: {\"corrected_ja\": string, \"reason_id\": string, \"confidence\": number}.",
-      ].join(" ");
+      const modeInstruction =
+        body.contextType === "roleplay"
+          ? `MODE ROLEPLAY KAIWA (Skenario: ${body.scenario || "Kehidupan di Jepang"}, Target JLPT N${targetLevel}):
+- Berperanlah sebagai lawan bicara orang Jepang yang ramah (gunakan kosakata setara N${targetLevel}).
+- Kembalikan JSON: {"corrected_ja": "koreksi kalimat siswa (jika ada kesalahan, atau tulis kalimat alami)", "reason_id": "umpan balik singkat 1-2 kalimat dalam bahasa Indonesia", "roleplay_reply_ja": "balasan percakapan berikutnya dalam bahasa Jepang", "roleplay_reply_id": "terjemahan balasan dalam bahasa Indonesia", "confidence": 0.95}.`
+          : body.contextType === "sakubun"
+            ? `MODE KOREKSI SAKUBUN / KALIMAT (Target JLPT N${targetLevel}):
+- Evaluasi partikel, konjugasi, kealamian, dan tingkat kesopanan (です/ます vs biasa).
+- Kembalikan JSON: {"corrected_ja": "kalimat bahasa Jepang yang sudah diperbaiki (lengkap)", "reason_id": "penjelasan detail kesalahan dan perbaikannya dalam bahasa Indonesia", "confidence": 0.95}.`
+            : body.contextType === "adaptive_quiz"
+              ? `MODE GENERATOR SOAL ADAPTIF (Target JLPT N${targetLevel}):
+- Buat 3 soal pilihan ganda (masing-masing 3 opsi) yang 100% berdasar pada REFERENSI KURIKULUM RAG di bawah.
+- Kembalikan JSON: {"corrected_ja": "judul singkat paket latihan dalam bahasa Jepang", "reason_id": "ringkasan 1 kalimat fokus latihan dalam bahasa Indonesia", "quiz_items": [{"prompt_ja": "...", "prompt_id": "...", "options": ["A", "B", "C"], "correct_index": 0, "explanation_id": "..."}], "confidence": 0.95}.`
+              : `MODE TUTOR KURIKULUM RAG (Target JLPT N${targetLevel}):
+- Jawab SINGKAT, akurat, ramah dalam bahasa Indonesia, mengutamakan referensi kurikulum RAG di bawah agar sesuai level N${targetLevel} dan tidak berhalusinasi.
+- Kembalikan JSON: {"corrected_ja": "contoh kalimat atau koreksi bahasa Jepang yang akurat", "reason_id": "penjelasan jelas dalam bahasa Indonesia + sebutkan pola/kosakata dari referensi", "confidence": 0.95}.`;
 
-      const userContent = body.kanjiContext
-        ? `Konteks Kanji: ${JSON.stringify(body.kanjiContext)}\nPertanyaan siswa: ${body.prompt}`
+      const historyBlock =
+        body.history && body.history.length > 0
+          ? `\nRIWAYAT PERCAKAPAN SEBELUMNYA:\n${body.history
+              .slice(-6)
+              .map((h) => `${h.role === "user" ? "Siswa" : "Sensei"}: ${h.text}`)
+              .join("\n")}\n`
+          : "";
+
+      const extraCtx = body.kanjiContext
+        ? `\nKonteks Kanji: ${JSON.stringify(body.kanjiContext)}`
         : body.bunpouContext
-          ? `Konteks Bunpou: ${JSON.stringify(body.bunpouContext)}\nKalimat/Pertanyaan siswa: ${body.prompt}`
+          ? `\nKonteks Bunpou: ${JSON.stringify(body.bunpouContext)}`
           : body.careerContext
-            ? `Konteks Karier/Wawancara Jepang: ${JSON.stringify(body.careerContext)}\nPermintaan siswa: ${body.prompt}`
-            : `Pertanyaan siswa: ${body.prompt}`;
+            ? `\nKonteks Karier/Wawancara: ${JSON.stringify(body.careerContext)}`
+            : "";
+
+      const fullPrompt = [
+        "Kamu adalah AI Sensei bahasa Jepang berbasis RAG untuk pelajar Indonesia.",
+        modeInstruction,
+        "\nREFERENSI KURIKULUM TERVERIFIKASI (RAG):",
+        ragBlock || "(Tidak ada entri khusus, gunakan standar JLPT resmi.)",
+        extraCtx,
+        historyBlock,
+        `\nINPUT SISWA: ${body.prompt}`,
+        "\nKembalikan HANYA JSON valid tanpa markdown fence.",
+      ].join("\n");
 
       const geminiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: `${systemPrompt}\n\n${userContent}` }] }],
+            contents: [{ role: "user", parts: [{ text: fullPrompt }] }],
             generationConfig: {
-              temperature: 0.3,
-              maxOutputTokens: 320,
+              temperature: 0.35,
+              maxOutputTokens: 900,
               responseMimeType: "application/json",
             },
           }),
@@ -209,7 +304,7 @@ export async function POST(request: Request) {
       clearTimeout(timeoutId);
 
       if (!geminiRes.ok) {
-        return NextResponse.json(buildEditorialFallback(body));
+        return NextResponse.json(buildEditorialFallback(body, ragCards));
       }
 
       const data = (await geminiRes.json()) as {
@@ -217,12 +312,15 @@ export async function POST(request: Request) {
       };
       const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) {
-        return NextResponse.json(buildEditorialFallback(body));
+        return NextResponse.json(buildEditorialFallback(body, ragCards));
       }
 
       const parsed = JSON.parse(rawText) as {
         corrected_ja?: string;
         reason_id?: string;
+        roleplay_reply_ja?: string;
+        roleplay_reply_id?: string;
+        quiz_items?: AdaptiveQuizItem[];
         confidence?: number;
       };
 
@@ -230,23 +328,23 @@ export async function POST(request: Request) {
         feedback_id: `gem-${Date.now()}`,
         corrected_ja: parsed.corrected_ja ?? "",
         reason_id: parsed.reason_id ?? "Penjelasan tidak tersedia.",
-        source_ids: body.kanjiContext
-          ? [`KANJI-N${body.kanjiContext.jlptLevel}-${body.kanjiContext.character}`]
-          : ["AI-Sensei-JLPT"],
+        roleplay_reply_ja: parsed.roleplay_reply_ja,
+        roleplay_reply_id: parsed.roleplay_reply_id,
+        quiz_items: Array.isArray(parsed.quiz_items) ? parsed.quiz_items : undefined,
+        source_ids:
+          ragCards.length > 0 ? ragCards.map((c) => c.id) : ["AI-Sensei-JLPT"],
+        rag_sources: ragCards,
         next_exercise_id: null,
-        confidence: typeof parsed.confidence === "number" ? parsed.confidence : 0.9,
+        confidence: typeof parsed.confidence === "number" ? parsed.confidence : 0.92,
         mode: "gemini",
       };
 
       return NextResponse.json(response);
     } catch {
       clearTimeout(timeoutId);
-      return NextResponse.json(buildEditorialFallback(body));
+      return NextResponse.json(buildEditorialFallback(body, ragCards));
     }
   } catch {
-    return NextResponse.json(
-      { error: "Permintaan tidak valid." },
-      { status: 400 }
-    );
+    return NextResponse.json({ error: "Permintaan tidak valid." }, { status: 400 });
   }
 }
