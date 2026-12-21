@@ -152,16 +152,28 @@ export const IMMERSION_RESOURCES: ImmersionResource[] = [
 
   // Portal Resmi Ujian & Imigrasi
   {
-    id: "portal-jlpt",
-    name: "Situs Resmi JLPT (The Japan Foundation)",
-    handleOrDomain: "jlpt.jp",
-    url: "https://www.jlpt.jp/",
+    id: "portal-myjees",
+    name: "MyJLPT (JEES) — Pendaftaran JLPT di Jepang",
+    handleOrDomain: "my.jees-jlpt.jp",
+    url: "https://my.jees-jlpt.jp/user/VCPGCLGN010.php",
     category: "official-portal",
-    levelTag: "N5 – N1",
+    levelTag: "JLPT N5 – N1 (Jepang)",
     language: "Jepang / Inggris",
     descriptionId:
-      "Jadwal resmi ujian JLPT (Juli & Desember), contoh soal resmi tiap level N5–N1, dan panduan pendaftaran internasional.",
-    bestFor: "Cek jadwal & contoh soal resmi JLPT",
+      "Portal resmi MyJLPT (JEES) untuk daftar akun MyJLPT ID, mendaftar ujian JLPT (Juli & Desember) di Jepang, dan cek hasil kelulusan.",
+    bestFor: "Daftar ujian & cek hasil JLPT di Jepang",
+  },
+  {
+    id: "portal-jlpt-id",
+    name: "JLPT Online Indonesia — Pendaftaran JLPT di Indonesia",
+    handleOrDomain: "jlptonline.or.id",
+    url: "https://jlptonline.or.id/",
+    category: "official-portal",
+    levelTag: "JLPT N5 – N1 (Indonesia)",
+    language: "Bahasa Indonesia",
+    descriptionId:
+      "Portal resmi pendaftaran ujian JLPT untuk lokasi tes di Indonesia (Jakarta, Bandung, Surabaya, Yogyakarta, Medan, dll.).",
+    bestFor: "Daftar ujian JLPT di Indonesia",
   },
   {
     id: "portal-prometric",
