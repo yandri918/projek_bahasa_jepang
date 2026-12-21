@@ -244,18 +244,13 @@ export function PrintForm15({ p }: { p: IsaSharedProfile }) {
           <div>参考様式第１－５号</div>
           <div>Format Referensi 1-5</div>
         </div>
-        <div className="rounded bg-[#08665B]/10 px-2 py-0.5 font-bold text-[#08665B]">
-          {isTg2 ? "特定技能2号（TG-2）用" : "特定技能1号（TG-1）用"}
+        <div className="rounded bg-[#08665B]/10 px-2 py-0.5 font-bold text-[#08665B] print:hidden">
+          {isTg2 ? "特定技能2号" : "特定技能1号"}
         </div>
       </div>
       <div className="mt-2 text-center">
-        <div className="text-base font-bold tracking-[0.2em]">
-          特定技能雇用契約書（{isTg2 ? "特定技能2号" : "特定技能1号"}）
-        </div>
-        <div className="text-xs">
-          Perjanjian Kerja Pekerja Berketerampilan Khusus{" "}
-          {isTg2 ? "2 (TG-2 / Level Terampil & Pengawas)" : "1 (TG-1)"}
-        </div>
+        <div className="text-base font-bold tracking-[0.2em]">特定技能雇用契約書</div>
+        <div className="text-xs">Perjanjian Kerja Pekerja Berketerampilan Khusus</div>
       </div>
 
       <div className="mt-4 space-y-3 text-[10.5px] leading-relaxed">
