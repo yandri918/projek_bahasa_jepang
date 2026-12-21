@@ -11,6 +11,7 @@ import {
   CalendarCheck,
   Compass,
   FileCheck2,
+  FileSpreadsheet,
   Layers,
   MessageCircle,
   PenTool,
@@ -26,6 +27,7 @@ const NAV_ITEMS = [
   { href: "/kanji", label: "Kanji", icon: PenTool },
   { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
   { href: "/karier", label: "Karier", icon: Briefcase },
+  { href: "/kk-jepang", label: "KK Jepang", icon: FileSpreadsheet },
   { href: "/simulasi", label: "Simulasi", icon: FileCheck2 },
   { href: "/sensei", label: "Sensei", icon: MessageCircle },
   { href: "/progres", label: "Progres", icon: BarChart3 },
@@ -38,7 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#FAF8F3] text-[#192741]">
       {/* Desktop Left Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-[#192741]/10 bg-white/90 px-4 py-6 backdrop-blur md:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-[#192741]/10 bg-white/90 px-4 py-6 backdrop-blur md:flex print:hidden">
         <div className="mb-8 px-2">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#08665B] text-lg font-bold text-white">
@@ -93,12 +95,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content */}
-      <main className="pb-24 md:pb-10 md:pl-60">
-        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">{children}</div>
+      <main className="pb-24 md:pb-10 md:pl-60 print:pb-0 print:pl-0">
+        <div className="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:p-0">
+          {children}
+        </div>
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#192741]/10 bg-white/95 px-2 py-2 backdrop-blur md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-around border-t border-[#192741]/10 bg-white/95 px-2 py-2 backdrop-blur md:hidden print:hidden">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;

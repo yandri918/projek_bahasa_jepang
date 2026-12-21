@@ -10,6 +10,7 @@ import {
   Volume2,
 } from "lucide-react";
 import { RirekishoGenerator } from "@/components/RirekishoGenerator";
+import { KkJepangGenerator } from "@/components/KkJepangGenerator";
 import {
   MENSETSU_QUESTIONS,
   SSW_FIELDS,
@@ -38,7 +39,7 @@ interface SpeechRecognitionLike {
 }
 
 export default function KarierPage() {
-  const [tab, setTab] = useState<"rirekisho" | "mensetsu">("rirekisho");
+  const [tab, setTab] = useState<"rirekisho" | "kk" | "mensetsu">("rirekisho");
   const [fieldId, setFieldId] = useState<SswFieldId>("perhotelan");
 
   // Mensetsu State
@@ -150,6 +151,17 @@ export default function KarierPage() {
             </button>
             <button
               type="button"
+              onClick={() => setTab("kk")}
+              className={`rounded-lg px-4 py-2 transition ${
+                tab === "kk"
+                  ? "bg-[#08665B] text-white shadow-xs"
+                  : "text-[#192741]/70 hover:text-[#192741]"
+              }`}
+            >
+              KK Jepang (戸籍謄本)
+            </button>
+            <button
+              type="button"
               onClick={() => setTab("mensetsu")}
               className={`rounded-lg px-4 py-2 transition ${
                 tab === "mensetsu"
@@ -166,7 +178,10 @@ export default function KarierPage() {
       {/* TAB 1: RIREKISHO 3-TEMPLATE GENERATOR */}
       {tab === "rirekisho" && <RirekishoGenerator />}
 
-      {/* TAB 2: SIMULATOR WAWANCARA MENSETSU */}
+      {/* TAB 2: KK JEPANG (戸籍謄本) GENERATOR */}
+      {tab === "kk" && <KkJepangGenerator />}
+
+      {/* TAB 3: SIMULATOR WAWANCARA MENSETSU */}
       {tab === "mensetsu" && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-[#192741]/10 bg-white p-3.5 shadow-sm">
