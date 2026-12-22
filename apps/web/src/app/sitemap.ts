@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/kotoba",
     "/bunpou",
     "/kanji",
+    "/scan-kanji",
     "/jft-basic",
     "/karier",
     "/kk-jepang",
