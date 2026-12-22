@@ -4,15 +4,22 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookMarked,
   BookOpen,
   CheckCircle2,
   HelpCircle,
+  Layers,
   Lightbulb,
+  PenTool,
   RotateCcw,
   Sparkles,
   Volume2,
   XCircle,
 } from "lucide-react";
+import {
+  BelajarLevelMaterials,
+  type MaterialTab,
+} from "@/components/BelajarLevelMaterials";
 import { BELAJAR_LEVEL_META, BELAJAR_UNITS } from "@/data/belajarCurriculum";
 import { addUserXpCloud } from "@/lib/accountSync";
 
@@ -32,6 +39,7 @@ function speakJa(text: string) {
 
 export default function BelajarMultiLevelPage() {
   const [level, setLevel] = useState<JlptLevel>(5);
+  const [activeTab, setActiveTab] = useState<"units" | MaterialTab>("units");
   const [selectedUnitId, setSelectedUnitId] = useState<string>("n5-u1");
   const [completedUnits, setCompletedUnits] = useState<string[]>([]);
 
@@ -230,8 +238,39 @@ export default function BelajarMultiLevelPage() {
           </button>
         </div>
 
-        {/* Unit Cards within Active Level */}
-        <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+        {/* 4 Unified Material Tabs inside Selected Level */}
+        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#192741]/10 pt-3 sm:grid-cols-4">
+          {(
+            [
+              { id: "units", label: `Latihan Unit (${unitsInLevel.length})`, icon: BookOpen },
+              { id: "kotoba", label: `Kotoba N${level}`, icon: Layers },
+              { id: "bunpou", label: `Bunpou N${level}`, icon: BookMarked },
+              { id: "kanji", label: `Kanji N${level}`, icon: PenTool },
+            ] as const
+          ).map((t) => {
+            const Icon = t.icon;
+            const isAct = activeTab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setActiveTab(t.id)}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-2xl border px-3 py-2.5 text-xs font-extrabold transition ${
+                  isAct
+                    ? "border-[#192741] bg-[#192741] text-white shadow-xs"
+                    : "border-[#192741]/10 bg-[#FAF8F3] text-[#192741]/80 hover:border-[#08665B]/45"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" />
+                <span>{t.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Unit Cards within Active Level (shown when Latihan Unit tab active) */}
+        {activeTab === "units" && (
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
           {unitsInLevel.map((u) => {
             const isSelected = u.id === activeUnit.id;
             const isDone = completedUnits.includes(u.id);
@@ -263,10 +302,19 @@ export default function BelajarMultiLevelPage() {
               </button>
             );
           })}
-        </div>
+          </div>
+        )}
       </section>
 
-      {/* Mini-Cheat Sheet (Ringkasan Materi Unit) */}
+      {activeTab !== "units" ? (
+        <BelajarLevelMaterials
+          level={level}
+          activeTab={activeTab}
+          showFurigana={showFurigana}
+        />
+      ) : (
+        <>
+          {/* Mini-Cheat Sheet (Ringkasan Materi Unit) */}
       <section className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div>
@@ -500,6 +548,8 @@ export default function BelajarMultiLevelPage() {
             )}
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );
