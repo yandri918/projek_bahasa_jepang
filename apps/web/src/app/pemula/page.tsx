@@ -125,7 +125,7 @@ export default function PaketPemulaPage() {
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] text-white/80">
               <span>{completedChapters.length} / 25 Bab selesai</span>
-              <span>75 Soal Latihan</span>
+              <span>325 Kata · 125 Soal</span>
             </div>
           </div>
         </div>
@@ -222,7 +222,7 @@ export default function PaketPemulaPage() {
                 activeSection === "chapters" ? "text-white/80" : "text-[#192741]/65"
               }`}
             >
-              Kosakata, pola kalimat N5, percakapan audio, 75 soal latihan &amp; AI Sensei RAG.
+              Kosakata (325 kata), pola kalimat, jebakan umum, 75 Renshuu, 125 soal &amp; AI RAG.
             </p>
           </div>
         </button>

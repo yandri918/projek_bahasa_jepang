@@ -2,11 +2,13 @@
 
 import React, { useEffect, useState } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
+  Eye,
   GraduationCap,
   Lightbulb,
   MessageSquareText,
@@ -59,12 +61,14 @@ export function PemulaChapterWorkspace({
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState(false);
   const [playingDialogue, setPlayingDialogue] = useState(false);
+  const [revealedDrills, setRevealedDrills] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     setActiveTab("vocab");
     setAnswers({});
     setSubmitted(false);
     setPlayingDialogue(false);
+    setRevealedDrills({});
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -342,6 +346,34 @@ export function PemulaChapterWorkspace({
             </div>
           ))}
 
+          {/* Common Mistakes (Jebakan Umum Pembelajar Indonesia) */}
+          {chapter.commonMistakes && chapter.commonMistakes.length > 0 && (
+            <div className="rounded-3xl border border-[#E77960]/30 bg-white p-5 shadow-xs">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-[#b8462c]">
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+                Jebakan Umum Pembelajar Indonesia (Bab {chapter.chapter})
+              </div>
+              <div className="mt-3 space-y-3">
+                {chapter.commonMistakes.map((m, i) => (
+                  <div
+                    key={i}
+                    className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-3.5 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-md bg-red-100 px-2 py-0.5 font-bold text-red-700">
+                        ✕ Salah: {m.wrong}
+                      </span>
+                      <span className="rounded-md bg-emerald-100 px-2 py-0.5 font-bold text-emerald-800">
+                        ✓ Benar: {m.right}
+                      </span>
+                    </div>
+                    <p className="mt-2 leading-relaxed text-[#192741]/85">{m.whyId}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="flex justify-end">
             <button
               type="button"
@@ -414,16 +446,81 @@ export function PemulaChapterWorkspace({
 
       {/* TAB 4: LATIHAN BAB */}
       {activeTab === "quiz" && (
-        <div className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#192741]/10 pb-3">
-            <div>
-              <h3 className="text-base font-bold text-[#192741]">
-                Latihan Evaluasi Bab {chapter.chapter} (練習・問題)
-              </h3>
-              <p className="text-xs text-[#192741]/65">
-                Jawab minimal 2 dari 3 soal dengan benar untuk menandai bab ini selesai otomatis.
-              </p>
+        <div className="space-y-4">
+          {/* Interactive Translation Drills (Renshuu B/C) */}
+          {chapter.renshuuDrills && chapter.renshuuDrills.length > 0 && (
+            <div className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
+              <div className="border-b border-[#192741]/10 pb-3">
+                <h3 className="text-base font-bold text-[#192741]">
+                  Latihan Terjemahan Cepat (練習 B・C)
+                </h3>
+                <p className="text-xs text-[#192741]/65">
+                  Coba ucapkan dalam bahasa Jepang terlebih dahulu, lalu klik <strong>Lihat Jawaban</strong> &amp; dengarkan audionya.
+                </p>
+              </div>
+              <div className="mt-3.5 space-y-2.5">
+                {chapter.renshuuDrills.map((drill, dIdx) => {
+                  const isOpen = !!revealedDrills[dIdx];
+                  return (
+                    <div
+                      key={dIdx}
+                      className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-3.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="text-xs font-bold text-[#192741]">
+                          {dIdx + 1}. {drill.promptId}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setRevealedDrills((prev) => ({
+                              ...prev,
+                              [dIdx]: !prev[dIdx],
+                            }))
+                          }
+                          className="inline-flex items-center gap-1 rounded-xl border border-[#08665B]/30 bg-white px-2.5 py-1 text-[11px] font-bold text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                        >
+                          <Eye className="h-3 w-3" />
+                          {isOpen ? "Sembunyikan" : "Lihat Jawaban"}
+                        </button>
+                      </div>
+                      {isOpen && (
+                        <div className="mt-2.5 flex items-start justify-between gap-2 rounded-xl bg-white p-3">
+                          <div>
+                            <div className="text-sm font-extrabold text-[#08665B]">
+                              {drill.answerJa}
+                            </div>
+                            <div className="mt-0.5 text-[11px] text-[#192741]/65">
+                              {drill.answerReading}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => speakJa(drill.answerJa)}
+                            title="Putar audio jawaban"
+                            className="shrink-0 rounded-lg bg-[#FAF8F3] p-1.5 text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
             </div>
+          )}
+
+          <div className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#192741]/10 pb-3">
+              <div>
+                <h3 className="text-base font-bold text-[#192741]">
+                  Latihan Evaluasi Bab {chapter.chapter} (問題)
+                </h3>
+                <p className="text-xs text-[#192741]/65">
+                  Jawab minimal {Math.ceil(chapter.quiz.length * 0.66)} dari {chapter.quiz.length} soal dengan benar untuk menandai bab ini selesai otomatis.
+                </p>
+              </div>
             {submitted && (
               <button
                 type="button"
@@ -518,6 +615,7 @@ export function PemulaChapterWorkspace({
                 )}
               </div>
             )}
+          </div>
           </div>
         </div>
       )}

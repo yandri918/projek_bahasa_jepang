@@ -46,6 +46,18 @@ export interface PemulaQuizQuestion {
   explanationId: string;
 }
 
+export interface PemulaCommonMistake {
+  wrong: string;
+  right: string;
+  whyId: string;
+}
+
+export interface PemulaRenshuuDrill {
+  promptId: string;
+  answerJa: string;
+  answerReading: string;
+}
+
 export interface PemulaChapter {
   chapter: number;
   moduleGroup: PemulaModuleGroup | LanjutanModuleGroup;
@@ -55,8 +67,18 @@ export interface PemulaChapter {
   goalId: string;
   vocab: PemulaVocab[];
   patterns: PemulaPattern[];
+  commonMistakes?: PemulaCommonMistake[];
+  renshuuDrills?: PemulaRenshuuDrill[];
   dialogueTitle: string;
   dialogue: PemulaDialogueLine[];
   quiz: PemulaQuizQuestion[];
   senseiTip: string;
+}
+
+export interface PemulaChapterExpansion {
+  extraVocab: PemulaVocab[];
+  extraPatterns?: PemulaPattern[];
+  commonMistakes: PemulaCommonMistake[];
+  renshuuDrills: PemulaRenshuuDrill[];
+  extraQuiz: PemulaQuizQuestion[];
 }
