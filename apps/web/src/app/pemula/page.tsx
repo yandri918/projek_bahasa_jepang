@@ -8,9 +8,11 @@ import {
   Circle,
   GraduationCap,
   MessageCircle,
+  PenTool,
   Search,
   Sparkles,
 } from "lucide-react";
+import { KanaCanvasStudio } from "@/components/KanaCanvasStudio";
 import { PemulaChapterWorkspace } from "@/components/PemulaChapterWorkspace";
 import { PEMULA_CHAPTERS, PEMULA_MODULE_GROUPS } from "@/data/pemulaCurriculum";
 import type { PemulaModuleGroup } from "@/types/pemula";
@@ -18,6 +20,7 @@ import type { PemulaModuleGroup } from "@/types/pemula";
 const STORAGE_KEY = "ai_sensei_pemula_completed_v1";
 
 export default function PaketPemulaPage() {
+  const [activeSection, setActiveSection] = useState<"kana" | "chapters">("kana");
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(1);
   const [mobileView, setMobileView] = useState<"list" | "detail">("list");
   const [groupFilter, setGroupFilter] = useState<"ALL" | PemulaModuleGroup>("ALL");
@@ -156,8 +159,81 @@ export default function PaketPemulaPage() {
         </div>
       </section>
 
-      {/* Module Group Filter Chips + Search */}
-      <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-xs">
+      {/* Top Feature Menu Switcher: Hiragana/Katakana + Canvas vs Kurikulum Bab 1–25 */}
+      <section className="grid gap-2.5 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => setActiveSection("kana")}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+            activeSection === "kana"
+              ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+              : "border-[#192741]/10 bg-white text-[#192741] hover:border-[#08665B]/45"
+          }`}
+        >
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-lg font-extrabold ${
+              activeSection === "kana"
+                ? "bg-white/15 text-[#F6C48B]"
+                : "bg-[#08665B]/10 text-[#08665B]"
+            }`}
+          >
+            あ
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-sm font-extrabold">
+              <PenTool className="h-3.5 w-3.5 shrink-0" />
+              Hiragana &amp; Katakana + Canvas
+            </div>
+            <p
+              className={`mt-0.5 text-xs ${
+                activeSection === "kana" ? "text-white/80" : "text-[#192741]/65"
+              }`}
+            >
+              71 huruf lengkap (46 dasar + 25 dakuten), latihan tulis di kanvas &amp; suara asli.
+            </p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection("chapters")}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+            activeSection === "chapters"
+              ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+              : "border-[#192741]/10 bg-white text-[#192741] hover:border-[#08665B]/45"
+          }`}
+        >
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold ${
+              activeSection === "chapters"
+                ? "bg-white/15 text-[#F6C48B]"
+                : "bg-[#08665B]/10 text-[#08665B]"
+            }`}
+          >
+            1–25
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-sm font-extrabold">
+              <GraduationCap className="h-4 w-4 shrink-0" />
+              Kurikulum Bab 1–25 (Minna 1)
+            </div>
+            <p
+              className={`mt-0.5 text-xs ${
+                activeSection === "chapters" ? "text-white/80" : "text-[#192741]/65"
+              }`}
+            >
+              Kosakata, pola kalimat N5, percakapan audio, 75 soal latihan &amp; AI Sensei RAG.
+            </p>
+          </div>
+        </button>
+      </section>
+
+      {activeSection === "kana" ? (
+        <KanaCanvasStudio />
+      ) : (
+        <>
+          {/* Module Group Filter Chips + Search */}
+          <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-xs">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap gap-1.5">
             <button
@@ -300,6 +376,8 @@ export default function PaketPemulaPage() {
           />
         </section>
       </div>
+        </>
+      )}
     </div>
   );
 }
