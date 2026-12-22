@@ -11,12 +11,14 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react";
+import { NihongoChallengePanel } from "@/components/NihongoChallengePanel";
 import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
 import {
   JFT_PRACTICE_QUESTIONS,
   JFT_SECTION_GUIDES,
   type JftSectionId,
 } from "@/data/jftBasicData";
+import { NIHONGO_CHALLENGE_LESSONS } from "@/data/nihongoChallengeData";
 import { addUserXpCloud } from "@/lib/accountSync";
 
 const IRODORI_DONE_KEY = "ai_sensei_irodori_done_v1";
@@ -31,7 +33,7 @@ function speakJapanese(text: string) {
 }
 
 export default function JftBasicPage() {
-  const [mode, setMode] = useState<"irodori" | "materi" | "latihan">("irodori");
+  const [mode, setMode] = useState<"irodori" | "challenge" | "materi" | "latihan">("irodori");
 
   // Irodori 36-lesson state
   const [irodoriBook, setIrodoriBook] = useState<"A2-1" | "A2-2">("A2-1");
@@ -113,15 +115,16 @@ export default function JftBasicPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-xs font-bold text-[#08665B]">
-              <Compass className="h-3.5 w-3.5" /> Irodori A2 (36 Bab) · JFT-Basic &amp; SSW 1
+              <Compass className="h-3.5 w-3.5" /> Irodori A2 (36 Bab) + Nihongo Challenge (310 Kanji) · JFT-Basic &amp; SSW 1
             </span>
             <h1 className="mt-2.5 text-2xl font-bold text-[#192741]">
-              Materi &amp; Pembahasan JFT-Basic (Referensi Irodori A2)
+              Materi &amp; Pembahasan JFT-Basic (Irodori A2 + Nihongo Challenge)
             </h1>
             <p className="mt-1 max-w-2xl text-sm text-[#192741]/70">
-              Kurikulum lengkap <strong>36 Bab Irodori A2-1 &amp; A2-2</strong> (target resmi
-              JFT-Basic CEFR A2 / skor lulus ≥ 200/250), strategi 4 bagian ujian, dan{" "}
-              <strong>28 soal pembahasan</strong> lengkap dengan audio Choukai.
+              Kurikulum lengkap <strong>36 Bab Irodori A2-1 &amp; A2-2</strong>,{" "}
+              <strong>{NIHONGO_CHALLENGE_LESSONS.length} Bab Nihongo Challenge Kanji N5–N4 (310 Kanji)</strong>,
+              strategi 4 bagian ujian, dan{" "}
+              <strong>{JFT_PRACTICE_QUESTIONS.length} soal pembahasan</strong> lengkap dengan audio Choukai.
             </p>
           </div>
 
@@ -135,7 +138,18 @@ export default function JftBasicPage() {
                   : "text-[#192741]/70 hover:text-[#192741]"
               }`}
             >
-              Kurikulum Irodori (36 Bab)
+              Irodori A2 (36 Bab)
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("challenge")}
+              className={`rounded-lg px-3.5 py-2 transition ${
+                mode === "challenge"
+                  ? "bg-[#08665B] text-white shadow-xs"
+                  : "text-[#192741]/70 hover:text-[#192741]"
+              }`}
+            >
+              Nihongo Challenge (310 Kanji)
             </button>
             <button
               type="button"
@@ -162,6 +176,9 @@ export default function JftBasicPage() {
           </div>
         </div>
       </div>
+
+      {/* MODE 1B: NIHONGO CHALLENGE KANJI N5-N4 (31 BAB · 310 KANJI) */}
+      {mode === "challenge" && <NihongoChallengePanel />}
 
       {/* MODE 1: KURIKULUM IRODORI A2 (36 BAB LENGKAP) */}
       {mode === "irodori" && (

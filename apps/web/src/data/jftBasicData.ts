@@ -44,6 +44,9 @@ export const JFT_SECTION_GUIDES: JftSectionGuide[] = [
       { ja: "燃えるゴミ / 資源ゴミ", reading: "もえるゴミ / しげんゴミ", id: "Sampah dapat dibakar / Sampah daur ulang", note: "Wajib tahu untuk aturan apartemen di Jepang." },
       { ja: "予約 / キャンセル", reading: "よやく / キャンセル", id: "Reservasi / Pembatalan", note: "Umum di klinik, hotel, dan restoran." },
       { ja: "遅刻 / 早退 / 欠勤", reading: "ちこく / そうたい / けっきん", id: "Terlambat / Pulang awal / Absen kerja", note: "Kosakata inti untuk pekerja SSW." },
+      { ja: "住所 / 市役所 / 郵便局", reading: "じゅうしょ / しやくしょ / ゆうびんきょく", id: "Alamat / Balai kota / Kantor pos", note: "Kanji inti Nihongo Challenge N4 untuk urusan administrasi." },
+      { ja: "出発 / 到着 / 乗り換え", reading: "しゅっぱつ / とうちゃく / のりかえ", id: "Berangkat / Tiba / Transit", note: "Wajib hafal untuk jadwal kereta & bus di Jepang." },
+      { ja: "立入禁止 / 注意 / 非常口", reading: "たちいりきんし / ちゅうい / ひじょうぐち", id: "Dilarang masuk / Perhatian / Pintu darurat", note: "Papan keselamatan di pabrik, gudang, dan fasilitas umum." },
     ],
   },
   {
@@ -59,6 +62,8 @@ export const JFT_SECTION_GUIDES: JftSectionGuide[] = [
       { ja: "お疲れ様でした。", reading: "おつかれさま でした。", id: "Terima kasih atas kerja kerasnya.", note: "Balasan standar di tempat kerja saat selesai shift." },
       { ja: "すみません、もう一度お願いします。", reading: "すみません、もういちど おねがい します。", id: "Maaf, tolong ulangi sekali lagi.", note: "Sangat berguna saat tidak menangkap instruksi." },
       { ja: "ちょっと用事があって…", reading: "ちょっと ようじ が あって…", id: "Maaf, saya ada sedikit urusan…", note: "Cara menolak ajakan secara sopan di Jepang." },
+      { ja: "かしこまりました / 承知しました", reading: "かしこまりました / しょうち しました", id: "Baik, saya mengerti (sangat sopan)", note: "Digunakan staf kepada pelanggan atau bawahan ke atasan." },
+      { ja: "お大事にどうぞ", reading: "おだいじ に どうぞ", id: "Semoga lekas sembuh", note: "Diucapkan kepada rekan/teman yang sedang sakit atau di klinik." },
     ],
   },
   {
@@ -73,6 +78,8 @@ export const JFT_SECTION_GUIDES: JftSectionGuide[] = [
       { ja: "〜に変更になりました", reading: "〜に へんこう に なりました", id: "Berubah menjadi ~", note: "Tanda adanya perubahan jadwal/lokasi." },
       { ja: "〜を持ってきてください", reading: "〜を もって きて ください", id: "Tolong bawa ~", note: "Perhatikan benda apa yang wajib dibawa." },
       { ja: "まず〜、それから〜", reading: "まず〜、それから〜", id: "Pertama ~, kemudian ~", note: "Menandai urutan langkah kerja." },
+      { ja: "〜番線から発車します", reading: "〜ばんせん から はっしゃ します", id: "Berangkat dari peron nomor ~", note: "Pengumuman stasiun kereta yang sering diujikan." },
+      { ja: "〜までにお集まりください", reading: "〜までに おあつまり ください", id: "Harap berkumpul paling lambat pukul ~", note: "Perhatikan batas waktu kumpul & lokasi." },
     ],
   },
   {
@@ -87,6 +94,8 @@ export const JFT_SECTION_GUIDES: JftSectionGuide[] = [
       { ja: "日時 / 場所 / 持ち物", reading: "にちじ / ばしょ / もちもの", id: "Tanggal & waktu / Tempat / Barang bawaan", note: "Header standar pada pengumuman Jepang." },
       { ja: "〜までにご連絡ください", reading: "〜までに ごれんらく ください", id: "Mohon hubungi paling lambat ~", note: "Perhatikan tenggat waktu (までに)." },
       { ja: "雨天中止", reading: "うてん ちゅうし", id: "Dibatalkan jika hujan", note: "Sering muncul di poster acara luar ruangan." },
+      { ja: "入場無料 / 要予約", reading: "にゅうじょう むりょう / ようよやく", id: "Masuk gratis / Wajib reservasi", note: "Sering muncul pada brosur acara warga atau klinik." },
+      { ja: "※ただし〜を除く", reading: "※ただし〜を のぞく", id: "*Namun kecuali ~", note: "Selalu periksa tanda ※ (catatan pengecualian) di bawah teks." },
     ],
   },
 ];
@@ -549,5 +558,266 @@ export const JFT_PRACTICE_QUESTIONS: JftQuestion[] = [
     explanationId:
       "Isi latihan (内容): cara pakai APAR (消火器の使い方) & cek jalur evakuasi (避難経路の確認), dan peserta diberi air & roti darurat (非常用の水とパンを差し上げます).",
     distractorNote: "差し上げます adalah bentuk sopan dari あげます (memberikan kepada peserta).",
+  },
+  // ===================== EXPANSI SOAL JFT-BASIC + NIHONGO CHALLENGE N4 (+16 SOAL) =====================
+  // MOJI TO GOI (+4)
+  {
+    id: "jft-mg-8",
+    section: "moji_goi",
+    situation: "Nihongo Challenge N4 · Formulir Balai Kota",
+    contextJa: "申込用紙に名前と【住所】を漢字で書いてください。",
+    contextReading: "もうしこみようし に なまえ と じゅうしょ を かんじ で かいて ください。",
+    promptId: "Apa bacaan dan arti【住所】?",
+    options: ["じゅうしょ (Alamat)", "ばしょ (Tempat umum)", "しやくしょ (Balai kota)", "きょくしょ (Kantor pos)"],
+    correctAnswer: "じゅうしょ (Alamat)",
+    explanationId:
+      "住 (tinggal) + 所 (tempat) = 住所 (じゅうしょ / alamat). Materi inti Nihongo Challenge N4 Lesson 1.",
+    distractorNote: "場所 (ばしょ) = lokasi/tempat umum; 市役所 (しやくしょ) = balai kota.",
+  },
+  {
+    id: "jft-mg-9",
+    section: "moji_goi",
+    situation: "Nihongo Challenge N4 · Jadwal Bus & Kereta",
+    contextJa: "次のバスは8時15分に駅前を【出発】します。",
+    contextReading: "つぎ の バス は はちじ じゅうごふん に えきまえ を しゅっぱつ します。",
+    promptId: "Apa bacaan dan arti【出発】?",
+    options: ["しゅっぱつ (Berangkat)", "とうちゃく (Tiba)", "うんてん (Menyetir)", "のりかえ (Transit)"],
+    correctAnswer: "しゅっぱつ (Berangkat)",
+    explanationId:
+      "出 + 発 = 出発 (しゅっぱつ / berangkat). Lawan katanya adalah 到着 (とうちゃく / tiba).",
+    distractorNote: "Hati-hati perubahan bunyi っ pada しゅっぱつ.",
+  },
+  {
+    id: "jft-mg-10",
+    section: "moji_goi",
+    situation: "Nihongo Challenge N4 · Pengumuman Cuaca",
+    contextJa: "週末は大きい【台風】が来るそうです。",
+    contextReading: "しゅうまつ は おおきい たいふう が くる そうです。",
+    promptId: "Apa arti【台風】pada berita cuaca tersebut?",
+    options: ["Angin topan (たいふう)", "Hujan salju (おおゆき)", "Gempa bumi (じしん)", "Petir (かみなり)"],
+    correctAnswer: "Angin topan (たいふう)",
+    explanationId:
+      "台風 (たいふう) berarti angin topan. Materi Nihongo Challenge N4 Lesson 7 (自然).",
+    distractorNote: "Gempa bumi = 地震 (じしん); salju lebat = 大雪 (おおゆき).",
+  },
+  {
+    id: "jft-mg-11",
+    section: "moji_goi",
+    situation: "Nihongo Challenge N4 · Papan Peringatan Pabrik",
+    contextJa: "機械が動いていますので、手を入れないように【注意】してください。",
+    contextReading: "きかい が うごいて います ので、て を いれない ように ちゅうい して ください。",
+    promptId: "Apa arti【注意】dalam konteks keselamatan kerja ini?",
+    options: ["Berhati-hati / waspada (ちゅうい)", "Memesan barang (ちゅうもん)", "Memperbaiki mesin", "Mematikan listrik"],
+    correctAnswer: "Berhati-hati / waspada (ちゅうい)",
+    explanationId:
+      "注意 (ちゅうい) = perhatian / harap berhati-hati. Sangat sering ditemukan di pabrik SSW dan fasilitas umum Jepang.",
+    distractorNote: "注文 (ちゅうもん) = memesan makanan/barang.",
+  },
+  // KAIWA (+4)
+  {
+    id: "jft-kw-8",
+    section: "kaiwa",
+    situation: "Di Klinik / Rumah Sakit",
+    contextJa: "受付：保険証をお持ちですか。\nあなた：＿＿＿＿＿＿。",
+    promptId: "Jawaban paling natural saat kamu membawa kartu asuransi kesehatan adalah...",
+    options: [
+      "はい、これです。お願いします。",
+      "いいえ、元気です。",
+      "はい、薬を飲みました。",
+      "お大事にしてください。",
+    ],
+    correctAnswer: "はい、これです。お願いします。",
+    explanationId:
+      "Petugas menanyakan 保険証 (kartu asuransi kesehatan). Jawaban tepat adalah menyerahkannya sambil berkata はい、これです。お願いします。",
+    distractorNote: "お大事に diucapkan oleh staf/dokter kepada pasien, bukan sebaliknya.",
+  },
+  {
+    id: "jft-kw-9",
+    section: "kaiwa",
+    situation: "Di Tempat Kerja (SSW) — Meminta Izin Pulang Awal",
+    contextJa: "あなた：すみません、店長。少し熱があるので、今日は早退してもいいですか。\n店長：それはいけませんね。分かりました。＿＿＿＿＿＿。",
+    promptId: "Ungkapan paling tepat yang diucapkan manajer (店長) adalah...",
+    options: [
+      "今日はゆっくり休んでくださいね。お大事に。",
+      "じゃあ、明日も遅刻してください。",
+      "お疲れ様でした、また1時間後に来てください。",
+      "それは残念ですね、頑張ってください。",
+    ],
+    correctAnswer: "今日はゆっくり休んでくださいね。お大事に。",
+    explanationId:
+      "Saat bawahan izin pulang awal (早退) karena demam, respon empatik yang wajar adalah menyuruhnya beristirahat dan mendoakan lekas sembuh (お大事に).",
+    distractorNote: "早退 (そうたい) berarti pulang lebih awal dari jam kerja.",
+  },
+  {
+    id: "jft-kw-10",
+    section: "kaiwa",
+    situation: "Di Restoran — Mengonfirmasi Alergi / Pantangan Makanan",
+    contextJa: "あなた：すみません、このラーメンに豚肉は入っていますか。\n店員：＿＿＿＿＿＿。",
+    promptId: "Jika ramen tersebut TIDAK mengandung daging babi, jawaban pegawai toko adalah...",
+    options: [
+      "いいえ、鶏肉だけを使っていますよ。",
+      "はい、とても辛いですよ。",
+      "いいえ、10分ぐらいかかります。",
+      "はい、こちらでお召し上がりですか。",
+    ],
+    correctAnswer: "いいえ、鶏肉だけを使っていますよ。",
+    explanationId:
+      "鶏肉 (とりにく) = daging ayam. Pegawai menjawab bahwa menu itu tidak memakai babi (豚肉), melainkan hanya daging ayam.",
+    distractorNote: "Wajib bedakan: 豚肉 (ぶたにく = babi), 牛肉 (ぎゅうにく = sapi), 鶏肉 (とりにく = ayam).",
+  },
+  {
+    id: "jft-kw-11",
+    section: "kaiwa",
+    situation: "Di Kantor Pos — Mengirim Paket ke Indonesia",
+    contextJa: "局員：この荷物、船便にしますか、航空便にしますか。\nあなた：急いでいるので、＿＿＿＿＿＿。",
+    promptId: "Karena sedang terburu-buru, pengiriman mana yang harus dipilih?",
+    options: [
+      "航空便でお願いします。",
+      "船便でお願いします。",
+      "歩いて持っていきます。",
+      "来月また来ます。",
+    ],
+    correctAnswer: "航空便でお願いします。",
+    explanationId:
+      "航空便 (こうくうびん) adalah pos udara (cepat), sedangkan 船便 (ふなびん) adalah pos laut (lebih murah tapi lama).",
+    distractorNote: "急いでいる (terburu-buru) menjadi kata kunci utama untuk memilih 航空便.",
+  },
+  // CHOUKAI (+4)
+  {
+    id: "jft-ck-8",
+    section: "choukai",
+    situation: "Pengumuman Peron Stasiun",
+    audioScriptJa:
+      "まもなく、3番線に東京行きの急行がまいります。なお、この電車は新宿には止まりませんのでご注意ください。",
+    promptId: "Dengarkan pengumuman stasiun. Informasi mana yang BENAR?",
+    options: [
+      "Kereta ekspres tujuan Tokyo datang di peron 3 dan TIDAK berhenti di Shinjuku",
+      "Kereta berhenti di semua stasiun termasuk Shinjuku",
+      "Kereta datang di peron 4 tujuan Shinjuku",
+      "Kereta dibatalkan karena hujan lebat",
+    ],
+    correctAnswer: "Kereta ekspres tujuan Tokyo datang di peron 3 dan TIDAK berhenti di Shinjuku",
+    explanationId:
+      "Audio menyebut 3番線 (peron 3), 東京行きの急行 (ekspres tujuan Tokyo), dan 新宿には止まりません (tidak berhenti di Shinjuku).",
+    distractorNote: "Perhatikan kalimat negatif 止まりません (tidak berhenti).",
+  },
+  {
+    id: "jft-ck-9",
+    section: "choukai",
+    situation: "Instruksi Senior di Gudang / Pabrik",
+    audioScriptJa:
+      "アリさん、この箱を2階の倉庫に運んでくれますか。あ、赤いシールが貼ってある箱は壊れやすいから、上に乗せないで下に置いてね。",
+    promptId: "Bagaimana cara menaruh kotak yang memiliki stiker merah?",
+    options: [
+      "Taruh di bagian bawah, jangan ditumpuk di atas karena mudah pecah",
+      "Taruh di paling atas supaya mudah dilihat",
+      "Tinggalkan di lantai 1 saja",
+      "Buang ke tempat sampah daur ulang",
+    ],
+    correctAnswer: "Taruh di bagian bawah, jangan ditumpuk di atas karena mudah pecah",
+    explanationId:
+      "壊れやすい (mudah pecah/rusak) → 上に乗せないで下に置いてね (jangan taruh di atas, letakkan di bawah).",
+    distractorNote: "Kata kunci: 壊れやすい (こわれやすい = fragile) dan 下に置く (letakkan di bawah).",
+  },
+  {
+    id: "jft-ck-10",
+    section: "choukai",
+    situation: "Telepon Perubahan Jadwal Shift Kerja",
+    audioScriptJa:
+      "もしもし、山田です。明日のシフトなんだけど、朝9時から15時までの予定だったよね。ごめん、人が足りなくて、10時から16時に変更してもいい？",
+    promptId: "Jam kerja baru yang diminta atasan untuk besok adalah...",
+    options: ["10:00 – 16:00", "09:00 – 15:00", "09:00 – 16:00", "10:00 – 15:00"],
+    correctAnswer: "10:00 – 16:00",
+    explanationId:
+      "Jadwal awal 9:00–15:00 (予定だった), tetapi diubah (変更) menjadi 10時から16時 (10:00–16:00).",
+    distractorNote: "Khas JFT-Basic Choukai: jadwal lama disebut dulu sebagai pengecoh, lalu diganti di akhir.",
+  },
+  {
+    id: "jft-ck-11",
+    section: "choukai",
+    situation: "Penjelasan Apoteker tentang Cara Minum Obat",
+    audioScriptJa:
+      "白い薬は朝と夜、ご飯を食べた後に1錠ずつ飲んでください。黄色い薬は、熱が38度以上ある時だけ飲んでくださいね。",
+    promptId: "Kapan pasien harus meminum obat berwarna KUNING?",
+    options: [
+      "Hanya saat demam 38°C atau lebih",
+      "Setiap pagi dan malam setelah makan",
+      "Sebelum makan siang setiap hari",
+      "Sebelum tidur meski tidak demam",
+    ],
+    correctAnswer: "Hanya saat demam 38°C atau lebih",
+    explanationId:
+      "Obat putih (白い薬) diminum pagi & malam setelah makan, sedangkan obat kuning (黄色い薬) hanya diminum saat suhu ≥ 38°C (38度以上ある時だけ).",
+    distractorNote: "Bedakan instruksi 2 benda (putih vs kuning) dan perhatikan 以上 (atau lebih).",
+  },
+  // DOKKAI (+4)
+  {
+    id: "jft-dk-8",
+    section: "dokkai",
+    situation: "Nihongo Challenge N4 · Pengumuman Pemadaman Air Apartemen",
+    contextJa:
+      "【断水のお知らせ】\n水道工事のため、次の時間は水が出ません。\n日時：11月12日（木）13:00〜16:00\n※工事が終わった直後は赤い水が出ることがありますので、しばらく流してからお使いください。",
+    promptId: "Apa yang harus dilakukan penghuni tepat setelah perbaikan pipa air selesai?",
+    options: [
+      "Mengalirkan air sebentar dulu sebelum dipakai karena mungkin keluar air kemerahan",
+      "Segera memasak air tersebut untuk diminum",
+      "Tidak boleh memakai air sampai besok pagi",
+      "Menghubungi balai kota untuk melapor",
+    ],
+    correctAnswer: "Mengalirkan air sebentar dulu sebelum dipakai karena mungkin keluar air kemerahan",
+    explanationId:
+      "Catatan ※ menyatakan: 工事が終わった直後は赤い水が出ることがありますので、しばらく流してからお使いください (alirkan dulu sebentar sebelum dipakai).",
+    distractorNote: "断水 (だんすい) = air mati / pemadaman air.",
+  },
+  {
+    id: "jft-dk-9",
+    section: "dokkai",
+    situation: "Nihongo Challenge N4 · Papan Jam Buka Klinik",
+    contextJa:
+      "さくら内科クリニック\n診察時間：午前 9:00〜12:30 ／ 午後 15:00〜18:30\n休診日：水曜午後・土曜午後・日曜・祝日\n※初めての方は、受付終了の30分前までにお越しください。",
+    promptId: "Pasien BARU ingin periksa pada hari Rabu. Kapan batas akhir ia harus datang?",
+    options: [
+      "Pukul 12:00 siang (karena Rabu sore tutup, dan pasien baru maks 30 menit sebelum tutup)",
+      "Pukul 18:00 sore",
+      "Pukul 12:30 siang tepat",
+      "Hari Rabu tutup seharian",
+    ],
+    correctAnswer:
+      "Pukul 12:00 siang (karena Rabu sore tutup, dan pasien baru maks 30 menit sebelum tutup)",
+    explanationId:
+      "Rabu sore tutup (水曜午後休診), jadi hanya buka pagi 9:00–12:30. Karena pasien baru harus datang 30 menit sebelum tutup (30分前まで), batasnya pukul 12:00.",
+    distractorNote: "Ini tipe soal favorit JFT-Basic Dokkai: gabungkan jadwal tutup + syarat pasien baru!",
+  },
+  {
+    id: "jft-dk-10",
+    section: "dokkai",
+    situation: "Email Undangan Orientasi Karyawan Baru",
+    contextJa:
+      "新入社員のみなさんへ\n明日の説明会は第2会議室（3階）で行います。開始は9:30ですが、資料を配りますので9:15までに集まってください。\n持ち物：筆記用具、社員証\n※ノートパソコンは会社で用意します。",
+    promptId: "Barang apa yang TIDAK perlu dibawa sendiri oleh karyawan baru?",
+    options: ["Laptop (ノートパソコン)", "Alat tulis (筆記用具)", "Kartu karyawan (社員証)", "Semua wajib dibawa"],
+    correctAnswer: "Laptop (ノートパソコン)",
+    explanationId:
+      "Pada baris ※ tertulis: ノートパソコンは会社で用意します (laptop disediakan oleh perusahaan).",
+    distractorNote: "筆記用具 (ひっきようぐ) = alat tulis (pulpen/pensil).",
+  },
+  {
+    id: "jft-dk-11",
+    section: "dokkai",
+    situation: "Poster Kelas Bahasa Jepang Gratis Balai Kota",
+    contextJa:
+      "【市民日本語教室 参加者募集】\n対象：市内に住んでいる外国人、または市内で働いている外国人\n料金：無料（ただしテキスト代として最初だけ1,000円かかります）\n申込方法：市役所2階の国際交流課へ直接お越しください。",
+    promptId: "Siapa yang boleh mendaftar dan berapa biayanya?",
+    options: [
+      "WNA yang tinggal atau bekerja di kota itu; kelas gratis tetapi bayar 1.000 yen di awal untuk buku",
+      "Hanya WNA yang tinggal di kota itu; benar-benar 0 yen tanpa biaya apa pun",
+      "Semua orang dari kota mana pun; mendaftar lewat email saja",
+      "Bayar 1.000 yen setiap kali pertemuan",
+    ],
+    correctAnswer:
+      "WNA yang tinggal atau bekerja di kota itu; kelas gratis tetapi bayar 1.000 yen di awal untuk buku",
+    explanationId:
+      "Syarat (対象): tinggal ATAU bekerja di kota tersebut (住んでいる、または働いている). Biaya (料金): gratis, namun ada biaya buku 1.000 yen sekali di awal (最初だけ1,000円).",
+    distractorNote: "Perhatikan kata または (atau) dan 最初だけ (hanya di awal).",
   },
 ];
