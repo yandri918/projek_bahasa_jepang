@@ -12,6 +12,11 @@ import {
 } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import {
+  loadBunpouLevel,
+  loadKanjiLevel,
+  loadVocabLevel,
+} from "@/lib/jlptDataLoader";
+import {
   classifyKotobaPos,
   KOTOBA_POS_META,
   type KotobaPosFilter,
@@ -26,10 +31,6 @@ interface BelajarLevelMaterialsProps {
   activeTab: MaterialTab;
   showFurigana: boolean;
 }
-
-const vocabCache = new Map<JlptLevel, VocabEntry[]>();
-const bunpouCache = new Map<JlptLevel, GrammarPoint[]>();
-const kanjiCache = new Map<JlptLevel, KanjiEntry[]>();
 
 function speakJa(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -64,51 +65,23 @@ export function BelajarLevelMaterials({
     let active = true;
 
     async function load() {
-      if (activeTab === "kotoba") {
-        if (vocabCache.has(level)) {
-          setVocabItems(vocabCache.get(level)!);
-          return;
-        }
-        setLoading(true);
-        try {
-          const res = await fetch(`/data/vocab-n${level}.json`);
-          const data = res.ok ? ((await res.json()) as VocabEntry[]) : [];
+      setLoading(true);
+      try {
+        if (activeTab === "kotoba") {
+          const data = await loadVocabLevel(level);
           if (!active) return;
-          vocabCache.set(level, data);
           setVocabItems(data);
-        } finally {
-          if (active) setLoading(false);
-        }
-      } else if (activeTab === "bunpou") {
-        if (bunpouCache.has(level)) {
-          setBunpouItems(bunpouCache.get(level)!);
-          return;
-        }
-        setLoading(true);
-        try {
-          const res = await fetch(`/data/bunpou-n${level}.json`);
-          const data = res.ok ? ((await res.json()) as GrammarPoint[]) : [];
+        } else if (activeTab === "bunpou") {
+          const data = await loadBunpouLevel(level);
           if (!active) return;
-          bunpouCache.set(level, data);
           setBunpouItems(data);
-        } finally {
-          if (active) setLoading(false);
-        }
-      } else {
-        if (kanjiCache.has(level)) {
-          setKanjiItems(kanjiCache.get(level)!);
-          return;
-        }
-        setLoading(true);
-        try {
-          const res = await fetch(`/data/kanji-n${level}.json`);
-          const data = res.ok ? ((await res.json()) as KanjiEntry[]) : [];
+        } else {
+          const data = await loadKanjiLevel(level, { lite: true });
           if (!active) return;
-          kanjiCache.set(level, data);
           setKanjiItems(data);
-        } finally {
-          if (active) setLoading(false);
         }
+      } finally {
+        if (active) setLoading(false);
       }
     }
 

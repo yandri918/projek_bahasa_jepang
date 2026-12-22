@@ -18,6 +18,7 @@ import {
   NIHONGO_CHALLENGE_LESSONS,
 } from "@/data/nihongoChallengeData";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { loadKanjiLevel } from "@/lib/jlptDataLoader";
 import type { KanjiEntry } from "@/types/learning";
 
 const NC_DONE_KEY = "ai_sensei_nihongo_challenge_done_v1";
@@ -60,16 +61,12 @@ export function NihongoChallengePanel() {
     let active = true;
     async function loadKanjiMeta() {
       try {
-        const [r5, r4, r3] = await Promise.all([
-          fetch("/data/kanji-n5.json"),
-          fetch("/data/kanji-n4.json"),
-          fetch("/data/kanji-n3.json"),
+        const [k5, k4, k3] = await Promise.all([
+          loadKanjiLevel(5, { lite: true }),
+          loadKanjiLevel(4, { lite: true }),
+          loadKanjiLevel(3, { lite: true }),
         ]);
-        const list: KanjiEntry[] = [
-          ...(r5.ok ? ((await r5.json()) as KanjiEntry[]) : []),
-          ...(r4.ok ? ((await r4.json()) as KanjiEntry[]) : []),
-          ...(r3.ok ? ((await r3.json()) as KanjiEntry[]) : []),
-        ];
+        const list: KanjiEntry[] = [...k5, ...k4, ...k3];
         const map = new Map<string, KanjiEntry>();
         for (const item of list) {
           if (!map.has(item.character)) map.set(item.character, item);

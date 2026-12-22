@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import {
   AlertCircle,
   BookMarked,
@@ -8,11 +9,13 @@ import {
   Copy,
   Eye,
   FileSpreadsheet,
+  KeyRound,
   Layers,
   PenTool,
   Save,
   ShieldCheck,
 } from "lucide-react";
+import { getSupabaseClient } from "@/lib/supabase";
 
 type AdminTab = "bunpou" | "kotoba" | "kanji";
 
@@ -35,6 +38,10 @@ function sqlQuote(v: string): string {
 export default function AdminCmsPage() {
   const [tab, setTab] = useState<AdminTab>("bunpou");
   const [supabaseAdminReady, setSupabaseAdminReady] = useState<boolean | null>(null);
+  const [authConfigured, setAuthConfigured] = useState<boolean>(false);
+  const [adminAuthorized, setAdminAuthorized] = useState<boolean>(false);
+  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
+  const [adminSecretInput, setAdminSecretInput] = useState<string>("");
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "warn" | "err"; text: string } | null>(
     null
   );
@@ -75,14 +82,47 @@ export default function AdminCmsPage() {
   const [kjSimilar, setKjSimilar] = useState("持, 特, 時");
   const [kjPublished, setKjPublished] = useState(true);
 
+  const buildAdminHeaders = useCallback(async (includeJson = true): Promise<Record<string, string>> => {
+    const headers: Record<string, string> = {};
+    if (includeJson) {
+      headers["Content-Type"] = "application/json";
+    }
+    const sb = getSupabaseClient();
+    if (sb) {
+      const { data } = await sb.auth.getSession();
+      const token = data.session?.access_token;
+      setSignedInEmail(data.session?.user?.email ?? null);
+      if (token) {
+        headers.Authorization = `Bearer ${token}`;
+      }
+    }
+    if (adminSecretInput.trim()) {
+      headers["X-Admin-Secret"] = adminSecretInput.trim();
+    }
+    return headers;
+  }, [adminSecretInput]);
+
+  const refreshAdminStatus = useCallback(async () => {
+    try {
+      const headers = await buildAdminHeaders(false);
+      const res = await fetch("/api/admin/content", { headers });
+      const d = (await res.json()) as {
+        supabaseAdminReady?: boolean;
+        authConfigured?: boolean;
+        authorized?: boolean;
+      };
+      setSupabaseAdminReady(Boolean(d.supabaseAdminReady));
+      setAuthConfigured(Boolean(d.authConfigured));
+      setAdminAuthorized(Boolean(d.authorized));
+    } catch {
+      setSupabaseAdminReady(false);
+      setAdminAuthorized(false);
+    }
+  }, [buildAdminHeaders]);
+
   useEffect(() => {
-    fetch("/api/admin/content")
-      .then((r) => r.json())
-      .then((d: { supabaseAdminReady?: boolean }) =>
-        setSupabaseAdminReady(Boolean(d.supabaseAdminReady))
-      )
-      .catch(() => setSupabaseAdminReady(false));
-  }, []);
+    void refreshAdminStatus();
+  }, [refreshAdminStatus]);
 
   const handleSaveBunpou = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,9 +153,10 @@ export default function AdminCmsPage() {
       `on conflict (external_id) do update set pattern = excluded.pattern, updated_at = now();`;
 
     try {
+      const headers = await buildAdminHeaders(true);
       const res = await fetch("/api/admin/content", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ kind: "bunpou", data: payload }),
       });
       const data = (await res.json()) as {
@@ -213,9 +254,10 @@ export default function AdminCmsPage() {
     );
 
     try {
+      const headers = await buildAdminHeaders(true);
       const res = await fetch("/api/admin/content", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({ kind: "kotoba", data: { items: valid } }),
       });
       const data = (await res.json()) as {
@@ -262,9 +304,10 @@ export default function AdminCmsPage() {
       .join(", ")}]::text[], is_published = ${kjPublished}, updated_at = now() where character = ${sqlQuote(kjChar)};`;
 
     try {
+      const headers = await buildAdminHeaders(true);
       const res = await fetch("/api/admin/content", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify({
           kind: "kanji",
           data: {
@@ -317,16 +360,61 @@ export default function AdminCmsPage() {
         </div>
         <div
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
-            supabaseAdminReady
+            supabaseAdminReady && adminAuthorized
               ? "bg-[#08665B]/12 text-[#08665B]"
               : "bg-[#E77960]/15 text-[#b8462c]"
           }`}
         >
-          {supabaseAdminReady
-            ? "Supabase Write Aktif"
-            : "Mode Draft / Export SQL (Isi SERVICE_ROLE_KEY untuk simpan langsung)"}
+          {!supabaseAdminReady
+            ? "Mode Draft / Export SQL (Isi SERVICE_ROLE_KEY untuk simpan langsung)"
+            : adminAuthorized
+              ? `Admin Terverifikasi${signedInEmail ? ` (${signedInEmail})` : ""}`
+              : !authConfigured
+                ? "Set ADMIN_EMAILS / ADMIN_API_SECRET di Server"
+                : "Perlu Login Admin / Kunci Admin"}
         </div>
       </div>
+
+      {/* Admin Auth Bar (ditampilkan saat Supabase Write aktif) */}
+      {supabaseAdminReady && !adminAuthorized && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E77960]/30 bg-[#FFF7F5] p-4 text-xs text-[#192741]">
+          <div className="space-y-1">
+            <p className="font-bold text-[#b8462c]">
+              Autentikasi Admin Diperlukan untuk Simpan ke Supabase
+            </p>
+            <p className="text-[#192741]/75">
+              {signedInEmail
+                ? `Login saat ini: ${signedInEmail} (belum terdaftar di ADMIN_EMAILS).`
+                : "Login dengan akun admin di halaman Akun, atau masukkan kunci X-Admin-Secret di samping."}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/akun"
+              className="rounded-xl border border-[#192741]/15 bg-white px-3 py-2 font-semibold text-[#192741] hover:bg-[#FAF8F3]"
+            >
+              Ke Halaman Akun
+            </Link>
+            <div className="flex items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white px-2.5 py-1.5">
+              <KeyRound className="h-3.5 w-3.5 text-[#192741]/50" />
+              <input
+                type="password"
+                value={adminSecretInput}
+                onChange={(e) => setAdminSecretInput(e.target.value)}
+                placeholder="ADMIN_API_SECRET (opsional)"
+                className="w-44 bg-transparent text-xs outline-none"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => void refreshAdminStatus()}
+              className="rounded-xl bg-[#08665B] px-3 py-2 font-semibold text-white hover:bg-[#065249]"
+            >
+              Verifikasi
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 rounded-2xl border border-[#192741]/10 bg-white p-2 shadow-sm">

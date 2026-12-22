@@ -1,3 +1,8 @@
+import {
+  loadBunpouLevel,
+  loadKanjiLevel,
+  loadVocabLevel,
+} from "@/lib/jlptDataLoader";
 import type { GrammarPoint, KanjiEntry, VocabEntry } from "@/types/learning";
 
 export type JlptLevel = 5 | 4 | 3 | 2 | 1;
@@ -37,15 +42,12 @@ export async function generateJlptMockExam(
   level: JlptLevel,
   totalQuestions: number
 ): Promise<SimulasiQuestion[]> {
-  const [vocabRes, kanjiRes, bunpouRes] = await Promise.all([
-    fetch(`/data/vocab-n${level}.json`),
-    fetch(`/data/kanji-n${level}.json`),
-    fetch(`/data/bunpou-n${level}.json`),
-  ]);
-
-  const vocabList: VocabEntry[] = vocabRes.ok ? ((await vocabRes.json()) as VocabEntry[]) : [];
-  const kanjiList: KanjiEntry[] = kanjiRes.ok ? ((await kanjiRes.json()) as KanjiEntry[]) : [];
-  const bunpouList: GrammarPoint[] = bunpouRes.ok ? ((await bunpouRes.json()) as GrammarPoint[]) : [];
+  const [vocabList, kanjiList, bunpouList]: [VocabEntry[], KanjiEntry[], GrammarPoint[]] =
+    await Promise.all([
+      loadVocabLevel(level),
+      loadKanjiLevel(level, { lite: true }),
+      loadBunpouLevel(level),
+    ]);
 
   const mojiTarget = Math.max(3, Math.floor(totalQuestions * 0.34));
   const goiTarget = Math.max(3, Math.floor(totalQuestions * 0.33));

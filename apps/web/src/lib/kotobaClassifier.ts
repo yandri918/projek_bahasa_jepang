@@ -54,7 +54,12 @@ export function classifyKotobaPos(entry: VocabEntry): KotobaPosKey {
   // 1. Hormati tag eksplisit dari Supabase/JSON jika tersedia
   const rawPos = (entry.part_of_speech ?? []).join(" ").toLowerCase();
   if (rawPos) {
-    if (rawPos.includes("verb") || rawPos.includes("kerja") || rawPos.includes("動詞")) {
+    if (
+      /\badv\b|adverb|expr|part|conj|keterangan/.test(rawPos)
+    ) {
+      return "other";
+    }
+    if (/\bverb\b/.test(rawPos) || rawPos.includes("kerja") || rawPos.includes("動詞")) {
       return "verb";
     }
     if (rawPos.includes("adj") || rawPos.includes("sifat") || rawPos.includes("形容")) {
@@ -62,15 +67,6 @@ export function classifyKotobaPos(entry: VocabEntry): KotobaPosKey {
     }
     if (rawPos.includes("noun") || rawPos.includes("benda") || rawPos.includes("名詞")) {
       return "noun";
-    }
-    if (
-      rawPos.includes("adv") ||
-      rawPos.includes("expr") ||
-      rawPos.includes("part") ||
-      rawPos.includes("conj") ||
-      rawPos.includes("keterangan")
-    ) {
-      return "other";
     }
   }
 

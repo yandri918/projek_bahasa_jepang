@@ -1,5 +1,7 @@
+import { timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 type ContentKind = "bunpou" | "kotoba" | "kanji";
 
@@ -9,13 +11,123 @@ interface AdminWritePayload {
   data: Record<string, unknown>;
 }
 
-function getServiceClient() {
+interface AdminAuthResult {
+  authorized: boolean;
+  status?: 401 | 403 | 503;
+  error?: string;
+  actor?: string;
+}
+
+const MAX_BULK_KOTOBA_ROWS = 500;
+
+function getServiceClient(): SupabaseClient | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
   if (!url || !serviceKey) return null;
   return createClient(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+}
+
+function getAllowedAdminEmails(): Set<string> {
+  const raw = process.env.ADMIN_EMAILS?.trim() ?? "";
+  return new Set(
+    raw
+      .split(",")
+      .map((email) => email.trim().toLowerCase())
+      .filter(Boolean)
+  );
+}
+
+function isSecretMatch(provided: string, expected: string): boolean {
+  const providedBuf = Buffer.from(provided, "utf8");
+  const expectedBuf = Buffer.from(expected, "utf8");
+  if (providedBuf.length !== expectedBuf.length) {
+    return false;
+  }
+  return timingSafeEqual(providedBuf, expectedBuf);
+}
+
+function isAdminAuthConfigured(): boolean {
+  const allowedEmails = getAllowedAdminEmails();
+  const adminSecret = process.env.ADMIN_API_SECRET?.trim() ?? "";
+  return allowedEmails.size > 0 || adminSecret.length >= 16;
+}
+
+async function verifyAdminRequest(
+  request: Request,
+  sb: SupabaseClient | null
+): Promise<AdminAuthResult> {
+  const allowedEmails = getAllowedAdminEmails();
+  const adminSecret = process.env.ADMIN_API_SECRET?.trim() ?? "";
+  const hasSecretConfig = adminSecret.length >= 16;
+  const hasEmailConfig = allowedEmails.size > 0;
+
+  if (!hasSecretConfig && !hasEmailConfig) {
+    return {
+      authorized: false,
+      status: 503,
+      error:
+        "Autentikasi admin belum dikonfigurasi di server. Set ADMIN_EMAILS atau ADMIN_API_SECRET (minimal 16 karakter) di environment.",
+    };
+  }
+
+  // Option 1: Constant-time X-Admin-Secret header check
+  const providedSecret = request.headers.get("x-admin-secret")?.trim() ?? "";
+  if (hasSecretConfig && providedSecret.length > 0) {
+    if (isSecretMatch(providedSecret, adminSecret)) {
+      return { authorized: true, actor: "admin-secret" };
+    }
+    return {
+      authorized: false,
+      status: 401,
+      error: "Kunci admin (X-Admin-Secret) tidak valid.",
+    };
+  }
+
+  // Option 2: Verified Supabase Bearer JWT + Admin Email/Role check
+  const authHeader = request.headers.get("authorization") ?? "";
+  const match = authHeader.match(/^Bearer\s+(.+)$/i);
+  const token = match?.[1]?.trim();
+
+  if (!token) {
+    return {
+      authorized: false,
+      status: 401,
+      error: "Autentikasi admin diperlukan. Silakan login dengan akun admin terlebih dahulu.",
+    };
+  }
+
+  if (!sb) {
+    return {
+      authorized: false,
+      status: 503,
+      error: "Layanan autentikasi Supabase belum siap di server.",
+    };
+  }
+
+  const { data, error } = await sb.auth.getUser(token);
+  if (error || !data?.user) {
+    return {
+      authorized: false,
+      status: 401,
+      error: "Sesi login tidak valid atau sudah kedaluwarsa. Silakan login ulang.",
+    };
+  }
+
+  const email = data.user.email?.trim().toLowerCase() ?? "";
+  const isRoleAdmin = data.user.app_metadata?.role === "admin";
+  const isAllowlisted = email.length > 0 && allowedEmails.has(email);
+
+  if (!isRoleAdmin && !isAllowlisted) {
+    return {
+      authorized: false,
+      status: 403,
+      error: "Akun Anda tidak memiliki izin admin untuk mengubah katalog global.",
+    };
+  }
+
+  return { authorized: true, actor: email || data.user.id };
 }
 
 function sanitizeSlug(input: string): string {
@@ -26,17 +138,36 @@ function sanitizeSlug(input: string): string {
     .slice(0, 48);
 }
 
-export async function GET() {
-  const configured = Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim()
-  );
+export async function GET(request: Request) {
+  const sb = getServiceClient();
+  const configured = Boolean(sb);
+  const authConfigured = isAdminAuthConfigured();
+
+  let authorized = false;
+  if (configured && authConfigured) {
+    const auth = await verifyAdminRequest(request, sb);
+    authorized = auth.authorized;
+  }
+
   return NextResponse.json({
     supabaseAdminReady: configured,
+    authConfigured,
+    authorized,
   });
 }
 
 export async function POST(request: Request) {
+  const rate = checkRateLimit("admin-content", request, 30, 60_000);
+  if (!rate.allowed) {
+    return NextResponse.json(
+      { error: "Terlalu banyak permintaan. Coba lagi sebentar." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSec) },
+      }
+    );
+  }
+
   try {
     const body = (await request.json()) as AdminWritePayload;
     if (!body?.kind || !body?.data) {
@@ -55,12 +186,28 @@ export async function POST(request: Request) {
       );
     }
 
+    const auth = await verifyAdminRequest(request, sb);
+    if (!auth.authorized) {
+      return NextResponse.json(
+        { error: auth.error || "Akses ditolak." },
+        { status: auth.status ?? 401 }
+      );
+    }
+
+    const auditActor = auth.actor ?? "unknown-admin";
+
     if (body.kind === "bunpou") {
       const d = body.data;
       const pattern = String(d.pattern ?? "").trim();
       const meaningId = String(d.meaning_id ?? "").trim();
       const jlptLevel = Number(d.jlpt_level ?? 5);
-      if (!pattern || !meaningId || jlptLevel < 1 || jlptLevel > 5) {
+      if (
+        !pattern ||
+        !meaningId ||
+        !Number.isInteger(jlptLevel) ||
+        jlptLevel < 1 ||
+        jlptLevel > 5
+      ) {
         return NextResponse.json(
           { error: "Pola, arti bahasa Indonesia, dan level JLPT (1-5) wajib diisi." },
           { status: 422 }
@@ -92,14 +239,18 @@ export async function POST(request: Request) {
         .upsert(row, { onConflict: "external_id" });
 
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        console.error("[admin/content] bunpou upsert failed:", error.message);
+        return NextResponse.json(
+          { error: "Gagal menyimpan materi bunpou ke database." },
+          { status: 500 }
+        );
       }
 
       await sb.from("audit_events").insert({
         action: "admin_upsert_bunpou",
         target_table: "grammar_points",
         target_id: externalId,
-        reason: "Admin CMS without coding",
+        reason: `Admin CMS (${auditActor})`,
       });
 
       return NextResponse.json({ savedToSupabase: true, id: externalId });
@@ -109,6 +260,13 @@ export async function POST(request: Request) {
       const items = Array.isArray(body.data.items)
         ? (body.data.items as Array<Record<string, unknown>>)
         : [body.data];
+
+      if (items.length > MAX_BULK_KOTOBA_ROWS) {
+        return NextResponse.json(
+          { error: `Maksimal ${MAX_BULK_KOTOBA_ROWS} baris kosakata per impor.` },
+          { status: 422 }
+        );
+      }
 
       const rows = items.map((item, idx) => {
         const word = String(item.word ?? "").trim();
@@ -140,10 +298,17 @@ export async function POST(request: Request) {
         };
       });
 
-      const validRows = rows.filter((r) => r.word.length > 0 && r.meanings_id.length > 0);
+      const validRows = rows.filter(
+        (r) =>
+          r.word.length > 0 &&
+          r.meanings_id.length > 0 &&
+          Number.isInteger(r.jlpt_level) &&
+          r.jlpt_level >= 1 &&
+          r.jlpt_level <= 5
+      );
       if (validRows.length === 0) {
         return NextResponse.json(
-          { error: "Minimal 1 baris valid (kata & arti bahasa Indonesia) diperlukan." },
+          { error: "Minimal 1 baris valid (kata, level JLPT 1-5, & arti) diperlukan." },
           { status: 422 }
         );
       }
@@ -153,14 +318,18 @@ export async function POST(request: Request) {
         .upsert(validRows, { onConflict: "external_id" });
 
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        console.error("[admin/content] kotoba upsert failed:", error.message);
+        return NextResponse.json(
+          { error: "Gagal menyimpan kosakata ke database." },
+          { status: 500 }
+        );
       }
 
       await sb.from("audit_events").insert({
         action: "admin_upsert_kotoba",
         target_table: "vocab",
         target_id: `${validRows.length}_rows`,
-        reason: "Admin CMS without coding",
+        reason: `Admin CMS (${auditActor})`,
       });
 
       return NextResponse.json({ savedToSupabase: true, count: validRows.length });
@@ -169,8 +338,11 @@ export async function POST(request: Request) {
     if (body.kind === "kanji") {
       const d = body.data;
       const character = String(d.character ?? "").trim();
-      if (!character) {
-        return NextResponse.json({ error: "Karakter kanji wajib diisi." }, { status: 422 });
+      if (!character || character.length > 4) {
+        return NextResponse.json(
+          { error: "Karakter kanji wajib diisi (1-4 karakter)." },
+          { status: 422 }
+        );
       }
 
       const meaningsId = String(d.meanings_id ?? "")
@@ -194,14 +366,18 @@ export async function POST(request: Request) {
         .eq("character", character);
 
       if (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
+        console.error("[admin/content] kanji update failed:", error.message);
+        return NextResponse.json(
+          { error: "Gagal memperbarui kurasi kanji di database." },
+          { status: 500 }
+        );
       }
 
       await sb.from("audit_events").insert({
         action: "admin_update_kanji",
         target_table: "kanji",
         target_id: character,
-        reason: "Admin CMS mnemonic/meaning curation",
+        reason: `Admin CMS (${auditActor})`,
       });
 
       return NextResponse.json({ savedToSupabase: true, id: character });
