@@ -5,6 +5,7 @@ import {
   BookOpen,
   Clock,
   ExternalLink,
+  GraduationCap,
   Newspaper,
   RefreshCw,
   Search,
@@ -12,8 +13,8 @@ import {
   Volume2,
 } from "lucide-react";
 import type { NhkExtractedVocab, NhkNewsItem } from "@/app/api/nhk-news/route";
+import type { NhkReaderResult } from "@/app/api/nhk-reader/route";
 import { KOTOBA_POS_META, type KotobaPosFilter } from "@/lib/kotobaClassifier";
-import type { SenseiStructuredResponse } from "@/types/learning";
 
 interface NhkApiResponse {
   category: string;
@@ -25,6 +26,8 @@ interface NhkApiResponse {
   items: NhkNewsItem[];
 }
 
+type ReadingLevelMode = "regular" | "easy";
+
 const CATEGORIES = [
   { id: "cat0", label: "Utama (主要)" },
   { id: "cat1", label: "Sosial (社会)" },
@@ -33,12 +36,12 @@ const CATEGORIES = [
   { id: "cat3", label: "Sains & Budaya (科学・文化)" },
 ] as const;
 
-function speakJa(text: string) {
+function speakJa(text: string, rate = 0.88) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
   utter.lang = "ja-JP";
-  utter.rate = 0.88;
+  utter.rate = rate;
   window.speechSynthesis.speak(utter);
 }
 
@@ -55,15 +58,18 @@ function formatDateId(isoOrRfc: string): string {
 }
 
 export default function BeritaNhkPage() {
+  const [readingMode, setReadingMode] = useState<ReadingLevelMode>("easy");
   const [category, setCategory] = useState<string>("cat0");
   const [feed, setFeed] = useState<NhkApiResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [search, setSearch] = useState<string>("");
   const [vocabFilter, setVocabFilter] = useState<KotobaPosFilter>("all");
+  const [showFurigana, setShowFurigana] = useState<boolean>(true);
 
-  const [aiLoadingId, setAiLoadingId] = useState<string | null>(null);
-  const [aiBreakdown, setAiBreakdown] = useState<Record<string, SenseiStructuredResponse>>({});
+  const [readerLoadingId, setReaderLoadingId] = useState<string | null>(null);
+  const [readerMap, setReaderMap] = useState<Record<string, NhkReaderResult>>({});
+  const [openReaderIds, setOpenReaderIds] = useState<Record<string, boolean>>({});
 
   const loadFeed = useCallback(async (cat: string, forceRefresh = false) => {
     if (forceRefresh) {
@@ -106,7 +112,6 @@ export default function BeritaNhkPage() {
     );
   }, [feed, search]);
 
-  // Gabungkan kosakata unik dari seluruh berita kategori ini
   const aggregatedVocab = useMemo(() => {
     const map = new Map<string, NhkExtractedVocab>();
     for (const item of feed?.items ?? []) {
@@ -121,27 +126,34 @@ export default function BeritaNhkPage() {
     return all.filter((v) => v.pos === vocabFilter);
   }, [feed, vocabFilter]);
 
-  const handleAnalyzeArticle = async (item: NhkNewsItem) => {
-    if (aiBreakdown[item.id]) return;
-    setAiLoadingId(item.id);
+  const handleOpenReader = async (item: NhkNewsItem) => {
+    if (readerMap[item.id]) {
+      setOpenReaderIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
+      return;
+    }
+    setOpenReaderIds((prev) => ({ ...prev, [item.id]: true }));
+    setReaderLoadingId(item.id);
     try {
-      const res = await fetch("/api/sensei", {
+      const res = await fetch("/api/nhk-reader", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          prompt: `Terjemahkan berita NHK berikut ke Bahasa Indonesia yang natural, lalu jelaskan 3-4 kosakata penting dan 1 pola kalimat berita yang dipakai:\n\nJudul: ${item.title}\nRingkasan: ${item.description}`,
-          contextType: "grammar_qna",
-          targetLevel: 3,
+          id: item.id,
+          title: item.title,
+          description: item.description,
+          mode: readingMode,
         }),
       });
       if (res.ok) {
-        const data = (await res.json()) as SenseiStructuredResponse;
-        setAiBreakdown((prev) => ({ ...prev, [item.id]: data }));
+        const data = (await res.json()) as NhkReaderResult;
+        setReaderMap((prev) => ({ ...prev, [item.id]: data }));
       }
     } finally {
-      setAiLoadingId(null);
+      setReaderLoadingId(null);
     }
   };
+
+  const ttsRate = readingMode === "easy" ? 0.78 : 0.92;
 
   return (
     <div className="space-y-5">
@@ -154,10 +166,12 @@ export default function BeritaNhkPage() {
               NHK News Jepang · Update Otomatis 2 Hari Sekali
             </div>
             <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Berita NHK &amp; Kosakata Aktual
+              Berita NHK &amp; Mode Belajar Pelajar
             </h1>
             <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
-              Ikuti berita terkini langsung dari <strong>NHK News Web</strong> sambil menambah kosakata JLPT (N5–N1) yang otomatis diekstrak dari setiap berita, lengkap dengan audio pelafalan dan bedah terjemahan AI Sensei.
+              Baca berita terbaru langsung dari <strong>NHK News RSS</strong> lengkap dengan{" "}
+              <strong>Reader Mode (やさしい日本語 + Furigana + Terjemahan + Kosakata JLPT)</strong>{" "}
+              serta audio pelafalan Jepang.
             </p>
           </div>
 
@@ -191,6 +205,75 @@ export default function BeritaNhkPage() {
             </button>
           </div>
         </div>
+      </section>
+
+      {/* Mode Switcher: Easy Japanese (Pelajar N4-N3) vs NHK Reguler (N3-N1) */}
+      <section className="grid gap-2.5 sm:grid-cols-2">
+        <button
+          type="button"
+          onClick={() => setReadingMode("easy")}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+            readingMode === "easy"
+              ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+              : "border-[#192741]/10 bg-white text-[#192741] hover:border-[#08665B]/45"
+          }`}
+        >
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold ${
+              readingMode === "easy"
+                ? "bg-white/15 text-[#F6C48B]"
+                : "bg-[#08665B]/10 text-[#08665B]"
+            }`}
+          >
+            やさ
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-sm font-extrabold">
+              <GraduationCap className="h-4 w-4 shrink-0" />
+              Mode Pelajar · やさしい日本語 (N4–N3)
+            </div>
+            <p
+              className={`mt-0.5 text-xs ${
+                readingMode === "easy" ? "text-white/80" : "text-[#192741]/65"
+              }`}
+            >
+              Versi bahasa sederhana + Furigana, audio pelan (0.78×), terjemahan &amp; bedah kosakata.
+            </p>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setReadingMode("regular")}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+            readingMode === "regular"
+              ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+              : "border-[#192741]/10 bg-white text-[#192741] hover:border-[#08665B]/45"
+          }`}
+        >
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold ${
+              readingMode === "regular"
+                ? "bg-white/15 text-[#F6C48B]"
+                : "bg-[#08665B]/10 text-[#08665B]"
+            }`}
+          >
+            NHK
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-sm font-extrabold">
+              <Newspaper className="h-4 w-4 shrink-0" />
+              NHK Reguler · Berita Asli (N3–N1)
+            </div>
+            <p
+              className={`mt-0.5 text-xs ${
+                readingMode === "regular" ? "text-white/80" : "text-[#192741]/65"
+              }`}
+            >
+              Teks jurnalistik asli NHK dengan kecepatan audio normal + Reader Mode on-demand.
+            </p>
+          </div>
+        </button>
       </section>
 
       {/* Category Switcher + Search */}
@@ -270,7 +353,7 @@ export default function BeritaNhkPage() {
               <button
                 key={v.word}
                 type="button"
-                onClick={() => speakJa(v.word)}
+                onClick={() => speakJa(v.word, ttsRate)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/12 bg-[#FAF8F3] px-3 py-1.5 text-left text-xs transition hover:border-[#08665B]"
               >
                 <span className="font-extrabold text-[#192741]">{v.word}</span>
@@ -278,7 +361,9 @@ export default function BeritaNhkPage() {
                 <span className="rounded bg-[#08665B]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#08665B]">
                   N{v.jlpt_level}
                 </span>
-                <span className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${meta.badgeClass}`}>
+                <span
+                  className={`rounded border px-1.5 py-0.5 text-[10px] font-bold ${meta.badgeClass}`}
+                >
                   {meta.labelId}
                 </span>
                 <span className="font-semibold text-[#08665B]">· {v.meaning_id}</span>
@@ -302,8 +387,9 @@ export default function BeritaNhkPage() {
       ) : (
         <div className="space-y-4">
           {filteredItems.map((item) => {
-            const ai = aiBreakdown[item.id];
-            const isAnalyzing = aiLoadingId === item.id;
+            const reader = readerMap[item.id];
+            const isReaderOpen = !!openReaderIds[item.id];
+            const isLoadingReader = readerLoadingId === item.id;
 
             return (
               <article
@@ -314,7 +400,7 @@ export default function BeritaNhkPage() {
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2 text-[11px] text-[#192741]/60">
                       <span className="rounded-full bg-[#08665B]/10 px-2.5 py-0.5 font-bold text-[#08665B]">
-                        NHK News
+                        {readingMode === "easy" ? "NHK · Mode Pelajar" : "NHK News"}
                       </span>
                       <span>{formatDateId(item.pubDate)}</span>
                     </div>
@@ -331,11 +417,12 @@ export default function BeritaNhkPage() {
                   <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
-                      onClick={() => speakJa(`${item.title}。${item.description}`)}
+                      onClick={() => speakJa(`${item.title}。${item.description}`, ttsRate)}
                       className="inline-flex items-center gap-1 rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-xs font-bold text-[#08665B] hover:border-[#08665B]"
                       title="Dengarkan berita dalam bahasa Jepang"
                     >
-                      <Volume2 className="h-3.5 w-3.5" /> Baca
+                      <Volume2 className="h-3.5 w-3.5" />
+                      {readingMode === "easy" ? "Baca Pelan" : "Baca"}
                     </button>
                     {item.link && (
                       <a
@@ -344,7 +431,7 @@ export default function BeritaNhkPage() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 rounded-xl border border-[#192741]/15 bg-white px-3 py-2 text-xs font-bold text-[#192741] hover:border-[#08665B]"
                       >
-                        NHK <ExternalLink className="h-3.5 w-3.5" />
+                        NHK Asli <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     )}
                   </div>
@@ -361,7 +448,7 @@ export default function BeritaNhkPage() {
                         <button
                           key={v.word}
                           type="button"
-                          onClick={() => speakJa(v.word)}
+                          onClick={() => speakJa(v.word, ttsRate)}
                           className="inline-flex items-center gap-1 rounded-lg bg-[#FAF8F3] px-2.5 py-1 text-[11.5px] text-[#192741] hover:bg-[#08665B]/10"
                         >
                           <strong>{v.word}</strong>
@@ -374,34 +461,163 @@ export default function BeritaNhkPage() {
                   </div>
                 )}
 
-                {/* AI Sensei Translation & Breakdown */}
+                {/* Reader Mode Toggle Button */}
                 <div className="mt-3.5">
-                  {!ai ? (
-                    <button
-                      type="button"
-                      disabled={isAnalyzing}
-                      onClick={() => void handleAnalyzeArticle(item)}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B]/30 bg-[#08665B]/8 px-3.5 py-2 text-xs font-bold text-[#08665B] transition hover:bg-[#08665B]/15 disabled:opacity-50"
-                    >
-                      <Sparkles className="h-3.5 w-3.5 text-[#E77960]" />
-                      {isAnalyzing
-                        ? "AI Sensei sedang menerjemahkan & membedah berita..."
-                        : "Terjemahkan & Bedah Kosakata (AI Sensei)"}
-                    </button>
-                  ) : (
-                    <div className="rounded-2xl border border-[#08665B]/25 bg-[#FAF8F3] p-4 text-xs">
-                      <div className="flex items-center justify-between font-bold text-[#08665B]">
-                        <span className="inline-flex items-center gap-1">
-                          <Sparkles className="h-3.5 w-3.5 text-[#E77960]" /> Terjemahan &amp; Bedah
-                          Berita (AI Sensei)
-                        </span>
-                        <span className="text-[10.5px] text-[#192741]/55">
-                          {ai.mode === "gemini" ? "Gemini Live + RAG" : "Mode Lokal"}
-                        </span>
-                      </div>
-                      <p className="mt-2 whitespace-pre-line leading-relaxed text-[#192741]/90">
-                        {ai.reason_id}
-                      </p>
+                  <button
+                    type="button"
+                    disabled={isLoadingReader}
+                    onClick={() => void handleOpenReader(item)}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#065249] disabled:opacity-50"
+                  >
+                    <Sparkles className="h-3.5 w-3.5 text-[#F6C48B]" />
+                    {isLoadingReader
+                      ? "Menyusun Versi Lengkap & やさしい日本語..."
+                      : reader
+                        ? isReaderOpen
+                          ? "Tutup Reader Mode"
+                          : "Buka Reader Mode (Easy JP + Terjemahan)"
+                        : "Baca Versi Lengkap Belajar (やさしい日本語 + Furigana + Terjemahan)"}
+                  </button>
+
+                  {isReaderOpen && (
+                    <div className="mt-3 rounded-2xl border border-[#08665B]/25 bg-[#FAF8F3] p-4 text-xs text-[#192741]">
+                      {isLoadingReader && (
+                        <div className="py-4 text-center text-[#192741]/65">
+                          Menyusun versi <strong>やさしい日本語 (N4–N3)</strong> dengan Furigana,
+                          terjemahan lengkap Indonesia, dan daftar kosakata penting...
+                        </div>
+                      )}
+
+                      {reader && !isLoadingReader && (
+                        <div className="space-y-4">
+                          {/* Easy Japanese Version */}
+                          <div className="rounded-2xl bg-white p-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="inline-flex items-center gap-1.5 font-extrabold text-[#08665B]">
+                                <GraduationCap className="h-4 w-4" />
+                                Versi Pelajar · やさしい日本語 (N4–N3)
+                              </span>
+                              <div className="flex items-center gap-2">
+                                <label className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-semibold text-[#192741]/75">
+                                  <input
+                                    type="checkbox"
+                                    checked={showFurigana}
+                                    onChange={(e) => setShowFurigana(e.target.checked)}
+                                    className="accent-[#08665B]"
+                                  />
+                                  Furigana
+                                </label>
+                                <button
+                                  type="button"
+                                  onClick={() => speakJa(reader.easy_ja_plain, 0.78)}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-[#08665B]/10 px-2.5 py-1 text-[11px] font-bold text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                                >
+                                  <Volume2 className="h-3.5 w-3.5" /> Dengar Versi Easy (Pelan)
+                                </button>
+                              </div>
+                            </div>
+                            <p className="mt-2.5 text-sm font-semibold leading-loose text-[#192741]">
+                              {showFurigana ? reader.easy_ja_furigana : reader.easy_ja_plain}
+                            </p>
+                          </div>
+
+                          {/* Original Reading + Full Indonesian Translation */}
+                          <div className="grid gap-3 sm:grid-cols-2">
+                            <div className="rounded-2xl bg-white p-3.5">
+                              <div className="text-[11px] font-bold uppercase tracking-wide text-[#08665B]">
+                                Terjemahan Lengkap Indonesia
+                              </div>
+                              <p className="mt-1.5 leading-relaxed text-[#192741]/90">
+                                {reader.translation_id}
+                              </p>
+                              {reader.context_id && (
+                                <p className="mt-2 rounded-xl bg-[#FAF8F3] p-2.5 text-[11.5px] leading-relaxed text-[#192741]/80">
+                                  <strong>Konteks di Jepang:</strong> {reader.context_id}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="rounded-2xl bg-white p-3.5">
+                              <div className="text-[11px] font-bold uppercase tracking-wide text-[#192741]/65">
+                                Bacaan Hiragana Berita Asli &amp; Tata Bahasa
+                              </div>
+                              {reader.original_reading && (
+                                <p className="mt-1.5 leading-relaxed text-[#192741]/80">
+                                  {reader.original_reading}
+                                </p>
+                              )}
+                              {reader.grammar_note_id && (
+                                <div className="mt-2.5 rounded-xl border border-[#E77960]/25 bg-[#E77960]/8 p-2.5 text-[11.5px] leading-relaxed text-[#192741]/90">
+                                  <strong className="text-[#b8462c]">Pola Kalimat Berita:</strong>{" "}
+                                  {reader.grammar_note_id}
+                                </div>
+                              )}
+                            </div>
+                          </div>
+
+                          {/* Deep Key Vocabulary Table */}
+                          {reader.key_vocab.length > 0 && (
+                            <div>
+                              <div className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[#08665B]">
+                                Kosakata Kunci Berita Ini ({reader.key_vocab.length} kata)
+                              </div>
+                              <div className="grid gap-2 sm:grid-cols-2">
+                                {reader.key_vocab.map((kv, idx) => (
+                                  <div
+                                    key={idx}
+                                    className="flex items-center justify-between gap-2 rounded-xl bg-white p-2.5"
+                                  >
+                                    <div>
+                                      <div className="flex flex-wrap items-center gap-1.5">
+                                        <span className="text-sm font-extrabold text-[#192741]">
+                                          {kv.word}
+                                        </span>
+                                        <span className="text-[11px] text-[#192741]/60">
+                                          ({kv.reading})
+                                        </span>
+                                        <span className="rounded bg-[#08665B]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#08665B]">
+                                          {kv.jlpt}
+                                        </span>
+                                        <span className="rounded bg-[#FAF8F3] px-1.5 py-0.5 text-[10px] font-semibold text-[#192741]/70">
+                                          {kv.pos}
+                                        </span>
+                                      </div>
+                                      <div className="mt-0.5 text-xs font-semibold text-[#08665B]">
+                                        {kv.meaning_id}
+                                      </div>
+                                    </div>
+                                    <button
+                                      type="button"
+                                      onClick={() => speakJa(kv.word, 0.85)}
+                                      className="shrink-0 rounded-lg bg-[#FAF8F3] p-1.5 text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                                      title="Putar audio kata"
+                                    >
+                                      <Volume2 className="h-3.5 w-3.5" />
+                                    </button>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Transparent Attribution Footer */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#192741]/10 pt-2.5 text-[11px] text-[#192741]/60">
+                            <span>
+                              Catatan: Portal resmi NHK ONE membatasi teks mentah di balik halaman persetujuan resminya; versi di atas disusun khusus untuk latihan membaca &amp; kosakata (cache 48 jam).
+                            </span>
+                            {item.link && (
+                              <a
+                                href={item.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex shrink-0 items-center gap-1 font-bold text-[#08665B] hover:underline"
+                              >
+                                Buka Artikel Resmi NHK ONE <ExternalLink className="h-3 w-3" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
