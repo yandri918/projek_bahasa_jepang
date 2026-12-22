@@ -51,7 +51,7 @@ async function compressImageFile(file: File): Promise<{ base64: string; previewU
     const objUrl = URL.createObjectURL(file);
     img.onload = () => {
       URL.revokeObjectURL(objUrl);
-      const maxDim = 1024;
+      const maxDim = 896;
       let { width, height } = img;
       if (width > maxDim || height > maxDim) {
         if (width >= height) {
@@ -71,7 +71,7 @@ async function compressImageFile(file: File): Promise<{ base64: string; previewU
         return;
       }
       ctx.drawImage(img, 0, 0, width, height);
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
       resolve({ base64: dataUrl, previewUrl: dataUrl });
     };
     img.onerror = () => {
@@ -113,6 +113,15 @@ export default function ScanKanjiPage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (cameraActive && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+      void videoRef.current.play().catch(() => {
+        // ignore autoplay restriction
+      });
+    }
+  }, [cameraActive]);
+
   const stopCamera = () => {
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
@@ -145,14 +154,6 @@ export default function ScanKanjiPage() {
       setCameraActive(true);
       setPreviewUrl(null);
       setResult(null);
-
-      // Attach video stream once element mounts
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
-          void videoRef.current.play();
-        }
-      }, 60);
     } catch {
       setCameraError(
         "Izin kamera ditolak atau kamera tidak tersedia. Anda tetap bisa memakai tombol 'Ambil Foto / Pilih Gambar'."
@@ -213,9 +214,12 @@ export default function ScanKanjiPage() {
 
   const handleCaptureFromCamera = () => {
     const video = videoRef.current;
-    if (!video || !video.videoWidth) return;
+    if (!video || !video.videoWidth || video.readyState < 2) {
+      setScanError("Kamera masih memuat gambar. Tunggu 1 detik lalu tekan Scan lagi.");
+      return;
+    }
 
-    const maxDim = 1024;
+    const maxDim = 896;
     let width = video.videoWidth;
     let height = video.videoHeight;
     if (width > maxDim || height > maxDim) {
@@ -234,7 +238,7 @@ export default function ScanKanjiPage() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.drawImage(video, 0, 0, width, height);
-    const dataUrl = canvas.toDataURL("image/jpeg", 0.84);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
 
     stopCamera();
     setPreviewUrl(dataUrl);

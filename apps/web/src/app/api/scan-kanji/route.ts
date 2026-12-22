@@ -36,7 +36,7 @@ export interface ScanKanjiResponse {
 }
 
 const ALLOWED_MIMES = new Set(["image/jpeg", "image/png", "image/webp"]);
-const MAX_BASE64_LEN = 6_000_000; // ~4.5 MB raw image max
+const MAX_BASE64_LEN = 6_000_000;
 
 function extractJsonObject(raw: string): Record<string, unknown> | null {
   const cleaned = raw.replace(/```json\s*/gi, "").replace(/```/g, "").trim();
@@ -50,6 +50,10 @@ function extractJsonObject(raw: string): Record<string, unknown> | null {
   }
 }
 
+async function sleep(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 export async function POST(req: Request) {
   try {
     const body = (await req.json()) as {
@@ -58,12 +62,18 @@ export async function POST(req: Request) {
       focusHint?: string;
     };
 
-    const rawBase64 = (body.imageBase64 || "").replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "").trim();
-    const mimeType = (body.mimeType || "image/jpeg").toLowerCase();
+    const inputStr = (body.imageBase64 || "").trim();
+    const dataUrlMatch = inputStr.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
+    const detectedMime = dataUrlMatch ? dataUrlMatch[1].toLowerCase() : null;
+    const rawBase64 = (dataUrlMatch ? dataUrlMatch[2] : inputStr).replace(/\s+/g, "");
+    const mimeType = (detectedMime || body.mimeType || "image/jpeg").toLowerCase();
     const focusHint = (body.focusHint || "").trim();
 
-    if (!rawBase64) {
-      return NextResponse.json({ error: "Gambar tidak boleh kosong." }, { status: 400 });
+    if (!rawBase64 || rawBase64.length < 32) {
+      return NextResponse.json(
+        { error: "Gambar kosong atau belum tertangkap sempurna. Coba foto ulang." },
+        { status: 400 }
+      );
     }
     if (!ALLOWED_MIMES.has(mimeType)) {
       return NextResponse.json(
@@ -79,8 +89,6 @@ export async function POST(req: Request) {
     }
 
     const apiKey = process.env.GEMINI_API_KEY?.trim();
-    const model = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
-
     if (!apiKey) {
       return NextResponse.json(
         { error: "GEMINI_API_KEY belum terkonfigurasi di server." },
@@ -88,12 +96,17 @@ export async function POST(req: Request) {
       );
     }
 
+    const primaryModel = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
+    const candidateModels = Array.from(
+      new Set([primaryModel, "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-2.0-flash"])
+    );
+
     const prompt = `Kamu adalah AI Sensei ahli OCR Kanji & pengajar bahasa Jepang untuk pelajar Indonesia.
 Bacalah semua teks bahasa Jepang / Kanji yang paling utama dan jelas pada gambar ini.${
       focusHint ? `\nCatatan fokus pengguna: ${focusHint}` : ""
     }
 
-Kembalikan HANYA JSON VALID (tanpa markdown code block) dengan struktur persis berikut:
+Kembalikan HANYA JSON VALID dengan struktur persis berikut:
 {
   "detected_ja": "Teks Jepang/Kanji lengkap yang terbaca dari gambar (jika tidak ada teks Jepang, tulis 'Tidak terdeteksi teks Jepang')",
   "reading_hiragana": "Cara baca Hiragana lengkap dari detected_ja",
@@ -124,56 +137,92 @@ Kembalikan HANYA JSON VALID (tanpa markdown code block) dengan struktur persis b
     }
   ]
 }
-Sertakan hingga 6 kata penting dalam "words" dan hingga 6 huruf Kanji utama dalam "kanji_breakdown".`;
+Sertakan maksimal 6 kata penting dalam "words" dan maksimal 6 huruf Kanji utama dalam "kanji_breakdown".`;
 
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
-      apiKey
-    )}`;
+    let lastStatus = 502;
+    let lastReason = "Gagal menghubungi Gemini Vision.";
+    let parsed: Record<string, unknown> | null = null;
 
-    const geminiRes = await fetch(endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [
-          {
-            role: "user",
-            parts: [
-              { text: prompt },
-              {
-                inlineData: {
-                  mimeType,
-                  data: rawBase64,
+    for (const model of candidateModels) {
+      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(
+        apiKey
+      )}`;
+
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const geminiRes = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [
+                {
+                  role: "user",
+                  parts: [
+                    { text: prompt },
+                    {
+                      inlineData: {
+                        mimeType,
+                        data: rawBase64,
+                      },
+                    },
+                  ],
                 },
+              ],
+              generationConfig: {
+                temperature: 0.2,
+                maxOutputTokens: 3072,
+                responseMimeType: "application/json",
               },
-            ],
-          },
-        ],
-        generationConfig: {
-          temperature: 0.2,
-          maxOutputTokens: 2048,
-        },
-      }),
-    });
+            }),
+          });
 
-    if (!geminiRes.ok) {
-      const errText = await geminiRes.text();
-      return NextResponse.json(
-        { error: `Gemini Vision error (${geminiRes.status}): ${errText.slice(0, 180)}` },
-        { status: 502 }
-      );
+          if (geminiRes.ok) {
+            const json = (await geminiRes.json()) as {
+              candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+            };
+            const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
+            const obj = extractJsonObject(rawText);
+            if (obj && typeof obj.detected_ja === "string") {
+              parsed = obj;
+              break;
+            }
+            lastStatus = 422;
+            lastReason = "Hasil bacaan AI tidak lengkap. Coba foto lebih dekat & terang.";
+            break;
+          }
+
+          lastStatus = geminiRes.status;
+          const errText = await geminiRes.text();
+          lastReason = `Status ${geminiRes.status}: ${errText.slice(0, 140)}`;
+
+          // Jika 503/429 (sementara sibuk), tunggu sebentar lalu retry sekali
+          if ((geminiRes.status === 503 || geminiRes.status === 429) && attempt === 0) {
+            await sleep(700);
+            continue;
+          }
+          // Jika 404 (model tidak tersedia), langsung pindah ke model cadangan berikutnya
+          break;
+        } catch {
+          lastStatus = 502;
+          lastReason = "Koneksi ke server Gemini Vision terputus sementara.";
+          if (attempt === 0) {
+            await sleep(500);
+            continue;
+          }
+        }
+      }
+
+      if (parsed) break;
     }
 
-    const json = (await geminiRes.json()) as {
-      candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
-    };
-    const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
-    const parsed = extractJsonObject(rawText);
-
-    if (!parsed || typeof parsed.detected_ja !== "string") {
-      return NextResponse.json(
-        { error: "Gagal memparsing hasil bacaan Kanji. Coba foto ulang lebih jelas & terang." },
-        { status: 422 }
-      );
+    if (!parsed) {
+      const friendly =
+        lastStatus === 429
+          ? "Kuota permintaan Gemini sedang penuh sementara (429). Tunggu beberapa detik lalu klik Scan Ulang."
+          : lastStatus === 503
+            ? "Server Gemini Vision sedang sibuk (503). Klik tombol Scan Ulang beberapa detik lagi."
+            : `Gemini Vision tidak dapat memproses foto ini (${lastReason}). Coba foto ulang lebih jelas.`;
+      return NextResponse.json({ error: friendly }, { status: lastStatus >= 400 ? lastStatus : 502 });
     }
 
     const detectedJa = String(parsed.detected_ja);
@@ -196,7 +245,7 @@ Sertakan hingga 6 kata penting dalam "words" dan hingga 6 huruf Kanji utama dala
     return NextResponse.json(response);
   } catch {
     return NextResponse.json(
-      { error: "Terjadi kesalahan saat memproses gambar." },
+      { error: "Terjadi kesalahan saat memproses gambar. Silakan coba lagi." },
       { status: 500 }
     );
   }
