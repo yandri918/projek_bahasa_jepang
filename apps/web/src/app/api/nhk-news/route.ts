@@ -1,16 +1,10 @@
-import fs from "node:fs";
-import path from "node:path";
 import { NextResponse } from "next/server";
-import { classifyKotobaPos, type KotobaPosKey } from "@/lib/kotobaClassifier";
-import type { VocabEntry } from "@/types/learning";
+import {
+  extractVocabFromText,
+  type ExtractedNewsVocab,
+} from "@/lib/newsVocabExtractor";
 
-export interface NhkExtractedVocab {
-  word: string;
-  reading: string;
-  meaning_id: string;
-  jlpt_level: 1 | 2 | 3 | 4 | 5;
-  pos: KotobaPosKey;
-}
+export type NhkExtractedVocab = ExtractedNewsVocab;
 
 export interface NhkNewsItem {
   id: string;
@@ -19,136 +13,115 @@ export interface NhkNewsItem {
   link: string;
   pubDate: string;
   category: string;
-  vocab: NhkExtractedVocab[];
+  sourceName: string;
+  supportsFullReader: boolean;
+  vocab: ExtractedNewsVocab[];
 }
 
 interface CachedFeed {
   fetchedAt: number;
   items: NhkNewsItem[];
-  source: "nhk_rss" | "fallback";
+  source: "live_rss" | "fallback";
 }
 
-const VALID_CATEGORIES: Record<string, { label: string; url: string }> = {
-  cat0: { label: "Utama (主要)", url: "https://www3.nhk.or.jp/rss/news/cat0.xml" },
-  cat1: { label: "Sosial (社会)", url: "https://www3.nhk.or.jp/rss/news/cat1.xml" },
-  cat5: { label: "Ekonomi (経済)", url: "https://www3.nhk.or.jp/rss/news/cat5.xml" },
-  cat6: { label: "Internasional (国際)", url: "https://www3.nhk.or.jp/rss/news/cat6.xml" },
-  cat3: { label: "Sains & Budaya (科学・文化)", url: "https://www3.nhk.or.jp/rss/news/cat3.xml" },
+interface FeedSourceDef {
+  label: string;
+  sourceName: string;
+  url: string;
+  supportsFullReader: boolean;
+}
+
+const FEED_SOURCES: Record<string, FeedSourceDef> = {
+  matcha_easy: {
+    label: "MATCHA Easy (Pelajar N5–N3)",
+    sourceName: "MATCHA Easy",
+    url: "https://matcha-jp.com/easy/feed",
+    supportsFullReader: true,
+  },
+  fnn: {
+    label: "FNN Prime Online (Berita Harian N3–N2)",
+    sourceName: "FNN Prime Online",
+    url: "https://www.fnn.jp/list/feed/rss",
+    supportsFullReader: true,
+  },
+  nippon: {
+    label: "Nippon.com (Masyarakat & Budaya N2–N1)",
+    sourceName: "Nippon.com",
+    url: "https://www.nippon.com/ja/feed/",
+    supportsFullReader: true,
+  },
+  cat0: {
+    label: "NHK Utama (主要)",
+    sourceName: "NHK News",
+    url: "https://www3.nhk.or.jp/rss/news/cat0.xml",
+    supportsFullReader: false,
+  },
+  cat5: {
+    label: "NHK Ekonomi (経済)",
+    sourceName: "NHK News",
+    url: "https://www3.nhk.or.jp/rss/news/cat5.xml",
+    supportsFullReader: false,
+  },
+  cat6: {
+    label: "NHK Internasional (国際)",
+    sourceName: "NHK News",
+    url: "https://www3.nhk.or.jp/rss/news/cat6.xml",
+    supportsFullReader: false,
+  },
 };
 
 // Update otomatis setiap 2 hari (48 jam)
 const TWO_DAYS_MS = 48 * 60 * 60 * 1000;
 const feedCache = new Map<string, CachedFeed>();
 
-interface IndexedVocab {
-  word: string;
-  reading: string;
-  meaning_id: string;
-  jlpt_level: 1 | 2 | 3 | 4 | 5;
-  pos: KotobaPosKey;
-}
-
-let cachedVocabIndex: IndexedVocab[] | null = null;
-
-function getVocabIndex(): IndexedVocab[] {
-  if (cachedVocabIndex) return cachedVocabIndex;
-  const dataDir = path.join(process.cwd(), "public", "data");
-  const seen = new Set<string>();
-  const list: IndexedVocab[] = [];
-
-  // Urutkan N5 -> N1 agar kata dasar yang penting ikut terdeteksi lebih dulu
-  for (const lvl of [5, 4, 3, 2, 1] as const) {
-    const filePath = path.join(dataDir, `vocab-n${lvl}.json`);
-    if (!fs.existsSync(filePath)) continue;
-    try {
-      const raw = JSON.parse(fs.readFileSync(filePath, "utf8")) as VocabEntry[];
-      for (const v of raw) {
-        const w = (v.word || "").trim();
-        // Prioritaskan kata minimal 2 karakter yang mengandung Kanji atau Katakana agar presisi tinggi
-        if (w.length < 2) continue;
-        if (!/[\u4e00-\u9faf\u30a0-\u30ff]/.test(w)) continue;
-        if (seen.has(w)) continue;
-        seen.add(w);
-        list.push({
-          word: w,
-          reading: v.reading || w,
-          meaning_id: (v.meanings_id && v.meanings_id[0]) || (v.meanings_en && v.meanings_en[0]) || "",
-          jlpt_level: lvl,
-          pos: classifyKotobaPos(v),
-        });
-      }
-    } catch {
-      // skip invalid file
-    }
-  }
-
-  // Urutkan dari kata terpanjang agar pencocokan lebih spesifik
-  list.sort((a, b) => b.word.length - a.word.length);
-  cachedVocabIndex = list;
-  return list;
-}
-
-function extractVocabFromText(text: string, maxItems = 8): NhkExtractedVocab[] {
-  const index = getVocabIndex();
-  const matched: NhkExtractedVocab[] = [];
-  const usedWords = new Set<string>();
-
-  for (const item of index) {
-    if (matched.length >= maxItems) break;
-    if (usedWords.has(item.word)) continue;
-    if (text.includes(item.word)) {
-      // Hindari substring yang sudah tercakup dalam kata lebih panjang yang baru saja dicocokkan
-      const isSubstringOfMatched = matched.some((m) => m.word.includes(item.word));
-      if (isSubstringOfMatched) continue;
-      usedWords.add(item.word);
-      matched.push(item);
-    }
-  }
-
-  // Urutkan agar N5/N4/N3 muncul lebih dulu di kartu pelajar
-  matched.sort((a, b) => b.jlpt_level - a.jlpt_level);
-  return matched;
-}
-
 function decodeXmlEntities(input: string): string {
   return input
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    .replace(/<ruby[^>]*>([\s\S]*?)<\/ruby>/gi, (_m, inner: string) => {
+      const cleaned = inner.replace(/<rp[^>]*>[\s\S]*?<\/rp>/gi, "");
+      const base = cleaned.replace(/<rt[^>]*>[\s\S]*?<\/rt>/gi, "").replace(/<[^>]+>/g, "");
+      return base;
+    })
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
-    .replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, (_m, code) => String.fromCharCode(Number(code)))
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 
-function parseNhkRss(xml: string, category: string): NhkNewsItem[] {
+function parseRssFeed(xml: string, category: string, def: FeedSourceDef): NhkNewsItem[] {
   const items: NhkNewsItem[] = [];
-  const itemMatches = xml.match(/<item>[\s\S]*?<\/item>/g) ?? [];
+  const itemMatches = xml.match(/<item[\s\S]*?<\/item>/g) ?? [];
 
-  for (let i = 0; i < Math.min(itemMatches.length, 15); i++) {
+  for (let i = 0; i < Math.min(itemMatches.length, 14); i++) {
     const block = itemMatches[i];
-    const titleMatch = block.match(/<title>([\s\S]*?)<\/title>/);
-    const linkMatch = block.match(/<link>([\s\S]*?)<\/link>/);
-    const descMatch = block.match(/<description>([\s\S]*?)<\/description>/);
-    const dateMatch = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
+    const titleMatch = block.match(/<title[^>]*>([\s\S]*?)<\/title>/);
+    const linkMatch = block.match(/<link[^>]*>([\s\S]*?)<\/link>/);
+    const descMatch = block.match(/<description[^>]*>([\s\S]*?)<\/description>/);
+    const dateMatch = block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/);
 
     const title = titleMatch ? decodeXmlEntities(titleMatch[1]) : "";
     const rawLink = linkMatch ? decodeXmlEntities(linkMatch[1]) : "";
     const link = rawLink.replace(/^http:\/\//i, "https://");
-    const description = descMatch ? decodeXmlEntities(descMatch[1]) : "";
+    const description = descMatch ? decodeXmlEntities(descMatch[1]).slice(0, 320) : "";
     const pubDate = dateMatch ? decodeXmlEntities(dateMatch[1]) : new Date().toUTCString();
 
     if (!title) continue;
     const vocab = extractVocabFromText(`${title} ${description}`, 8);
 
     items.push({
-      id: `${category}-${i}-${Buffer.from(link || title).toString("base64").slice(0, 10)}`,
+      id: `${category}-${i}-${Buffer.from(link || title).toString("base64").slice(0, 12)}`,
       title,
       description,
       link,
       pubDate,
       category,
+      sourceName: def.sourceName,
+      supportsFullReader: def.supportsFullReader,
       vocab,
     });
   }
@@ -165,24 +138,17 @@ const FALLBACK_ITEMS: NhkNewsItem[] = [
     link: "https://www3.nhk.or.jp/news/",
     pubDate: new Date().toUTCString(),
     category: "cat0",
-    vocab: [],
-  },
-  {
-    id: "fallback-2",
-    title: "全国の天気 広い範囲で晴れ 熱中症や体調管理に注意",
-    description:
-      "気象庁によると、きょうは全国的に気温が上がる見込みで、こまめな水分補給など体調管理に注意が必要です。",
-    link: "https://www3.nhk.or.jp/news/",
-    pubDate: new Date().toUTCString(),
-    category: "cat0",
+    sourceName: "NHK News",
+    supportsFullReader: false,
     vocab: [],
   },
 ];
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
-  const catParam = searchParams.get("category") ?? "cat0";
-  const category = VALID_CATEGORIES[catParam] ? catParam : "cat0";
+  const catParam = searchParams.get("category") ?? "fnn";
+  const category = FEED_SOURCES[catParam] ? catParam : "fnn";
+  const def = FEED_SOURCES[category];
   const forceRefresh = searchParams.get("refresh") === "1";
 
   const now = Date.now();
@@ -192,7 +158,8 @@ export async function GET(req: Request) {
     return NextResponse.json(
       {
         category,
-        categoryLabel: VALID_CATEGORIES[category].label,
+        categoryLabel: def.label,
+        sourceName: def.sourceName,
         source: cached.source,
         updatedAt: new Date(cached.fetchedAt).toISOString(),
         nextUpdateAt: new Date(cached.fetchedAt + TWO_DAYS_MS).toISOString(),
@@ -208,32 +175,33 @@ export async function GET(req: Request) {
   }
 
   try {
-    const res = await fetch(VALID_CATEGORIES[category].url, {
+    const res = await fetch(def.url, {
       headers: {
-        "User-Agent": "AI-Sensei-Nihongo/1.0 (+https://web-production-e6ce1ae8.up.railway.app)",
+        "User-Agent": "Mozilla/5.0 (compatible; AI-Sensei-Nihongo/1.0)",
         Accept: "application/rss+xml, application/xml, text/xml;q=0.9",
       },
       next: { revalidate: 172800 },
     });
 
     if (!res.ok) {
-      throw new Error(`NHK RSS HTTP ${res.status}`);
+      throw new Error(`Feed HTTP ${res.status}`);
     }
 
     const xml = await res.text();
-    const parsed = parseNhkRss(xml, category);
+    const parsed = parseRssFeed(xml, category, def);
 
     if (parsed.length === 0) {
-      throw new Error("NHK RSS returned 0 items");
+      throw new Error("Feed returned 0 items");
     }
 
-    feedCache.set(category, { fetchedAt: now, items: parsed, source: "nhk_rss" });
+    feedCache.set(category, { fetchedAt: now, items: parsed, source: "live_rss" });
 
     return NextResponse.json(
       {
         category,
-        categoryLabel: VALID_CATEGORIES[category].label,
-        source: "nhk_rss",
+        categoryLabel: def.label,
+        sourceName: def.sourceName,
+        source: "live_rss",
         updatedAt: new Date(now).toISOString(),
         nextUpdateAt: new Date(now + TWO_DAYS_MS).toISOString(),
         intervalHours: 48,
@@ -253,7 +221,8 @@ export async function GET(req: Request) {
 
     return NextResponse.json({
       category,
-      categoryLabel: VALID_CATEGORIES[category].label,
+      categoryLabel: def.label,
+      sourceName: def.sourceName,
       source: "fallback",
       updatedAt: new Date(now).toISOString(),
       nextUpdateAt: new Date(now + TWO_DAYS_MS).toISOString(),
