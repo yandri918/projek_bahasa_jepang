@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookOpen, Database, Search } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { KanjiCanvas } from "@/components/KanjiCanvas";
+import { KANJI_LEVEL_TOTALS, KANJI_TOTAL } from "@/data/jlptCounts";
 import { KANJI_STARTER_DATA } from "@/data/kanjiStarter";
 import { recordKanjiAttemptCloud } from "@/lib/accountSync";
 import { getSupabaseClient } from "@/lib/supabase";
@@ -28,13 +29,7 @@ interface SupabaseKanjiRow {
   svg_paths: SvgStrokePath[] | null;
 }
 
-const LEVEL_TOTALS: Record<JlptLevel, number> = {
-  5: 78,
-  4: 165,
-  3: 366,
-  2: 366,
-  1: 1231,
-};
+const LEVEL_TOTALS: Record<JlptLevel, number> = KANJI_LEVEL_TOTALS;
 
 const levelCache = new Map<JlptLevel, KanjiEntry[]>();
 
@@ -227,7 +222,7 @@ export default function KanjiPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#192741]">
-            Canvas Belajar Kanji (2.384 Kanji · JLPT N5–N1)
+            Canvas Belajar Kanji ({KANJI_TOTAL.toLocaleString("id-ID")} Kanji · JLPT N5–N1)
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
             Seluruh bank Kanji JLPT N5–N1 lengkap dengan urutan goresan KanjiVG &amp; bantuan AI

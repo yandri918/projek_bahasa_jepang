@@ -24,6 +24,7 @@ import {
   type MaterialTab,
 } from "@/components/BelajarLevelMaterials";
 import { BELAJAR_LEVEL_META, BELAJAR_UNITS } from "@/data/belajarCurriculum";
+import { BUNPOU_LEVEL_TOTALS, KANJI_LEVEL_TOTALS, KOTOBA_LEVEL_TOTALS } from "@/data/jlptCounts";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
 
@@ -295,9 +296,9 @@ export default function BelajarMultiLevelPage() {
           {(
             [
               { id: "units", label: `Latihan Unit (${unitsInLevel.length})`, icon: BookOpen },
-              { id: "kotoba", label: `Kotoba N${level}`, icon: Layers },
-              { id: "bunpou", label: `Bunpou N${level}`, icon: BookMarked },
-              { id: "kanji", label: `Kanji N${level}`, icon: PenTool },
+              { id: "kotoba", label: `Kotoba N${level} (${KOTOBA_LEVEL_TOTALS[level]})`, icon: Layers },
+              { id: "bunpou", label: `Bunpou N${level} (${BUNPOU_LEVEL_TOTALS[level]})`, icon: BookMarked },
+              { id: "kanji", label: `Kanji N${level} (${KANJI_LEVEL_TOTALS[level]})`, icon: PenTool },
             ] as const
           ).map((t) => {
             const Icon = t.icon;

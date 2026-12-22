@@ -16,6 +16,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
+import { BUNPOU_LEVEL_TOTALS } from "@/data/jlptCounts";
 import { BUNPOU_STARTER_DATA } from "@/data/bunpouStarter";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { GrammarExample, GrammarPoint, SenseiStructuredResponse } from "@/types/learning";
@@ -44,13 +45,7 @@ const POLITENESS_LABEL: Record<GrammarPoint["politeness_level"], string> = {
   written: "Bahasa Tulis / Formal",
 };
 
-const BASE_LEVEL_TOTALS: Record<JlptLevel, number> = {
-  5: 81,
-  4: 98,
-  3: 101,
-  2: 123,
-  1: 123,
-};
+const BASE_LEVEL_TOTALS: Record<JlptLevel, number> = BUNPOU_LEVEL_TOTALS;
 
 const bunpouCache = new Map<JlptLevel, GrammarPoint[]>();
 
