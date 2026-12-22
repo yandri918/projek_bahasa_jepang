@@ -1,22 +1,105 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, HelpCircle, RotateCcw, Sparkles, XCircle } from "lucide-react";
-import { UNIT_04_EXERCISES } from "@/data/unit04Exercises";
+import {
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  HelpCircle,
+  Lightbulb,
+  RotateCcw,
+  Sparkles,
+  Volume2,
+  XCircle,
+} from "lucide-react";
+import { BELAJAR_LEVEL_META, BELAJAR_UNITS } from "@/data/belajarCurriculum";
 import { addUserXpCloud } from "@/lib/accountSync";
 
-export default function BelajarUnit04Page() {
+type JlptLevel = 5 | 4 | 3 | 2 | 1;
+
+const COMPLETED_STORAGE_KEY = "ai_sensei_belajar_completed_units_v1";
+
+function speakJa(text: string) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/（\s*）/g, "、").replace(/\(\s*\)/g, "、");
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = "ja-JP";
+  utter.rate = 0.88;
+  window.speechSynthesis.speak(utter);
+}
+
+export default function BelajarMultiLevelPage() {
+  const [level, setLevel] = useState<JlptLevel>(5);
+  const [selectedUnitId, setSelectedUnitId] = useState<string>("n5-u1");
+  const [completedUnits, setCompletedUnits] = useState<string[]>([]);
+
   const [index, setIndex] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [showFurigana, setShowFurigana] = useState(true);
   const [showHint, setShowHint] = useState(false);
+  const [showCheatSheet, setShowCheatSheet] = useState(true);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
-  const exercise = UNIT_04_EXERCISES[index];
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(COMPLETED_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          setCompletedUnits(parsed.filter((s) => typeof s === "string"));
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const unitsInLevel = useMemo(
+    () => BELAJAR_UNITS.filter((u) => u.jlptLevel === level),
+    [level]
+  );
+
+  const activeUnit =
+    unitsInLevel.find((u) => u.id === selectedUnitId) ?? unitsInLevel[0];
+  const activeUnitIdx = unitsInLevel.findIndex((u) => u.id === activeUnit.id);
+  const exercise = activeUnit.exercises[index] ?? activeUnit.exercises[0];
   const isCorrect = submitted && selected === exercise.correctAnswer;
+
+  const resetSession = () => {
+    setIndex(0);
+    setSelected(null);
+    setSubmitted(false);
+    setShowHint(false);
+    setCorrectCount(0);
+    setFinished(false);
+  };
+
+  const handleSelectLevel = (lvl: JlptLevel) => {
+    setLevel(lvl);
+    const first = BELAJAR_UNITS.find((u) => u.jlptLevel === lvl);
+    if (first) setSelectedUnitId(first.id);
+    resetSession();
+  };
+
+  const handleSelectUnit = (unitId: string) => {
+    setSelectedUnitId(unitId);
+    resetSession();
+  };
+
+  const markUnitDone = (unitId: string) => {
+    if (completedUnits.includes(unitId)) return;
+    const next = [...completedUnits, unitId];
+    setCompletedUnits(next);
+    try {
+      window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // ignore
+    }
+  };
 
   const handleSubmit = () => {
     if (!selected || submitted) return;
@@ -27,15 +110,19 @@ export default function BelajarUnit04Page() {
   };
 
   const handleNext = () => {
-    if (index + 1 >= UNIT_04_EXERCISES.length) {
+    if (index + 1 >= activeUnit.exercises.length) {
       setFinished(true);
+      const xpEarned = correctCount * 15;
+      if (correctCount >= Math.ceil(activeUnit.exercises.length * 0.5)) {
+        markUnitDone(activeUnit.id);
+      }
       try {
-        const xpEarned = correctCount * 15;
         window.localStorage.setItem(
           "ai_sensei_u04_last",
           JSON.stringify({
+            unitId: activeUnit.id,
             correct: correctCount,
-            total: UNIT_04_EXERCISES.length,
+            total: activeUnit.exercises.length,
             xp: xpEarned,
             at: new Date().toISOString(),
           })
@@ -52,198 +139,368 @@ export default function BelajarUnit04Page() {
     setShowHint(false);
   };
 
-  const handleRestart = () => {
-    setIndex(0);
-    setSelected(null);
-    setSubmitted(false);
-    setShowHint(false);
-    setCorrectCount(0);
-    setFinished(false);
-  };
-
-  if (finished) {
-    const pct = Math.round((correctCount / UNIT_04_EXERCISES.length) * 100);
-    return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-[#192741]/12 bg-white p-7 text-center shadow-sm">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#08665B]/12 text-[#08665B]">
-          <CheckCircle2 className="h-8 w-8" />
-        </div>
-        <h1 className="mt-4 text-2xl font-bold text-[#192741]">Sesi Unit 04 Selesai!</h1>
-        <p className="mt-2 text-sm text-[#192741]/75">
-          Kamu menjawab benar <strong>{correctCount}</strong> dari{" "}
-          <strong>{UNIT_04_EXERCISES.length}</strong> soal ({pct}%) dan memperoleh{" "}
-          <strong className="text-[#08665B]">+{correctCount * 15} XP</strong>.
-        </p>
-
-        <div className="mt-6 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onClick={handleRestart}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 px-4 py-2.5 text-sm font-semibold text-[#192741] hover:bg-[#FAF8F3]"
-          >
-            <RotateCcw className="h-4 w-4" /> Ulangi Sesi
-          </button>
-          <Link
-            href="/kanji"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#065249]"
-          >
-            Lanjut Latih Kanji Canvas <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  const totalExercises = BELAJAR_UNITS.reduce((acc, u) => acc + u.exercises.length, 0);
+  const overallPct = Math.round((completedUnits.length / BELAJAR_UNITS.length) * 100);
+  const levelMeta = BELAJAR_LEVEL_META[level];
+  const nextUnitInLevel = unitsInLevel[activeUnitIdx + 1] ?? null;
 
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      {/* Header & Progress */}
-      <div className="flex items-center justify-between">
-        <div>
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#08665B]">
-            Unit 04 · Partikel に vs で
-          </span>
-          <h1 className="text-xl font-bold text-[#192741]">
-            Soal {index + 1} dari {UNIT_04_EXERCISES.length}
-          </h1>
+    <div className="space-y-5">
+      {/* Header Banner */}
+      <section className="rounded-3xl bg-gradient-to-br from-[#08665B] via-[#0e5a63] to-[#192741] p-5 text-white shadow-sm sm:p-7">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
+              <BookOpen className="h-3.5 w-3.5 text-[#F6C48B]" />
+              Latihan Terstruktur Per Level · JLPT N5 sampai N1
+            </div>
+            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
+              Belajar Interaktif Per Level (N5–N1)
+            </h1>
+            <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
+              15 unit latihan tata bahasa &amp; nuansa inti dari <strong>N5 hingga N1</strong>{" "}
+              ({totalExercises} soal interaktif dengan ringkasan materi, audio pelafalan `ja-JP`,
+              petunjuk, kalimat pembanding, dan poin XP).
+            </p>
+          </div>
+
+          <div className="w-full rounded-2xl bg-white/12 p-4 backdrop-blur-xs sm:w-64">
+            <div className="flex items-center justify-between text-xs font-bold">
+              <span>Progres Total Belajar</span>
+              <span>{overallPct}%</span>
+            </div>
+            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/20">
+              <div
+                className="h-full rounded-full bg-[#F6C48B] transition-all"
+                style={{ width: `${overallPct}%` }}
+              />
+            </div>
+            <div className="mt-2 flex items-center justify-between text-[11px] text-white/80">
+              <span>{completedUnits.length} / {BELAJAR_UNITS.length} Unit selesai</span>
+              <span>+15 XP / soal</span>
+            </div>
+          </div>
         </div>
-        <button
-          type="button"
-          onClick={() => setShowFurigana((prev) => !prev)}
-          className="rounded-lg border border-[#192741]/15 bg-white px-3 py-1.5 text-xs font-semibold text-[#192741]"
-        >
-          Furigana: {showFurigana ? "Aktif" : "Mati"}
-        </button>
-      </div>
+      </section>
 
-      {/* Progress Bar */}
-      <div className="h-2 w-full overflow-hidden rounded-full bg-[#192741]/10">
-        <div
-          className="h-full rounded-full bg-[#08665B] transition-all"
-          style={{ width: `${((index + 1) / UNIT_04_EXERCISES.length) * 100}%` }}
-        />
-      </div>
-
-      {/* Single Question Card */}
-      <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
-        {exercise.isTransfer && (
-          <span className="mb-3 inline-block rounded-full bg-[#E77960]/15 px-3 py-1 text-xs font-semibold text-[#c9563c]">
-            Soal Transfer (Konteks Baru)
-          </span>
-        )}
-        <div className="text-2xl font-bold tracking-wide text-[#192741] sm:text-3xl">
-          {exercise.promptJa}
-        </div>
-        {showFurigana && (
-          <div className="mt-1.5 text-sm text-[#192741]/60">{exercise.promptFurigana}</div>
-        )}
-        <div className="mt-3 text-sm font-medium text-[#08665B]">{exercise.promptId}</div>
-
-        {/* Options */}
-        <div className="mt-6 grid grid-cols-3 gap-3">
-          {exercise.options.map((opt) => {
-            const isPicked = selected === opt;
-            let style =
-              "border-[#192741]/15 bg-[#FAF8F3] text-[#192741] hover:border-[#08665B]/50";
-            if (submitted && opt === exercise.correctAnswer) {
-              style = "border-[#08665B] bg-[#08665B]/12 text-[#08665B]";
-            } else if (submitted && isPicked && opt !== exercise.correctAnswer) {
-              style = "border-[#E77960] bg-[#E77960]/12 text-[#b8462c]";
-            } else if (isPicked) {
-              style = "border-[#08665B] bg-[#08665B] text-white";
-            }
-
+      {/* Level Selector (N5 - N1) */}
+      <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-xs">
+        <div className="grid grid-cols-5 gap-2">
+          {([5, 4, 3, 2, 1] as const).map((lvl) => {
+            const lvlUnits = BELAJAR_UNITS.filter((u) => u.jlptLevel === lvl);
+            const lvlDone = lvlUnits.filter((u) => completedUnits.includes(u.id)).length;
+            const active = level === lvl;
             return (
               <button
-                key={opt}
+                key={lvl}
                 type="button"
-                disabled={submitted}
-                onClick={() => setSelected(opt)}
-                className={`rounded-2xl border-2 py-4 text-xl font-bold transition ${style}`}
+                onClick={() => handleSelectLevel(lvl)}
+                className={`rounded-2xl border px-2 py-2.5 text-center transition ${
+                  active
+                    ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+                    : "border-[#192741]/10 bg-[#FAF8F3] text-[#192741] hover:border-[#08665B]/45"
+                }`}
               >
-                {opt}
+                <div className="text-sm font-extrabold">N{lvl}</div>
+                <div
+                  className={`mt-0.5 text-[10px] font-semibold ${
+                    active ? "text-[#F6C48B]" : "text-[#192741]/60"
+                  }`}
+                >
+                  {lvlDone}/{lvlUnits.length} Unit
+                </div>
               </button>
             );
           })}
         </div>
 
-        {/* Hint */}
-        {!submitted && (
-          <div className="mt-4 flex items-center justify-between">
-            <button
-              type="button"
-              onClick={() => setShowHint((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#192741]/65 hover:text-[#192741]"
-            >
-              <HelpCircle className="h-4 w-4" />
-              {showHint ? "Sembunyikan Petunjuk" : "Lihat Petunjuk"}
-            </button>
-            <button
-              type="button"
-              disabled={!selected}
-              onClick={handleSubmit}
-              className="rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#065249] disabled:opacity-40"
-            >
-              Periksa Jawaban
-            </button>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#192741]/10 pt-3">
+          <div>
+            <div className="text-xs font-extrabold text-[#08665B]">
+              {levelMeta.badge} · {levelMeta.title}
+            </div>
+            <p className="text-xs text-[#192741]/70">{levelMeta.subtitle}</p>
           </div>
-        )}
-
-        {showHint && !submitted && (
-          <div className="mt-3 rounded-xl bg-[#FAF8F3] p-3 text-xs leading-relaxed text-[#192741]/80">
-            {exercise.hintId}
-          </div>
-        )}
-
-        {/* Feedback after submit */}
-        {submitted && (
-          <div
-            className={`mt-5 rounded-2xl border p-4 ${
-              isCorrect
-                ? "border-[#08665B]/30 bg-[#08665B]/8"
-                : "border-[#E77960]/35 bg-[#E77960]/10"
-            }`}
+          <button
+            type="button"
+            onClick={() => setShowFurigana((prev) => !prev)}
+            className="rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#192741]"
           >
-            <div className="flex items-center gap-2 font-bold">
-              {isCorrect ? (
-                <>
-                  <CheckCircle2 className="h-5 w-5 text-[#08665B]" />
-                  <span className="text-[#08665B]">Benar! (+15 XP)</span>
-                </>
-              ) : (
-                <>
-                  <XCircle className="h-5 w-5 text-[#c9563c]" />
-                  <span className="text-[#c9563c]">
-                    Belum tepat. Kunci: {exercise.correctAnswer}
-                  </span>
-                </>
-              )}
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#192741]">
-              {exercise.explanationId}
-            </p>
-            <div className="mt-2.5 rounded-xl bg-white/80 p-3 text-xs text-[#192741]/85">
-              <strong>Pembanding:</strong> {exercise.comparisonJa}
-            </div>
+            Furigana: {showFurigana ? "Aktif" : "Mati"}
+          </button>
+        </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-              <Link
-                href="/sensei"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c9563c] hover:underline"
+        {/* Unit Cards within Active Level */}
+        <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+          {unitsInLevel.map((u) => {
+            const isSelected = u.id === activeUnit.id;
+            const isDone = completedUnits.includes(u.id);
+            return (
+              <button
+                key={u.id}
+                type="button"
+                onClick={() => handleSelectUnit(u.id)}
+                className={`rounded-2xl border p-3.5 text-left transition ${
+                  isSelected
+                    ? "border-[#08665B] bg-[#08665B]/8 shadow-xs"
+                    : "border-[#192741]/10 bg-[#FAF8F3] hover:border-[#08665B]/40"
+                }`}
               >
-                <Sparkles className="h-3.5 w-3.5" /> Tanya AI Sensei lebih lanjut
-              </Link>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] font-extrabold text-[#08665B]">{u.code}</span>
+                  {isDone ? (
+                    <span className="inline-flex items-center gap-0.5 rounded-full bg-[#08665B] px-2 py-0.5 text-[10px] font-bold text-white">
+                      <CheckCircle2 className="h-3 w-3" /> Selesai
+                    </span>
+                  ) : (
+                    <span className="text-[10px] font-semibold text-[#192741]/55">
+                      {u.exercises.length} soal
+                    </span>
+                  )}
+                </div>
+                <div className="mt-1 text-xs font-extrabold text-[#192741]">{u.titleId}</div>
+                <div className="mt-0.5 truncate text-[11px] text-[#192741]/60">{u.titleJa}</div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Mini-Cheat Sheet (Ringkasan Materi Unit) */}
+      <section className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wide text-[#08665B]">
+              {activeUnit.code} · {activeUnit.titleJa}
+            </span>
+            <h2 className="text-base font-extrabold text-[#192741]">{activeUnit.titleId}</h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowCheatSheet((p) => !p)}
+            className="inline-flex items-center gap-1 rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#192741]"
+          >
+            <Lightbulb className="h-3.5 w-3.5 text-[#E77960]" />
+            {showCheatSheet ? "Sembunyikan Ringkasan" : "Lihat Ringkasan Materi"}
+          </button>
+        </div>
+
+        {showCheatSheet && (
+          <div className="mt-3 rounded-2xl bg-[#FAF8F3] p-4 text-xs text-[#192741]">
+            <p className="font-semibold text-[#192741]/85">{activeUnit.summaryId}</p>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-[#192741]/85">
+              {activeUnit.keyPoints.map((pt, i) => (
+                <li key={i}>{pt}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      {/* Active Drill Workspace */}
+      {finished ? (
+        <div className="mx-auto max-w-xl rounded-3xl border border-[#192741]/12 bg-white p-7 text-center shadow-sm">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#08665B]/12 text-[#08665B]">
+            <CheckCircle2 className="h-8 w-8" />
+          </div>
+          <h2 className="mt-4 text-2xl font-bold text-[#192741]">
+            {activeUnit.code} Selesai!
+          </h2>
+          <p className="mt-2 text-sm text-[#192741]/75">
+            Kamu menjawab benar <strong>{correctCount}</strong> dari{" "}
+            <strong>{activeUnit.exercises.length}</strong> soal (
+            {Math.round((correctCount / activeUnit.exercises.length) * 100)}%) dan memperoleh{" "}
+            <strong className="text-[#08665B]">+{correctCount * 15} XP</strong>.
+          </p>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <button
+              type="button"
+              onClick={resetSession}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 px-4 py-2.5 text-sm font-semibold text-[#192741] hover:bg-[#FAF8F3]"
+            >
+              <RotateCcw className="h-4 w-4" /> Ulangi Unit
+            </button>
+            {nextUnitInLevel ? (
               <button
                 type="button"
-                onClick={handleNext}
+                onClick={() => handleSelectUnit(nextUnitInLevel.id)}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#065249]"
               >
-                {index + 1 >= UNIT_04_EXERCISES.length ? "Selesaikan Sesi" : "Soal Berikutnya"}
-                <ArrowRight className="h-4 w-4" />
+                Lanjut ke {nextUnitInLevel.code} <ArrowRight className="h-4 w-4" />
+              </button>
+            ) : (
+              <Link
+                href="/simulasi"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#065249]"
+              >
+                Uji di Simulasi JLPT <ArrowRight className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="mx-auto max-w-2xl space-y-4">
+          <div className="flex items-center justify-between text-xs font-bold text-[#192741]/70">
+            <span>
+              Soal {index + 1} dari {activeUnit.exercises.length}
+            </span>
+            <span>Skor sementara: {correctCount} benar</span>
+          </div>
+
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#192741]/10">
+            <div
+              className="h-full rounded-full bg-[#08665B] transition-all"
+              style={{ width: `${((index + 1) / activeUnit.exercises.length) * 100}%` }}
+            />
+          </div>
+
+          <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                {exercise.isTransfer && (
+                  <span className="mb-2 inline-block rounded-full bg-[#E77960]/15 px-3 py-0.5 text-[11px] font-bold text-[#c9563c]">
+                    Soal Aplikasi (Konteks Baru)
+                  </span>
+                )}
+                <div className="text-xl font-bold tracking-wide text-[#192741] sm:text-2xl">
+                  {exercise.promptJa}
+                </div>
+                {showFurigana && (
+                  <div className="mt-1 text-xs text-[#192741]/60">{exercise.promptFurigana}</div>
+                )}
+                <div className="mt-2.5 text-sm font-semibold text-[#08665B]">
+                  {exercise.promptId}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => speakJa(exercise.promptJa)}
+                title="Dengarkan kalimat soal"
+                className="shrink-0 rounded-xl border border-[#192741]/12 bg-[#FAF8F3] p-2.5 text-[#08665B] hover:border-[#08665B]"
+              >
+                <Volume2 className="h-4 w-4" />
               </button>
             </div>
+
+            {/* Options Grid */}
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {exercise.options.map((opt) => {
+                const isPicked = selected === opt;
+                let style =
+                  "border-[#192741]/15 bg-[#FAF8F3] text-[#192741] hover:border-[#08665B]/50";
+                if (submitted && opt === exercise.correctAnswer) {
+                  style = "border-[#08665B] bg-[#08665B]/12 text-[#08665B]";
+                } else if (submitted && isPicked && opt !== exercise.correctAnswer) {
+                  style = "border-[#E77960] bg-[#E77960]/12 text-[#b8462c]";
+                } else if (isPicked) {
+                  style = "border-[#08665B] bg-[#08665B] text-white";
+                }
+
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    disabled={submitted}
+                    onClick={() => setSelected(opt)}
+                    className={`rounded-2xl border-2 px-3 py-3.5 text-base font-bold transition sm:text-lg ${style}`}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+
+            {!submitted && (
+              <div className="mt-4 flex items-center justify-between">
+                <button
+                  type="button"
+                  onClick={() => setShowHint((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#192741]/65 hover:text-[#192741]"
+                >
+                  <HelpCircle className="h-4 w-4" />
+                  {showHint ? "Sembunyikan Petunjuk" : "Lihat Petunjuk"}
+                </button>
+                <button
+                  type="button"
+                  disabled={!selected}
+                  onClick={handleSubmit}
+                  className="rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#065249] disabled:opacity-40"
+                >
+                  Periksa Jawaban
+                </button>
+              </div>
+            )}
+
+            {showHint && !submitted && (
+              <div className="mt-3 rounded-xl bg-[#FAF8F3] p-3 text-xs leading-relaxed text-[#192741]/80">
+                {exercise.hintId}
+              </div>
+            )}
+
+            {submitted && (
+              <div
+                className={`mt-5 rounded-2xl border p-4 ${
+                  isCorrect
+                    ? "border-[#08665B]/30 bg-[#08665B]/8"
+                    : "border-[#E77960]/35 bg-[#E77960]/10"
+                }`}
+              >
+                <div className="flex items-center gap-2 font-bold">
+                  {isCorrect ? (
+                    <>
+                      <CheckCircle2 className="h-5 w-5 text-[#08665B]" />
+                      <span className="text-[#08665B]">Benar! (+15 XP)</span>
+                    </>
+                  ) : (
+                    <>
+                      <XCircle className="h-5 w-5 text-[#c9563c]" />
+                      <span className="text-[#c9563c]">
+                        Belum tepat. Kunci: {exercise.correctAnswer}
+                      </span>
+                    </>
+                  )}
+                </div>
+                <p className="mt-2 text-sm leading-relaxed text-[#192741]">
+                  {exercise.explanationId}
+                </p>
+                <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-white/85 p-3 text-xs text-[#192741]/85">
+                  <div>
+                    <strong>Pembanding:</strong> {exercise.comparisonJa}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speakJa(exercise.comparisonJa)}
+                    className="shrink-0 rounded-lg bg-[#FAF8F3] p-1.5 text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                    title="Putar kalimat pembanding"
+                  >
+                    <Volume2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <Link
+                    href="/sensei"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#c9563c] hover:underline"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" /> Tanya AI Sensei lebih lanjut
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#065249]"
+                  >
+                    {index + 1 >= activeUnit.exercises.length
+                      ? "Selesaikan Unit"
+                      : "Soal Berikutnya"}
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
