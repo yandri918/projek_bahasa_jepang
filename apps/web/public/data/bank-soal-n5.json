@@ -1,0 +1,563 @@
+[
+  {
+    "id": "n5-2022-12-moji-q01",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 1,
+    "promptJa": "すみません、【水】をください。",
+    "options": [
+      "おちゃ",
+      "あめ",
+      "みず",
+      "ゆき"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "みず"
+  },
+  {
+    "id": "n5-2022-12-moji-q02",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 2,
+    "promptJa": "たなかさんも【入って】ください。",
+    "options": [
+      "いって",
+      "たって",
+      "すわって",
+      "はいって"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "はいって"
+  },
+  {
+    "id": "n5-2022-12-moji-q03",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 3,
+    "promptJa": "ちちは【会社】へ行きました。",
+    "options": [
+      "かいしゃ",
+      "がっこう",
+      "ぎんこう",
+      "びょういん"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "かいしゃ"
+  },
+  {
+    "id": "n5-2022-12-moji-q04",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 4,
+    "promptJa": "リーさんが【休んで】いるへやはあそこです。",
+    "options": [
+      "やすんで",
+      "よんで",
+      "のんで",
+      "あそんで"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "やすんで"
+  },
+  {
+    "id": "n5-2022-12-moji-q05",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 5,
+    "promptJa": "あそこにいるのはやまださんの【お母さん】です。",
+    "options": [
+      "おとうさん",
+      "おにいさん",
+      "おかあさん",
+      "おねえさん"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "おかあさん"
+  },
+  {
+    "id": "n5-2022-12-moji-q06",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 6,
+    "promptJa": "きょうはしゅくだいが【少ない】ですね。",
+    "options": [
+      "おおきい",
+      "ちいさい",
+      "おおい",
+      "すくない"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "すくない"
+  },
+  {
+    "id": "n5-2022-12-moji-q07",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 7,
+    "promptJa": "【四月】にけっこんします。",
+    "options": [
+      "しがつ",
+      "よんがつ",
+      "しちがつ",
+      "くがつ"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "しがつ"
+  },
+  {
+    "id": "n5-2022-12-moji-q08",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 8,
+    "promptJa": "へやでおんがくを【ききます】。",
+    "options": [
+      "見きます",
+      "聞きます",
+      "書きます",
+      "話きます"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "聞きます"
+  },
+  {
+    "id": "n5-2022-12-moji-q09",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 9,
+    "promptJa": "【ろく】ばんのきょうしつにいってください。",
+    "options": [
+      "三",
+      "五",
+      "六",
+      "八"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "六"
+  },
+  {
+    "id": "n5-2022-12-moji-q10",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 10,
+    "promptJa": "【こんしゅう】はいそがしかったです。",
+    "options": [
+      "先週",
+      "来週",
+      "今週",
+      "毎週"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "今週"
+  },
+  {
+    "id": "n5-2022-12-moji-q11",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 11,
+    "promptJa": "いま、えきの【にしぐち】にいます。",
+    "options": [
+      "東口",
+      "南口",
+      "北口",
+      "西口"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "西口"
+  },
+  {
+    "id": "n5-2022-12-moji-q12",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 12,
+    "promptJa": "それはわたしが【かいた】本です。",
+    "options": [
+      "書いた",
+      "聞いた",
+      "買った",
+      "読んだ"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "書いた"
+  },
+  {
+    "id": "n5-2022-12-goi-q13",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 13,
+    "promptJa": "サッカーのチケットが２（　）ありますから、いっしょに行きませんか。",
+    "options": [
+      "まい",
+      "ほん",
+      "だい",
+      "さつ"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "まい"
+  },
+  {
+    "id": "n5-2022-12-goi-q14",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 14,
+    "promptJa": "いまはおなかが（　）だから、なにも食べたくないです。",
+    "options": [
+      "すこし",
+      "ちょうど",
+      "たくさん",
+      "いっぱい"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "いっぱい"
+  },
+  {
+    "id": "n5-2022-12-goi-q15",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 15,
+    "promptJa": "きょうは（　）をわすれたから、おかねがありません。",
+    "options": [
+      "かぎ",
+      "かさ",
+      "さいふ",
+      "とけい"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "さいふ"
+  },
+  {
+    "id": "n5-2022-12-goi-q16",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 16,
+    "promptJa": "このセーターは（　）ですから、ふゆはさむいです。",
+    "options": [
+      "あつい",
+      "おもい",
+      "ながい",
+      "うすい"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "うすい"
+  },
+  {
+    "id": "n5-2022-12-goi-q17",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 17,
+    "promptJa": "このでんしゃはとうきょうえきを９じに（　）。",
+    "options": [
+      "きます",
+      "でます",
+      "はいります",
+      "とまります"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "でます"
+  },
+  {
+    "id": "n5-2022-12-goi-q18",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 18,
+    "promptJa": "いま、こどもの はを（　）います。",
+    "options": [
+      "あらって",
+      "みがいて",
+      "ふいて",
+      "きって"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "みがいて"
+  },
+  {
+    "id": "n5-2022-12-goi-q19",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 4 · Sinonim",
+    "number": 19,
+    "promptJa": "ここはきってやはがきをうっているところです。",
+    "options": [
+      "ぎんこう",
+      "びょういん",
+      "ゆうびんきょく",
+      "としょかん"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "ゆうびんきょく"
+  },
+  {
+    "id": "n5-2022-12-goi-q20",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 4 · Sinonim",
+    "number": 20,
+    "promptJa": "このジュースは【おいしくない】です。",
+    "options": [
+      "あまいです",
+      "まずいです",
+      "からいです",
+      "つめたいです"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "まずいです"
+  },
+  {
+    "id": "n5-2022-12-goi-q21",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "goi",
+    "mondaiLabel": "問題 4 · Sinonim",
+    "number": 21,
+    "promptJa": "はこはいすの【よこ】にあります。",
+    "options": [
+      "うえ",
+      "した",
+      "なか",
+      "となり"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "となり"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q01",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 1,
+    "promptJa": "私は一か月に一回、かみ（　）切ります。",
+    "options": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "を"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q02",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 2,
+    "promptJa": "コーヒーとこうちゃと（　）が好きですか。",
+    "options": [
+      "だれ",
+      "どこ",
+      "どちら",
+      "いくつ"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "どちら"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q03",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 3,
+    "promptJa": "私の兄はギター（　）じょうずです。",
+    "options": [
+      "が",
+      "を",
+      "に",
+      "で"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "が"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q04",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 4,
+    "promptJa": "もしもし、南です（　）、山田さんはいますか。",
+    "options": [
+      "から",
+      "ので",
+      "が",
+      "けども"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "が"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q05",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 5,
+    "promptJa": "たろうくんはいま（　）ですか。",
+    "options": [
+      "なんまい",
+      "いくら",
+      "なんばん",
+      "いくつ"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "いくつ"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q06",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 6,
+    "promptJa": "今日の昼ごはんのカレーはあまり（　）。",
+    "options": [
+      "おいしいでした",
+      "おいしくなかったです",
+      "おいしくないでした",
+      "おいしいじゃないです"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "おいしくなかったです"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q07",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 7,
+    "promptJa": "うちのねこはよく私のベッドの（　）にいます。",
+    "options": [
+      "うえ",
+      "まえ",
+      "よこ",
+      "あいだ"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "うえ"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q08",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 8,
+    "promptJa": "「駅は遠いですか。」「いえ、近いですよ。ちずを（　）。」",
+    "options": [
+      "かきますか",
+      "かきましょうか",
+      "かきましたか",
+      "かいていますか"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "かきましょうか"
+  },
+  {
+    "id": "n5-2022-12-star-q09",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 9,
+    "promptJa": "私のしゅみはダンスです。＿＿ ＿＿ ★ ＿＿ しています。",
+    "options": [
+      "れんしゅうを",
+      "へやでも",
+      "自分の",
+      "いつも"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "れんしゅうを"
+  },
+  {
+    "id": "n5-2022-12-star-q10",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 10,
+    "promptJa": "＿＿ ＿＿ ★ ＿＿ きれいでした。",
+    "options": [
+      "しゃしんは",
+      "ともだちに",
+      "ふじ山の",
+      "もらった"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "ふじ山の"
+  },
+  {
+    "id": "n5-2022-12-star-q11",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 11,
+    "promptJa": "毎朝私は ＿＿ ＿＿ ★ ＿＿ あびます。",
+    "options": [
+      "朝ごはんの",
+      "シャワーを",
+      "まえに",
+      "いつも"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "まえに"
+  },
+  {
+    "id": "n5-2022-12-star-q12",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 12,
+    "promptJa": "Ｋレストランのりょうりは ＿＿ ＿＿ ★ ＿＿ 行きます。",
+    "options": [
+      "よく",
+      "食べに",
+      "安くて",
+      "おいしいから"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "よく"
+  }
+]

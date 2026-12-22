@@ -10,6 +10,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { BankSoalResmiWorkspace } from "@/components/BankSoalResmiWorkspace";
 import {
   generateJlptMockExam,
   type ExamSection,
@@ -35,6 +36,7 @@ const EXAM_PRESETS = [
 ] as const;
 
 export default function SimulasiJlptPage() {
+  const [sourceTab, setSourceTab] = useState<"official" | "generator">("official");
   const [level, setLevel] = useState<JlptLevel>(5);
   const [presetIdx, setPresetIdx] = useState<number>(0);
 
@@ -140,17 +142,49 @@ export default function SimulasiJlptPage() {
   // ======================== PHASE 1: SETUP ========================
   if (phase === "setup") {
     return (
-      <div className="mx-auto max-w-3xl space-y-6">
+      <div className="mx-auto max-w-4xl space-y-6">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
             <FileCheck2 className="h-6 w-6 text-[#08665B]" />
-            Simulasi Ujian JLPT (N5–N1)
+            Simulasi &amp; Bank Soal Resmi JLPT (N5–N1)
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
-            Bank soal orisinal bergaya format resmi JLPT (Moji · Goi · Bunpou) yang diacak dari
-            2.206 Kanji, 6.922 Kotoba, dan 526+ Bunpou. Pembahasan ditahan sampai ujian selesai.
+            Pilih <strong>Bank Soal Resmi (Arsip 2022–2023)</strong> dengan soal asli Moji, Goi,
+            Bunpou, &amp; Susun Bintang ★, atau gunakan <strong>Generator Simulasi Acak</strong>{" "}
+            berbasis database lengkap.
           </p>
         </div>
+
+        {/* Source Switcher Tabs */}
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#192741]/12 bg-white p-1.5 shadow-xs">
+          <button
+            type="button"
+            onClick={() => setSourceTab("official")}
+            className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition sm:text-sm ${
+              sourceTab === "official"
+                ? "bg-[#08665B] text-white shadow-xs"
+                : "text-[#192741]/75 hover:bg-[#FAF8F3]"
+            }`}
+          >
+            Bank Soal Resmi (2022–2023 · 187 Soal)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSourceTab("generator")}
+            className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition sm:text-sm ${
+              sourceTab === "generator"
+                ? "bg-[#08665B] text-white shadow-xs"
+                : "text-[#192741]/75 hover:bg-[#FAF8F3]"
+            }`}
+          >
+            Generator Simulasi Acak (N5–N1)
+          </button>
+        </div>
+
+        {sourceTab === "official" ? (
+          <BankSoalResmiWorkspace />
+        ) : (
+          <>
 
         <div className="space-y-5 rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
           <div>
@@ -239,6 +273,8 @@ export default function SimulasiJlptPage() {
               ))}
             </div>
           </div>
+        )}
+          </>
         )}
       </div>
     );

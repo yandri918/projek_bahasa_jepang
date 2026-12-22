@@ -1,0 +1,563 @@
+[
+  {
+    "id": "n1-2023-07-m1-q01",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 1,
+    "promptJa": "思わぬ出来事に、周りが騒然としていた。",
+    "options": [
+      "ぼぜん",
+      "そぜん",
+      "ぼうぜん",
+      "そうぜん"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "そうぜん"
+  },
+  {
+    "id": "n1-2023-07-m1-q02",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 2,
+    "promptJa": "西村さんはいたずらした子供を優しく諭した。",
+    "options": [
+      "さとした",
+      "あやした",
+      "ただした",
+      "いやした"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "さとした"
+  },
+  {
+    "id": "n1-2023-07-m1-q03",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 3,
+    "promptJa": "社会生活を送る上で、秩序を守ることは重要だ。",
+    "options": [
+      "ちつじょう",
+      "じつじょ",
+      "ちつじょ",
+      "しつじょう"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "ちつじょ"
+  },
+  {
+    "id": "n1-2023-07-m1-q04",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 4,
+    "promptJa": "このあたりに犯人が潜伏しているという情報が入った。",
+    "options": [
+      "せんふく",
+      "ぜんぷく",
+      "ぜんふく",
+      "せんぷく"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "せんぷく"
+  },
+  {
+    "id": "n1-2023-07-m1-q06",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 6,
+    "promptJa": "新しい市長は地域文化の振興に力を入れている。",
+    "options": [
+      "しんきょう",
+      "じんこう",
+      "しんこう",
+      "じんきょう"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "しんこう"
+  },
+  {
+    "id": "n1-2023-07-m2-q07",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 2 · Isian Kosakata",
+    "number": 7,
+    "promptJa": "今は両親と暮らしているが卒業して就職したら、家を出て（ ）したいと思っている。",
+    "options": [
+      "自制",
+      "自立",
+      "自重",
+      "自任"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "自立"
+  },
+  {
+    "id": "n1-2023-07-m2-q08",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 2 · Isian Kosakata",
+    "number": 8,
+    "promptJa": "この企業は、売り上げの一部を町に寄付することで町の人々に利益を（ ）している。",
+    "options": [
+      "返上",
+      "還元",
+      "配給",
+      "譲渡"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "還元"
+  },
+  {
+    "id": "n1-2023-07-m2-q09",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 2 · Isian Kosakata",
+    "number": 9,
+    "promptJa": "今日は朝から空が（ ）と曇っていて、今にも雨が降り出しそうだ。",
+    "options": [
+      "びっしょり",
+      "どっさり",
+      "どんより",
+      "ぐったり"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "どんより"
+  },
+  {
+    "id": "n1-2023-07-m2-q10",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 2 · Isian Kosakata",
+    "number": 10,
+    "promptJa": "この生産管理のシステムは、維持費の高さが（ ）になってなかなか普及しない。",
+    "options": [
+      "ノイズ",
+      "ロック",
+      "タブー",
+      "ネック"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "ネック"
+  },
+  {
+    "id": "n1-2023-07-m2-q11",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 2 · Isian Kosakata",
+    "number": 11,
+    "promptJa": "大きな声で歌うと、ストレスの（ ）になって気分がすっきりする。",
+    "options": [
+      "発散",
+      "発射",
+      "流出",
+      "排出"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "発散"
+  },
+  {
+    "id": "n1-2023-07-m2-q12",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 2 · Isian Kosakata",
+    "number": 12,
+    "promptJa": "この二つの漢字はよく似ていて（ ）ので、読み間違えることがある。",
+    "options": [
+      "まぎらわしい",
+      "もっともらしい",
+      "ずうずうしい",
+      "なれなれしい"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "まぎらわしい"
+  },
+  {
+    "id": "n1-2023-07-m2-q13",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 2 · Isian Kosakata",
+    "number": 13,
+    "promptJa": "この店は細かいところまで掃除が（ ）いて、清潔だ。",
+    "options": [
+      "行き詰って",
+      "行き交って",
+      "行き着いて",
+      "行き届いて"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "行き届いて"
+  },
+  {
+    "id": "n1-2023-07-m3-q14",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Sinonim",
+    "number": 14,
+    "promptJa": "この条約は締結されると、農業に影響が出ることが懸念される。",
+    "options": [
+      "期待",
+      "心配",
+      "予想",
+      "重視"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "心配"
+  },
+  {
+    "id": "n1-2023-07-m3-q15",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Sinonim",
+    "number": 15,
+    "promptJa": "久しぶりに会った友人は何だかやつれているようだった。",
+    "options": [
+      "遠慮して",
+      "張り切って",
+      "やせ衰えて",
+      "感動して"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "やせ衰えて"
+  },
+  {
+    "id": "n1-2023-07-m3-q16",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Sinonim",
+    "number": 16,
+    "promptJa": "彼が奮闘している姿を見て、力を貸そうと思った。",
+    "options": [
+      "じっと我慢して",
+      "必死に頑張って",
+      "激しく怒って",
+      "焦って取り組んで"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "必死に頑張って"
+  },
+  {
+    "id": "n1-2023-07-m3-q17",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Sinonim",
+    "number": 17,
+    "promptJa": "あれは不慮の事故だったとしか言いようがない。",
+    "options": [
+      "しかたない",
+      "ありえない",
+      "思いがけない",
+      "情けない"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "情けない"
+  },
+  {
+    "id": "n1-2023-07-m3-q18",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Sinonim",
+    "number": 18,
+    "promptJa": "倉庫の品物を根こそぎ持っていかれた。",
+    "options": [
+      "すべて",
+      "だいぶ",
+      "一度に",
+      "次々に"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "すべて"
+  },
+  {
+    "id": "n1-2023-07-m3-q19",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Sinonim",
+    "number": 19,
+    "promptJa": "若いころ私は、商品開発の仕事に没頭していた。",
+    "options": [
+      "飽きて",
+      "憧れて",
+      "不満を持って",
+      "熱中して"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "熱中して"
+  },
+  {
+    "id": "n1-2023-07-m5-q26",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 26,
+    "promptJa": "努力して夢を叶えた弟のことを兄として誇り（ ）思う。",
+    "options": [
+      "を",
+      "で",
+      "が",
+      "に"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "に"
+  },
+  {
+    "id": "n1-2023-07-m5-q27",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 27,
+    "promptJa": "失敗は誰でも避けたいものだが、失敗（ ）学べないこともある。",
+    "options": [
+      "にまで",
+      "まででも",
+      "からしか",
+      "だけから"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "からしか"
+  },
+  {
+    "id": "n1-2023-07-m5-q28",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 28,
+    "promptJa": "合唱コンクールで歌っている子供たちの表情は、（ ）そのものだった。",
+    "options": [
+      "真剣",
+      "真剣で",
+      "真剣に",
+      "真剣な"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "真剣"
+  },
+  {
+    "id": "n1-2023-07-m5-q29",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 29,
+    "promptJa": "同僚の山下さんは、最初はおとなしい人だと思っていたが、一緒に仕事を（ ） 実はよくしゃべる人だということがわかった。",
+    "options": [
+      "する間",
+      "する限り",
+      "するうちに",
+      "するとしたら"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "するうちに"
+  },
+  {
+    "id": "n1-2023-07-m5-q30",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 30,
+    "promptJa": "忙しくて引っ越しの荷造りが（ ）荷造りを全部やってくれるサービスがあると友人が教えてくれた。",
+    "options": [
+      "できずにいたなら",
+      "できずにいたところ",
+      "できないようにしたら",
+      "できないようにしたところ"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "できずにいたところ"
+  },
+  {
+    "id": "n1-2023-07-m5-q31",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 31,
+    "promptJa": "まだ11 月の初めなのに、昨日は雪が（ ）寒かった。",
+    "options": [
+      "降ることがあるかのように",
+      "降るなんて思えないぐらい",
+      "降るとは思えないように",
+      "降るんじゃないかというぐらい"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "降るんじゃないかというぐらい"
+  },
+  {
+    "id": "n1-2023-07-m5-q32",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 32,
+    "promptJa": "いつも駅から大学までバスを使っているが、2 キロほどなので、歩こうと思えば（ ）。",
+    "options": [
+      "歩くほかない",
+      "歩けなくもない",
+      "歩いてはいられない",
+      "歩けるわけがない"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "歩けなくもない"
+  },
+  {
+    "id": "n1-2023-07-m5-q33",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 33,
+    "promptJa": "（ホームページで） 先日の第3 回さくら市教育講演会には、たくさんの方が（ ）。」",
+    "options": [
+      "おいでくださいました",
+      "お越しいただきました",
+      "ご参加いただきました",
+      "ご覧くださいました"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "おいでくださいました"
+  },
+  {
+    "id": "n1-2023-07-m5-q34",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 34,
+    "promptJa": "この辺りの町並みは外国のような雰囲気で、ここを訪れるだけで海外を旅行（ ）。",
+    "options": [
+      "するつもりでいる",
+      "してくるつもりだ",
+      "したつもりになれる",
+      "するつもりになっていた"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "したつもりになれる"
+  },
+  {
+    "id": "n1-2023-07-m5-q35",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "問題 5 · Tata Bahasa",
+    "number": 35,
+    "promptJa": "（図書館で） 娘 「図書館っていいね。だって、自分で買わなくてもこんなにたくさんの本が（ ）。」 母 「そうだね。」",
+    "options": [
+      "読めるんだもん",
+      "読めるもんか",
+      "読みたいんだもん",
+      "読みたいもんか"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "読めるんだもん"
+  },
+  {
+    "id": "n1-2023-07-m6-q36",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "問題 6 · Susun Bintang ★",
+    "number": 36,
+    "promptJa": "スピーチプレゼンテーションにおいて、ジェスチャーを使いながら話すのは ★ 印象を悪くすることもあるので注意が必要だ。",
+    "options": [
+      "あまりに",
+      "効果的である反面",
+      "かえって",
+      "大きすぎるジェスチャーは"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "あまりに"
+  },
+  {
+    "id": "n1-2023-07-m6-q37",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "問題 6 · Susun Bintang ★",
+    "number": 37,
+    "promptJa": "今や、書籍や衣料品だけでなく生鮮食品も、インターネット ★ 時代である。",
+    "options": [
+      "自宅にいながらにして",
+      "手軽に購入できる",
+      "環境があれば",
+      "アクセスが可能な ここに ★ はります。 3 会議の 4 予定を 2 書いた 1 紙を"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "環境があれば"
+  },
+  {
+    "id": "n1-2023-07-m6-q38",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "問題 6 · Susun Bintang ★",
+    "number": 38,
+    "promptJa": "よく似た昆虫の判別は大変難しいという。中には、かなり ★ 場合もあるそうだ。",
+    "options": [
+      "判別が難しい",
+      "昆虫学者でさえも",
+      "経験を積んだ",
+      "迷うほど"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "迷うほど"
+  },
+  {
+    "id": "n1-2023-07-m6-q39",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "問題 6 · Susun Bintang ★",
+    "number": 39,
+    "promptJa": "今年の ★ 気持ちのほうが大きかった。",
+    "options": [
+      "転職にあたり",
+      "うそになるが",
+      "少しも不安がなかったといえば",
+      "新たなことに挑戦できてうれしいという"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "少しも不安がなかったといえば"
+  },
+  {
+    "id": "n1-2023-07-m6-q40",
+    "jlptLevel": 1,
+    "examSession": "JLPT N1 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "問題 6 · Susun Bintang ★",
+    "number": 40,
+    "promptJa": "北山市は ★ のどかなところだった。",
+    "options": [
+      "人口10 万人を超える都市となったが",
+      "北山駅周辺以外にはほとんど何もない",
+      "今でこそ",
+      "30 年前までは"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "30 年前までは"
+  }
+]

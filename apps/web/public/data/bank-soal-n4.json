@@ -1,0 +1,614 @@
+[
+  {
+    "id": "n4-2023-07-m1-q03",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 3,
+    "promptJa": "とてもきれいな色ですね。",
+    "options": [
+      "いろ",
+      "おと",
+      "とり",
+      "ほし"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "いろ"
+  },
+  {
+    "id": "n4-2023-07-m1-q04",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 4,
+    "promptJa": "少しお金が足りませんでした。",
+    "options": [
+      "あしりません",
+      "たりません",
+      "だりません",
+      "あじりません"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "たりません"
+  },
+  {
+    "id": "n4-2023-07-m1-q05",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 5,
+    "promptJa": "あしたはちょっと都合が悪いです。",
+    "options": [
+      "つあい",
+      "つごう",
+      "とごう",
+      "とあい"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "つごう"
+  },
+  {
+    "id": "n4-2023-07-m1-q06",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 6,
+    "promptJa": "わたしは8時に着きました。",
+    "options": [
+      "ききまいた",
+      "ひきました",
+      "おきました",
+      "つきました"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "つきました"
+  },
+  {
+    "id": "n4-2023-07-m1-q07",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 1 · Bacaan Kanji",
+    "number": 7,
+    "promptJa": "その糸をとってください。",
+    "options": [
+      "はり",
+      "しお",
+      "いと",
+      "さら"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "いと"
+  },
+  {
+    "id": "n4-2023-07-m2-q08",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 8,
+    "promptJa": "たなかさんは友だちをまっています。",
+    "options": [
+      "侍って",
+      "持って",
+      "特って",
+      "待って"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "待って"
+  },
+  {
+    "id": "n4-2023-07-m2-q09",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 9,
+    "promptJa": "あそこにいるのはわたしのあにです。",
+    "options": [
+      "姉",
+      "兄",
+      "弟",
+      "妹"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "兄"
+  },
+  {
+    "id": "n4-2023-07-m2-q11",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 11,
+    "promptJa": "前より少しよわくなりました。",
+    "options": [
+      "弱く",
+      "強く",
+      "軽く",
+      "重く"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "弱く"
+  },
+  {
+    "id": "n4-2023-07-m2-q12",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "moji",
+    "mondaiLabel": "問題 2 · Penulisan Kanji",
+    "number": 12,
+    "promptJa": "わたしはアルバイトのけいけんがありません。",
+    "options": [
+      "径験",
+      "経検",
+      "経験",
+      "径検"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "経験"
+  },
+  {
+    "id": "n4-2023-07-m3-q13",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 13,
+    "promptJa": "きのうつくったカレーを（ ）であたためてたべました。",
+    "options": [
+      "レンジ",
+      "エプロン",
+      "ペットボトル",
+      "メニュー"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "レンジ"
+  },
+  {
+    "id": "n4-2023-07-m3-q14",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 14,
+    "promptJa": "どこにりょこうに行くか、クラスのみんなに（ ）を聞いて、決めました。",
+    "options": [
+      "そうだん",
+      "さんせい",
+      "しつもん",
+      "いけん"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "いけん"
+  },
+  {
+    "id": "n4-2023-07-m3-q15",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 15,
+    "promptJa": "先週買ったベッドが今日いえに（ ）。",
+    "options": [
+      "むかいました",
+      "うごきました",
+      "とどきました",
+      "よりました"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "とどきました"
+  },
+  {
+    "id": "n4-2023-07-m3-q16",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 16,
+    "promptJa": "12時を（ ）ので、ひるやすみにしましょう。",
+    "options": [
+      "わたった",
+      "とおった",
+      "すすんだ",
+      "すぎた"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "すぎた"
+  },
+  {
+    "id": "n4-2023-07-m3-q17",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 17,
+    "promptJa": "今日は人がす少ないので、10こあれば（ ）です。",
+    "options": [
+      "じゅう",
+      "じゅうぶん",
+      "だいじ",
+      "ひつよう"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "じゅうぶん"
+  },
+  {
+    "id": "n4-2023-07-m3-q18",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 18,
+    "promptJa": "子どものころおとうととけんかしてよく父に（ ）。",
+    "options": [
+      "たのまれました",
+      "ほめられました",
+      "しかられました",
+      "さそわれました"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "しかられました"
+  },
+  {
+    "id": "n4-2023-07-m3-q19",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 19,
+    "promptJa": "たくさん買い物をしたので、さいふに500円しか（ ）いません。",
+    "options": [
+      "ふりこんで",
+      "のこって",
+      "はらって",
+      "ひきだして"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "のこって"
+  },
+  {
+    "id": "n4-2023-07-m3-q20",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 3 · Isian Kosakata",
+    "number": 20,
+    "promptJa": "えさをやったり、さんぼにつれていったり、毎日犬の（ ）をしています。",
+    "options": [
+      "せわ",
+      "うんどん",
+      "ようい",
+      "しゅうかん"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "せわ"
+  },
+  {
+    "id": "n4-2023-07-m4-q21",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 4 · Sinonim",
+    "number": 21,
+    "promptJa": "このテーブルはよこれていますね。",
+    "options": [
+      "このテーブルはふるいですね。",
+      "このテーブルはきたないですね。",
+      "このテーブルはきれいですね。",
+      "このテーブルはあたらしいですね。"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "このテーブルはきたないですね。"
+  },
+  {
+    "id": "n4-2023-07-m4-q22",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 4 · Sinonim",
+    "number": 22,
+    "promptJa": "今日はしょくじをする時間がありませんでした。",
+    "options": [
+      "今日は本をかりる時間がありませんでした。",
+      "今日はごはんをつくる時間がありませんでした。",
+      "今日は本を読む時間がありませんでした。",
+      "今日はごはんを食べる時間がありませんでした。"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "今日はごはんを食べる時間がありませんでした。"
+  },
+  {
+    "id": "n4-2023-07-m4-q23",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "goi",
+    "mondaiLabel": "問題 4 · Sinonim",
+    "number": 23,
+    "promptJa": "それはひえていますよ。",
+    "options": [
+      "それはあついですよ。",
+      "それはあまいですよ。",
+      "それはつめたいですよ。",
+      "それはからいですよ。"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "それはつめたいですよ。"
+  },
+  {
+    "id": "n4-2023-07-bp1-q01",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 1,
+    "promptJa": "わたしはよく仕事（ ）飛行機に乗ります。",
+    "options": [
+      "と",
+      "で",
+      "が",
+      "を"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "で"
+  },
+  {
+    "id": "n4-2023-07-bp1-q02",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 2,
+    "promptJa": "今朝、いなかにいる母（ ）荷物がとどきました。",
+    "options": [
+      "で",
+      "と",
+      "を",
+      "から"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "から"
+  },
+  {
+    "id": "n4-2023-07-bp1-q03",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 3,
+    "promptJa": "（教室で） 先生｢じゃあ、一人（ ）じこしょうかいをしてください。｣",
+    "options": [
+      "など",
+      "ずつ",
+      "しか",
+      "も"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "ずつ"
+  },
+  {
+    "id": "n4-2023-07-bp1-q04",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 4,
+    "promptJa": "田中 ｢山下さん、好きな食べ物はなんですか。｣ 山下 ｢ハンバーグです。1週間に3回ぐらい食べます。｣ 田中 ｢え、1週間に3回（ ）食べるんですか。大好きなんですね。｣",
+    "options": [
+      "も",
+      "で",
+      "を",
+      "が"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "も"
+  },
+  {
+    "id": "n4-2023-07-bp1-q05",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 5,
+    "promptJa": "いっしょうけんめい勉強して、（ ）外国の大学に行きたいです。",
+    "options": [
+      "すっかり",
+      "たぶん",
+      "やっと",
+      "いつか"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "いつか"
+  },
+  {
+    "id": "n4-2023-07-bp1-q06",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 6,
+    "promptJa": "青木 ｢林さんはいつも会社まで（ ）行っていますか。｣ 林 ｢バスと地下鉄で行っています。｣",
+    "options": [
+      "どれを",
+      "どこに",
+      "どうやって",
+      "どのぐらい"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "どうやって"
+  },
+  {
+    "id": "n4-2023-07-bp1-q07",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 7,
+    "promptJa": "毎日じゅぎょうは（ ）ごろ終わります。",
+    "options": [
+      "3時",
+      "3時に",
+      "3時間",
+      "3時間に"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "3時"
+  },
+  {
+    "id": "n4-2023-07-bp1-q08",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 8,
+    "promptJa": "庭のさくらは去年より（ ）さきました。",
+    "options": [
+      "早く",
+      "早い",
+      "早くて",
+      "早かった"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "早く"
+  },
+  {
+    "id": "n4-2023-07-bp1-q09",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 9,
+    "promptJa": "わたしは本当に虫がきらいで、（ ）いやです。",
+    "options": [
+      "見るし",
+      "見るのに",
+      "見るなら",
+      "見るのも"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "見るのも"
+  },
+  {
+    "id": "n4-2023-07-bp1-q11",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 11,
+    "promptJa": "花が好きなそぼのへやには、いつもいろいろな花が（ ）。",
+    "options": [
+      "かざらせます",
+      "かざります",
+      "かざっておきます",
+      "かざられています"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "かざられています"
+  },
+  {
+    "id": "n4-2023-07-bp1-q12",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 12,
+    "promptJa": "山川 ｢もうすぐ夏休みですね。アンさんは、今年の夏休みも国に帰るんですか。｣ アン ｢いいえ。今年は日本でアルバイトをするので、（ ）。｣",
+    "options": [
+      "帰っていません",
+      "帰られないといけません",
+      "帰らないことにしました",
+      "帰ったことがあります"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "帰らないことにしました"
+  },
+  {
+    "id": "n4-2023-07-bp1-q13",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 13,
+    "promptJa": "（台所で） 弟 ｢お姉ちゃん、何かてつだうよ。｣ 姉 ｢ありがとう。じゃあ、トマトを（ ）？｣ 弟 ｢うん、わかった。｣",
+    "options": [
+      "切ってある",
+      "切ってもらえる",
+      "切ってもいい",
+      "切ったほうがいい"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "切ってもらえる"
+  },
+  {
+    "id": "n4-2023-07-bp2-q14",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 14,
+    "promptJa": "今日は、一年で ★ です。",
+    "options": [
+      "日",
+      "が",
+      "夜",
+      "最も長い"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "最も長い"
+  },
+  {
+    "id": "n4-2023-07-bp2-q15",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 15,
+    "promptJa": "私は、日本に ★ 写真をたくさんとりたいです。",
+    "options": [
+      "いろいろな町へ",
+      "行って",
+      "間に",
+      "いる"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "いろいろな町へ"
+  },
+  {
+    "id": "n4-2023-07-bp2-q16",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 16,
+    "promptJa": "★ 、私は小さいとき、この絵本が大好きだったそうだ。",
+    "options": [
+      "によると",
+      "話",
+      "母",
+      "の"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "話"
+  },
+  {
+    "id": "n4-2023-07-bp2-q17",
+    "jlptLevel": 4,
+    "examSession": "JLPT N4 · Juli 2023",
+    "section": "star",
+    "mondaiLabel": "文法 問題 2 · Susun Bintang ★",
+    "number": 17,
+    "promptJa": "今日、学校に木村さんは明るい青色のシャツを着て来た。 ★ のシャツがほしい。",
+    "options": [
+      "あんな色",
+      "木村さんが",
+      "着ていた",
+      "私も"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "着ていた"
+  }
+]
