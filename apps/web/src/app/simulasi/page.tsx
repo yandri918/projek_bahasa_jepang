@@ -11,7 +11,10 @@ import {
 } from "lucide-react";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { BankSoalResmiWorkspace } from "@/components/BankSoalResmiWorkspace";
+import { ChoukaiWorkspace } from "@/components/ChoukaiWorkspace";
 import { JlptDriveArchivePanel } from "@/components/JlptDriveArchivePanel";
+import { MistakeNotebookPanel } from "@/components/MistakeNotebookPanel";
+import { loadMistakes, recordMistake } from "@/lib/mistakeNotebook";
 import {
   generateJlptMockExam,
   type ExamSection,
@@ -37,7 +40,10 @@ const EXAM_PRESETS = [
 ] as const;
 
 export default function SimulasiJlptPage() {
-  const [sourceTab, setSourceTab] = useState<"official" | "archive" | "generator">("official");
+  const [sourceTab, setSourceTab] = useState<
+    "official" | "choukai" | "mistakes" | "archive" | "generator"
+  >("official");
+  const [mistakeCount, setMistakeCount] = useState(0);
   const [level, setLevel] = useState<JlptLevel>(5);
   const [presetIdx, setPresetIdx] = useState<number>(0);
 
@@ -52,6 +58,18 @@ export default function SimulasiJlptPage() {
 
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get("tab");
+      if (
+        tabParam === "official" ||
+        tabParam === "choukai" ||
+        tabParam === "archive" ||
+        tabParam === "mistakes" ||
+        tabParam === "generator"
+      ) {
+        setSourceTab(tabParam);
+      }
+      setMistakeCount(loadMistakes().length);
       const raw = window.localStorage.getItem(HISTORY_KEY);
       if (raw) setHistory(JSON.parse(raw) as SimulasiHistoryEntry[]);
     } catch {
@@ -62,6 +80,23 @@ export default function SimulasiJlptPage() {
   const finishExam = useCallback(
     (qs: SimulasiQuestion[], ans: Record<string, string>, lvl: JlptLevel) => {
       const correct = qs.filter((q) => ans[q.id] === q.correctAnswer).length;
+      for (const q of qs) {
+        const picked = ans[q.id];
+        if (picked && picked !== q.correctAnswer) {
+          recordMistake({
+            id: `simulasi:${q.id}`,
+            source: "simulasi",
+            jlptLevel: lvl,
+            categoryLabel: `Simulasi N${lvl} · ${q.section.toUpperCase()}`,
+            promptJa: q.promptJa,
+            promptSub: q.promptId,
+            options: q.options,
+            correctAnswer: q.correctAnswer,
+            lastWrongAnswer: picked,
+            explanationId: q.explanationId,
+          });
+        }
+      }
       const pct = qs.length > 0 ? Math.round((correct / qs.length) * 100) : 0;
       const passed = pct >= 60;
       const entry: SimulasiHistoryEntry = {
@@ -157,44 +192,73 @@ export default function SimulasiJlptPage() {
         </div>
 
         {/* Source Switcher Tabs */}
-        <div className="grid gap-2 rounded-2xl border border-[#192741]/12 bg-white p-1.5 shadow-xs sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#192741]/12 bg-white p-1.5 shadow-xs sm:grid-cols-5">
           <button
             type="button"
             onClick={() => setSourceTab("official")}
-            className={`rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
+            className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
               sourceTab === "official"
                 ? "bg-[#08665B] text-white shadow-xs"
                 : "text-[#192741]/75 hover:bg-[#FAF8F3]"
             }`}
           >
-            Bank Soal Interaktif (289 Soal)
+            Bank Soal (289)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSourceTab("choukai")}
+            className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
+              sourceTab === "choukai"
+                ? "bg-[#08665B] text-white shadow-xs"
+                : "text-[#192741]/75 hover:bg-[#FAF8F3]"
+            }`}
+          >
+            Choukai (Audio)
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMistakeCount(loadMistakes().length);
+              setSourceTab("mistakes");
+            }}
+            className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
+              sourceTab === "mistakes"
+                ? "bg-[#E77960] text-white shadow-xs"
+                : "text-[#192741]/75 hover:bg-[#FAF8F3]"
+            }`}
+          >
+            Kesalahan{mistakeCount > 0 ? ` (${mistakeCount})` : ""}
           </button>
           <button
             type="button"
             onClick={() => setSourceTab("archive")}
-            className={`rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
+            className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
               sourceTab === "archive"
                 ? "bg-[#08665B] text-white shadow-xs"
                 : "text-[#192741]/75 hover:bg-[#FAF8F3]"
             }`}
           >
-            Download Arsip PDF (2010–2023)
+            Arsip PDF
           </button>
           <button
             type="button"
             onClick={() => setSourceTab("generator")}
-            className={`rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
+            className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
               sourceTab === "generator"
                 ? "bg-[#08665B] text-white shadow-xs"
                 : "text-[#192741]/75 hover:bg-[#FAF8F3]"
             }`}
           >
-            Generator Simulasi Acak
+            Generator Acak
           </button>
         </div>
 
         {sourceTab === "official" ? (
           <BankSoalResmiWorkspace />
+        ) : sourceTab === "choukai" ? (
+          <ChoukaiWorkspace />
+        ) : sourceTab === "mistakes" ? (
+          <MistakeNotebookPanel onCountChange={setMistakeCount} />
         ) : sourceTab === "archive" ? (
           <JlptDriveArchivePanel />
         ) : (

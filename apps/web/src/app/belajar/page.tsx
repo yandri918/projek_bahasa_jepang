@@ -25,6 +25,7 @@ import {
 } from "@/components/BelajarLevelMaterials";
 import { BELAJAR_LEVEL_META, BELAJAR_UNITS } from "@/data/belajarCurriculum";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { recordMistake } from "@/lib/mistakeNotebook";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
 
@@ -144,6 +145,19 @@ export default function BelajarMultiLevelPage() {
     setSubmitted(true);
     if (selected === exercise.correctAnswer) {
       setCorrectCount((prev) => prev + 1);
+    } else {
+      recordMistake({
+        id: `belajar:${exercise.id}`,
+        source: "belajar",
+        jlptLevel: activeUnit.jlptLevel,
+        categoryLabel: `${activeUnit.code} · ${activeUnit.titleId}`,
+        promptJa: exercise.promptJa,
+        promptSub: exercise.promptId,
+        options: exercise.options,
+        correctAnswer: exercise.correctAnswer,
+        lastWrongAnswer: selected,
+        explanationId: exercise.explanationId,
+      });
     }
   };
 

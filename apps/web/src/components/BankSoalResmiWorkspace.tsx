@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { recordMistake } from "@/lib/mistakeNotebook";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
 export type BankSoalSection = "moji" | "goi" | "bunpou" | "star" | "dokkai";
@@ -153,12 +154,40 @@ export function BankSoalResmiWorkspace() {
       setCheckedMap((prev) => ({ ...prev, [q.id]: true }));
       if (optIdx === q.correctIndex) {
         void addUserXpCloud(10);
+      } else {
+        recordMistake({
+          id: `bank:${q.id}`,
+          source: "bank_soal",
+          jlptLevel: q.jlptLevel,
+          categoryLabel: `${q.examSession} · ${q.mondaiLabel}`,
+          promptJa: q.promptJa,
+          passageJa: q.passageJa,
+          options: q.options,
+          correctAnswer: q.correctAnswer,
+          lastWrongAnswer: q.options[optIdx],
+        });
       }
     }
   };
 
   const handleFinishExam = () => {
     setExamSubmitted(true);
+    for (const q of filtered) {
+      const picked = answers[q.id];
+      if (picked !== undefined && picked !== q.correctIndex) {
+        recordMistake({
+          id: `bank:${q.id}`,
+          source: "bank_soal",
+          jlptLevel: q.jlptLevel,
+          categoryLabel: `${q.examSession} · ${q.mondaiLabel}`,
+          promptJa: q.promptJa,
+          passageJa: q.passageJa,
+          options: q.options,
+          correctAnswer: q.correctAnswer,
+          lastWrongAnswer: q.options[picked],
+        });
+      }
+    }
     if (correctCount > 0) {
       void addUserXpCloud(correctCount * 10);
     }

@@ -1,15 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
   Database,
+  Headphones,
   MessageSquare,
   Mic,
   MicOff,
   PenLine,
+  Play,
   Send,
   Sparkles,
   Volume2,
@@ -40,24 +42,107 @@ interface SpeechRecognitionLike {
   lang: string;
   interimResults: boolean;
   onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((event?: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
+  stop: () => void;
 }
+
+interface RoleplayScenarioConfig {
+  label: string;
+  openingJa: string;
+  openingId: string;
+  quickHints: string[];
+}
+
+const ROLEPLAY_SCENARIOS: RoleplayScenarioConfig[] = [
+  {
+    label: "Di Konbini (Belanja & kasir)",
+    openingJa: "いらっしゃいませ！お弁当は温めますか？袋はご利用ですか？",
+    openingId: "Selamat datang! Apakah bentonya mau dihangatkan? Perlu kantong plastik?",
+    quickHints: [
+      "はい、温めてください。",
+      "袋はいりません。マイバッグがあります。",
+      "ICカードで払います。",
+    ],
+  },
+  {
+    label: "Di Klinik / Rumah Sakit",
+    openingJa: "こんにちは。今日はどのような症状でお越しですか？",
+    openingId: "Halo. Hari ini datang dengan keluhan gejala apa?",
+    quickHints: [
+      "昨日から熱があって、のどが痛いです。",
+      "薬のアレルギーはありません。",
+      "保険証をお持ちしました。",
+    ],
+  },
+  {
+    label: "Di Kantor Kelurahan (Shiyakusho)",
+    openingJa: "いらっしゃいませ。本日はどのようなご用件でしょうか？",
+    openingId: "Selamat datang. Ada keperluan apa hari ini?",
+    quickHints: [
+      "引っ越してきたので、住所変更をお願いします。",
+      "住民票を一通ください。",
+      "在留カードはこちらです。",
+    ],
+  },
+  {
+    label: "Di Tempat Kerja (Horenso & Cuti)",
+    openingJa: "お疲れ様です。今日の作業の進み具合はいかがですか？",
+    openingId: "Terima kasih atas kerja kerasnya. Bagaimana progres pekerjaan hari ini?",
+    quickHints: [
+      "予定通り進んでおります。確認をお願いできますか？",
+      "すみません、少し相談したいことがあります。",
+      "来週の金曜日に有給休暇をいただいてもよろしいでしょうか。",
+    ],
+  },
+  {
+    label: "Wawancara Kerja / Mensetsu",
+    openingJa: "本日はお越しいただきありがとうございます。まずは自己紹介をお願いします。",
+    openingId: "Terima kasih sudah hadir hari ini. Pertama, silakan perkenalkan diri Anda.",
+    quickHints: [
+      "インドネシアから参りました。よろしくお願いします。",
+      "前職ではチームで協力して品質改善に取り組みました。",
+      "御社で長く活躍できるよう、日本語も毎日勉強しています。",
+    ],
+  },
+  {
+    label: "Wawancara Tokutei Ginou / Kaigo",
+    openingJa: "介護の仕事に興味を持ったきっかけと、大切にしたいことを教えてください。",
+    openingId: "Ceritakan alasan Anda tertarik bekerja di bidang Kaigo dan hal yang ingin dijaga.",
+    quickHints: [
+      "お年寄りの方と話すのが好きで、笑顔でサポートしたいです。",
+      "安全第一で、相手のペースに合わせて丁寧に対応します。",
+      "日本の介護技術を学び、資格取得も目指しています。",
+    ],
+  },
+  {
+    label: "Di Stasiun & Shinkansen",
+    openingJa: "みどりの窓口へようこそ。どちらまで行かれますか？",
+    openingId: "Selamat datang di loket tiket. Anda hendak bepergian ke mana?",
+    quickHints: [
+      "東京から大阪までの新幹線チケットを一枚ください。",
+      "窓側の自由席はありますか？",
+      "乗り場は何番ホームですか？",
+    ],
+  },
+  {
+    label: "Di Restoran / Izakaya",
+    openingJa: "いらっしゃいませ！何名様でしょうか？ご注文がお決まりでしたらどうぞ。",
+    openingId: "Selamat datang! Untuk berapa orang? Silakan jika sudah siap memesan.",
+    quickHints: [
+      "二人です。禁煙席をお願いします。",
+      "豚肉とお酒が入っていないメニューはありますか？",
+      "すみません、お会計をお願いします。",
+    ],
+  },
+];
 
 const AGENT_MODES: { id: AgentMode; label: string; desc: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "tutor", label: "Tutor Kurikulum (RAG)", desc: "Tanya Bunpou, Kotoba & Kanji sesuai level JLPT", icon: BookOpen },
   { id: "sakubun", label: "Koreksi Sakubun (作文)", desc: "Cek partikel, konjugasi & kealamian kalimatmu", icon: PenLine },
-  { id: "roleplay", label: "Roleplay Kaiwa (Irodori)", desc: "Simulasi percakapan situasional di Jepang + Audio", icon: MessageSquare },
+  { id: "roleplay", label: "Roleplay Kaiwa + Suara", desc: "Simulasi bicara nyata di Jepang + Mikrofon ja-JP", icon: MessageSquare },
   { id: "adaptive_quiz", label: "Generator Soal Adaptif", desc: "Buat 3 soal latihan instan dari kartu RAG", icon: ClipboardCheck },
-];
-
-const ROLEPLAY_SCENARIOS = [
-  "Di Konbini (Belanja & bayar di kasir)",
-  "Di Klinik / Rumah Sakit (Menjelaskan gejala sakit)",
-  "Di Kantor Kelurahan / Shiyakusho (Lapor alamat)",
-  "Di Tempat Kerja Jepang (Horenso & izin cuti)",
-  "Wawancara Kerja / Mensetsu (Perkenalan diri)",
 ];
 
 const STARTER_PROMPTS: Record<AgentMode, string[]> = {
@@ -95,11 +180,18 @@ function speakJa(text: string) {
 export default function SenseiPage() {
   const [agentMode, setAgentMode] = useState<AgentMode>("tutor");
   const [targetLevel, setTargetLevel] = useState<1 | 2 | 3 | 4 | 5>(4);
-  const [scenario, setScenario] = useState(ROLEPLAY_SCENARIOS[0]);
+  const [scenarioIdx, setScenarioIdx] = useState(0);
+  const [autoSpeak, setAutoSpeak] = useState(true);
+  const [handsFreeSend, setHandsFreeSend] = useState(false);
+  const [voiceError, setVoiceError] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [recording, setRecording] = useState(false);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+  const recRef = useRef<SpeechRecognitionLike | null>(null);
+
+  const activeScenario = ROLEPLAY_SCENARIOS[scenarioIdx] ?? ROLEPLAY_SCENARIOS[0];
+  const scenario = activeScenario.label;
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
@@ -111,23 +203,67 @@ export default function SenseiPage() {
     },
   ]);
 
+  const startRoleplayScenario = (idx: number) => {
+    const sc = ROLEPLAY_SCENARIOS[idx] ?? ROLEPLAY_SCENARIOS[0];
+    setScenarioIdx(idx);
+    setAgentMode("roleplay");
+    setVoiceError(null);
+    setMessages([
+      {
+        id: `rp-open-${Date.now()}`,
+        role: "assistant",
+        roleplayReplyJa: sc.openingJa,
+        roleplayReplyId: sc.openingId,
+        text: `Skenario dimulai: ${sc.label}. Balas dengan mengetik atau tekan tombol Mikrofon (ja-JP) untuk berbicara langsung!`,
+        sources: ["Kaiwa-Roleplay"],
+      },
+    ]);
+    if (autoSpeak) {
+      speakJa(sc.openingJa);
+    }
+  };
+
   const handleVoiceInput = () => {
     if (typeof window === "undefined") return;
+    setVoiceError(null);
+    if (recording && recRef.current) {
+      recRef.current.stop();
+      setRecording(false);
+      return;
+    }
     const SpeechRec =
       (window as unknown as { SpeechRecognition?: new () => SpeechRecognitionLike }).SpeechRecognition ||
       (window as unknown as { webkitSpeechRecognition?: new () => SpeechRecognitionLike }).webkitSpeechRecognition;
-    if (!SpeechRec) return;
+    if (!SpeechRec) {
+      setVoiceError(
+        "Browser ini belum mendukung pengenalan suara (Web Speech API). Gunakan Chrome/Edge/Safari."
+      );
+      return;
+    }
 
     const rec = new SpeechRec();
     rec.lang = "ja-JP";
     rec.interimResults = false;
+    recRef.current = rec;
     setRecording(true);
     rec.onresult = (ev) => {
       const t = ev.results[0]?.[0]?.transcript ?? "";
-      if (t) setInput((prev) => (prev ? `${prev} ${t}` : t));
+      if (t) {
+        if (handsFreeSend) {
+          void sendMessage(t);
+        } else {
+          setInput((prev) => (prev ? `${prev} ${t}` : t));
+        }
+      }
     };
-    rec.onerror = () => setRecording(false);
-    rec.onend = () => setRecording(false);
+    rec.onerror = () => {
+      setRecording(false);
+      setVoiceError("Mikrofon tidak menangkap suara. Pastikan izin mikrofon aktif lalu coba lagi.");
+    };
+    rec.onend = () => {
+      setRecording(false);
+      recRef.current = null;
+    };
     rec.start();
   };
 
@@ -176,6 +312,9 @@ export default function SenseiPage() {
           mode: data.mode,
         },
       ]);
+      if (agentMode === "roleplay" && autoSpeak && (data.roleplay_reply_ja || data.corrected_ja)) {
+        speakJa(data.roleplay_reply_ja || data.corrected_ja || "");
+      }
     } catch {
       setMessages((prev) => [
         ...prev,
@@ -255,38 +394,80 @@ export default function SenseiPage() {
         </div>
 
         {agentMode === "roleplay" && (
-          <div className="mt-3 flex flex-wrap items-center gap-2 rounded-2xl bg-[#FAF8F3] p-3">
-            <span className="text-[11px] font-bold text-[#08665B]">Skenario Roleplay:</span>
-            {ROLEPLAY_SCENARIOS.map((sc) => (
+          <div className="mt-3 space-y-3 rounded-2xl bg-[#FAF8F3] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#08665B]">
+                <Headphones className="h-3.5 w-3.5" /> Studio Kaiwa Roleplay (8 Skenario Nyata)
+              </span>
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setAutoSpeak((p) => !p)}
+                  className={`rounded-lg px-2.5 py-1 transition ${
+                    autoSpeak ? "bg-[#08665B] text-white" : "bg-white text-[#192741]/70"
+                  }`}
+                >
+                  Auto-Speak: {autoSpeak ? "Aktif" : "Mati"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHandsFreeSend((p) => !p)}
+                  className={`rounded-lg px-2.5 py-1 transition ${
+                    handsFreeSend ? "bg-[#E77960] text-white" : "bg-white text-[#192741]/70"
+                  }`}
+                >
+                  Kirim Otomatis Suara: {handsFreeSend ? "Aktif" : "Mati"}
+                </button>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {ROLEPLAY_SCENARIOS.map((sc, i) => (
+                <button
+                  key={sc.label}
+                  type="button"
+                  onClick={() => setScenarioIdx(i)}
+                  className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                    scenarioIdx === i
+                      ? "bg-[#192741] text-white"
+                      : "bg-white text-[#192741]/75 hover:text-[#192741]"
+                  }`}
+                >
+                  {sc.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#192741]/10 pt-2.5">
+              <div className="text-[11px] text-[#192741]/75">
+                <strong>Pembuka:</strong> {activeScenario.openingJa}
+              </div>
               <button
-                key={sc}
                 type="button"
-                onClick={() => setScenario(sc)}
-                className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
-                  scenario === sc
-                    ? "bg-[#192741] text-white"
-                    : "bg-white text-[#192741]/75 hover:text-[#192741]"
-                }`}
+                onClick={() => startRoleplayScenario(scenarioIdx)}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#08665B] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#065249]"
               >
-                {sc}
+                <Play className="h-3.5 w-3.5 fill-current" /> Mulai Skenario Ini
               </button>
-            ))}
+            </div>
           </div>
         )}
       </div>
 
-      {/* Quick Prompts for Active Mode */}
+      {/* Quick Prompts / Roleplay Hints for Active Mode */}
       <div className="flex flex-wrap gap-2">
-        {STARTER_PROMPTS[agentMode].map((p) => (
-          <button
-            key={p}
-            type="button"
-            onClick={() => sendMessage(p)}
-            className="rounded-full border border-[#192741]/12 bg-white px-3.5 py-1.5 text-xs font-medium text-[#192741]/80 transition hover:border-[#08665B] hover:text-[#08665B]"
-          >
-            {p}
-          </button>
-        ))}
+        {(agentMode === "roleplay" ? activeScenario.quickHints : STARTER_PROMPTS[agentMode]).map(
+          (p) => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => sendMessage(p)}
+              className="rounded-full border border-[#192741]/12 bg-white px-3.5 py-1.5 text-xs font-medium text-[#192741]/80 transition hover:border-[#08665B] hover:text-[#08665B]"
+            >
+              {p}
+            </button>
+          )
+        )}
       </div>
 
       {/* Chat Log */}
@@ -423,6 +604,25 @@ export default function SenseiPage() {
           </div>
         )}
       </div>
+
+      {/* Voice Status & Error Feedback */}
+      {recording && (
+        <div className="flex items-center justify-between rounded-2xl border border-[#E77960]/40 bg-[#E77960]/10 px-4 py-2 text-xs font-bold text-[#c9563c]">
+          <span>🎙️ Mendengarkan suara bahasa Jepang (ja-JP)... Silakan berbicara sekarang.</span>
+          <button
+            type="button"
+            onClick={handleVoiceInput}
+            className="rounded-lg bg-[#E77960] px-2.5 py-1 text-[11px] text-white"
+          >
+            Stop
+          </button>
+        </div>
+      )}
+      {voiceError && (
+        <div className="rounded-2xl border border-[#E77960]/30 bg-[#FAF8F3] px-4 py-2 text-xs font-semibold text-[#c9563c]">
+          {voiceError}
+        </div>
+      )}
 
       {/* Input Bar with Voice Support */}
       <form
