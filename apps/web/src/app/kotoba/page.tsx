@@ -18,6 +18,11 @@ import {
   isCardDue,
   scheduleFsrsCard,
 } from "@/lib/fsrs";
+import {
+  classifyKotobaPos,
+  KOTOBA_POS_META,
+  type KotobaPosFilter,
+} from "@/lib/kotobaClassifier";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { FsrsCardState, FsrsRating, VocabEntry } from "@/types/learning";
 
@@ -62,6 +67,7 @@ function speakJapanese(text: string) {
 export default function KotobaPage() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("review");
   const [level, setLevel] = useState<JlptLevel>(5);
+  const [posFilter, setPosFilter] = useState<KotobaPosFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [visibleCount, setVisibleCount] = useState(40);
   const [showFurigana, setShowFurigana] = useState(true);
@@ -193,10 +199,23 @@ export default function KotobaPage() {
     [cardMap]
   );
 
+  const posCounts = useMemo(() => {
+    const counts = { all: vocabList.length, noun: 0, verb: 0, adjective: 0, other: 0 };
+    for (const v of vocabList) {
+      counts[classifyKotobaPos(v)] += 1;
+    }
+    return counts;
+  }, [vocabList]);
+
   const filteredVocab = useMemo(() => {
-    if (!searchQuery.trim()) return vocabList;
+    const byPos =
+      posFilter === "all"
+        ? vocabList
+        : vocabList.filter((v) => classifyKotobaPos(v) === posFilter);
+
+    if (!searchQuery.trim()) return byPos;
     const q = searchQuery.toLowerCase();
-    return vocabList.filter(
+    return byPos.filter(
       (v) =>
         v.word.includes(q) ||
         v.reading.includes(q) ||
@@ -204,7 +223,7 @@ export default function KotobaPage() {
         v.meanings_id.some((m) => m.toLowerCase().includes(q)) ||
         v.meanings_en.some((m) => m.toLowerCase().includes(q))
     );
-  }, [vocabList, searchQuery]);
+  }, [vocabList, posFilter, searchQuery]);
 
   const dueQueue = useMemo(() => {
     const now = new Date();
@@ -304,7 +323,10 @@ export default function KotobaPage() {
             <button
               key={lvl}
               type="button"
-              onClick={() => setLevel(lvl)}
+              onClick={() => {
+                setLevel(lvl);
+                setPosFilter("all");
+              }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 level === lvl
                   ? "bg-[#08665B] text-white"
@@ -315,6 +337,41 @@ export default function KotobaPage() {
             </button>
           ))}
         </div>
+
+        {/* Kelas Kata (POS) Filter per Level */}
+        <div className="w-full border-t border-[#192741]/10 pt-3">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 text-[11px] font-bold uppercase tracking-wide text-[#192741]/55">
+              Kelas Kata N{level}:
+            </span>
+            {(
+              [
+                { key: "all", label: `Semua (${posCounts.all})` },
+                { key: "noun", label: `Kata Benda · 名詞 (${posCounts.noun})` },
+                { key: "verb", label: `Kata Kerja · 動詞 (${posCounts.verb})` },
+                { key: "adjective", label: `Kata Sifat · 形容詞 (${posCounts.adjective})` },
+                { key: "other", label: `Keterangan & Lainnya (${posCounts.other})` },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.key}
+                type="button"
+                onClick={() => {
+                  setPosFilter(item.key);
+                  setVisibleCount(40);
+                  setFlipped(false);
+                }}
+                className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                  posFilter === item.key
+                    ? "bg-[#192741] text-white shadow-xs"
+                    : "bg-[#FAF8F3] text-[#192741]/80 hover:bg-[#08665B]/10"
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* TAB 1: FSRS FLASHCARD REVIEW */}
@@ -323,9 +380,21 @@ export default function KotobaPage() {
           {currentVocab && currentCard ? (
             <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex items-center justify-between text-xs">
-                <span className="rounded-full bg-[#08665B]/12 px-3 py-1 font-bold text-[#08665B]">
-                  JLPT N{currentVocab.jlpt_level}
-                </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="rounded-full bg-[#08665B]/12 px-3 py-1 font-bold text-[#08665B]">
+                    JLPT N{currentVocab.jlpt_level}
+                  </span>
+                  {(() => {
+                    const meta = KOTOBA_POS_META[classifyKotobaPos(currentVocab)];
+                    return (
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${meta.badgeClass}`}
+                      >
+                        {meta.labelId} ({meta.labelJa})
+                      </span>
+                    );
+                  })()}
+                </div>
                 <span className="text-[#192741]/60">
                   Jatuh tempo: <strong>{dueQueue.length}</strong> · Diulas:{" "}
                   <strong>{reviewedToday}</strong>
@@ -496,10 +565,20 @@ export default function KotobaPage() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="rounded-full bg-[#08665B]/12 px-2 py-0.5 text-[10px] font-bold text-[#08665B]">
                           N{v.jlpt_level}
                         </span>
+                        {(() => {
+                          const meta = KOTOBA_POS_META[classifyKotobaPos(v)];
+                          return (
+                            <span
+                              className={`rounded-full border px-2 py-0.5 text-[10px] font-bold ${meta.badgeClass}`}
+                            >
+                              {meta.labelId}
+                            </span>
+                          );
+                        })()}
                         <span
                           className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                             st.reps === 0
