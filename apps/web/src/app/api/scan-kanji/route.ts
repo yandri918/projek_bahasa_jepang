@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { retrieveCurriculumContext } from "@/lib/ragRetriever";
+import { checkRateLimit } from "@/lib/rateLimit";
 import type { RagSourceCard } from "@/types/learning";
 
 export interface ScannedWordItem {
@@ -55,6 +56,13 @@ async function sleep(ms: number) {
 }
 
 export async function POST(req: Request) {
+  const rl = checkRateLimit("api:scan-kanji", req, 15, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: `Batas pemindaian sementara tercapai. Coba lagi dalam ${rl.retryAfterSec} detik.` },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
   try {
     const body = (await req.json()) as {
       imageBase64?: string;

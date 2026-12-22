@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { retrieveCurriculumContext } from "@/lib/ragRetriever";
+import { checkRateLimit } from "@/lib/rateLimit";
 import type {
   AdaptiveQuizItem,
   DeepExplainResult,
@@ -260,6 +261,13 @@ function buildEditorialFallback(
 }
 
 export async function POST(request: Request) {
+  const rl = checkRateLimit("api:sensei", request, 30, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: `Terlalu banyak permintaan ke AI Sensei. Coba lagi dalam ${rl.retryAfterSec} detik.` },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
   try {
     const body = (await request.json()) as SenseiRequestBody;
     if (!body?.prompt || typeof body.prompt !== "string" || body.prompt.trim().length === 0) {

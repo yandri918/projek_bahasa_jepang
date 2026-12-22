@@ -227,7 +227,7 @@ export default function KanjiPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-[#192741]">
-            Canvas Belajar Kanji (2.206 Kanji · JLPT N5–N1)
+            Canvas Belajar Kanji (2.384 Kanji · JLPT N5–N1)
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
             Seluruh bank Kanji JLPT N5–N1 lengkap dengan urutan goresan KanjiVG &amp; bantuan AI

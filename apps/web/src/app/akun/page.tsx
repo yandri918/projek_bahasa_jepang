@@ -23,6 +23,7 @@ import {
   syncLocalProgressToCloud,
   type FullAccountSnapshot,
 } from "@/lib/accountSync";
+import { ProgressBackupCard } from "@/components/ProgressBackupCard";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { GroupRecommendation } from "@/data/placementTest";
 
@@ -701,6 +702,9 @@ export default function AkunPage() {
               </div>
             )}
           </div>
+
+          {/* Local Progress Backup & Restore (JSON) */}
+          <ProgressBackupCard onRestored={loadLocalSummary} />
         </div>
       </div>
     </div>

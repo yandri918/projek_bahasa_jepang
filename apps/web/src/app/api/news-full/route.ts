@@ -3,6 +3,7 @@ import {
   extractVocabFromText,
   type ExtractedNewsVocab,
 } from "@/lib/newsVocabExtractor";
+import { checkRateLimit } from "@/lib/rateLimit";
 
 export interface FullArticleResponse {
   url: string;
@@ -103,6 +104,13 @@ function parseArticleHtml(html: string): {
 }
 
 export async function GET(req: Request) {
+  const rl = checkRateLimit("api:news-full", req, 25, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json(
+      { error: `Permintaan berita terlalu cepat. Coba lagi dalam ${rl.retryAfterSec} detik.` },
+      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
   const { searchParams } = new URL(req.url);
   const rawUrl = (searchParams.get("url") || "").trim();
 

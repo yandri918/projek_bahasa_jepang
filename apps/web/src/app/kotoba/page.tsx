@@ -280,7 +280,7 @@ export default function KotobaPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
             <Layers className="h-6 w-6 text-[#08665B]" />
-            Kotoba (6.922 Kosakata · JLPT N5–N1) &amp; FSRS
+            Kotoba (10.031 Kosakata · JLPT N5–N1) &amp; FSRS
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
             Ulas kartu kosakata dengan algoritma FSRS dan audio pelafalan Jepang.

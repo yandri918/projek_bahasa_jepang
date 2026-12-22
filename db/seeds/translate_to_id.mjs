@@ -199,6 +199,9 @@ async function processVocab() {
     for (const item of list) {
       const joined = (item.meanings_en || []).join("; ");
       if (joined) strings.add(joined);
+      if (item.example_id && item.example_id.trim()) {
+        strings.add(item.example_id.trim());
+      }
     }
   }
 
@@ -212,9 +215,12 @@ async function processVocab() {
         .split(/[;,]/)
         .map((s) => s.trim())
         .filter(Boolean);
+      const exKey = item.example_id ? item.example_id.trim() : "";
+      const exampleId = exKey ? cache[exKey] || exKey : "";
       return {
         ...item,
         meanings_id: meaningsId.length > 0 ? meaningsId : item.meanings_en,
+        example_id: exampleId,
       };
     });
     fs.writeFileSync(files[idx], JSON.stringify(updated), "utf8");
