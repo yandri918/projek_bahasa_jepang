@@ -18,7 +18,7 @@ import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { addUserXpCloud } from "@/lib/accountSync";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
-export type BankSoalSection = "moji" | "goi" | "bunpou" | "star";
+export type BankSoalSection = "moji" | "goi" | "bunpou" | "star" | "dokkai";
 
 export interface BankSoalItem {
   id: string;
@@ -27,6 +27,7 @@ export interface BankSoalItem {
   section: BankSoalSection;
   mondaiLabel: string;
   number: number;
+  passageJa?: string;
   promptJa: string;
   options: [string, string, string, string];
   correctIndex: 0 | 1 | 2 | 3;
@@ -34,11 +35,11 @@ export interface BankSoalItem {
 }
 
 const SESSION_META: Record<JlptLevel, { session: string; count: number }> = {
-  5: { session: "Desember 2022", count: 33 },
-  4: { session: "Juli 2023", count: 36 },
-  3: { session: "Juli 2023", count: 47 },
-  2: { session: "Juli 2023", count: 38 },
-  1: { session: "Juli 2023", count: 33 },
+  5: { session: "Desember 2022", count: 41 },
+  4: { session: "Juli 2023", count: 52 },
+  3: { session: "Juli 2023", count: 72 },
+  2: { session: "Juli 2023", count: 64 },
+  1: { session: "Juli 2023", count: 60 },
 };
 
 const SECTION_LABELS: Record<"all" | BankSoalSection, string> = {
@@ -47,6 +48,7 @@ const SECTION_LABELS: Record<"all" | BankSoalSection, string> = {
   goi: "Goi (Kosakata)",
   bunpou: "Bunpou",
   star: "Bintang ★",
+  dokkai: "Dokkai & Wacana",
 };
 
 const bankCache = new Map<JlptLevel, BankSoalItem[]>();
@@ -104,7 +106,7 @@ export function BankSoalResmiWorkspace() {
   );
 
   const sectionCounts = useMemo(() => {
-    const c = { all: items.length, moji: 0, goi: 0, bunpou: 0, star: 0 };
+    const c = { all: items.length, moji: 0, goi: 0, bunpou: 0, star: 0, dokkai: 0 };
     for (const it of items) c[it.section] += 1;
     return c;
   }, [items]);
@@ -176,10 +178,10 @@ export function BankSoalResmiWorkspace() {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
               <BookOpen className="h-3.5 w-3.5" />
-              Bank Soal Resmi JLPT · 187 Soal Terverifikasi (2022–2023)
+              Bank Soal Resmi JLPT · 289 Soal Terverifikasi (2022–2023)
             </div>
             <h2 className="mt-1.5 text-lg font-extrabold text-[#192741]">
-              Arsip Soal Asli JLPT N5–N1 (Moji · Goi · Bunpou · Bintang ★)
+              Arsip Soal Asli JLPT N5–N1 (Moji · Goi · Bunpou · Bintang ★ · Dokkai)
             </h2>
           </div>
 
@@ -224,7 +226,7 @@ export function BankSoalResmiWorkspace() {
         {/* Section Filter + Mode Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#192741]/10 pt-3">
           <div className="flex flex-wrap gap-1.5">
-            {(["all", "moji", "goi", "bunpou", "star"] as const).map((sec) => (
+            {(["all", "moji", "goi", "bunpou", "star", "dokkai"] as const).map((sec) => (
               <button
                 key={sec}
                 type="button"
@@ -348,6 +350,27 @@ export function BankSoalResmiWorkspace() {
 
           {/* Active Question Card */}
           <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-xs">
+            {current.passageJa && (
+              <div className="mb-5 rounded-2xl border border-[#08665B]/20 bg-[#FAF8F3] p-4">
+                <div className="flex items-center justify-between gap-2 border-b border-[#192741]/10 pb-2">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wide text-[#08665B]">
+                    Teks Bacaan (Dokkai / Wacana)
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => speakJa(current.passageJa || "")}
+                    title="Dengarkan teks bacaan"
+                    className="inline-flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 text-[11px] font-bold text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                  >
+                    <Volume2 className="h-3.5 w-3.5" /> Baca Teks
+                  </button>
+                </div>
+                <div className="mt-2.5 max-h-72 overflow-y-auto whitespace-pre-line pr-1 text-sm leading-relaxed text-[#192741]">
+                  {current.passageJa}
+                </div>
+              </div>
+            )}
+
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#08665B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
@@ -373,7 +396,11 @@ export function BankSoalResmiWorkspace() {
               </button>
             </div>
 
-            <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+            <div
+              className={`mt-5 grid gap-2.5 ${
+                current.options.some((o) => o.length > 22) ? "grid-cols-1" : "sm:grid-cols-2"
+              }`}
+            >
               {current.options.map((opt, optIdx) => {
                 const picked = answers[current.id] === optIdx;
                 const revealed = mode === "practice" && checkedMap[current.id];

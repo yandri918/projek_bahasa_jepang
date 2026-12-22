@@ -559,5 +559,148 @@
     ],
     "correctIndex": 0,
     "correctAnswer": "よく"
+  },
+  {
+    "id": "n5-2022-12-bunpou-q05b",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "bunpou",
+    "mondaiLabel": "文法 問題 1 · Tata Bahasa",
+    "number": 5,
+    "promptJa": "「すみません、トイレはどこですか。」「はい、（　）です。」",
+    "options": [
+      "どこ",
+      "こちら",
+      "だれ",
+      "いくつ"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "こちら"
+  },
+  {
+    "id": "n5-2022-12-dokkai-q14",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "dokkai",
+    "mondaiLabel": "文法 問題 3 · Bunpou Wacana",
+    "number": 14,
+    "passageJa": "きのう、わたしはともだちとスーパーへ【 14 】。あした、わたしのへやでパーティーをします。【 15 】、たくさんりょうりをつくります。スーパーでやさいやにくをかいました。わたしはりょうりがすきですから、らいしゅうのやすみ【 16 】もおいしいケーキを【 17 】。",
+    "promptJa": "Pilih kata yang tepat untuk mengisi 【 14 】 pada wacana di atas.",
+    "options": [
+      "行きます",
+      "行って",
+      "行きました",
+      "行かない"
+    ],
+    "correctIndex": 2,
+    "correctAnswer": "行きました"
+  },
+  {
+    "id": "n5-2022-12-dokkai-q15",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "dokkai",
+    "mondaiLabel": "文法 問題 3 · Bunpou Wacana",
+    "number": 15,
+    "passageJa": "きのう、わたしはともだちとスーパーへ【 14 】。あした、わたしのへやでパーティーをします。【 15 】、たくさんりょうりをつくります。スーパーでやさいやにくをかいました。わたしはりょうりがすきですから、らいしゅうのやすみ【 16 】もおいしいケーキを【 17 】。",
+    "promptJa": "Pilih kata hubung yang tepat untuk mengisi 【 15 】 pada wacana di atas.",
+    "options": [
+      "だから",
+      "でも",
+      "しかし",
+      "それから"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "だから"
+  },
+  {
+    "id": "n5-2022-12-dokkai-q16",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "dokkai",
+    "mondaiLabel": "文法 問題 3 · Bunpou Wacana",
+    "number": 16,
+    "passageJa": "きのう、わたしはともだちとスーパーへ【 14 】。あした、わたしのへやでパーティーをします。【 15 】、たくさんりょうりをつくります。スーパーでやさいやにくをかいました。わたしはりょうりがすきですから、らいしゅうのやすみ【 16 】もおいしいケーキを【 17 】。",
+    "promptJa": "Pilih partikel yang tepat untuk mengisi 【 16 】 pada wacana di atas.",
+    "options": [
+      "に",
+      "を",
+      "が",
+      "へ"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "に"
+  },
+  {
+    "id": "n5-2022-12-dokkai-q17",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "dokkai",
+    "mondaiLabel": "文法 問題 3 · Bunpou Wacana",
+    "number": 17,
+    "passageJa": "きのう、わたしはともだちとスーパーへ【 14 】。あした、わたしのへやでパーティーをします。【 15 】、たくさんりょうりをつくります。スーパーでやさいやにくをかいました。わたしはりょうりがすきですから、らいしゅうのやすみ【 16 】もおいしいケーキを【 17 】。",
+    "promptJa": "Pilih bentuk kata kerja yang tepat untuk mengisi 【 17 】 pada wacana di atas.",
+    "options": [
+      "作りました",
+      "作って",
+      "作りません",
+      "作りたいです"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "作りたいです"
+  },
+  {
+    "id": "n5-2022-12-dokkai-q18",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "dokkai",
+    "mondaiLabel": "読解 問題 4 · Dokkai Pendek",
+    "number": 18,
+    "passageJa": "メモ：やまださんへ\nあしたはさむくなりますから、あたたかいコートをかいにデパートへ行きます。わたしのいえで、わたしが作るピザを食べに来てください。５かいのレストランのまえで会いましょう。",
+    "promptJa": "この人はあしたデパートで何をしますか。",
+    "options": [
+      "ピザを食べます。",
+      "やまださんと勉強します。",
+      "くつを借ります。",
+      "コートを買います。"
+    ],
+    "correctIndex": 3,
+    "correctAnswer": "コートを買います。"
+  },
+  {
+    "id": "n5-2022-12-dokkai-q19",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "dokkai",
+    "mondaiLabel": "読解 問題 4 · Dokkai Pendek",
+    "number": 19,
+    "passageJa": "メモ：やまださんへ\nあしたはさむくなりますから、あたたかいコートをかいにデパートへ行きます。わたしのいえで、わたしが作るピザを食べに来てください。５かいのレストランのまえで会いましょう。",
+    "promptJa": "このメモで、やまださんにいちばん言いたいことは何ですか。",
+    "options": [
+      "私が作るピザを食べに来てください。",
+      "あしたデパートでコートを買ってください。",
+      "レストランでピザを注文してください。",
+      "５かいで映画を見てください。"
+    ],
+    "correctIndex": 0,
+    "correctAnswer": "私が作るピザを食べに来てください。"
+  },
+  {
+    "id": "n5-2022-12-dokkai-q22",
+    "jlptLevel": 5,
+    "examSession": "JLPT N5 · Desember 2022",
+    "section": "dokkai",
+    "mondaiLabel": "読解 問題 6 · Dokkai Informasi",
+    "number": 22,
+    "passageJa": "メモ：やまださんへ\nあしたはさむくなりますから、あたたかいコートをかいにデパートへ行きます。わたしのいえで、わたしが作るピザを食べに来てください。５かいのレストランのまえで会いましょう。",
+    "promptJa": "二人は何かい（lantai berapa）で会いますか。",
+    "options": [
+      "３かい",
+      "５かい",
+      "２かい",
+      "１かい"
+    ],
+    "correctIndex": 1,
+    "correctAnswer": "５かい"
   }
 ]

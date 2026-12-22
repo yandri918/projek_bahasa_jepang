@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { BankSoalResmiWorkspace } from "@/components/BankSoalResmiWorkspace";
+import { JlptDriveArchivePanel } from "@/components/JlptDriveArchivePanel";
 import {
   generateJlptMockExam,
   type ExamSection,
@@ -36,7 +37,7 @@ const EXAM_PRESETS = [
 ] as const;
 
 export default function SimulasiJlptPage() {
-  const [sourceTab, setSourceTab] = useState<"official" | "generator">("official");
+  const [sourceTab, setSourceTab] = useState<"official" | "archive" | "generator">("official");
   const [level, setLevel] = useState<JlptLevel>(5);
   const [presetIdx, setPresetIdx] = useState<number>(0);
 
@@ -156,33 +157,46 @@ export default function SimulasiJlptPage() {
         </div>
 
         {/* Source Switcher Tabs */}
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#192741]/12 bg-white p-1.5 shadow-xs">
+        <div className="grid gap-2 rounded-2xl border border-[#192741]/12 bg-white p-1.5 shadow-xs sm:grid-cols-3">
           <button
             type="button"
             onClick={() => setSourceTab("official")}
-            className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition sm:text-sm ${
+            className={`rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
               sourceTab === "official"
                 ? "bg-[#08665B] text-white shadow-xs"
                 : "text-[#192741]/75 hover:bg-[#FAF8F3]"
             }`}
           >
-            Bank Soal Resmi (2022–2023 · 187 Soal)
+            Bank Soal Interaktif (289 Soal)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSourceTab("archive")}
+            className={`rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
+              sourceTab === "archive"
+                ? "bg-[#08665B] text-white shadow-xs"
+                : "text-[#192741]/75 hover:bg-[#FAF8F3]"
+            }`}
+          >
+            Download Arsip PDF (2010–2023)
           </button>
           <button
             type="button"
             onClick={() => setSourceTab("generator")}
-            className={`rounded-xl px-4 py-2.5 text-xs font-extrabold transition sm:text-sm ${
+            className={`rounded-xl px-3 py-2.5 text-xs font-extrabold transition ${
               sourceTab === "generator"
                 ? "bg-[#08665B] text-white shadow-xs"
                 : "text-[#192741]/75 hover:bg-[#FAF8F3]"
             }`}
           >
-            Generator Simulasi Acak (N5–N1)
+            Generator Simulasi Acak
           </button>
         </div>
 
         {sourceTab === "official" ? (
           <BankSoalResmiWorkspace />
+        ) : sourceTab === "archive" ? (
+          <JlptDriveArchivePanel />
         ) : (
           <>
 
