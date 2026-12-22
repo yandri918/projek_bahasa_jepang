@@ -1,4 +1,4 @@
-const CACHE_NAME = "ai-sensei-pwa-v1";
+const CACHE_NAME = "ai-sensei-pwa-v2";
 const PRECACHE_URLS = ["/", "/manifest.json", "/icon-192.png", "/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -28,8 +28,24 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
 
-  // Cache-first for offline JLPT JSON bundles & icons
-  if (url.pathname.startsWith("/data/") || url.pathname.endsWith(".png")) {
+  // Network-first with offline cache fallback for JLPT JSON datasets (so updates appear immediately)
+  if (url.pathname.startsWith("/data/")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Cache-first for static icons
+  if (url.pathname.endsWith(".png")) {
     event.respondWith(
       caches.match(req).then(
         (cached) =>
