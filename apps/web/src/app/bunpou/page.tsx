@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowLeft,
   BookMarked,
+  BookOpen,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
@@ -78,6 +80,17 @@ export default function BunpouPage() {
   const [studentSentence, setStudentSentence] = useState("");
   const [senseiLoading, setSenseiLoading] = useState(false);
   const [senseiReply, setSenseiReply] = useState<SenseiStructuredResponse | null>(null);
+
+  useEffect(() => {
+    try {
+      const lvlParam = Number(new URLSearchParams(window.location.search).get("level"));
+      if (lvlParam >= 1 && lvlParam <= 5) {
+        setLevel(lvlParam as JlptLevel);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -273,6 +286,13 @@ export default function BunpouPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/belajar?level=${level}&tab=bunpou`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#08665B]/30 bg-[#08665B]/8 px-3 py-1.5 text-xs font-semibold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            Pusat Belajar N{level}
+          </Link>
           <button
             type="button"
             onClick={() => setShowFurigana((prev) => !prev)}

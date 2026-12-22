@@ -192,7 +192,7 @@ export function BelajarLevelMaterials({
               </p>
             </div>
             <Link
-              href="/kotoba"
+              href={`/kotoba?level=${level}`}
               className="inline-flex items-center gap-1 rounded-xl bg-[#08665B]/10 px-3 py-1.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B] hover:text-white"
             >
               Latih Flashcard FSRS <ArrowRight className="h-3.5 w-3.5" />
@@ -346,7 +346,7 @@ export function BelajarLevelMaterials({
                 />
               </div>
               <Link
-                href="/bunpou"
+                href={`/bunpou?level=${level}`}
                 className="shrink-0 rounded-xl bg-[#08665B]/10 px-3 py-1.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B] hover:text-white"
               >
                 Mode Penuh
@@ -460,7 +460,7 @@ export function BelajarLevelMaterials({
               />
             </div>
             <Link
-              href="/kanji"
+              href={`/kanji?level=${level}`}
               className="shrink-0 rounded-xl bg-[#08665B] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#065249]"
             >
               Kanji Canvas

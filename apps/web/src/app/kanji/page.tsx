@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
-import { Database, Search } from "lucide-react";
+import Link from "next/link";
+import { BookOpen, Database, Search } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { KanjiCanvas } from "@/components/KanjiCanvas";
 import { KANJI_STARTER_DATA } from "@/data/kanjiStarter";
@@ -47,6 +48,17 @@ export default function KanjiPage() {
   const [selectedChar, setSelectedChar] = useState<string>("日");
   const [loadingLevel, setLoadingLevel] = useState(false);
   const [dataSourceLabel, setDataSourceLabel] = useState<string>("Memuat JLPT N5...");
+
+  useEffect(() => {
+    try {
+      const lvlParam = Number(new URLSearchParams(window.location.search).get("level"));
+      if (lvlParam >= 1 && lvlParam <= 5) {
+        setLevel(lvlParam as JlptLevel);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -222,9 +234,18 @@ export default function KanjiPage() {
             Sensei.
           </p>
         </div>
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[#192741]/12 bg-white px-3 py-1.5 text-xs font-medium text-[#192741]/75">
-          <Database className="h-3.5 w-3.5 text-[#08665B]" />
-          {loadingLevel ? "Memuat..." : dataSourceLabel}
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/belajar?level=${level}&tab=kanji`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#08665B]/30 bg-[#08665B]/8 px-3 py-1.5 text-xs font-semibold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            Pusat Belajar N{level}
+          </Link>
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#192741]/12 bg-white px-3 py-1.5 text-xs font-medium text-[#192741]/75">
+            <Database className="h-3.5 w-3.5 text-[#08665B]" />
+            {loadingLevel ? "Memuat..." : dataSourceLabel}
+          </div>
         </div>
       </div>
 

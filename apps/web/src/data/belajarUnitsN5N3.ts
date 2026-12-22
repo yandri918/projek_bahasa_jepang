@@ -1,6 +1,20 @@
 import type { UnitExercise } from "@/types/learning";
 import { UNIT_04_EXERCISES } from "@/data/unit04Exercises";
 
+export interface UnitGrammarFormula {
+  pattern: string;
+  formula: string;
+  meaning: string;
+  nuance: string;
+}
+
+export interface UnitDialogueLine {
+  speaker: string;
+  ja: string;
+  furigana: string;
+  id: string;
+}
+
 export interface BelajarUnit {
   id: string;
   jlptLevel: 5 | 4 | 3 | 2 | 1;
@@ -9,6 +23,12 @@ export interface BelajarUnit {
   titleJa: string;
   summaryId: string;
   keyPoints: string[];
+  grammarFormulas?: UnitGrammarFormula[];
+  miniDialogue?: {
+    title: string;
+    lines: UnitDialogueLine[];
+  };
+  commonMistakes?: string[];
   exercises: UnitExercise[];
 }
 

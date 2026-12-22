@@ -9,14 +9,14 @@ export default function HomePage() {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/10 px-3 py-1 text-xs font-semibold text-[#08665B]">
-              <Flame className="h-3.5 w-3.5 text-[#E77960]" /> Sesi Harian Personal · N5 Pilot
+              <Flame className="h-3.5 w-3.5 text-[#E77960]" /> Sesi Harian Personal · JLPT N5–N1
             </span>
             <h1 className="mt-3 text-2xl font-bold tracking-tight text-[#192741] sm:text-3xl">
-              Selamat datang! Hari ini kita berlatih tujuan &amp; lokasi kegiatan.
+              Selamat datang! Lanjutkan belajar Jepang per level hari ini.
             </h1>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#192741]/75">
-              Pilih durasi sesuai waktumu hari ini. Semua latihan menyimpan progres otomatis dan
-              terhubung ke jadwal pengulangan FSRS serta AI Sensei.
+              Semua materi Unit, Kotoba, Bunpou, dan Kanji kini terpadu per level (N5–N1) di Pusat
+              Belajar. Progres tersimpan otomatis dan terhubung ke jadwal FSRS serta AI Sensei.
             </p>
           </div>
         </div>
@@ -26,13 +26,13 @@ export default function HomePage() {
             href="/belajar"
             className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#065249]"
           >
-            Mulai Sesi 15 Menit (Unit 04) <ArrowRight className="h-4 w-4" />
+            Buka Pusat Belajar N5–N1 <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             href="/belajar?mode=5min"
             className="inline-flex items-center gap-2 rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-5 py-3 text-sm font-semibold text-[#192741] transition hover:border-[#08665B]/40"
           >
-            <Clock className="h-4 w-4 text-[#E77960]" /> Saya hanya punya 5 menit
+            <Clock className="h-4 w-4 text-[#E77960]" /> Sesi Cepat 5 Menit
           </Link>
           <Link
             href="/tes-awal"

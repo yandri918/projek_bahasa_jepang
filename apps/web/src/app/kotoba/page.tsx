@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import {
+  BookOpen,
   CheckCircle2,
   Database,
   Layers,
@@ -82,6 +84,14 @@ export default function KotobaPage() {
   const [reviewedToday, setReviewedToday] = useState(0);
 
   useEffect(() => {
+    try {
+      const lvlParam = Number(new URLSearchParams(window.location.search).get("level"));
+      if (lvlParam >= 1 && lvlParam <= 5) {
+        setLevel(lvlParam as JlptLevel);
+      }
+    } catch {
+      // ignore
+    }
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
@@ -276,7 +286,14 @@ export default function KotobaPage() {
             Ulas kartu kosakata dengan algoritma FSRS dan audio pelafalan Jepang.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`/belajar?level=${level}&tab=kotoba`}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#08665B]/30 bg-[#08665B]/8 px-3 py-1.5 text-xs font-semibold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
+          >
+            <BookOpen className="h-3.5 w-3.5" />
+            Pusat Belajar N{level}
+          </Link>
           <button
             type="button"
             onClick={() => setShowFurigana((prev) => !prev)}

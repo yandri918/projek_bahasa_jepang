@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   BookMarked,
   BookOpen,
@@ -10,12 +11,14 @@ import {
   HelpCircle,
   Layers,
   Lightbulb,
+  MessageSquareText,
   PenTool,
   RotateCcw,
   Sparkles,
   Volume2,
   XCircle,
 } from "lucide-react";
+import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import {
   BelajarLevelMaterials,
   type MaterialTab,
@@ -49,10 +52,37 @@ export default function BelajarMultiLevelPage() {
   const [showFurigana, setShowFurigana] = useState(true);
   const [showHint, setShowHint] = useState(false);
   const [showCheatSheet, setShowCheatSheet] = useState(true);
+  const [quickMode, setQuickMode] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
 
   useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const lvlParam = Number(params.get("level"));
+      if (lvlParam >= 1 && lvlParam <= 5) {
+        const parsedLvl = lvlParam as JlptLevel;
+        setLevel(parsedLvl);
+        const first = BELAJAR_UNITS.find((u) => u.jlptLevel === parsedLvl);
+        if (first) setSelectedUnitId(first.id);
+      }
+      const tabParam = params.get("tab");
+      if (
+        tabParam === "units" ||
+        tabParam === "kotoba" ||
+        tabParam === "bunpou" ||
+        tabParam === "kanji"
+      ) {
+        setActiveTab(tabParam);
+      }
+      if (params.get("mode") === "5min") {
+        setQuickMode(true);
+        setShowCheatSheet(false);
+      }
+    } catch {
+      // ignore URL parsing errors
+    }
+
     try {
       const raw = window.localStorage.getItem(COMPLETED_STORAGE_KEY);
       if (raw) {
@@ -158,17 +188,25 @@ export default function BelajarMultiLevelPage() {
       <section className="rounded-3xl bg-gradient-to-br from-[#08665B] via-[#0e5a63] to-[#192741] p-5 text-white shadow-sm sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
-              <BookOpen className="h-3.5 w-3.5 text-[#F6C48B]" />
-              Latihan Terstruktur Per Level · JLPT N5 sampai N1
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
+                <BookOpen className="h-3.5 w-3.5 text-[#F6C48B]" />
+                Pusat Materi Terpadu · JLPT N5 sampai N1
+              </div>
+              {quickMode && (
+                <span className="inline-flex items-center rounded-full bg-[#F6C48B]/25 px-2.5 py-1 text-[11px] font-bold text-[#F6C48B]">
+                  Mode Cepat 5 Menit
+                </span>
+              )}
             </div>
             <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
               Belajar Interaktif Per Level (N5–N1)
             </h1>
             <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
-              15 unit latihan tata bahasa &amp; nuansa inti dari <strong>N5 hingga N1</strong>{" "}
-              ({totalExercises} soal interaktif dengan ringkasan materi, audio pelafalan `ja-JP`,
-              petunjuk, kalimat pembanding, dan poin XP).
+              {BELAJAR_UNITS.length} unit latihan tata bahasa &amp; nuansa mendalam dari{" "}
+              <strong>N5 hingga N1</strong> ({totalExercises} soal interaktif), lengkap dengan
+              rumus, dialog audio, tab <strong>Kotoba, Bunpou, dan Kanji</strong> per level, serta
+              poin XP.
             </p>
           </div>
 
@@ -270,7 +308,7 @@ export default function BelajarMultiLevelPage() {
 
         {/* Unit Cards within Active Level (shown when Latihan Unit tab active) */}
         {activeTab === "units" && (
-          <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {unitsInLevel.map((u) => {
             const isSelected = u.id === activeUnit.id;
             const isDone = completedUnits.includes(u.id);
@@ -334,13 +372,94 @@ export default function BelajarMultiLevelPage() {
         </div>
 
         {showCheatSheet && (
-          <div className="mt-3 rounded-2xl bg-[#FAF8F3] p-4 text-xs text-[#192741]">
-            <p className="font-semibold text-[#192741]/85">{activeUnit.summaryId}</p>
-            <ul className="mt-2 list-disc space-y-1 pl-4 text-[#192741]/85">
-              {activeUnit.keyPoints.map((pt, i) => (
-                <li key={i}>{pt}</li>
-              ))}
-            </ul>
+          <div className="mt-3 space-y-3.5">
+            <div className="rounded-2xl bg-[#FAF8F3] p-4 text-xs text-[#192741]">
+              <p className="font-semibold text-[#192741]/85">{activeUnit.summaryId}</p>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-[#192741]/85">
+                {activeUnit.keyPoints.map((pt, i) => (
+                  <li key={i}>{pt}</li>
+                ))}
+              </ul>
+            </div>
+
+            {activeUnit.grammarFormulas && activeUnit.grammarFormulas.length > 0 && (
+              <div className="grid gap-2.5 sm:grid-cols-3">
+                {activeUnit.grammarFormulas.map((gf, i) => (
+                  <div
+                    key={i}
+                    className="rounded-2xl border border-[#08665B]/15 bg-[#08665B]/4 p-3.5 text-xs"
+                  >
+                    <div className="font-extrabold text-[#08665B]">{gf.pattern}</div>
+                    <div className="mt-1 rounded-lg bg-white/85 px-2 py-1 font-mono text-[11px] text-[#192741]/80">
+                      {gf.formula}
+                    </div>
+                    <div className="mt-1.5 font-bold text-[#192741]">{gf.meaning}</div>
+                    <p className="mt-0.5 leading-relaxed text-[#192741]/70">{gf.nuance}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {activeUnit.miniDialogue && (
+              <div className="rounded-2xl border border-[#192741]/10 bg-white p-4">
+                <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#192741]">
+                  <MessageSquareText className="h-4 w-4 text-[#08665B]" />
+                  Dialog Kontekstual: {activeUnit.miniDialogue.title}
+                </div>
+                <div className="mt-2.5 space-y-2">
+                  {activeUnit.miniDialogue.lines.map((line, i) => (
+                    <div
+                      key={i}
+                      className="flex items-start justify-between gap-2 rounded-xl bg-[#FAF8F3] p-3 text-xs"
+                    >
+                      <div>
+                        <span className="inline-block rounded-md bg-[#192741] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                          {line.speaker}
+                        </span>
+                        <div className="mt-1 text-sm font-bold text-[#192741]">{line.ja}</div>
+                        {showFurigana && (
+                          <div className="text-[11px] text-[#192741]/60">{line.furigana}</div>
+                        )}
+                        <div className="mt-0.5 font-medium text-[#08665B]">{line.id}</div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => speakJa(line.ja)}
+                        title="Dengarkan dialog"
+                        className="shrink-0 rounded-lg bg-white p-1.5 text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                      >
+                        <Volume2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {activeUnit.commonMistakes && activeUnit.commonMistakes.length > 0 && (
+              <div className="rounded-2xl border border-[#E77960]/30 bg-[#E77960]/8 p-3.5 text-xs text-[#192741]">
+                <div className="flex items-center gap-1.5 font-extrabold text-[#b8462c]">
+                  <AlertTriangle className="h-4 w-4" />
+                  Jebakan Umum Pembelajar
+                </div>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[#192741]/85">
+                  {activeUnit.commonMistakes.map((m, i) => (
+                    <li key={i}>{m}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            <AiDeepExplainPanel
+              compact
+              itemKind="bunpou"
+              itemKey={`belajar-unit-${activeUnit.id}`}
+              title={`${activeUnit.code}: ${activeUnit.titleJa}`}
+              reading={activeUnit.titleId}
+              meaningId={activeUnit.summaryId}
+              jlptLevel={activeUnit.jlptLevel}
+              extra={activeUnit.keyPoints.join(" | ")}
+            />
           </div>
         )}
       </section>

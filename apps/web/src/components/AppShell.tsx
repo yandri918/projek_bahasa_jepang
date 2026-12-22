@@ -28,29 +28,51 @@ import {
   Youtube,
 } from "lucide-react";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Hari Ini", icon: CalendarCheck },
-  { href: "/pemula", label: "Paket Pemula", icon: GraduationCap },
-  { href: "/lanjutan", label: "Paket Lanjutan", icon: Award },
-  { href: "/belajar", label: "Belajar", icon: BookOpen },
-  { href: "/kotoba", label: "Kotoba", icon: Layers },
-  { href: "/bunpou", label: "Bunpou", icon: BookMarked },
-  { href: "/kanji", label: "Kanji", icon: PenTool },
-  { href: "/scan-kanji", label: "Scan Kanji", icon: Camera },
-  { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
-  { href: "/karier", label: "Karier", icon: Briefcase },
-  { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
-  { href: "/simulasi", label: "Simulasi", icon: FileCheck2 },
-  { href: "/sensei", label: "Sensei", icon: MessageCircle },
-  { href: "/berita", label: "Berita NHK", icon: Newspaper },
-  { href: "/sumber-belajar", label: "Sumber & YT", icon: Youtube },
-  { href: "/progres", label: "Progres", icon: BarChart3 },
-  { href: "/akun", label: "Profil", icon: UserCircle2 },
+const NAV_GROUPS = [
+  {
+    title: "Belajar Utama",
+    items: [
+      { href: "/", label: "Hari Ini", icon: CalendarCheck },
+      { href: "/belajar", label: "Belajar N5–N1", icon: BookOpen },
+      { href: "/pemula", label: "Paket Pemula", icon: GraduationCap },
+      { href: "/lanjutan", label: "Paket Lanjutan", icon: Award },
+    ],
+  },
+  {
+    title: "Latihan & Alat",
+    items: [
+      { href: "/kotoba", label: "Flashcard Kotoba", icon: Layers },
+      { href: "/bunpou", label: "Bank Bunpou", icon: BookMarked },
+      { href: "/kanji", label: "Kanji Canvas", icon: PenTool },
+      { href: "/scan-kanji", label: "Scan Kanji", icon: Camera },
+      { href: "/simulasi", label: "Simulasi JLPT", icon: FileCheck2 },
+      { href: "/sensei", label: "AI Sensei", icon: MessageCircle },
+    ],
+  },
+  {
+    title: "Karier & Jepang",
+    items: [
+      { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
+      { href: "/karier", label: "Karier", icon: Briefcase },
+      { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
+      { href: "/berita", label: "Berita NHK", icon: Newspaper },
+      { href: "/sumber-belajar", label: "Sumber & YT", icon: Youtube },
+    ],
+  },
+  {
+    title: "Akun",
+    items: [
+      { href: "/progres", label: "Progres", icon: BarChart3 },
+      { href: "/akun", label: "Profil", icon: UserCircle2 },
+    ],
+  },
 ];
+
+const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
 const MOBILE_PRIMARY_TABS = [
   { href: "/", label: "Hari Ini", icon: CalendarCheck },
-  { href: "/kotoba", label: "Kotoba", icon: Layers },
+  { href: "/belajar", label: "Belajar", icon: BookOpen },
   { href: "/kanji", label: "Kanji", icon: PenTool },
   { href: "/sensei", label: "Sensei", icon: MessageCircle },
 ];
@@ -163,26 +185,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
             </div>
 
-            <nav className="mt-3 flex flex-1 flex-col gap-1 overflow-y-auto pr-1">
-              {NAV_ITEMS.map((item) => {
-                const Icon = item.icon;
-                const active = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setDrawerOpen(false)}
-                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
-                      active
-                        ? "bg-[#08665B] text-white"
-                        : "text-[#192741]/80 hover:bg-[#FAF8F3]"
-                    }`}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" />
-                    {item.label}
-                  </Link>
-                );
-              })}
+            <nav className="mt-3 flex flex-1 flex-col gap-4 overflow-y-auto pr-1">
+              {NAV_GROUPS.map((group) => (
+                <div key={group.title} className="space-y-1">
+                  <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#192741]/45">
+                    {group.title}
+                  </div>
+                  {group.items.map((item) => {
+                    const Icon = item.icon;
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setDrawerOpen(false)}
+                        className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+                          active
+                            ? "bg-[#08665B] text-white"
+                            : "text-[#192741]/80 hover:bg-[#FAF8F3]"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4 shrink-0" />
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
 
               <div className="mt-2 border-t border-[#192741]/10 pt-2">
                 <Link
@@ -216,25 +245,32 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
 
-        <nav className="flex flex-1 flex-col gap-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const active = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
-                  active
-                    ? "bg-[#08665B] text-white shadow-xs"
-                    : "text-[#192741]/75 hover:bg-[#FAF8F3] hover:text-[#192741]"
-                }`}
-              >
-                <Icon className="h-4 w-4" />
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="flex flex-1 flex-col gap-4">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.title} className="space-y-0.5">
+              <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#192741]/45">
+                {group.title}
+              </div>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
+                      active
+                        ? "bg-[#08665B] text-white shadow-xs"
+                        : "text-[#192741]/75 hover:bg-[#FAF8F3] hover:text-[#192741]"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
         </nav>
 
         <div className="mt-4 space-y-2">
