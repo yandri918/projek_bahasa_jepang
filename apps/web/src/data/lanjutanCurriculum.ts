@@ -1,6 +1,8 @@
 import { LANJUTAN_CHAPTERS_A } from "@/data/lanjutanChaptersA";
 import { LANJUTAN_CHAPTERS_B } from "@/data/lanjutanChaptersB";
-import type { LanjutanModuleGroup, PemulaChapter } from "@/types/pemula";
+import { LANJUTAN_EXPANSIONS_A } from "@/data/lanjutanExpansionsA";
+import { LANJUTAN_EXPANSIONS_B } from "@/data/lanjutanExpansionsB";
+import type { LanjutanModuleGroup, PemulaChapter, PemulaChapterExpansion } from "@/types/pemula";
 
 export const LANJUTAN_MODULE_GROUPS: Array<{
   id: LanjutanModuleGroup;
@@ -34,7 +36,25 @@ export const LANJUTAN_MODULE_GROUPS: Array<{
   },
 ];
 
+const ALL_EXPANSIONS: Record<number, PemulaChapterExpansion> = {
+  ...LANJUTAN_EXPANSIONS_A,
+  ...LANJUTAN_EXPANSIONS_B,
+};
+
+function mergeChapter(base: PemulaChapter): PemulaChapter {
+  const exp = ALL_EXPANSIONS[base.chapter];
+  if (!exp) return base;
+  return {
+    ...base,
+    vocab: [...base.vocab, ...exp.extraVocab],
+    patterns: exp.extraPatterns ? [...base.patterns, ...exp.extraPatterns] : base.patterns,
+    commonMistakes: exp.commonMistakes,
+    renshuuDrills: exp.renshuuDrills,
+    quiz: [...base.quiz, ...exp.extraQuiz],
+  };
+}
+
 export const LANJUTAN_CHAPTERS: PemulaChapter[] = [
   ...LANJUTAN_CHAPTERS_A,
   ...LANJUTAN_CHAPTERS_B,
-];
+].map(mergeChapter);

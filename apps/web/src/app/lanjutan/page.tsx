@@ -123,7 +123,7 @@ export default function PaketLanjutanPage() {
             </div>
             <div className="mt-2 flex items-center justify-between text-[11px] text-white/80">
               <span>{completedChapters.length} / 25 Bab selesai</span>
-              <span>75 Soal Latihan N4</span>
+              <span>325 Kata · 125 Soal N4</span>
             </div>
           </div>
         </div>
