@@ -7,9 +7,11 @@ import type { LpkQuizPack } from "@/data/lpkCurriculumData";
 interface Props {
   orgName: string;
   quiz: LpkQuizPack;
+  packCode?: string;
+  sourceLabel?: string;
 }
 
-export function LpkPrintableExamView({ orgName, quiz }: Props) {
+export function LpkPrintableExamView({ orgName, quiz, packCode, sourceLabel }: Props) {
   const [includeAnswerKey, setIncludeAnswerKey] = useState(false);
 
   return (
@@ -61,6 +63,8 @@ export function LpkPrintableExamView({ orgName, quiz }: Props) {
               <p className="text-xs text-[#192741]/70">
                 Cakupan: {quiz.chapterRange} · Jumlah: {quiz.questions.length} Soal · KKM:{" "}
                 {quiz.passingScore}/100
+                {packCode ? ` · Kode Paket: ${packCode}` : ""}
+                {sourceLabel ? ` (${sourceLabel})` : ""}
               </p>
             </div>
             <div className="grid grid-cols-2 gap-x-4 gap-y-1 rounded-xl border border-[#141413]/30 px-3 py-2 text-xs">
@@ -101,6 +105,7 @@ export function LpkPrintableExamView({ orgName, quiz }: Props) {
           <div className="mt-8 break-before-page rounded-2xl border-2 border-dashed border-[#08665B] bg-[#FAF9F5] p-5 print:bg-white">
             <h3 className="text-sm font-black text-[#08665B] uppercase">
               Kunci Jawaban &amp; Pembahasan (Pegangan Sensei) — {quiz.title}
+              {packCode ? ` [${packCode}]` : ""}
             </h3>
             <div className="mt-3 space-y-2 text-xs">
               {quiz.questions.map((q, idx) => (

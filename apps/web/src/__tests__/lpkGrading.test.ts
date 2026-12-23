@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GET, POST } from "@/app/api/lpk/records/route";
+import { POST as generateQuizPost } from "@/app/api/lpk/generate-quiz/route";
 import {
   LPK_HOMEWORK_TASKS,
   LPK_LEARNING_STAGES,
@@ -13,6 +14,7 @@ import {
   isCustomHomeworkId,
   type LpkStudentRecord,
 } from "@/lib/lpkGrading";
+import { generateDynamicLpkQuizPack } from "@/lib/lpkQuizGenerator";
 
 describe("LPK Curriculum, Grading Engine & API Auth", () => {
   it("validates 4 learning stages, 4 PR tasks, 3 daily quizzes (20Q each), and 1 final exam (25Q)", () => {
@@ -135,5 +137,45 @@ describe("LPK Curriculum, Grading Engine & API Auth", () => {
       })
     );
     expect(postRes.status).toBe(401);
+
+    const genRes = await generateQuizPost(
+      new Request("http://localhost:3000/api/lpk/generate-quiz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quizId: "lpk-uh-1", topicPrompt: "partikel" }),
+      })
+    );
+    expect(genRes.status).toBe(401);
+  });
+
+  it("generates dynamic non-static 20Q daily quizzes and 25Q final exams with unique pack codes", () => {
+    const uh1A = generateDynamicLpkQuizPack("lpk-uh-1", { seed: "seed-alpha" });
+    const uh1B = generateDynamicLpkQuizPack("lpk-uh-1", { seed: "seed-beta" });
+    const uh3 = generateDynamicLpkQuizPack("lpk-uh-3", { seed: "seed-gamma" });
+    const finalExam = generateDynamicLpkQuizPack("lpk-ujian-akhir", { seed: "seed-delta" });
+
+    expect(uh1A.quiz.questions).toHaveLength(20);
+    expect(uh1B.quiz.questions).toHaveLength(20);
+    expect(uh3.quiz.questions).toHaveLength(20);
+    expect(finalExam.quiz.questions).toHaveLength(25);
+
+    expect(uh1A.packCode).toMatch(/^PKT-UH1-[A-Z0-9]{4}$/);
+    expect(uh1A.packCode).not.toBe(uh1B.packCode);
+    expect(uh1A.poolSize).toBeGreaterThan(40);
+    expect(uh3.poolSize).toBeGreaterThan(60);
+    expect(finalExam.poolSize).toBeGreaterThan(60);
+
+    // Ensure different seeds produce different prompt sets/orders
+    const promptsA = uh1A.quiz.questions.map((q) => q.promptJa).join("|");
+    const promptsB = uh1B.quiz.questions.map((q) => q.promptJa).join("|");
+    expect(promptsA).not.toBe(promptsB);
+
+    for (const pack of [uh1A, uh3, finalExam]) {
+      for (const q of pack.quiz.questions) {
+        expect(q.options).toHaveLength(4);
+        expect(q.correctIndex).toBeGreaterThanOrEqual(0);
+        expect(q.correctIndex).toBeLessThan(4);
+      }
+    }
   });
 });

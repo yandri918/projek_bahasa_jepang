@@ -16,7 +16,10 @@ import {
   Monitor,
   PlusCircle,
   Printer,
+  RotateCcw,
   Send,
+  Shuffle,
+  Sparkles,
   XCircle,
 } from "lucide-react";
 import { LpkCertificateView } from "@/components/LpkCertificateView";
@@ -25,6 +28,7 @@ import {
   LPK_HOMEWORK_TASKS,
   LPK_LEARNING_STAGES,
   LPK_QUIZ_PACKS,
+  type LpkQuizPack,
 } from "@/data/lpkCurriculumData";
 import {
   buildCustomHomeworkId,
@@ -35,6 +39,10 @@ import {
   type LpkRecordItemType,
   type LpkStudentRecord,
 } from "@/lib/lpkGrading";
+import {
+  generateDynamicLpkQuizPack,
+  type GeneratedQuizResult,
+} from "@/lib/lpkQuizGenerator";
 
 const LOCAL_LPK_KEY = "ai_sensei_lpk_records_v1";
 const NEW_CUSTOM_PR_OPTION = "__NEW_CUSTOM_PR__";
@@ -63,6 +71,11 @@ export default function LpkClassPage() {
   const [examModeView, setExamModeView] = useState<"cbt" | "paper">("cbt");
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
+
+  // Dynamic Quiz Generator state (Opsi 1 local bank + Opsi 2 AI Gemini)
+  const [generatedPacks, setGeneratedPacks] = useState<Record<string, GeneratedQuizResult>>({});
+  const [aiTopicPrompt, setAiTopicPrompt] = useState<string>("");
+  const [generatingAi, setGeneratingAi] = useState<boolean>(false);
 
   // Manual paper/CBT/PR score input state (Tab 3)
   const [manualItemId, setManualItemId] = useState<string>(LPK_QUIZ_PACKS[0].id);
@@ -254,8 +267,86 @@ export default function LpkClassPage() {
     }
   };
 
-  const activeQuiz =
+  const baseQuiz =
     LPK_QUIZ_PACKS.find((q) => q.id === selectedQuizId) ?? LPK_QUIZ_PACKS[0];
+  const activeGenerated = generatedPacks[selectedQuizId] ?? null;
+  const activeQuiz: LpkQuizPack = activeGenerated?.quiz ?? baseQuiz;
+  const activePackCode = activeGenerated?.packCode ?? `STD-${baseQuiz.id.replace("lpk-", "").toUpperCase()}`;
+  const activeSourceLabel =
+    activeGenerated?.source === "gemini_ai"
+      ? "Gemini AI"
+      : activeGenerated?.source === "bank_lokal"
+        ? `Bank Lokal · ${activeGenerated.poolSize} soal`
+        : "Paket Standar";
+
+  const handleGenerateLocalPack = () => {
+    const res = generateDynamicLpkQuizPack(selectedQuizId, {
+      topicHint: aiTopicPrompt.trim() || undefined,
+    });
+    setGeneratedPacks((prev) => ({ ...prev, [selectedQuizId]: res }));
+    setQuizAnswers({});
+    setQuizSubmitted(false);
+    setStatusMsg(
+      `Paket soal baru ${res.packCode} berhasil di-generate (${res.quiz.questions.length} soal acak dari pool ${res.poolSize} soal, siap untuk Mode CBT & Cetak PDF A4)!`
+    );
+  };
+
+  const handleGenerateAiPack = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setGeneratingAi(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/lpk/generate-quiz", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          quizId: selectedQuizId,
+          topicPrompt: aiTopicPrompt.trim(),
+          questionCount: baseQuiz.kind === "final_exam" ? 25 : 20,
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        message?: string;
+        source?: "bank_lokal" | "gemini_ai";
+        packCode?: string;
+        poolSize?: number;
+        quiz?: LpkQuizPack;
+      };
+      if (!res.ok || !json.quiz || !json.packCode) {
+        setStatusMsg(json.error || "Gagal men-generate soal AI.");
+        return;
+      }
+      setGeneratedPacks((prev) => ({
+        ...prev,
+        [selectedQuizId]: {
+          packCode: json.packCode!,
+          source: json.source ?? "bank_lokal",
+          poolSize: json.poolSize ?? json.quiz!.questions.length,
+          quiz: json.quiz!,
+        },
+      }));
+      setQuizAnswers({});
+      setQuizSubmitted(false);
+      setStatusMsg(json.message || `Paket soal ${json.packCode} berhasil dibuat!`);
+    } catch {
+      setStatusMsg("Gagal terhubung ke server AI. Gunakan tombol Generate Bank Lokal.");
+    } finally {
+      setGeneratingAi(false);
+    }
+  };
+
+  const handleResetQuizPack = () => {
+    setGeneratedPacks((prev) => {
+      const next = { ...prev };
+      delete next[selectedQuizId];
+      return next;
+    });
+    setQuizAnswers({});
+    setQuizSubmitted(false);
+    setStatusMsg(`Dikembalikan ke paket standar ${baseQuiz.title}.`);
+  };
 
   const handleSubmitQuiz = async () => {
     if (quizSubmitted) return;
@@ -272,7 +363,7 @@ export default function LpkClassPage() {
       studentEmail,
       itemType: activeQuiz.kind,
       itemId: activeQuiz.id,
-      submissionText: `Benar ${right}/${activeQuiz.questions.length}`,
+      submissionText: `Benar ${right}/${activeQuiz.questions.length} · Kode ${activePackCode} (${activeSourceLabel})`,
       score,
       feedbackSensei:
         score >= activeQuiz.passingScore
@@ -817,15 +908,81 @@ export default function LpkClassPage() {
             })}
           </div>
 
+          {/* DYNAMIC QUIZ GENERATOR BAR (OPSI 1 BANK LOKAL + OPSI 2 AI GEMINI) */}
+          <div className="rounded-2xl border border-[#08665B]/25 bg-[#FAF9F5] p-4 print:hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="text-xs font-bold text-[#141413]">
+                  Generator Paket Soal Dinamis — Anti-Statis (CBT &amp; Kertas PDF A4)
+                </p>
+                <p className="text-[11px] text-[#192741]/70">
+                  Aktif sekarang:{" "}
+                  <span className="font-mono font-bold text-[#08665B]">{activePackCode}</span> (
+                  {activeSourceLabel})
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleGenerateLocalPack}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#065249]"
+                >
+                  <Shuffle className="h-3.5 w-3.5" /> Generate Paket Baru (Instan)
+                </button>
+                {activeGenerated && (
+                  <button
+                    type="button"
+                    onClick={handleResetQuizPack}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white px-3 py-2 text-xs font-bold text-[#141413] hover:bg-[#F5F0E8]"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" /> Reset Standar
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <form
+              onSubmit={(e) => void handleGenerateAiPack(e)}
+              className="mt-3 flex flex-wrap items-center gap-2 border-t border-[#E6DFD8] pt-3"
+            >
+              <input
+                type="text"
+                value={aiTopicPrompt}
+                onChange={(e) => setAiTopicPrompt(e.target.value)}
+                placeholder="Topik khusus untuk AI / filter bank soal (mis. Fokus partikel に vs で, bentuk -te, atau Kanji Bab 1–8)..."
+                className="min-w-[240px] flex-1 rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs text-[#141413] outline-none focus:border-[#08665B]"
+              />
+              <button
+                type="submit"
+                disabled={generatingAi}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#CC785C] px-3.5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#A9583E] disabled:opacity-50"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                {generatingAi ? "Membuat Soal AI..." : "Generate dengan AI (Gemini)"}
+              </button>
+            </form>
+          </div>
+
           {examModeView === "paper" ? (
-            <LpkPrintableExamView orgName={orgName} quiz={activeQuiz} />
+            <LpkPrintableExamView
+              orgName={orgName}
+              quiz={activeQuiz}
+              packCode={activePackCode}
+              sourceLabel={activeSourceLabel}
+            />
           ) : (
             <div className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6DFD8] pb-3">
               <div>
-                <h2 className="text-lg font-bold text-[#141413]">{activeQuiz.title}</h2>
+                <h2 className="text-lg font-bold text-[#141413]">
+                  {activeQuiz.title}{" "}
+                  <span className="ml-1 rounded-lg bg-[#08665B]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#08665B]">
+                    {activePackCode}
+                  </span>
+                </h2>
                 <p className="text-xs text-[#192741]/65">
-                  Cakupan: {activeQuiz.chapterRange} · Batas tuntas ≥ {activeQuiz.passingScore}/100
+                  Cakupan: {activeQuiz.chapterRange} · Batas tuntas ≥ {activeQuiz.passingScore}/100 ·{" "}
+                  {activeSourceLabel}
                 </p>
               </div>
               {quizSubmitted && (
