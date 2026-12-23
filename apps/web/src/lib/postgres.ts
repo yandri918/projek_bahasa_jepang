@@ -51,6 +51,28 @@ export async function ensureClerkProgressSchema(pool: Pool): Promise<void> {
           updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
       `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS lpk_student_records (
+          id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          clerk_user_id TEXT NOT NULL,
+          clerk_org_id TEXT,
+          student_name TEXT NOT NULL DEFAULT 'Siswa LPK',
+          student_email TEXT NOT NULL DEFAULT '',
+          item_type TEXT NOT NULL,
+          item_id TEXT NOT NULL,
+          submission_text TEXT,
+          score INTEGER,
+          feedback_sensei TEXT,
+          graded_by TEXT,
+          graded_at TIMESTAMPTZ,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          CONSTRAINT lpk_student_records_user_item_unique UNIQUE (clerk_user_id, item_id)
+        );
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_lpk_records_org
+        ON lpk_student_records (clerk_org_id);
+      `);
     })().catch((err) => {
       globalThis.__aiSenseiPgSchemaReady = undefined;
       throw err;

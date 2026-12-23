@@ -1,0 +1,735 @@
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useOrganization, useUser } from "@clerk/nextjs";
+import {
+  Award,
+  BookOpen,
+  Building2,
+  CheckCircle2,
+  ClipboardCheck,
+  Download,
+  FileText,
+  GraduationCap,
+  MessageSquareText,
+  Send,
+  XCircle,
+} from "lucide-react";
+import { LpkCertificateView } from "@/components/LpkCertificateView";
+import {
+  LPK_HOMEWORK_TASKS,
+  LPK_LEARNING_STAGES,
+  LPK_QUIZ_PACKS,
+} from "@/data/lpkCurriculumData";
+import {
+  computeLpkGradeReport,
+  type LpkRecordItemType,
+  type LpkStudentRecord,
+} from "@/lib/lpkGrading";
+
+const LOCAL_LPK_KEY = "ai_sensei_lpk_records_v1";
+
+type LpkTab = "alur" | "ulangan" | "sensei" | "sertifikat";
+
+export default function LpkClassPage() {
+  const { user } = useUser();
+  const { organization } = useOrganization();
+  const [tab, setTab] = useState<LpkTab>("alur");
+  const [myRecords, setMyRecords] = useState<LpkStudentRecord[]>([]);
+  const [orgRecords, setOrgRecords] = useState<LpkStudentRecord[]>([]);
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+
+  // Homework draft state
+  const [hwDrafts, setHwDrafts] = useState<Record<string, string>>({});
+  const [savingId, setSavingId] = useState<string | null>(null);
+
+  // Quiz state
+  const [selectedQuizId, setSelectedQuizId] = useState<string>(LPK_QUIZ_PACKS[0].id);
+  const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
+  const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
+
+  // Sensei grading draft state (keyed by `${clerkUserId}:${itemId}`)
+  const [gradeDrafts, setGradeDrafts] = useState<
+    Record<string, { score: string; feedback: string }>
+  >({});
+
+  const studentName = user?.fullName || user?.username || "Peserta LPK";
+  const studentEmail = user?.primaryEmailAddress?.emailAddress || "";
+  const orgName = organization?.name || "Kelas LPK AI Sensei";
+
+  const loadRecords = useCallback(async () => {
+    // 1. Load local fallback first
+    try {
+      const raw = window.localStorage.getItem(LOCAL_LPK_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as LpkStudentRecord[];
+        if (Array.isArray(parsed)) setMyRecords(parsed);
+      }
+    } catch {
+      // ignore
+    }
+
+    // 2. Load from Railway PostgreSQL via /api/lpk/records
+    try {
+      const res = await fetch("/api/lpk/records?scope=me", { cache: "no-store" });
+      if (res.ok) {
+        const json = (await res.json()) as {
+          configured?: boolean;
+          records?: LpkStudentRecord[];
+        };
+        if (json.configured && Array.isArray(json.records)) {
+          setMyRecords(json.records);
+          try {
+            window.localStorage.setItem(LOCAL_LPK_KEY, JSON.stringify(json.records));
+          } catch {
+            // ignore
+          }
+        }
+      }
+
+      const orgRes = await fetch("/api/lpk/records?scope=org", { cache: "no-store" });
+      if (orgRes.ok) {
+        const orgJson = (await orgRes.json()) as {
+          configured?: boolean;
+          records?: LpkStudentRecord[];
+        };
+        if (orgJson.configured && Array.isArray(orgJson.records)) {
+          setOrgRecords(orgJson.records);
+        }
+      }
+    } catch {
+      // keep local records
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadRecords();
+  }, [loadRecords]);
+
+  const myRecordMap = useMemo(
+    () => new Map(myRecords.map((r) => [r.itemId, r])),
+    [myRecords]
+  );
+
+  const report = useMemo(
+    () => computeLpkGradeReport(myRecords, user?.id || studentEmail || "lpk-student"),
+    [myRecords, user?.id, studentEmail]
+  );
+
+  const upsertLocalRecord = (nextRec: LpkStudentRecord) => {
+    setMyRecords((prev) => {
+      const filtered = prev.filter((r) => r.itemId !== nextRec.itemId);
+      const next = [nextRec, ...filtered];
+      try {
+        window.localStorage.setItem(LOCAL_LPK_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const handleSubmitHomework = async (hwId: string) => {
+    const text = (hwDrafts[hwId] ?? myRecordMap.get(hwId)?.submissionText ?? "").trim();
+    if (!text) {
+      setStatusMsg("Tulis jawaban PR terlebih dahulu sebelum mengumpulkan.");
+      return;
+    }
+    setSavingId(hwId);
+    setStatusMsg(null);
+
+    const existing = myRecordMap.get(hwId);
+    const localRec: LpkStudentRecord = {
+      clerkUserId: user?.id || "local",
+      clerkOrgId: organization?.id || null,
+      studentName,
+      studentEmail,
+      itemType: "homework",
+      itemId: hwId,
+      submissionText: text,
+      score: existing?.score ?? null,
+      feedbackSensei: existing?.feedbackSensei ?? null,
+      gradedBy: existing?.gradedBy ?? null,
+      gradedAt: existing?.gradedAt ?? null,
+      updatedAt: new Date().toISOString(),
+    };
+    upsertLocalRecord(localRec);
+
+    try {
+      await fetch("/api/lpk/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submit",
+          itemType: "homework" satisfies LpkRecordItemType,
+          itemId: hwId,
+          submissionText: text,
+        }),
+      });
+      await loadRecords();
+      setStatusMsg("PR berhasil dikumpulkan! Menunggu penilaian & feedback dari Sensei.");
+    } catch {
+      setStatusMsg("PR tersimpan di perangkat (akan sinkron saat online).");
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const activeQuiz =
+    LPK_QUIZ_PACKS.find((q) => q.id === selectedQuizId) ?? LPK_QUIZ_PACKS[0];
+
+  const handleSubmitQuiz = async () => {
+    if (quizSubmitted) return;
+    setQuizSubmitted(true);
+    const right = activeQuiz.questions.filter(
+      (q) => quizAnswers[q.id] === q.correctIndex
+    ).length;
+    const score = Math.round((right / activeQuiz.questions.length) * 100);
+
+    const localRec: LpkStudentRecord = {
+      clerkUserId: user?.id || "local",
+      clerkOrgId: organization?.id || null,
+      studentName,
+      studentEmail,
+      itemType: activeQuiz.kind,
+      itemId: activeQuiz.id,
+      submissionText: `Benar ${right}/${activeQuiz.questions.length}`,
+      score,
+      feedbackSensei:
+        score >= activeQuiz.passingScore
+          ? "Tuntas! Pertahankan ritme belajar untuk tahap berikutnya."
+          : "Belum tuntas. Ulangi materi bab terkait lalu coba kerjakan ulang.",
+      gradedBy: "Sistem Evaluasi Otomatis",
+      gradedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    };
+    upsertLocalRecord(localRec);
+
+    try {
+      await fetch("/api/lpk/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submit",
+          itemType: activeQuiz.kind,
+          itemId: activeQuiz.id,
+          submissionText: localRec.submissionText,
+          score,
+        }),
+      });
+      await loadRecords();
+      setStatusMsg(
+        `${activeQuiz.title} selesai! Nilai: ${score}/100 (tersimpan ke Rapor Digital).`
+      );
+    } catch {
+      setStatusMsg(`${activeQuiz.title} selesai! Nilai: ${score}/100 (tersimpan lokal).`);
+    }
+  };
+
+  const senseiList = useMemo(
+    () => (orgRecords.length > 0 ? orgRecords : myRecords),
+    [orgRecords, myRecords]
+  );
+
+  const handleSaveGrade = async (rec: LpkStudentRecord) => {
+    const key = `${rec.clerkUserId}:${rec.itemId}`;
+    const draft = gradeDrafts[key];
+    const scoreNum = Number(draft?.score ?? rec.score ?? 85);
+    const feedback = (draft?.feedback ?? rec.feedbackSensei ?? "").trim();
+
+    if (!Number.isFinite(scoreNum) || scoreNum < 0 || scoreNum > 100) {
+      setStatusMsg("Nilai harus antara 0 sampai 100.");
+      return;
+    }
+
+    setSavingId(key);
+    try {
+      const res = await fetch("/api/lpk/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "grade",
+          targetUserId: rec.clerkUserId,
+          itemId: rec.itemId,
+          score: scoreNum,
+          feedbackSensei: feedback,
+        }),
+      });
+      if (res.ok) {
+        if (rec.clerkUserId === user?.id || rec.clerkUserId === "local") {
+          upsertLocalRecord({
+            ...rec,
+            score: Math.round(scoreNum),
+            feedbackSensei: feedback,
+            gradedBy: studentName,
+            gradedAt: new Date().toISOString(),
+          });
+        }
+        await loadRecords();
+        setStatusMsg(`Nilai (${Math.round(scoreNum)}/100) & feedback untuk ${rec.studentName} berhasil disimpan!`);
+      } else {
+        const err = (await res.json()) as { error?: string };
+        setStatusMsg(err.error || "Gagal menyimpan nilai Sensei.");
+      }
+    } catch {
+      setStatusMsg("Gagal terhubung ke server untuk menyimpan nilai.");
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const handleExportCsv = () => {
+    const headers = ["Nama Siswa", "Email", "Tipe", "ID Tugas/Ujian", "Nilai", "Feedback Sensei", "Update"];
+    const rows = senseiList.map((r) => [
+      r.studentName,
+      r.studentEmail,
+      r.itemType,
+      r.itemId,
+      r.score ?? "",
+      (r.feedbackSensei ?? "").replace(/"/g, '""'),
+      r.updatedAt,
+    ]);
+    const csv = [headers, ...rows]
+      .map((line) => line.map((v) => `"${String(v)}"`).join(","))
+      .join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `laporan-lpk-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 shadow-xs print:hidden">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3 py-1 text-xs font-bold text-[#A9583E]">
+              <Building2 className="h-3.5 w-3.5" /> {orgName} · Program Terstruktur 16 Minggu
+            </span>
+            <h1 className="mt-2.5 text-2xl font-bold text-[#141413]">
+              Kelas LPK — Alur Belajar, PR, Ulangan, Feedback &amp; Sertifikat Digital
+            </h1>
+            <p className="mt-1 text-xs leading-relaxed text-[#192741]/75 sm:text-sm">
+              Sistem kurikulum LPK lengkap: 4 tahap belajar berurutan, pengumpulan{" "}
+              <strong>PR dengan penilaian &amp; feedback Sensei</strong>,{" "}
+              <strong>3 Ulangan Harian</strong>, <strong>Ujian Akhir Angkatan</strong>, dan{" "}
+              <strong>Rapor + Sertifikat Digital Resmi</strong> (siap cetak PDF).
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-[#08665B]/20 bg-white px-5 py-3.5 text-center shadow-xs">
+            <p className="text-[11px] font-bold text-[#192741]/55 uppercase">Nilai Akhir Rapor</p>
+            <p className="mt-0.5 text-2xl font-black text-[#08665B]">
+              {report.weightedFinalScore} <span className="text-sm text-[#192741]/45">/ 100</span>
+            </p>
+            <p className="text-[11px] font-bold text-[#08665B]">
+              Predikat {report.letterGrade} · {report.passed ? "LULUS" : "PROGRES"}
+            </p>
+          </div>
+        </div>
+
+        {/* 4 Tabs */}
+        <div className="mt-5 flex flex-wrap gap-1.5 rounded-xl bg-white p-1.5 text-xs font-bold">
+          {(
+            [
+              { id: "alur", label: "1. Alur Belajar & PR", icon: BookOpen },
+              { id: "ulangan", label: "2. Ulangan Harian & Ujian Akhir", icon: ClipboardCheck },
+              { id: "sensei", label: "3. Penilaian & Feedback Sensei", icon: MessageSquareText },
+              { id: "sertifikat", label: "4. Rapor & Sertifikat Digital", icon: Award },
+            ] as const
+          ).map((t) => {
+            const Icon = t.icon;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 transition ${
+                  tab === t.id
+                    ? "bg-[#08665B] text-white shadow-xs"
+                    : "text-[#192741]/75 hover:bg-[#FAF9F5]"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" /> {t.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {statusMsg && (
+          <div className="mt-4 rounded-xl border border-[#08665B]/25 bg-[#08665B]/8 px-4 py-2.5 text-xs font-semibold text-[#08665B]">
+            {statusMsg}
+          </div>
+        )}
+      </div>
+
+      {/* TAB 1: ALUR BELAJAR & PR */}
+      {tab === "alur" && (
+        <div className="space-y-4">
+          {LPK_LEARNING_STAGES.map((stage) => {
+            const hw = LPK_HOMEWORK_TASKS.find((h) => h.id === stage.homeworkId)!;
+            const hwRec = myRecordMap.get(hw.id);
+            const quizRec = myRecordMap.get(stage.quizId);
+            const draftText = hwDrafts[hw.id] ?? hwRec?.submissionText ?? "";
+
+            return (
+              <div
+                key={stage.stageNum}
+                className="rounded-3xl border border-[#E6DFD8] bg-white p-5 shadow-xs sm:p-6"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <span className="rounded-full bg-[#F5F0E8] px-3 py-0.5 text-[11px] font-bold text-[#A9583E]">
+                      {stage.weeksLabel} · {stage.chapterRange}
+                    </span>
+                    <h2 className="mt-2 text-lg font-bold text-[#141413]">{stage.title}</h2>
+                    <p className="mt-1 text-xs text-[#192741]/75">{stage.summaryId}</p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {stage.materialLinks.map((m) => (
+                      <Link
+                        key={m.href + m.label}
+                        href={m.href}
+                        className="rounded-xl border border-[#08665B]/25 bg-[#08665B]/5 px-3 py-1.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/12"
+                      >
+                        {m.label} →
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* PR Card inside Stage */}
+                <div className="mt-4 rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="flex items-center gap-1.5 text-sm font-bold text-[#141413]">
+                      <FileText className="h-4 w-4 text-[#CC785C]" /> {hw.title}
+                    </p>
+                    <span
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                        hwRec?.score !== null && hwRec?.score !== undefined
+                          ? "bg-emerald-100 text-emerald-800"
+                          : hwRec?.submissionText
+                            ? "bg-amber-100 text-amber-800"
+                            : "bg-white text-[#192741]/60"
+                      }`}
+                    >
+                      {hwRec?.score !== null && hwRec?.score !== undefined
+                        ? `Dinilai Sensei: ${hwRec.score}/100`
+                        : hwRec?.submissionText
+                          ? "Terkumpul · Menunggu Nilai"
+                          : "Belum Dikumpulkan"}
+                    </span>
+                  </div>
+
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/80">
+                    {hw.instructionId}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#A9583E]">{hw.rubricHint}</p>
+
+                  <textarea
+                    rows={3}
+                    value={draftText}
+                    onChange={(e) =>
+                      setHwDrafts((prev) => ({ ...prev, [hw.id]: e.target.value }))
+                    }
+                    placeholder={hw.samplePlaceholder}
+                    className="mt-3 w-full rounded-xl border border-[#E6DFD8] bg-white p-3 text-xs text-[#141413] outline-none focus:border-[#08665B]"
+                  />
+
+                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      disabled={savingId === hw.id}
+                      onClick={() => void handleSubmitHomework(hw.id)}
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-50"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                      {savingId === hw.id ? "Menyimpan..." : "Kumpulkan PR"}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedQuizId(stage.quizId);
+                        setQuizAnswers({});
+                        setQuizSubmitted(false);
+                        setTab("ulangan");
+                      }}
+                      className="inline-flex items-center gap-1.5 rounded-xl border border-[#CC785C]/40 bg-white px-3.5 py-2 text-xs font-bold text-[#A9583E] hover:bg-[#CC785C]/10"
+                    >
+                      <GraduationCap className="h-3.5 w-3.5" />
+                      {quizRec?.score !== null && quizRec?.score !== undefined
+                        ? `Ulangan Tahap ${stage.stageNum}: ${quizRec.score}/100`
+                        : `Kerjakan Ulangan Tahap ${stage.stageNum} →`}
+                    </button>
+                  </div>
+
+                  {hwRec?.feedbackSensei && (
+                    <div className="mt-3 rounded-xl border border-[#08665B]/20 bg-white p-3 text-xs">
+                      <p className="font-bold text-[#08665B]">
+                        Feedback Sensei ({hwRec.gradedBy || "Sensei"}):
+                      </p>
+                      <p className="mt-0.5 text-[#192741]/85">{hwRec.feedbackSensei}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* TAB 2: ULANGAN HARIAN & UJIAN AKHIR */}
+      {tab === "ulangan" && (
+        <div className="space-y-4">
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {LPK_QUIZ_PACKS.map((qz) => {
+              const rec = myRecordMap.get(qz.id);
+              const active = qz.id === activeQuiz.id;
+              return (
+                <button
+                  key={qz.id}
+                  type="button"
+                  onClick={() => {
+                    setSelectedQuizId(qz.id);
+                    setQuizAnswers({});
+                    setQuizSubmitted(false);
+                  }}
+                  className={`rounded-2xl border p-4 text-left transition ${
+                    active
+                      ? "border-[#08665B] bg-[#08665B] text-white"
+                      : "border-[#E6DFD8] bg-white text-[#141413] hover:border-[#08665B]/40"
+                  }`}
+                >
+                  <div className="text-[10px] font-bold uppercase opacity-80">
+                    {qz.kind === "final_exam" ? "Ujian Akhir (40%)" : "Ulangan Harian"}
+                  </div>
+                  <div className="mt-1 text-sm font-bold">{qz.title}</div>
+                  <div className="mt-1 text-xs opacity-80">
+                    {qz.questions.length} soal ·{" "}
+                    {rec?.score !== null && rec?.score !== undefined
+                      ? `Nilai: ${rec.score}/100`
+                      : "Belum dikerjakan"}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6DFD8] pb-3">
+              <div>
+                <h2 className="text-lg font-bold text-[#141413]">{activeQuiz.title}</h2>
+                <p className="text-xs text-[#192741]/65">
+                  Cakupan: {activeQuiz.chapterRange} · Batas tuntas ≥ {activeQuiz.passingScore}/100
+                </p>
+              </div>
+              {quizSubmitted && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuizAnswers({});
+                    setQuizSubmitted(false);
+                  }}
+                  className="rounded-xl bg-[#141413] px-3.5 py-2 text-xs font-bold text-white"
+                >
+                  Ulangi Ujian Ini
+                </button>
+              )}
+            </div>
+
+            {activeQuiz.questions.map((q, idx) => {
+              const picked = quizAnswers[q.id];
+              const isCorrect = quizSubmitted && picked === q.correctIndex;
+              return (
+                <div key={q.id} className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4">
+                  <p className="whitespace-pre-line text-sm font-bold text-[#141413]">
+                    {idx + 1}. {q.promptJa}
+                  </p>
+                  <p className="mt-1 text-xs font-medium text-[#08665B]">{q.promptId}</p>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {q.options.map((opt, oIdx) => {
+                      const selected = picked === oIdx;
+                      let cls =
+                        "border-[#E6DFD8] bg-white text-[#141413] hover:border-[#08665B]/50";
+                      if (quizSubmitted && oIdx === q.correctIndex) {
+                        cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+                      } else if (quizSubmitted && selected && oIdx !== q.correctIndex) {
+                        cls = "border-red-400 bg-red-50 text-red-900";
+                      } else if (selected) {
+                        cls = "border-[#08665B] bg-[#08665B] text-white font-bold";
+                      }
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          disabled={quizSubmitted}
+                          onClick={() =>
+                            setQuizAnswers((prev) => ({ ...prev, [q.id]: oIdx }))
+                          }
+                          className={`rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${cls}`}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {quizSubmitted && (
+                    <p
+                      className={`mt-2.5 flex items-center gap-1.5 text-xs ${
+                        isCorrect ? "text-emerald-700" : "text-red-700"
+                      }`}
+                    >
+                      {isCorrect ? (
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+                      ) : (
+                        <XCircle className="h-3.5 w-3.5 shrink-0" />
+                      )}
+                      <span>{q.explanationId}</span>
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+
+            {!quizSubmitted && (
+              <button
+                type="button"
+                onClick={() => void handleSubmitQuiz()}
+                className="w-full rounded-2xl bg-[#08665B] py-3 text-sm font-bold text-white shadow-xs hover:bg-[#065249]"
+              >
+                Kumpulkan &amp; Simpan Nilai ke Rapor LPK
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: PANEL PENILAIAN & FEEDBACK SENSEI */}
+      {tab === "sensei" && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6DFD8] bg-white p-4">
+            <div>
+              <h2 className="text-base font-bold text-[#141413]">
+                Panel Penilaian PR &amp; Feedback Sensei
+              </h2>
+              <p className="text-xs text-[#192741]/70">
+                Beri nilai (0–100) dan catatan evaluasi personal untuk setiap tugas siswa. Semua
+                nilai langsung masuk ke Rapor &amp; Sertifikat Digital siswa.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
+            >
+              <Download className="h-3.5 w-3.5" /> Ekspor Laporan CSV
+            </button>
+          </div>
+
+          {senseiList.length === 0 ? (
+            <div className="rounded-2xl border border-[#E6DFD8] bg-white p-6 text-center text-xs text-[#192741]/65">
+              Belum ada pengumpulan PR atau ulangan. Kumpulkan PR di tab{" "}
+              <strong>1. Alur Belajar &amp; PR</strong> untuk mencoba fitur penilaian &amp; feedback Sensei.
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {senseiList.map((rec) => {
+                const key = `${rec.clerkUserId}:${rec.itemId}`;
+                const draft = gradeDrafts[key] ?? {
+                  score: rec.score !== null ? String(rec.score) : "85",
+                  feedback: rec.feedbackSensei ?? "",
+                };
+                return (
+                  <div
+                    key={key}
+                    className="rounded-2xl border border-[#E6DFD8] bg-white p-5 shadow-xs"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <span className="rounded-full bg-[#F5F0E8] px-2.5 py-0.5 text-[10px] font-bold text-[#A9583E] uppercase">
+                          {rec.itemType} · {rec.itemId}
+                        </span>
+                        <p className="mt-1 text-sm font-bold text-[#141413]">
+                          {rec.studentName}{" "}
+                          <span className="font-normal text-xs text-[#192741]/60">
+                            ({rec.studentEmail})
+                          </span>
+                        </p>
+                      </div>
+                      <span className="text-xs font-bold text-[#08665B]">
+                        Nilai saat ini: {rec.score !== null ? `${rec.score}/100` : "Belum dinilai"}
+                      </span>
+                    </div>
+
+                    {rec.submissionText && (
+                      <div className="mt-3 rounded-xl bg-[#FAF9F5] p-3 text-xs whitespace-pre-line text-[#141413]">
+                        <strong>Jawaban Siswa:</strong>
+                        <br />
+                        {rec.submissionText}
+                      </div>
+                    )}
+
+                    <div className="mt-3 grid gap-2.5 sm:grid-cols-[120px_1fr_auto]">
+                      <input
+                        type="number"
+                        min={0}
+                        max={100}
+                        value={draft.score}
+                        onChange={(e) =>
+                          setGradeDrafts((prev) => ({
+                            ...prev,
+                            [key]: { ...draft, score: e.target.value },
+                          }))
+                        }
+                        placeholder="Nilai 0-100"
+                        className="rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs font-bold text-[#141413] outline-none focus:border-[#08665B]"
+                      />
+                      <input
+                        type="text"
+                        value={draft.feedback}
+                        onChange={(e) =>
+                          setGradeDrafts((prev) => ({
+                            ...prev,
+                            [key]: { ...draft, feedback: e.target.value },
+                          }))
+                        }
+                        placeholder="Tulis feedback Sensei (mis. Partikel sudah tepat, perbaiki bentuk -te)..."
+                        className="rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs text-[#141413] outline-none focus:border-[#08665B]"
+                      />
+                      <button
+                        type="button"
+                        disabled={savingId === key}
+                        onClick={() => void handleSaveGrade(rec)}
+                        className="rounded-xl bg-[#CC785C] px-4 py-2 text-xs font-bold text-white hover:bg-[#A9583E] disabled:opacity-50"
+                      >
+                        {savingId === key ? "Menyimpan..." : "Simpan Nilai"}
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 4: RAPOR RESMI & SERTIFIKAT DIGITAL */}
+      {tab === "sertifikat" && (
+        <LpkCertificateView
+          studentName={studentName}
+          studentEmail={studentEmail}
+          orgName={orgName}
+          report={report}
+          records={myRecords}
+        />
+      )}
+    </div>
+  );
+}

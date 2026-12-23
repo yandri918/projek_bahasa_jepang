@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+import { GET, POST } from "@/app/api/lpk/records/route";
+import {
+  LPK_HOMEWORK_TASKS,
+  LPK_LEARNING_STAGES,
+  LPK_QUIZ_PACKS,
+} from "@/data/lpkCurriculumData";
+import { computeLpkGradeReport, type LpkStudentRecord } from "@/lib/lpkGrading";
+
+describe("LPK Curriculum, Grading Engine & API Auth", () => {
+  it("validates 4 learning stages, 4 PR tasks, 3 daily quizzes, and 1 final exam", () => {
+    expect(LPK_LEARNING_STAGES).toHaveLength(4);
+    expect(LPK_HOMEWORK_TASKS).toHaveLength(4);
+    expect(LPK_QUIZ_PACKS).toHaveLength(4);
+
+    for (const qz of LPK_QUIZ_PACKS) {
+      expect(qz.questions.length).toBeGreaterThanOrEqual(5);
+      for (const q of qz.questions) {
+        expect(q.options).toHaveLength(4);
+        expect(q.correctIndex).toBeGreaterThanOrEqual(0);
+        expect(q.correctIndex).toBeLessThan(4);
+      }
+    }
+  });
+
+  it("computes weighted 25% PR + 35% UH + 40% Final Exam grade & pass status", () => {
+    const mk = (itemId: string, itemType: LpkStudentRecord["itemType"], score: number): LpkStudentRecord => ({
+      clerkUserId: "user_1",
+      clerkOrgId: "org_lpk_1",
+      studentName: "Ali",
+      studentEmail: "ali@example.com",
+      itemType,
+      itemId,
+      submissionText: "ok",
+      score,
+      feedbackSensei: "Bagus",
+      gradedBy: "Sensei",
+      gradedAt: "2026-12-23T00:00:00Z",
+      updatedAt: "2026-12-23T00:00:00Z",
+    });
+
+    const records: LpkStudentRecord[] = [
+      mk("lpk-pr-1", "homework", 90),
+      mk("lpk-pr-2", "homework", 80),
+      mk("lpk-pr-3", "homework", 90),
+      mk("lpk-pr-4", "homework", 100), // avg = 90 -> 22.5
+      mk("lpk-uh-1", "daily_quiz", 80),
+      mk("lpk-uh-2", "daily_quiz", 80),
+      mk("lpk-uh-3", "daily_quiz", 80), // avg = 80 -> 28.0
+      mk("lpk-ujian-akhir", "final_exam", 90), // 90 -> 36.0 => total = 86.5 -> 87 (A)
+    ];
+
+    const report = computeLpkGradeReport(records, "user_1");
+    expect(report.prAverage).toBe(90);
+    expect(report.uhAverage).toBe(80);
+    expect(report.finalExamScore).toBe(90);
+    expect(report.weightedFinalScore).toBe(87);
+    expect(report.letterGrade).toBe("A");
+    expect(report.passed).toBe(true);
+    expect(report.certificateNumber).toMatch(/^LPK-AIS-\d{4}-\d{6}$/);
+  });
+
+  it("rejects unauthenticated requests to /api/lpk/records with 401", async () => {
+    const getRes = await GET(new Request("http://localhost:3000/api/lpk/records?scope=me"));
+    expect(getRes.status).toBe(401);
+
+    const postRes = await POST(
+      new Request("http://localhost:3000/api/lpk/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "submit", itemType: "homework", itemId: "lpk-pr-1", submissionText: "test" }),
+      })
+    );
+    expect(postRes.status).toBe(401);
+  });
+});

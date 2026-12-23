@@ -10,6 +10,7 @@ import {
   BookMarked,
   BookOpen,
   Briefcase,
+  Building2,
   CalendarCheck,
   Camera,
   Compass,
@@ -55,6 +56,7 @@ const NAV_GROUPS = [
     title: "Karier & Jepang",
     items: [
       { href: "/im-japan", label: "IM Japan", icon: Plane },
+      { href: "/lpk", label: "Kelas LPK", icon: Building2 },
       { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
       { href: "/karier", label: "Karier", icon: Briefcase },
       { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
