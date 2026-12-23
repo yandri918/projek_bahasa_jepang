@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Persiapan JFT-Basic A2, Simulasi CBT 250 Poin & Kanji",
   description:
-    "Simulasi CBT Resmi JFT-Basic (60 soal · 60 menit · skor 250 + LJD), bank 312 soal pembahasan, 31 lesson Nihongo Challenge Kanji (310 Kanji), dan 494 Kata Kanji Marugoto A1–B1.",
+    "Simulasi CBT Resmi JFT-Basic (60 soal · 60 menit · skor 250 + LJD), bank 362 soal pembahasan, 31 lesson Nihongo Challenge Kanji (310 Kanji), dan 494 Kata Kanji Marugoto A1–B1.",
   path: "/jft-basic",
   keywords: ["JFT-Basic", "Simulasi CBT JFT-Basic", "soal JFT-Basic A2", "Nihongo Challenge Kanji", "Tokutei Ginou"],
 });

@@ -7,14 +7,16 @@ import {
 } from "@/data/jftPdfPackKaiwaDokkai";
 import { JFT_PDF_PACK2_VOCAB } from "@/data/jftPdfPack2Vocab";
 import { JFT_PDF_PACK2_KAIWA_DOKKAI } from "@/data/jftPdfPack2KaiwaDokkai";
+import { JFT_PDF_PACK3 } from "@/data/jftPdfPack3";
 
-describe("JFT-Basic practice bank (312 questions)", () => {
-  it("contains PDF pack 1 (132), PDF pack 2 (131), core (49), and 312 total questions", () => {
+describe("JFT-Basic practice bank (362 questions)", () => {
+  it("contains PDF pack 1 (132), PDF pack 2 (131), PDF pack 3 (50), core (49), and 362 total questions", () => {
     expect(JFT_PDF_PACK_VOCAB).toHaveLength(80);
     expect(JFT_PDF_PACK_KAIWA_DOKKAI).toHaveLength(52);
     expect(JFT_PDF_PACK2_VOCAB).toHaveLength(80);
     expect(JFT_PDF_PACK2_KAIWA_DOKKAI).toHaveLength(51);
-    expect(JFT_PRACTICE_QUESTIONS).toHaveLength(312);
+    expect(JFT_PDF_PACK3).toHaveLength(50);
+    expect(JFT_PRACTICE_QUESTIONS).toHaveLength(362);
     expect(JFT_COUPON_TABLE_ITEMS).toHaveLength(15);
   });
 

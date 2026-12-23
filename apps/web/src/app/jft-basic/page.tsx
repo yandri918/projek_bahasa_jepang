@@ -46,7 +46,7 @@ export default function JftBasicPage() {
 
   // JFT 4-section & practice state
   const [section, setSection] = useState<JftSectionId>("moji_goi");
-  const [packFilter, setPackFilter] = useState<"all" | "core" | "pdf1" | "pdf2">("all");
+  const [packFilter, setPackFilter] = useState<"all" | "core" | "pdf1" | "pdf2" | "pdf3">("all");
   const [visibleLimit, setVisibleLimit] = useState<number>(15);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -106,9 +106,11 @@ export default function JftBasicPage() {
         if (q.section !== section) return false;
         const isPdf1 = q.id.startsWith("jft-pdf-");
         const isPdf2 = q.id.startsWith("jft-pdf2-");
+        const isPdf3 = q.id.startsWith("jft-pdf3-");
         if (packFilter === "pdf1") return isPdf1;
         if (packFilter === "pdf2") return isPdf2;
-        if (packFilter === "core") return !isPdf1 && !isPdf2;
+        if (packFilter === "pdf3") return isPdf3;
+        if (packFilter === "core") return !isPdf1 && !isPdf2 && !isPdf3;
         return true;
       }),
     [section, packFilter]
@@ -510,7 +512,8 @@ export default function JftBasicPage() {
                   { id: "all", label: "Semua Soal" },
                   { id: "pdf1", label: "Paket PDF 1 (132)" },
                   { id: "pdf2", label: "Paket PDF 2 (131)" },
-                  { id: "core", label: "Paket Inti (44)" },
+                  { id: "pdf3", label: "Paket PDF 3 (50)" },
+                  { id: "core", label: "Paket Inti (49)" },
                 ] as const
               ).map((f) => (
                 <button
