@@ -2,6 +2,8 @@ import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 
 const PUBLIC_EXACT_PATHS = new Set([
+  "/",
+  "/harga",
   "/api/health",
   "/api/admin/content",
   "/robots.txt",

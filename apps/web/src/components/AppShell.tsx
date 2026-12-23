@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs";
 import {
   Award,
   BarChart3,
@@ -82,6 +82,7 @@ const MOBILE_PRIMARY_TABS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { isSignedIn } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
 
@@ -118,8 +119,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const isAuthPage =
     pathname?.startsWith("/sign-in") || pathname?.startsWith("/sign-up");
+  const isPublicMarketingView =
+    pathname === "/harga" || (pathname === "/" && !isSignedIn);
 
-  if (isAuthPage) {
+  if (isAuthPage || isPublicMarketingView) {
     return (
       <div className="min-h-screen bg-[#FAF9F5] text-[#141413]">
         {children}

@@ -1,5 +1,5 @@
-import { HomeDashboardClient } from "@/components/HomeDashboardClient";
+import { HomeGateClient } from "@/components/HomeGateClient";
 
 export default function HomePage() {
-  return <HomeDashboardClient />;
+  return <HomeGateClient />;
 }
