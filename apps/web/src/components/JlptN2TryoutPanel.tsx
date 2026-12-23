@@ -1,0 +1,710 @@
+"use client";
+
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Award,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Flag,
+  Play,
+  RotateCcw,
+  ShieldCheck,
+  Volume2,
+  XCircle,
+} from "lucide-react";
+import {
+  JLPT_N2_INFO_TABLE_ROWS,
+  JLPT_N2_TRYOUT_QUESTIONS,
+} from "@/data/jlptN2TryoutData";
+import { addUserXpCloud } from "@/lib/accountSync";
+import {
+  formatN2Timer,
+  JLPT_N2_DURATION_SECONDS,
+  JLPT_N2_MAX_SCORE,
+  JLPT_N2_PASS_TOTAL,
+  JLPT_N2_SECTION_MAX,
+  JLPT_N2_SECTION_PASS,
+  scoreJlptN2Tryout,
+  type JlptN2SessionId,
+} from "@/lib/jlptN2Scoring";
+import { recordMistake } from "@/lib/mistakeNotebook";
+
+const N2_TRYOUT_BEST_KEY = "ai_sensei_jlpt_n2_tryout_best_v1";
+
+type Phase = "intro" | "active" | "result";
+
+const SESSION_META: ReadonlyArray<{
+  id: JlptN2SessionId;
+  title: string;
+  shortTitle: string;
+  jpTitle: string;
+  startIndex: number;
+  count: number;
+}> = [
+  {
+    id: "gengo",
+    title: "Sesi 1 · Moji・Goi & Bunpou",
+    shortTitle: "言語知識",
+    jpTitle: "文字・語彙・文法",
+    startIndex: 0,
+    count: 25,
+  },
+  {
+    id: "dokkai",
+    title: "Sesi 2 · Dokkai (Bacaan)",
+    shortTitle: "読解",
+    jpTitle: "短文・中文・統合・情報",
+    startIndex: 25,
+    count: 20,
+  },
+  {
+    id: "choukai",
+    title: "Sesi 3 · Choukai (Audio)",
+    shortTitle: "聴解",
+    jpTitle: "課題・ポイント・概要・即時",
+    startIndex: 45,
+    count: 15,
+  },
+];
+
+function speakJa(text: string) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "ja-JP";
+  utter.rate = 0.9;
+  window.speechSynthesis.speak(utter);
+}
+
+export function JlptN2TryoutPanel() {
+  const [phase, setPhase] = useState<Phase>("intro");
+  const [currentIndex, setCurrentIndex] = useState<number>(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [flagged, setFlagged] = useState<Record<string, boolean>>({});
+  const [secondsLeft, setSecondsLeft] = useState<number>(JLPT_N2_DURATION_SECONDS);
+  const [bestScore, setBestScore] = useState<number | null>(null);
+  const [confirmSubmit, setConfirmSubmit] = useState<boolean>(false);
+  const [reviewFilter, setReviewFilter] = useState<"wrong" | "all" | JlptN2SessionId>("wrong");
+
+  const submittedRef = useRef<boolean>(false);
+  const answersRef = useRef<Record<string, string>>({});
+  answersRef.current = answers;
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(N2_TRYOUT_BEST_KEY);
+      if (raw) {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed) && parsed > 0) setBestScore(parsed);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const finalizeExam = useCallback(() => {
+    if (submittedRef.current) return;
+    submittedRef.current = true;
+    setConfirmSubmit(false);
+    setPhase("result");
+
+    const curAns = answersRef.current;
+    const result = scoreJlptN2Tryout(JLPT_N2_TRYOUT_QUESTIONS, curAns);
+
+    for (const q of JLPT_N2_TRYOUT_QUESTIONS) {
+      const picked = curAns[q.id];
+      if (picked !== q.correctAnswer) {
+        recordMistake({
+          id: `jlpt-n2-tryout-${q.id}`,
+          source: "simulasi",
+          jlptLevel: 2,
+          categoryLabel: `Tryout JLPT N2 · ${q.mondaiLabel}`,
+          promptJa: q.contextJa ? `${q.contextJa}\n\n${q.promptJa}` : q.promptJa,
+          options: [...q.options],
+          correctAnswer: q.correctAnswer,
+          lastWrongAnswer: picked ?? "(Belum dijawab)",
+          explanationId: q.explanationId,
+        });
+      }
+    }
+
+    setBestScore((prev) => {
+      const next = prev !== null ? Math.max(prev, result.totalScore) : result.totalScore;
+      try {
+        window.localStorage.setItem(N2_TRYOUT_BEST_KEY, String(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+
+    void addUserXpCloud(result.passed ? 100 : 60);
+  }, []);
+
+  useEffect(() => {
+    if (phase !== "active") return;
+    const timer = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          window.clearInterval(timer);
+          finalizeExam();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [phase, finalizeExam]);
+
+  const handleStart = () => {
+    submittedRef.current = false;
+    setCurrentIndex(0);
+    setAnswers({});
+    setFlagged({});
+    setSecondsLeft(JLPT_N2_DURATION_SECONDS);
+    setConfirmSubmit(false);
+    setReviewFilter("wrong");
+    setPhase("active");
+  };
+
+  const currentQuestion = JLPT_N2_TRYOUT_QUESTIONS[currentIndex];
+  const answeredCount = useMemo(
+    () => JLPT_N2_TRYOUT_QUESTIONS.filter((q) => Boolean(answers[q.id])).length,
+    [answers]
+  );
+  const flaggedCount = useMemo(
+    () => JLPT_N2_TRYOUT_QUESTIONS.filter((q) => Boolean(flagged[q.id])).length,
+    [flagged]
+  );
+
+  const scoreResult = useMemo(
+    () => (phase === "result" ? scoreJlptN2Tryout(JLPT_N2_TRYOUT_QUESTIONS, answers) : null),
+    [phase, answers]
+  );
+
+  const reviewItems = useMemo(() => {
+    if (phase !== "result") return [];
+    return JLPT_N2_TRYOUT_QUESTIONS.map((q, idx) => ({ q, num: idx + 1 })).filter(({ q }) => {
+      if (reviewFilter === "all") return true;
+      if (reviewFilter === "wrong") return answers[q.id] !== q.correctAnswer;
+      return q.session === reviewFilter;
+    });
+  }, [phase, answers, reviewFilter]);
+
+  // ── INTRO ─────────────────────────────────────────────────────────────────────
+  if (phase === "intro") {
+    return (
+      <div className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 shadow-sm sm:p-8">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3 py-1 text-xs font-bold text-[#A9583E]">
+              <ShieldCheck className="h-3.5 w-3.5" /> Format Resmi JLPT N2 · 100% Soal Orisinal
+            </span>
+            <h2 className="mt-3 text-2xl font-bold text-[#141413]">
+              Tryout JLPT N2 Lengkap (60 Soal · 3 Seksi × 60 Poin = 180)
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#192741]/75">
+              Mengikuti format penuh ujian <strong>JLPT N2</strong>: Moji-Goi (termasuk{" "}
+              <strong>語形成 / Pembentukan Kata</strong>), Bunpou (termasuk{" "}
+              <strong>★ Susun Kalimat</strong> &amp; Cloze), Dokkai (Tanbun, Chuubun,{" "}
+              <strong>Tougou Rikai A·B</strong>, &amp; Tabel Informasi), serta{" "}
+              <strong>Choukai Audio TTS</strong> (termasuk Gaiyou Rikai &amp; respons bisnis).
+            </p>
+          </div>
+
+          {bestScore !== null && (
+            <div className="rounded-2xl border border-[#08665B]/20 bg-white px-5 py-3.5 text-center shadow-xs">
+              <p className="text-[11px] font-bold tracking-wide text-[#192741]/55 uppercase">
+                Skor Terbaikmu
+              </p>
+              <p className="mt-0.5 text-2xl font-black text-[#08665B]">
+                {bestScore}{" "}
+                <span className="text-sm font-semibold text-[#192741]/45">/ {JLPT_N2_MAX_SCORE}</span>
+              </p>
+              <p className="text-[11px] font-semibold text-[#08665B]">
+                {bestScore >= JLPT_N2_PASS_TOTAL ? "Lulus Standar N2!" : `Target ≥ ${JLPT_N2_PASS_TOTAL}`}
+              </p>
+            </div>
+          )}
+        </div>
+
+        <div className="mt-6 grid gap-3 sm:grid-cols-3">
+          {SESSION_META.map((s) => (
+            <div key={s.id} className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
+              <p className="text-xs font-bold text-[#A9583E]">{s.jpTitle}</p>
+              <p className="mt-0.5 text-sm font-bold text-[#141413]">{s.title}</p>
+              <p className="mt-2 text-xs text-[#192741]/70">
+                <strong>{s.count} soal</strong> · Maks {JLPT_N2_SECTION_MAX} pt (min {JLPT_N2_SECTION_PASS} pt)
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#08665B]/15 bg-[#08665B]/5 p-4 text-xs text-[#192741]/80">
+          <div className="space-y-1">
+            <p>
+              <strong>Syarat Lulus Resmi JLPT N2:</strong> Total{" "}
+              <strong>≥ {JLPT_N2_PASS_TOTAL}/{JLPT_N2_MAX_SCORE}</strong> AND ketiga seksi
+              (言語知識, 読解, 聴解) masing-masing <strong>≥ {JLPT_N2_SECTION_PASS}/{JLPT_N2_SECTION_MAX}</strong>.
+            </p>
+            <p>
+              <strong>Waktu Acuan:</strong> 155 menit (105 mnt Gengo+Dokkai + 50 mnt Choukai) dengan LJD 1–60.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleStart}
+            className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#065249]"
+          >
+            <Play className="h-4 w-4" /> Mulai Tryout JLPT N2
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ── ACTIVE ────────────────────────────────────────────────────────────────────
+  if (phase === "active" && currentQuestion) {
+    const isLowTime = secondsLeft <= 600;
+    return (
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6DFD8] bg-white px-4 py-3 shadow-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="rounded-lg bg-[#141413] px-2.5 py-1 text-xs font-bold text-white">
+              Soal {currentIndex + 1} / {JLPT_N2_TRYOUT_QUESTIONS.length}
+            </span>
+            <span className="rounded-lg bg-[#F5F0E8] px-2.5 py-1 text-xs font-bold text-[#A9583E]">
+              {currentQuestion.mondaiLabel}
+            </span>
+            <span className="text-xs text-[#192741]/65">
+              Terjawab: <strong>{answeredCount}/60</strong>
+              {flaggedCount > 0 && ` · Ragu: ${flaggedCount}`}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <div
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono text-sm font-bold ${
+                isLowTime ? "bg-red-100 text-red-700" : "bg-[#08665B]/10 text-[#08665B]"
+              }`}
+            >
+              <Clock className="h-4 w-4" />
+              {formatN2Timer(secondsLeft)}
+            </div>
+            <button
+              type="button"
+              onClick={() => setConfirmSubmit(true)}
+              className="rounded-xl bg-[#CC785C] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#A9583E]"
+            >
+              Kumpulkan
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          {SESSION_META.map((s) => {
+            const done = JLPT_N2_TRYOUT_QUESTIONS.slice(
+              s.startIndex,
+              s.startIndex + s.count
+            ).filter((q) => Boolean(answers[q.id])).length;
+            const isActive = currentQuestion.session === s.id;
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setCurrentIndex(s.startIndex)}
+                className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
+                  isActive
+                    ? "border-[#08665B] bg-[#08665B] text-white"
+                    : "border-[#E6DFD8] bg-white text-[#192741]/80 hover:border-[#08665B]/40"
+                }`}
+              >
+                <div className="font-bold">{s.shortTitle}</div>
+                <div className={isActive ? "text-white/80" : "text-[#192741]/55"}>
+                  No. {s.startIndex + 1}–{s.startIndex + s.count} · {done}/{s.count}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {confirmSubmit && (
+          <div className="rounded-2xl border border-[#CC785C] bg-[#FAF9F5] p-4 shadow-sm">
+            <p className="text-sm font-bold text-[#141413]">Kumpulkan Tryout JLPT N2 sekarang?</p>
+            <p className="mt-1 text-xs text-[#192741]/75">
+              Terjawab <strong>{answeredCount} / 60 soal</strong> · Sisa waktu:{" "}
+              <strong>{formatN2Timer(secondsLeft)}</strong>.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={finalizeExam}
+                className="rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
+              >
+                Ya, Hitung Skor 180
+              </button>
+              <button
+                type="button"
+                onClick={() => setConfirmSubmit(false)}
+                className="rounded-xl border border-[#192741]/15 bg-white px-4 py-2 text-xs font-bold text-[#192741]"
+              >
+                Lanjut Mengerjakan
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="grid gap-5 lg:grid-cols-[1fr_290px]">
+          <div className="rounded-3xl border border-[#E6DFD8] bg-white p-5 shadow-xs sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="rounded-full bg-[#F5F0E8] px-3 py-1 text-xs font-bold text-[#A9583E]">
+                {currentQuestion.mondaiLabel}
+              </span>
+              <button
+                type="button"
+                onClick={() =>
+                  setFlagged((prev) => ({
+                    ...prev,
+                    [currentQuestion.id]: !prev[currentQuestion.id],
+                  }))
+                }
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
+                  flagged[currentQuestion.id]
+                    ? "border-amber-400 bg-amber-50 text-amber-800"
+                    : "border-[#192741]/15 bg-[#FAF9F5] text-[#192741]/70"
+                }`}
+              >
+                <Flag className="h-3.5 w-3.5" />
+                {flagged[currentQuestion.id] ? "Ditandai Ragu" : "Tandai Ragu"}
+              </button>
+            </div>
+
+            {currentQuestion.audioScriptJa && (
+              <div className="mt-4 rounded-2xl border border-[#08665B]/20 bg-[#08665B]/5 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-xs font-bold text-[#08665B]">
+                      Audio Choukai JLPT N2 (ja-JP TTS)
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-[#192741]/65">
+                      Transkrip disembunyikan selama ujian dan dibuka di pembahasan.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => speakJa(currentQuestion.audioScriptJa!)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
+                  >
+                    <Volume2 className="h-4 w-4" /> Putar Audio
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {currentQuestion.contextJa && (
+              <div className="mt-4 rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4">
+                <p className="whitespace-pre-line text-sm leading-relaxed text-[#141413]">
+                  {currentQuestion.contextJa}
+                </p>
+              </div>
+            )}
+
+            {currentQuestion.showInfoTable && (
+              <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-3">
+                <p className="mb-2 text-xs font-bold text-[#141413]">
+                  日本語キャリアセンター 特別講座案内 (Tabel Informasi Kursus)
+                </p>
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#E6DFD8] text-[#A9583E]">
+                      <th className="py-1.5 pr-2">講座名</th>
+                      <th className="py-1.5 pr-2">日時</th>
+                      <th className="py-1.5 pr-2">対象</th>
+                      <th className="py-1.5 pr-2">受講料</th>
+                      <th className="py-1.5">備考</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {JLPT_N2_INFO_TABLE_ROWS.map((row) => (
+                      <tr key={row.course} className="border-b border-[#E6DFD8]/70 last:border-0">
+                        <td className="py-2 pr-2 font-bold text-[#141413]">{row.course}</td>
+                        <td className="py-2 pr-2 text-[#192741]/80">{row.schedule}</td>
+                        <td className="py-2 pr-2 text-[#192741]/80">{row.target}</td>
+                        <td className="py-2 pr-2 font-semibold text-[#08665B]">{row.fee}</td>
+                        <td className="py-2 text-[#192741]/75">{row.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            <p className="mt-5 whitespace-pre-line text-base font-bold text-[#141413]">
+              {currentIndex + 1}. {currentQuestion.promptJa}
+            </p>
+            <p className="mt-1 text-xs font-medium text-[#08665B]">{currentQuestion.promptId}</p>
+
+            <div className="mt-4 space-y-2.5">
+              {currentQuestion.options.map((opt, oIdx) => {
+                const selected = answers[currentQuestion.id] === opt;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() =>
+                      setAnswers((prev) => ({ ...prev, [currentQuestion.id]: opt }))
+                    }
+                    className={`flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left text-sm transition ${
+                      selected
+                        ? "border-[#08665B] bg-[#08665B]/10 font-semibold text-[#141413]"
+                        : "border-[#E6DFD8] bg-white text-[#192741]/85 hover:border-[#08665B]/40 hover:bg-[#FAF9F5]"
+                    }`}
+                  >
+                    <span
+                      className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
+                        selected ? "bg-[#08665B] text-white" : "bg-[#F5F0E8] text-[#192741]/70"
+                      }`}
+                    >
+                      {oIdx + 1}
+                    </span>
+                    <span className="leading-snug">{opt}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E6DFD8] pt-4">
+              <button
+                type="button"
+                disabled={currentIndex === 0}
+                onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 px-3.5 py-2 text-xs font-bold text-[#192741] disabled:opacity-40"
+              >
+                <ChevronLeft className="h-4 w-4" /> Sebelumnya
+              </button>
+              {currentIndex < JLPT_N2_TRYOUT_QUESTIONS.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCurrentIndex((i) =>
+                      Math.min(JLPT_N2_TRYOUT_QUESTIONS.length - 1, i + 1)
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
+                >
+                  Berikutnya <ChevronRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmSubmit(true)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#CC785C] px-4 py-2 text-xs font-bold text-white hover:bg-[#A9583E]"
+                >
+                  Selesai &amp; Kumpulkan
+                </button>
+              )}
+            </div>
+          </div>
+
+          <aside className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 shadow-xs">
+            <h3 className="text-xs font-bold tracking-wide text-[#141413] uppercase">
+              Lembar Jawab Digital (1–60)
+            </h3>
+            <div className="mt-3 grid grid-cols-6 gap-1.5">
+              {JLPT_N2_TRYOUT_QUESTIONS.map((q, idx) => {
+                const isCurrent = idx === currentIndex;
+                const isAnswered = Boolean(answers[q.id]);
+                const isFlagged = Boolean(flagged[q.id]);
+                let cls = "border border-[#E6DFD8] bg-white text-[#192741]/75";
+                if (isFlagged) {
+                  cls = "border border-amber-400 bg-amber-100 text-amber-900 font-bold";
+                } else if (isAnswered) {
+                  cls = "border border-[#08665B] bg-[#08665B] text-white font-bold";
+                }
+                if (isCurrent) cls += " ring-2 ring-[#CC785C] ring-offset-1";
+                return (
+                  <button
+                    key={q.id}
+                    type="button"
+                    onClick={() => setCurrentIndex(idx)}
+                    className={`flex h-8 items-center justify-center rounded-lg text-xs transition ${cls}`}
+                  >
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+        </div>
+      </div>
+    );
+  }
+
+  // ── RESULT ────────────────────────────────────────────────────────────────────
+  if (phase === "result" && scoreResult) {
+    return (
+      <div className="space-y-6">
+        <div
+          className={`rounded-3xl border p-6 shadow-sm sm:p-7 ${
+            scoreResult.passed
+              ? "border-[#08665B]/30 bg-[#08665B]/8"
+              : "border-[#CC785C]/35 bg-[#FAF9F5]"
+          }`}
+        >
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
+                  scoreResult.passed ? "bg-[#08665B] text-white" : "bg-[#CC785C] text-white"
+                }`}
+              >
+                <Award className="h-3.5 w-3.5" />
+                {scoreResult.passed
+                  ? "LULUS STANDAR JLPT N2 (≥ 90 & Semua 3 Seksi ≥ 19)"
+                  : "BELUM LULUS — PERIKSA TOTAL (≥ 90) & 3 SEKSI (≥ 19)"}
+              </span>
+              <h2 className="mt-3 text-3xl font-black text-[#141413]">
+                {scoreResult.totalScore}{" "}
+                <span className="text-base font-bold text-[#192741]/55">
+                  / {scoreResult.maxScore} Poin
+                </span>
+              </h2>
+              <p className="mt-1 text-xs text-[#192741]/75">
+                Benar <strong>{scoreResult.totalCorrect} / {scoreResult.totalQuestions} soal</strong> ·
+                Soal salah otomatis masuk <strong>Mistake Notebook</strong>.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={handleStart}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#065249]"
+            >
+              <RotateCcw className="h-4 w-4" /> Ulangi Tryout N2
+            </button>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            {scoreResult.sections.map((sec) => (
+              <div key={sec.id} className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
+                <p className="text-xs font-bold text-[#192741]/65">{sec.label}</p>
+                <p className="mt-1 text-xl font-black text-[#141413]">
+                  {sec.score} / {sec.maxScore} pt
+                </p>
+                <p
+                  className={`text-xs font-semibold ${
+                    sec.passed ? "text-[#08665B]" : "text-red-700"
+                  }`}
+                >
+                  Benar {sec.correct}/{sec.total} ·{" "}
+                  {sec.passed
+                    ? `Lulus (≥ ${JLPT_N2_SECTION_PASS})`
+                    : `Kurang dari batas (${JLPT_N2_SECTION_PASS})`}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-base font-bold text-[#141413]">
+            Pembahasan ({reviewItems.length} soal)
+          </h3>
+          <div className="flex flex-wrap gap-1.5 text-xs font-bold">
+            {(
+              [
+                { id: "wrong", label: "Yang Salah" },
+                { id: "all", label: "Semua (60)" },
+                { id: "gengo", label: "言語知識" },
+                { id: "dokkai", label: "読解" },
+                { id: "choukai", label: "聴解" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setReviewFilter(tab.id)}
+                className={`rounded-lg px-3 py-1.5 transition ${
+                  reviewFilter === tab.id
+                    ? "bg-[#08665B] text-white"
+                    : "bg-[#F5F0E8] text-[#192741]/75"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          {reviewItems.map(({ q, num }) => {
+            const picked = answers[q.id];
+            const isCorrect = picked === q.correctAnswer;
+            return (
+              <div key={q.id} className="rounded-2xl border border-[#E6DFD8] bg-white p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-[#A9583E]">
+                    No. {num} · {q.mondaiLabel}
+                  </span>
+                  <span
+                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold ${
+                      isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-800"
+                    }`}
+                  >
+                    {isCorrect ? (
+                      <>
+                        <CheckCircle2 className="h-3.5 w-3.5" /> Benar
+                      </>
+                    ) : (
+                      <>
+                        <XCircle className="h-3.5 w-3.5" /> Salah
+                      </>
+                    )}
+                  </span>
+                </div>
+
+                {q.audioScriptJa && (
+                  <div className="mt-2 rounded-xl bg-[#08665B]/5 p-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-bold text-[#08665B]">Transkrip Audio:</span>
+                      <button
+                        type="button"
+                        onClick={() => speakJa(q.audioScriptJa!)}
+                        className="inline-flex items-center gap-1 rounded-lg bg-[#08665B] px-2.5 py-1 text-[11px] font-bold text-white"
+                      >
+                        <Volume2 className="h-3 w-3" /> Putar
+                      </button>
+                    </div>
+                    <p className="mt-1.5 whitespace-pre-line text-xs text-[#141413]">
+                      {q.audioScriptJa}
+                    </p>
+                  </div>
+                )}
+
+                <p className="mt-2 whitespace-pre-line text-sm font-bold text-[#141413]">
+                  {q.promptJa}
+                </p>
+                <div className="mt-2 space-y-1 text-xs">
+                  <p className={isCorrect ? "text-emerald-700" : "text-red-700"}>
+                    Jawabanmu: <strong>{picked ?? "(Tidak dijawab)"}</strong>
+                  </p>
+                  {!isCorrect && (
+                    <p className="text-emerald-700">
+                      Jawaban benar: <strong>{q.correctAnswer}</strong>
+                    </p>
+                  )}
+                </div>
+                <p className="mt-3 rounded-xl bg-[#FAF9F5] p-3 text-xs leading-relaxed text-[#192741]/85">
+                  <strong>Pembahasan:</strong> {q.explanationId}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
