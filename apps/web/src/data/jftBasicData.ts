@@ -758,6 +758,97 @@ export const JFT_PRACTICE_QUESTIONS: JftQuestion[] = [
       "Obat putih (白い薬) diminum pagi & malam setelah makan, sedangkan obat kuning (黄色い薬) hanya diminum saat suhu ≥ 38°C (38度以上ある時だけ).",
     distractorNote: "Bedakan instruksi 2 benda (putih vs kuning) dan perhatikan 以上 (atau lebih).",
   },
+  {
+    id: "jft-ck-12",
+    section: "choukai",
+    situation: "Pengumuman Kereta di Peron Stasiun",
+    audioScriptJa:
+      "まもなく2番線に新宿行きの快速電車が参ります。この電車は中野、新宿の順に停まります。高円寺には停まりませんのでご注意ください。",
+    promptId: "Dengarkan audio: Apa yang harus diperhatikan penumpang yang ingin turun di Stasiun Koenji (高円寺)?",
+    options: [
+      "Kereta cepat ini TIDAK berhenti di Koenji",
+      "Kereta ini berangkat dari peron 1",
+      "Kereta berhenti di semua stasiun termasuk Koenji",
+      "Penumpang harus transit di Shinjuku dulu baru ke Nakano",
+    ],
+    correctAnswer: "Kereta cepat ini TIDAK berhenti di Koenji",
+    explanationId:
+      "Pengumuman menyatakan 高円寺には停まりませんのでご注意ください (harap diperhatikan kereta ini tidak berhenti di Koenji).",
+    distractorNote: "快速電車 (かいそくでんしゃ = kereta cepat) melewatkan stasiun kecil; bedakan dengan 各駅停車 (kereta lokal).",
+  },
+  {
+    id: "jft-ck-13",
+    section: "choukai",
+    situation: "Instruksi Pemilahan Sampah Apartemen",
+    audioScriptJa:
+      "ペットボトルは火曜日の朝8時までに出してください。出す前にキャップとラベルを取って、中を水で軽く洗ってから透明な袋に入れてくださいね。",
+    promptId: "Apa yang HARUS dilakukan sebelum membuang botol plastik (ペットボトル)?",
+    options: [
+      "Melepas tutup dan label, membilas bagian dalam, lalu memasukkannya ke kantong transparan",
+      "Membuangnya hari Senin malam bersama tutup dan labelnya",
+      "Memasukkannya ke kantong hitam tanpa perlu dibilas",
+      "Menaruhnya di depan pintu kantor pos sebelum jam 8 malam",
+    ],
+    correctAnswer:
+      "Melepas tutup dan label, membilas bagian dalam, lalu memasukkannya ke kantong transparan",
+    explanationId:
+      "Instruksi menyebutkan: キャップとラベルを取って (lepas tutup & label), 中を水で軽く洗って (bilas dalam dengan air), 透明な袋に入れて (masukkan ke kantong transparan).",
+    distractorNote: "Aturan pemilahan sampah (ゴミの分別) adalah topik super populer di JFT-Basic Choukai.",
+  },
+  {
+    id: "jft-ck-14",
+    section: "choukai",
+    situation: "Pesan Suara di Kantor — Barang Tertinggal",
+    audioScriptJa:
+      "お疲れ様です、鈴木です。さっき会議室に青い傘を忘れてしまったみたいです。今は外回り中で戻れないので、見つかったら私の机の横に置いておいてもらえますか。",
+    promptId: "Suzuki meminta rekan kerjanya melakukan apa jika payungnya ditemukan?",
+    options: [
+      "Meletakkannya di samping meja kerja Suzuki",
+      "Mengantarkannya langsung ke lokasi dinas luar Suzuki",
+      "Menitipkannya di resepsionis lantai 1",
+      "Membawanya pulang sampai besok pagi",
+    ],
+    correctAnswer: "Meletakkannya di samping meja kerja Suzuki",
+    explanationId:
+      "Suzuki berkata: 見つかったら私の机の横に置いておいてもらえますか (jika ketemu, tolong letakkan di samping meja saya).",
+    distractorNote: "外回り (そとまわり) berarti sedang tugas luar kantor, sehingga ia tidak bisa langsung kembali.",
+  },
+  {
+    id: "jft-ck-15",
+    section: "choukai",
+    situation: "Pemesanan Tempat di Restoran lewat Telepon",
+    audioScriptJa:
+      "はい、居酒屋さくらでございます。今週の土曜日、夜7時から6名様ですね。申し訳ございません、6名様の個室はあいにく満席でして、テーブル席でしたらご用意できますが、いかがでしょうか。",
+    promptId: "Berdasarkan jawaban staf restoran, kursi jenis apa yang masih tersedia untuk Sabtu malam jam 19.00?",
+    options: [
+      "Kursi meja biasa (テーブル席)",
+      "Ruang privat (個室) untuk 6 orang",
+      "Tidak ada kursi sama sekali karena penuh total",
+      "Hanya tersedia untuk 2 orang di konter",
+    ],
+    correctAnswer: "Kursi meja biasa (テーブル席)",
+    explanationId:
+      "Ruang privat (個室) penuh (満席), tetapi kursi meja biasa masih bisa disiapkan (テーブル席でしたらご用意できます).",
+    distractorNote: "あいにく (sayangnya) dan 満席 (penuh) adalah kata kunci penolakan halus dalam bahasa Jepang layanan.",
+  },
+  {
+    id: "jft-ck-16",
+    section: "choukai",
+    situation: "Instruksi Keselamatan Kerja di Pabrik Makanan",
+    audioScriptJa:
+      "作業場に入る前に、まず帽子をかぶって髪の毛が出ないようにしてください。次に石けんで30秒以上手を洗って、最後にアルコールで消毒してから入ってください。",
+    promptId: "Urutan langkah yang BENAR sebelum masuk ke ruang produksi adalah...",
+    options: [
+      "Pakai topi → cuci tangan pakai sabun ≥ 30 detik → disinfeksi alkohol",
+      "Disinfeksi alkohol → pakai topi → cuci tangan pakai sabun",
+      "Cuci tangan → masuk ruang produksi → pakai topi di dalam",
+      "Pakai sarung tangan → disinfeksi alkohol → lepas topi",
+    ],
+    correctAnswer: "Pakai topi → cuci tangan pakai sabun ≥ 30 detik → disinfeksi alkohol",
+    explanationId:
+      "Perhatikan penanda urutan: まず帽子をかぶって (pertama pakai topi) → 次に石けんで30秒以上手を洗って (berikutnya cuci tangan sabun ≥ 30 detik) → 最後にアルコールで消毒 (terakhir disinfeksi alkohol).",
+    distractorNote: "Kata urutan まず (pertama) → 次に (berikutnya) → 最後に (terakhir) wajib ditangkap di soal prosedur kerja SSW.",
+  },
   // DOKKAI (+4)
   {
     id: "jft-dk-8",

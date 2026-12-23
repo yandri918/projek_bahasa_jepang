@@ -11,6 +11,7 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react";
+import { JftCbtSimulator } from "@/components/JftCbtSimulator";
 import { MarugotoKanjiPanel } from "@/components/MarugotoKanjiPanel";
 import { NihongoChallengePanel } from "@/components/NihongoChallengePanel";
 import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
@@ -35,7 +36,7 @@ function speakJapanese(text: string) {
 }
 
 export default function JftBasicPage() {
-  const [mode, setMode] = useState<"irodori" | "challenge" | "marugoto" | "materi" | "latihan">("irodori");
+  const [mode, setMode] = useState<"irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "cbt">("irodori");
 
   // Irodori 36-lesson state
   const [irodoriBook, setIrodoriBook] = useState<"A2-1" | "A2-2">("A2-1");
@@ -201,9 +202,23 @@ export default function JftBasicPage() {
             >
               Latihan ({JFT_PRACTICE_QUESTIONS.length} Soal)
             </button>
+            <button
+              type="button"
+              onClick={() => setMode("cbt")}
+              className={`rounded-lg px-3.5 py-2 transition ${
+                mode === "cbt"
+                  ? "bg-[#CC785C] text-white shadow-xs"
+                  : "bg-[#CC785C]/12 text-[#A9583E] hover:bg-[#CC785C]/20"
+              }`}
+            >
+              Simulasi CBT (60 Soal · 250 Poin)
+            </button>
           </div>
         </div>
       </div>
+
+      {/* MODE 1D: SIMULASI CBT RESMI JFT-BASIC (60 SOAL · 60 MENIT · SKOR 250) */}
+      {mode === "cbt" && <JftCbtSimulator />}
 
       {/* MODE 1B: NIHONGO CHALLENGE KANJI N5-N4 (31 BAB · 310 KANJI) */}
       {mode === "challenge" && <NihongoChallengePanel />}

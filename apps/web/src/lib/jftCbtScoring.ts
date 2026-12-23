@@ -1,0 +1,153 @@
+import type { JftQuestion, JftSectionId } from "@/data/jftBasicData";
+
+export interface JftCbtSectionSpec {
+  id: JftSectionId;
+  label: string;
+  shortLabel: string;
+  jpLabel: string;
+  questionCount: number;
+  pointsPerQuestion: number;
+  maxPoints: number;
+}
+
+export const JFT_CBT_DURATION_SECONDS = 60 * 60; // 60 minutes
+export const JFT_CBT_BASE_BONUS = 10;
+export const JFT_CBT_MAX_SCORE = 250;
+export const JFT_CBT_PASSING_SCORE = 200;
+
+export const JFT_CBT_SECTION_SPECS: readonly JftCbtSectionSpec[] = [
+  {
+    id: "moji_goi",
+    label: "1. Moji & Goi",
+    shortLabel: "Moji-Goi",
+    jpLabel: "文字と語彙",
+    questionCount: 15,
+    pointsPerQuestion: 3,
+    maxPoints: 45,
+  },
+  {
+    id: "kaiwa",
+    label: "2. Kaiwa & Hyougen",
+    shortLabel: "Kaiwa",
+    jpLabel: "会話と表現",
+    questionCount: 15,
+    pointsPerQuestion: 4,
+    maxPoints: 60,
+  },
+  {
+    id: "choukai",
+    label: "3. Choukai (Audio)",
+    shortLabel: "Choukai",
+    jpLabel: "聴解",
+    questionCount: 15,
+    pointsPerQuestion: 4,
+    maxPoints: 60,
+  },
+  {
+    id: "dokkai",
+    label: "4. Dokkai",
+    shortLabel: "Dokkai",
+    jpLabel: "読解",
+    questionCount: 15,
+    pointsPerQuestion: 5,
+    maxPoints: 75,
+  },
+] as const;
+
+function shuffleCopy<T>(items: readonly T[], rng: () => number): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = tmp;
+  }
+  return copy;
+}
+
+/**
+ * Builds a 60-question JFT-Basic CBT exam (15 Moji-Goi, 15 Kaiwa, 15 Choukai, 15 Dokkai)
+ * ordered by official section sequence, without mutating the source pool.
+ */
+export function buildJftCbtExam(
+  pool: readonly JftQuestion[],
+  rng: () => number = Math.random
+): JftQuestion[] {
+  const selected: JftQuestion[] = [];
+  for (const spec of JFT_CBT_SECTION_SPECS) {
+    const bySection = pool.filter((q) => q.section === spec.id);
+    const shuffled = shuffleCopy(bySection, rng);
+    selected.push(...shuffled.slice(0, spec.questionCount));
+  }
+  return selected;
+}
+
+export interface JftCbtSectionScore {
+  id: JftSectionId;
+  label: string;
+  shortLabel: string;
+  correct: number;
+  total: number;
+  pointsPerQuestion: number;
+  points: number;
+  maxPoints: number;
+}
+
+export interface JftCbtScoreResult {
+  sectionScores: JftCbtSectionScore[];
+  baseBonus: number;
+  totalScore: number;
+  maxScore: number;
+  passingScore: number;
+  passed: boolean;
+  totalCorrect: number;
+  totalQuestions: number;
+}
+
+/**
+ * Official-style 250-point JFT-Basic CBT scoring:
+ * (moji * 3) + (kaiwa * 4) + (choukai * 4) + (dokkai * 5) + 10 = max 250.
+ * Passing score >= 200 / 250.
+ */
+export function scoreJftCbtExam(
+  questions: readonly JftQuestion[],
+  answers: Readonly<Record<string, string>>
+): JftCbtScoreResult {
+  const sectionScores: JftCbtSectionScore[] = JFT_CBT_SECTION_SPECS.map((spec) => {
+    const sectionQs = questions.filter((q) => q.section === spec.id);
+    const correct = sectionQs.filter((q) => answers[q.id] === q.correctAnswer).length;
+    const points = correct * spec.pointsPerQuestion;
+    return {
+      id: spec.id,
+      label: spec.label,
+      shortLabel: spec.shortLabel,
+      correct,
+      total: sectionQs.length,
+      pointsPerQuestion: spec.pointsPerQuestion,
+      points,
+      maxPoints: sectionQs.length * spec.pointsPerQuestion,
+    };
+  });
+
+  const earnedPoints = sectionScores.reduce((sum, s) => sum + s.points, 0);
+  const totalScore = Math.min(JFT_CBT_MAX_SCORE, earnedPoints + JFT_CBT_BASE_BONUS);
+  const totalCorrect = sectionScores.reduce((sum, s) => sum + s.correct, 0);
+
+  return {
+    sectionScores,
+    baseBonus: JFT_CBT_BASE_BONUS,
+    totalScore,
+    maxScore: JFT_CBT_MAX_SCORE,
+    passingScore: JFT_CBT_PASSING_SCORE,
+    passed: totalScore >= JFT_CBT_PASSING_SCORE,
+    totalCorrect,
+    totalQuestions: questions.length,
+  };
+}
+
+export function formatCbtTimer(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const mins = Math.floor(safe / 60);
+  const secs = safe % 60;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}

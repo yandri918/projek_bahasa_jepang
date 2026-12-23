@@ -8,14 +8,25 @@ import {
 import { JFT_PDF_PACK2_VOCAB } from "@/data/jftPdfPack2Vocab";
 import { JFT_PDF_PACK2_KAIWA_DOKKAI } from "@/data/jftPdfPack2KaiwaDokkai";
 
-describe("JFT-Basic practice bank (307 questions)", () => {
-  it("contains PDF pack 1 (132), PDF pack 2 (131), core (44), and 307 total questions", () => {
+describe("JFT-Basic practice bank (312 questions)", () => {
+  it("contains PDF pack 1 (132), PDF pack 2 (131), core (49), and 312 total questions", () => {
     expect(JFT_PDF_PACK_VOCAB).toHaveLength(80);
     expect(JFT_PDF_PACK_KAIWA_DOKKAI).toHaveLength(52);
     expect(JFT_PDF_PACK2_VOCAB).toHaveLength(80);
     expect(JFT_PDF_PACK2_KAIWA_DOKKAI).toHaveLength(51);
-    expect(JFT_PRACTICE_QUESTIONS).toHaveLength(307);
+    expect(JFT_PRACTICE_QUESTIONS).toHaveLength(312);
     expect(JFT_COUPON_TABLE_ITEMS).toHaveLength(15);
+  });
+
+  it("has at least 15 questions in each of the 4 CBT sections", () => {
+    const counts = JFT_PRACTICE_QUESTIONS.reduce<Record<string, number>>((acc, q) => {
+      acc[q.section] = (acc[q.section] ?? 0) + 1;
+      return acc;
+    }, {});
+    expect(counts.moji_goi).toBeGreaterThanOrEqual(15);
+    expect(counts.kaiwa).toBeGreaterThanOrEqual(15);
+    expect(counts.choukai).toBeGreaterThanOrEqual(15);
+    expect(counts.dokkai).toBeGreaterThanOrEqual(15);
   });
 
   it("has unique IDs and valid correctAnswer in options for every question", () => {

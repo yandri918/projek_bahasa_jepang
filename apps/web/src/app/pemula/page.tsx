@@ -6,6 +6,7 @@ import {
   BookOpen,
   CheckCircle2,
   Circle,
+  ClipboardCheck,
   GraduationCap,
   MessageCircle,
   PenTool,
@@ -14,13 +15,14 @@ import {
 } from "lucide-react";
 import { KanaCanvasStudio } from "@/components/KanaCanvasStudio";
 import { PemulaChapterWorkspace } from "@/components/PemulaChapterWorkspace";
+import { PemulaFukushuuPanel } from "@/components/PemulaFukushuuPanel";
 import { PEMULA_CHAPTERS, PEMULA_MODULE_GROUPS } from "@/data/pemulaCurriculum";
 import type { PemulaModuleGroup } from "@/types/pemula";
 
 const STORAGE_KEY = "ai_sensei_pemula_completed_v1";
 
 export default function PaketPemulaPage() {
-  const [activeSection, setActiveSection] = useState<"kana" | "chapters">("kana");
+  const [activeSection, setActiveSection] = useState<"kana" | "chapters" | "fukushuu">("kana");
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(1);
   const [mobileView, setMobileView] = useState<"list" | "detail">("list");
   const [groupFilter, setGroupFilter] = useState<"ALL" | PemulaModuleGroup>("ALL");
@@ -159,8 +161,8 @@ export default function PaketPemulaPage() {
         </div>
       </section>
 
-      {/* Top Feature Menu Switcher: Hiragana/Katakana + Canvas vs Kurikulum Bab 1–25 */}
-      <section className="grid gap-2.5 sm:grid-cols-2">
+      {/* Top Feature Menu Switcher: Hiragana/Katakana vs Bab 1–25 vs Ujian Fukushuu */}
+      <section className="grid gap-2.5 sm:grid-cols-3">
         <button
           type="button"
           onClick={() => setActiveSection("kana")}
@@ -226,10 +228,45 @@ export default function PaketPemulaPage() {
             </p>
           </div>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveSection("fukushuu")}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+            activeSection === "fukushuu"
+              ? "border-[#CC785C] bg-[#CC785C] text-white shadow-xs"
+              : "border-[#192741]/10 bg-white text-[#192741] hover:border-[#CC785C]/50"
+          }`}
+        >
+          <div
+            className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-sm font-extrabold ${
+              activeSection === "fukushuu"
+                ? "bg-white/15 text-white"
+                : "bg-[#CC785C]/12 text-[#A9583E]"
+            }`}
+          >
+            復習
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 text-sm font-extrabold">
+              <ClipboardCheck className="h-4 w-4 shrink-0" />
+              Ujian Fukushuu (4 Paket)
+            </div>
+            <p
+              className={`mt-0.5 text-xs ${
+                activeSection === "fukushuu" ? "text-white/85" : "text-[#192741]/65"
+              }`}
+            >
+              4 ujian evaluasi 100 poin (Bab 1–8, 9–17, 18–25, 1–25 · 80 soal + pembahasan).
+            </p>
+          </div>
+        </button>
       </section>
 
       {activeSection === "kana" ? (
         <KanaCanvasStudio />
+      ) : activeSection === "fukushuu" ? (
+        <PemulaFukushuuPanel />
       ) : (
         <>
           {/* Module Group Filter Chips + Search */}
