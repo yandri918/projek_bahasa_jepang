@@ -250,14 +250,14 @@ export default function PaketPemulaPage() {
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-sm font-extrabold">
               <ClipboardCheck className="h-4 w-4 shrink-0" />
-              Ujian Fukushuu (4 Paket)
+              Ujian Fukushuu (8 Paket)
             </div>
             <p
               className={`mt-0.5 text-xs ${
                 activeSection === "fukushuu" ? "text-white/85" : "text-[#192741]/65"
               }`}
             >
-              4 ujian evaluasi 100 poin (Bab 1–8, 9–17, 18–25, 1–25 · 80 soal + pembahasan).
+              Minna I (Bab 1–25) &amp; Minna II (Bab 26–50) · 8 ujian 100 poin (160 soal + pembahasan).
             </p>
           </div>
         </button>

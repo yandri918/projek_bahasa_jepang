@@ -11,8 +11,10 @@ import {
 } from "lucide-react";
 import {
   PEMULA_FUKUSHUU_EXAMS,
+  type FukushuuBook,
   type FukushuuExamId,
 } from "@/data/pemulaFukushuuData";
+import { PEMULA_FUKUSHUU_BOOK2_EXAMS } from "@/data/pemulaFukushuu2Data";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
 
@@ -29,10 +31,14 @@ function speakJa(text: string) {
 }
 
 export function PemulaFukushuuPanel() {
+  const [selectedBook, setSelectedBook] = useState<FukushuuBook>("I");
   const [selectedExamId, setSelectedExamId] = useState<FukushuuExamId>("fuk-1-8");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [bestScores, setBestScores] = useState<Record<string, number>>({});
+
+  const visibleExams =
+    selectedBook === "I" ? PEMULA_FUKUSHUU_EXAMS : PEMULA_FUKUSHUU_BOOK2_EXAMS;
 
   useEffect(() => {
     try {
@@ -46,7 +52,15 @@ export function PemulaFukushuuPanel() {
   }, []);
 
   const exam =
-    PEMULA_FUKUSHUU_EXAMS.find((e) => e.id === selectedExamId) ?? PEMULA_FUKUSHUU_EXAMS[0];
+    visibleExams.find((e) => e.id === selectedExamId) ?? visibleExams[0];
+
+  const handleSelectBook = (book: FukushuuBook) => {
+    setSelectedBook(book);
+    const list = book === "I" ? PEMULA_FUKUSHUU_EXAMS : PEMULA_FUKUSHUU_BOOK2_EXAMS;
+    setSelectedExamId(list[0].id);
+    setAnswers({});
+    setSubmitted(false);
+  };
 
   const handleSelectExam = (id: FukushuuExamId) => {
     setSelectedExamId(id);
@@ -74,7 +88,7 @@ export function PemulaFukushuuPanel() {
         recordMistake({
           id: `pemula-fuk-${q.id}`,
           source: "belajar",
-          jlptLevel: 5,
+          jlptLevel: exam.book === "II" ? 4 : 5,
           categoryLabel: `${exam.title} · ${q.category}`,
           promptJa: `${q.promptJa}\n${q.promptId}`,
           options: q.options,
@@ -106,9 +120,40 @@ export function PemulaFukushuuPanel() {
 
   return (
     <div className="space-y-5">
+      {/* Book I (Bab 1-25) vs Book II (Bab 26-50) Switcher */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6DFD8] bg-white p-2 shadow-xs">
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => handleSelectBook("I")}
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              selectedBook === "I"
+                ? "bg-[#08665B] text-white shadow-xs"
+                : "bg-[#FAF9F5] text-[#192741]/75 hover:text-[#141413]"
+            }`}
+          >
+            Minna I · Dasar N5 (Bab 1–25 · 4 Paket)
+          </button>
+          <button
+            type="button"
+            onClick={() => handleSelectBook("II")}
+            className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+              selectedBook === "II"
+                ? "bg-[#CC785C] text-white shadow-xs"
+                : "bg-[#FAF9F5] text-[#192741]/75 hover:text-[#141413]"
+            }`}
+          >
+            Minna II · Lanjutan N4 (Bab 26–50 · 4 Paket)
+          </button>
+        </div>
+        <span className="px-2 text-xs font-semibold text-[#6C6A64]">
+          Total 8 Paket · 160 Soal Evaluasi
+        </span>
+      </div>
+
       {/* 4 Exam Cards */}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {PEMULA_FUKUSHUU_EXAMS.map((ex) => {
+        {visibleExams.map((ex) => {
           const active = ex.id === exam.id;
           const best = bestScores[ex.id];
           const passed = best !== undefined && best >= ex.passingScore;

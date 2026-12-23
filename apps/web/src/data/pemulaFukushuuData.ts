@@ -1,4 +1,14 @@
-export type FukushuuExamId = "fuk-1-8" | "fuk-9-17" | "fuk-18-25" | "fuk-1-25";
+export type FukushuuExamId =
+  | "fuk-1-8"
+  | "fuk-9-17"
+  | "fuk-18-25"
+  | "fuk-1-25"
+  | "fuk2-26-33"
+  | "fuk2-34-41"
+  | "fuk2-42-50"
+  | "fuk2-26-50";
+
+export type FukushuuBook = "I" | "II";
 
 export interface FukushuuQuestion {
   id: string;
@@ -12,6 +22,7 @@ export interface FukushuuQuestion {
 
 export interface FukushuuExam {
   id: FukushuuExamId;
+  book?: FukushuuBook;
   title: string;
   jpTitle: string;
   rangeLabel: string;

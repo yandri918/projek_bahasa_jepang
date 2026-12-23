@@ -13,6 +13,7 @@ import { addUserXpCloud } from "@/lib/accountSync";
 import { BankSoalResmiWorkspace } from "@/components/BankSoalResmiWorkspace";
 import { ChoukaiWorkspace } from "@/components/ChoukaiWorkspace";
 import { JlptDriveArchivePanel } from "@/components/JlptDriveArchivePanel";
+import { JlptN4TryoutPanel } from "@/components/JlptN4TryoutPanel";
 import { MistakeNotebookPanel } from "@/components/MistakeNotebookPanel";
 import { loadMistakes, recordMistake } from "@/lib/mistakeNotebook";
 import {
@@ -41,7 +42,7 @@ const EXAM_PRESETS = [
 
 export default function SimulasiJlptPage() {
   const [sourceTab, setSourceTab] = useState<
-    "official" | "choukai" | "mistakes" | "archive" | "generator"
+    "official" | "n4_tryout" | "choukai" | "mistakes" | "archive" | "generator"
   >("official");
   const [mistakeCount, setMistakeCount] = useState(0);
   const [level, setLevel] = useState<JlptLevel>(5);
@@ -62,6 +63,7 @@ export default function SimulasiJlptPage() {
       const tabParam = params.get("tab");
       if (
         tabParam === "official" ||
+        tabParam === "n4_tryout" ||
         tabParam === "choukai" ||
         tabParam === "archive" ||
         tabParam === "mistakes" ||
@@ -192,7 +194,7 @@ export default function SimulasiJlptPage() {
         </div>
 
         {/* Source Switcher Tabs */}
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#192741]/12 bg-white p-1.5 shadow-xs sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-[#192741]/12 bg-white p-1.5 shadow-xs sm:grid-cols-6">
           <button
             type="button"
             onClick={() => setSourceTab("official")}
@@ -203,6 +205,17 @@ export default function SimulasiJlptPage() {
             }`}
           >
             Bank Soal (289)
+          </button>
+          <button
+            type="button"
+            onClick={() => setSourceTab("n4_tryout")}
+            className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
+              sourceTab === "n4_tryout"
+                ? "bg-[#CC785C] text-white shadow-xs"
+                : "bg-[#CC785C]/10 text-[#A9583E] hover:bg-[#CC785C]/18"
+            }`}
+          >
+            Tryout N4 (180pt)
           </button>
           <button
             type="button"
@@ -255,6 +268,8 @@ export default function SimulasiJlptPage() {
 
         {sourceTab === "official" ? (
           <BankSoalResmiWorkspace />
+        ) : sourceTab === "n4_tryout" ? (
+          <JlptN4TryoutPanel />
         ) : sourceTab === "choukai" ? (
           <ChoukaiWorkspace />
         ) : sourceTab === "mistakes" ? (
