@@ -17,6 +17,7 @@ import { JlptN2TryoutPanel } from "@/components/JlptN2TryoutPanel";
 import { JlptN4TryoutPanel } from "@/components/JlptN4TryoutPanel";
 import { JlptOfficialTryoutPanel } from "@/components/JlptOfficialTryoutPanel";
 import { MistakeNotebookPanel } from "@/components/MistakeNotebookPanel";
+import { JLPT_N1_TRYOUT_CONFIG } from "@/data/jlptN1TryoutData";
 import { JLPT_N3_TRYOUT_CONFIG } from "@/data/jlptN3TryoutData";
 import { JLPT_N5_TRYOUT_CONFIG } from "@/data/jlptN5TryoutData";
 import { loadMistakes, recordMistake } from "@/lib/mistakeNotebook";
@@ -51,6 +52,7 @@ export default function SimulasiJlptPage() {
     | "n4_tryout"
     | "n3_tryout"
     | "n2_tryout"
+    | "n1_tryout"
     | "choukai"
     | "mistakes"
     | "archive"
@@ -79,6 +81,7 @@ export default function SimulasiJlptPage() {
         tabParam === "n4_tryout" ||
         tabParam === "n3_tryout" ||
         tabParam === "n2_tryout" ||
+        tabParam === "n1_tryout" ||
         tabParam === "choukai" ||
         tabParam === "archive" ||
         tabParam === "mistakes" ||
@@ -267,6 +270,17 @@ export default function SimulasiJlptPage() {
           </button>
           <button
             type="button"
+            onClick={() => setSourceTab("n1_tryout")}
+            className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
+              sourceTab === "n1_tryout"
+                ? "bg-[#CC785C] text-white shadow-xs"
+                : "bg-[#CC785C]/10 text-[#A9583E] hover:bg-[#CC785C]/18"
+            }`}
+          >
+            Tryout N1 (180pt)
+          </button>
+          <button
+            type="button"
             onClick={() => setSourceTab("choukai")}
             className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${
               sourceTab === "choukai"
@@ -324,6 +338,8 @@ export default function SimulasiJlptPage() {
           <JlptOfficialTryoutPanel config={JLPT_N3_TRYOUT_CONFIG} />
         ) : sourceTab === "n2_tryout" ? (
           <JlptN2TryoutPanel />
+        ) : sourceTab === "n1_tryout" ? (
+          <JlptOfficialTryoutPanel config={JLPT_N1_TRYOUT_CONFIG} />
         ) : sourceTab === "choukai" ? (
           <ChoukaiWorkspace />
         ) : sourceTab === "mistakes" ? (

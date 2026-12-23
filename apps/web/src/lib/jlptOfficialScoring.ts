@@ -30,7 +30,7 @@ export interface OfficialTryoutQuestion {
 }
 
 export interface OfficialTryoutConfig {
-  level: 5 | 3;
+  level: 5 | 3 | 1;
   title: string;
   subtitle: string;
   storageKey: string;

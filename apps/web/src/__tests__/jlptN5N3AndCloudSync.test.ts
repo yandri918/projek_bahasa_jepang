@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { JLPT_N1_TRYOUT_CONFIG } from "@/data/jlptN1TryoutData";
 import { JLPT_N3_TRYOUT_CONFIG } from "@/data/jlptN3TryoutData";
 import { JLPT_N5_TRYOUT_CONFIG } from "@/data/jlptN5TryoutData";
 import {
@@ -59,6 +60,32 @@ describe("Tryout JLPT N5 & N3 (60Q each · 180pt official scoring)", () => {
       cfg.questions.filter((q) => q.session !== "dokkai").map((q) => [q.id, q.correctAnswer])
     );
     const failRes = scoreOfficialTryout(cfg, noDokkai);
+    expect(failRes.totalScore).toBe(120);
+    expect(failRes.passed).toBe(false);
+  });
+
+  it("validates N1 Tryout (60Q, 3x60 scoring, pass >= 100 & min 19 each)", () => {
+    const cfg = JLPT_N1_TRYOUT_CONFIG;
+    expect(cfg.questions).toHaveLength(60);
+    const ids = new Set<string>();
+    for (const q of cfg.questions) {
+      expect(ids.has(q.id)).toBe(false);
+      ids.add(q.id);
+      expect(q.options).toHaveLength(4);
+      expect(q.options).toContain(q.correctAnswer);
+    }
+
+    const allRight = Object.fromEntries(cfg.questions.map((q) => [q.id, q.correctAnswer]));
+    const res = scoreOfficialTryout(cfg, allRight);
+    expect(res.totalScore).toBe(180);
+    expect(res.buckets.map((b) => b.score)).toEqual([60, 60, 60]);
+    expect(res.passed).toBe(true);
+
+    // Fails if total >= 100 but Choukai < 19
+    const noChoukai = Object.fromEntries(
+      cfg.questions.filter((q) => q.session !== "choukai").map((q) => [q.id, q.correctAnswer])
+    );
+    const failRes = scoreOfficialTryout(cfg, noChoukai);
     expect(failRes.totalScore).toBe(120);
     expect(failRes.passed).toBe(false);
   });
