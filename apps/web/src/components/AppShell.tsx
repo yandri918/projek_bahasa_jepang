@@ -21,6 +21,7 @@ import {
   Moon,
   Newspaper,
   PenTool,
+  Plane,
   ShieldCheck,
   Sun,
   UserCircle2,
@@ -52,6 +53,7 @@ const NAV_GROUPS = [
   {
     title: "Karier & Jepang",
     items: [
+      { href: "/im-japan", label: "IM Japan", icon: Plane },
       { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
       { href: "/karier", label: "Karier", icon: Briefcase },
       { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },

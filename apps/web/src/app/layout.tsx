@@ -1,12 +1,57 @@
 import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/AppShell";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI Sensei — Belajar Bahasa Jepang & Kanji Canvas (JLPT N5–N1)",
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: {
+    default: "AI Sensei — Belajar Bahasa Jepang & Kanji Canvas (JLPT N5–N1)",
+    template: `%s | ${SITE_NAME}`,
+  },
   description:
-    "Platform belajar bahasa Jepang personal berbasis AI Sensei, FSRS, dan Canvas Belajar Kanji untuk JLPT N5–N1.",
+    "Platform belajar bahasa Jepang personal berbasis AI Sensei, FSRS, Canvas Belajar Kanji, JFT-Basic, dan persiapan kerja Jepang (JLPT N5–N1).",
+  keywords: [
+    "belajar bahasa jepang",
+    "JLPT N5",
+    "JLPT N4",
+    "JLPT N3",
+    "JLPT N2",
+    "JLPT N1",
+    "JFT-Basic",
+    "Kanji Canvas",
+    "Tokutei Ginou",
+    "AI Sensei",
+  ],
   manifest: "/manifest.json",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "AI Sensei — Belajar Bahasa Jepang & Kanji Canvas (JLPT N5–N1)",
+    description:
+      "Platform belajar bahasa Jepang lengkap: 2.384 Kanji, 10.031 Kotoba, 526 Bunpou, simulasi JLPT & JFT-Basic, AI Sensei tutor, dan alat karier Jepang.",
+    url: "/",
+    siteName: SITE_NAME,
+    locale: "id_ID",
+    type: "website",
+    images: [
+      {
+        url: "/icon-512.png",
+        width: 512,
+        height: 512,
+        alt: "AI Sensei — Belajar Bahasa Jepang",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "AI Sensei — Belajar Bahasa Jepang & Kanji Canvas (JLPT N5–N1)",
+    description:
+      "Belajar bahasa Jepang JLPT N5–N1, JFT-Basic, Kanji Canvas, dan AI Sensei tutor dalam bahasa Indonesia.",
+    images: ["/icon-512.png"],
+  },
   icons: {
     icon: [
       { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -17,7 +62,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "AI Sensei",
+    title: SITE_NAME,
   },
 };
 
