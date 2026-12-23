@@ -256,15 +256,15 @@ export default function AkunPage() {
                   <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#141413]">
                     <CheckCircle2 className="h-4 w-4 text-[#08665B]" />
                     {cloudStatus === "synced"
-                      ? "Cloud Sync Aktif (Supabase)"
+                      ? "Cloud Sync Aktif (PostgreSQL)"
                       : cloudStatus === "checking"
                         ? "Memeriksa Cloud..."
                         : "Lokal (Siap Cloud Sync)"}
                   </p>
                   <p className="text-[11px] text-[#192741]/60">
                     {cloudStatus === "synced"
-                      ? "Progres tersimpan per akun Clerk lintas perangkat"
-                      : "Jalankan migrasi 0002 & set SUPABASE_SERVICE_ROLE_KEY"}
+                      ? "Tersimpan otomatis di Railway PostgreSQL lintas perangkat"
+                      : "Aktif otomatis saat DATABASE_URL terhubung di server"}
                   </p>
                 </div>
               </div>

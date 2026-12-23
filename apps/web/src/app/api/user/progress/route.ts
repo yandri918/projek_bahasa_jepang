@@ -1,19 +1,10 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { checkRateLimit } from "@/lib/rateLimit";
 
 const VALID_KEY_RE = /^[a-zA-Z0-9_.-]{3,80}$/;
 const MAX_PAYLOAD_BYTES = 65_536;
-
-function getServiceSupabase(): SupabaseClient | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim();
-  if (!url || !serviceKey) return null;
-  return createClient(url, serviceKey, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-}
 
 async function getVerifiedClerkUserId(): Promise<string | null> {
   try {
@@ -35,10 +26,21 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const sb = getServiceSupabase();
-  if (!sb) {
+  const pool = getPostgresPool();
+  if (!pool) {
     return NextResponse.json({
       configured: false,
+      synced: false,
+      payload: null,
+      items: {},
+    });
+  }
+
+  try {
+    await ensureClerkProgressSchema(pool);
+  } catch {
+    return NextResponse.json({
+      configured: true,
       synced: false,
       payload: null,
       items: {},
@@ -53,55 +55,56 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: "Format progress key tidak valid." }, { status: 400 });
     }
 
-    const { data, error } = await sb
-      .from("clerk_user_progress")
-      .select("payload, updated_at")
-      .eq("clerk_user_id", userId)
-      .eq("progress_key", key)
-      .maybeSingle();
+    try {
+      const { rows } = await pool.query<{ payload: unknown; updated_at: string }>(
+        `SELECT payload, updated_at
+         FROM clerk_user_progress
+         WHERE clerk_user_id = $1 AND progress_key = $2
+         LIMIT 1`,
+        [userId, key]
+      );
 
-    if (error) {
+      return NextResponse.json({
+        configured: true,
+        synced: true,
+        key,
+        payload: rows[0]?.payload ?? null,
+        updatedAt: rows[0]?.updated_at ?? null,
+      });
+    } catch {
       return NextResponse.json({
         configured: true,
         synced: false,
         payload: null,
       });
     }
+  }
+
+  try {
+    const { rows } = await pool.query<{ progress_key: string; payload: unknown }>(
+      `SELECT progress_key, payload
+       FROM clerk_user_progress
+       WHERE clerk_user_id = $1`,
+      [userId]
+    );
+
+    const items: Record<string, unknown> = {};
+    for (const row of rows) {
+      items[row.progress_key] = row.payload;
+    }
 
     return NextResponse.json({
       configured: true,
       synced: true,
-      key,
-      payload: data?.payload ?? null,
-      updatedAt: data?.updated_at ?? null,
+      items,
     });
-  }
-
-  const { data, error } = await sb
-    .from("clerk_user_progress")
-    .select("progress_key, payload")
-    .eq("clerk_user_id", userId);
-
-  if (error) {
+  } catch {
     return NextResponse.json({
       configured: true,
       synced: false,
       items: {},
     });
   }
-
-  const items: Record<string, unknown> = {};
-  for (const row of data ?? []) {
-    if (typeof row.progress_key === "string") {
-      items[row.progress_key] = row.payload;
-    }
-  }
-
-  return NextResponse.json({
-    configured: true,
-    synced: true,
-    items,
-  });
 }
 
 export async function POST(request: Request) {
@@ -139,8 +142,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Ukuran data progres melebihi batas." }, { status: 413 });
   }
 
-  const sb = getServiceSupabase();
-  if (!sb) {
+  const pool = getPostgresPool();
+  if (!pool) {
     return NextResponse.json({
       ok: true,
       configured: false,
@@ -148,26 +151,25 @@ export async function POST(request: Request) {
     });
   }
 
-  const { error } = await sb.from("clerk_user_progress").upsert(
-    {
-      clerk_user_id: userId,
-      progress_key: key,
-      payload,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: "clerk_user_id,progress_key" }
-  );
+  try {
+    await ensureClerkProgressSchema(pool);
+    await pool.query(
+      `INSERT INTO clerk_user_progress (clerk_user_id, progress_key, payload, updated_at)
+       VALUES ($1, $2, $3::jsonb, NOW())
+       ON CONFLICT (clerk_user_id, progress_key)
+       DO UPDATE SET payload = EXCLUDED.payload, updated_at = NOW()`,
+      [userId, key, serialized]
+    );
 
-  if (error) {
+    return NextResponse.json({
+      ok: true,
+      configured: true,
+      synced: true,
+    });
+  } catch {
     return NextResponse.json(
-      { ok: false, configured: true, synced: false, error: "Gagal menyimpan progres ke database." },
+      { ok: false, configured: true, synced: false, error: "Gagal menyimpan progres ke PostgreSQL." },
       { status: 500 }
     );
   }
-
-  return NextResponse.json({
-    ok: true,
-    configured: true,
-    synced: true,
-  });
 }
