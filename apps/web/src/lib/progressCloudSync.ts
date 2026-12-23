@@ -1,7 +1,3 @@
-import { getSupabaseClient } from "@/lib/supabase";
-
-const MODULE_MEMORY_TYPE = "module_progress";
-
 export function mergeNumericBestScore(
   localVal: number | null,
   cloudVal: number | null
@@ -33,79 +29,71 @@ export function mergeStringSet(
 }
 
 /**
- * Loads a JSON-serialized progress snapshot from Supabase `user_memories`
- * for the currently signed-in user. Returns null silently when offline/guest.
+ * Loads a JSON progress snapshot for the signed-in Clerk user from
+ * `/api/user/progress` (backed by Supabase `clerk_user_progress`).
  */
 export async function loadCloudProgress<T>(refKey: string): Promise<T | null> {
+  if (typeof window === "undefined") return null;
   try {
-    const sb = getSupabaseClient();
-    if (!sb) return null;
-    const { data: auth } = await sb.auth.getUser();
-    if (!auth.user) return null;
-
-    const { data, error } = await sb
-      .from("user_memories")
-      .select("summary_id")
-      .eq("user_id", auth.user.id)
-      .eq("memory_type", MODULE_MEMORY_TYPE)
-      .eq("ref_key", refKey)
-      .eq("is_active", true)
-      .order("updated_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (error || !data?.summary_id) return null;
-    return JSON.parse(data.summary_id) as T;
+    const res = await fetch(
+      `/api/user/progress?key=${encodeURIComponent(refKey)}`,
+      { method: "GET", cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    const json = (await res.json()) as { synced?: boolean; payload?: T | null };
+    return json.synced && json.payload ? json.payload : null;
   } catch {
     return null;
   }
 }
 
 /**
- * Persists a JSON-serialized progress snapshot to Supabase `user_memories`
- * for the currently signed-in user. Never throws; returns false when guest/offline.
+ * Loads all progress snapshots for the signed-in Clerk user in one request.
+ */
+export async function loadAllCloudProgress(): Promise<{
+  configured: boolean;
+  synced: boolean;
+  items: Record<string, unknown>;
+}> {
+  if (typeof window === "undefined") {
+    return { configured: false, synced: false, items: {} };
+  }
+  try {
+    const res = await fetch("/api/user/progress", {
+      method: "GET",
+      cache: "no-store",
+    });
+    if (!res.ok) return { configured: false, synced: false, items: {} };
+    const json = (await res.json()) as {
+      configured?: boolean;
+      synced?: boolean;
+      items?: Record<string, unknown>;
+    };
+    return {
+      configured: Boolean(json.configured),
+      synced: Boolean(json.synced),
+      items: json.items ?? {},
+    };
+  } catch {
+    return { configured: false, synced: false, items: {} };
+  }
+}
+
+/**
+ * Persists a JSON progress snapshot for the signed-in Clerk user via
+ * `/api/user/progress` (backed by Supabase `clerk_user_progress`).
  */
 export async function saveCloudProgress<T>(refKey: string, payload: T): Promise<boolean> {
+  if (typeof window === "undefined") return false;
   try {
-    const sb = getSupabaseClient();
-    if (!sb) return false;
-    const { data: auth } = await sb.auth.getUser();
-    if (!auth.user) return false;
-
-    const serialized = JSON.stringify(payload);
-    const nowIso = new Date().toISOString();
-
-    const { data: existing } = await sb
-      .from("user_memories")
-      .select("id")
-      .eq("user_id", auth.user.id)
-      .eq("memory_type", MODULE_MEMORY_TYPE)
-      .eq("ref_key", refKey)
-      .limit(1)
-      .maybeSingle();
-
-    if (existing?.id) {
-      const { error } = await sb
-        .from("user_memories")
-        .update({
-          summary_id: serialized,
-          is_active: true,
-          updated_at: nowIso,
-        })
-        .eq("id", existing.id);
-      return !error;
-    }
-
-    const { error } = await sb.from("user_memories").insert({
-      user_id: auth.user.id,
-      memory_type: MODULE_MEMORY_TYPE,
-      ref_key: refKey,
-      summary_id: serialized,
-      error_count: 0,
-      confidence: 1,
-      is_active: true,
+    const res = await fetch("/api/user/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ key: refKey, payload }),
     });
-    return !error;
+    if (!res.ok) return false;
+    const json = (await res.json()) as { synced?: boolean };
+    return Boolean(json.synced);
   } catch {
     return false;
   }

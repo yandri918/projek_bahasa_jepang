@@ -26,6 +26,11 @@ import {
 } from "lucide-react";
 import { ProgressBackupCard } from "@/components/ProgressBackupCard";
 import type { GroupRecommendation } from "@/data/placementTest";
+import {
+  loadAllCloudProgress,
+  mergeNumericBestScore,
+  mergeScoreMap,
+} from "@/lib/progressCloudSync";
 
 interface LocalScoreboard {
   kanjiAttempts: number;
@@ -55,6 +60,7 @@ function readNumKey(key: string): number | null {
 export default function AkunPage() {
   const { user, isLoaded } = useUser();
   const [placementLocal, setPlacementLocal] = useState<GroupRecommendation[] | null>(null);
+  const [cloudStatus, setCloudStatus] = useState<"checking" | "synced" | "local_only">("checking");
   const [stats, setStats] = useState<LocalScoreboard>({
     kanjiAttempts: 0,
     kanjiPassed: 0,
@@ -86,7 +92,7 @@ export default function AkunPage() {
       const imRaw = window.localStorage.getItem("ai_sensei_im_japan_completed_chapters_v1");
       const imArr = imRaw ? (JSON.parse(imRaw) as number[]) : [];
 
-      setStats({
+      const localSnapshot: LocalScoreboard = {
         kanjiAttempts: kArr.length,
         kanjiPassed: new Set(kArr.filter((k) => k.passed).map((k) => k.character)).size,
         fsrsCards: Object.keys(fObj).length,
@@ -98,9 +104,54 @@ export default function AkunPage() {
         n1Best: readNumKey("ai_sensei_jlpt_n1_tryout_best_v1"),
         fukushuuDone: Object.keys(fukObj).length,
         imJapanDone: Array.isArray(imArr) ? imArr.length : 0,
+      };
+      setStats(localSnapshot);
+
+      let cancelled = false;
+      void loadAllCloudProgress().then((res) => {
+        if (cancelled) return;
+        setCloudStatus(res.synced ? "synced" : "local_only");
+        if (!res.synced) return;
+
+        const pickBest = (key: string, localVal: number | null) => {
+          const item = res.items[key] as { bestScore?: number } | undefined;
+          const cloudVal = typeof item?.bestScore === "number" ? item.bestScore : null;
+          return mergeNumericBestScore(localVal, cloudVal);
+        };
+
+        const cloudFuk = (res.items["ai_sensei_pemula_fukushuu_best_v1"] ?? {}) as Record<
+          string,
+          number
+        >;
+        const mergedFuk = mergeScoreMap(fukObj, cloudFuk);
+
+        const cloudIm = res.items["ai_sensei_im_japan_completed_chapters_v1"] as
+          | { completedChapters?: number[] }
+          | undefined;
+        const mergedIm = Array.from(
+          new Set([
+            ...(Array.isArray(imArr) ? imArr : []),
+            ...(Array.isArray(cloudIm?.completedChapters) ? cloudIm.completedChapters : []),
+          ])
+        );
+
+        setStats((prev) => ({
+          ...prev,
+          jftCbtBest: pickBest("ai_sensei_jft_cbt_best_v1", prev.jftCbtBest),
+          n5Best: pickBest("ai_sensei_jlpt_n5_tryout_best_v1", prev.n5Best),
+          n4Best: pickBest("ai_sensei_jlpt_n4_tryout_best_v1", prev.n4Best),
+          n3Best: pickBest("ai_sensei_jlpt_n3_tryout_best_v1", prev.n3Best),
+          n2Best: pickBest("ai_sensei_jlpt_n2_tryout_best_v1", prev.n2Best),
+          n1Best: pickBest("ai_sensei_jlpt_n1_tryout_best_v1", prev.n1Best),
+          fukushuuDone: Object.keys(mergedFuk).length,
+          imJapanDone: mergedIm.length,
+        }));
       });
+      return () => {
+        cancelled = true;
+      };
     } catch {
-      // ignore
+      setCloudStatus("local_only");
     }
   }, []);
 
@@ -201,12 +252,19 @@ export default function AkunPage() {
                   </p>
                 </div>
                 <div className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
-                  <p className="text-[11px] font-bold text-[#192741]/55 uppercase">Keamanan Sesi</p>
+                  <p className="text-[11px] font-bold text-[#192741]/55 uppercase">Penyimpanan Progres</p>
                   <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#141413]">
-                    <CheckCircle2 className="h-4 w-4 text-[#08665B]" /> Terverifikasi Clerk
+                    <CheckCircle2 className="h-4 w-4 text-[#08665B]" />
+                    {cloudStatus === "synced"
+                      ? "Cloud Sync Aktif (Supabase)"
+                      : cloudStatus === "checking"
+                        ? "Memeriksa Cloud..."
+                        : "Lokal (Siap Cloud Sync)"}
                   </p>
                   <p className="text-[11px] text-[#192741]/60">
-                    Kelola sandi &amp; perangkat lewat tombol profil
+                    {cloudStatus === "synced"
+                      ? "Progres tersimpan per akun Clerk lintas perangkat"
+                      : "Jalankan migrasi 0002 & set SUPABASE_SERVICE_ROLE_KEY"}
                   </p>
                 </div>
               </div>
