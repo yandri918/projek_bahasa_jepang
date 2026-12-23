@@ -61,6 +61,23 @@ export interface LpkStudentRecord {
   updatedAt: string;
 }
 
+export interface LpkCertificateRecord {
+  clerkUserId: string;
+  clerkOrgId: string | null;
+  lpkName: string;
+  lpkCity: string;
+  officialStudentName: string;
+  studentNis: string;
+  cohortLabel: string;
+  certificateNumber: string;
+  directorName: string;
+  senseiName: string;
+  issuedDate: string;
+  published: boolean;
+  issuedBy: string | null;
+  updatedAt: string;
+}
+
 export interface LpkGradeReport {
   prGradedCount: number;
   prTotalCount: number;

@@ -22,7 +22,10 @@ import {
   Sparkles,
   XCircle,
 } from "lucide-react";
-import { LpkCertificateView } from "@/components/LpkCertificateView";
+import {
+  LpkCertificateView,
+  type LpkCertificateFormPayload,
+} from "@/components/LpkCertificateView";
 import { LpkPrintableExamView } from "@/components/LpkPrintableExamView";
 import {
   LPK_HOMEWORK_TASKS,
@@ -36,6 +39,7 @@ import {
   encodeCustomHomeworkSubmission,
   extractCustomHomeworkTitle,
   isCustomHomeworkId,
+  type LpkCertificateRecord,
   type LpkRecordItemType,
   type LpkStudentRecord,
 } from "@/lib/lpkGrading";
@@ -45,6 +49,7 @@ import {
 } from "@/lib/lpkQuizGenerator";
 
 const LOCAL_LPK_KEY = "ai_sensei_lpk_records_v1";
+const LOCAL_LPK_CERT_KEY = "ai_sensei_lpk_cert_v1";
 const NEW_CUSTOM_PR_OPTION = "__NEW_CUSTOM_PR__";
 
 type LpkTab = "alur" | "ulangan" | "sensei" | "sertifikat";
@@ -88,6 +93,12 @@ export default function LpkClassPage() {
   const [gradeDrafts, setGradeDrafts] = useState<
     Record<string, { score: string; feedback: string }>
   >({});
+
+  // Official LPK Certificate issuance state (Tab 4)
+  const [certTargetUserId, setCertTargetUserId] = useState<string>("");
+  const [certificateRecord, setCertificateRecord] = useState<LpkCertificateRecord | null>(null);
+  const [canManageCertificate, setCanManageCertificate] = useState<boolean>(true);
+  const [savingCertificate, setSavingCertificate] = useState<boolean>(false);
 
   const studentName = user?.fullName || user?.username || "Peserta LPK";
   const studentEmail = user?.primaryEmailAddress?.emailAddress || "";
@@ -141,6 +152,149 @@ export default function LpkClassPage() {
   useEffect(() => {
     void loadRecords();
   }, [loadRecords]);
+
+  const activeCertUserId = certTargetUserId || user?.id || "local";
+
+  const loadCertificate = useCallback(async (targetId: string) => {
+    try {
+      const raw = window.localStorage.getItem(`${LOCAL_LPK_CERT_KEY}:${targetId}`);
+      if (raw) {
+        setCertificateRecord(JSON.parse(raw) as LpkCertificateRecord);
+      } else {
+        setCertificateRecord(null);
+      }
+    } catch {
+      // ignore
+    }
+
+    if (!targetId || targetId === "local") return;
+    try {
+      const res = await fetch(
+        `/api/lpk/certificate?targetUserId=${encodeURIComponent(targetId)}`,
+        { cache: "no-store" }
+      );
+      if (res.ok) {
+        const json = (await res.json()) as {
+          configured?: boolean;
+          canManageCertificate?: boolean;
+          certificate?: LpkCertificateRecord | null;
+        };
+        if (typeof json.canManageCertificate === "boolean") {
+          setCanManageCertificate(json.canManageCertificate);
+        }
+        if (json.configured) {
+          setCertificateRecord(json.certificate ?? null);
+          try {
+            if (json.certificate) {
+              window.localStorage.setItem(
+                `${LOCAL_LPK_CERT_KEY}:${targetId}`,
+                JSON.stringify(json.certificate)
+              );
+            }
+          } catch {
+            // ignore
+          }
+        }
+      }
+    } catch {
+      // keep local fallback
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadCertificate(activeCertUserId);
+  }, [activeCertUserId, loadCertificate]);
+
+  const orgStudents = useMemo(() => {
+    const map = new Map<string, { clerkUserId: string; studentName: string; studentEmail: string }>();
+    if (user?.id) {
+      map.set(user.id, { clerkUserId: user.id, studentName, studentEmail });
+    }
+    for (const r of orgRecords) {
+      if (!map.has(r.clerkUserId)) {
+        map.set(r.clerkUserId, {
+          clerkUserId: r.clerkUserId,
+          studentName: r.studentName,
+          studentEmail: r.studentEmail,
+        });
+      }
+    }
+    return Array.from(map.values());
+  }, [orgRecords, user?.id, studentName, studentEmail]);
+
+  const certStudentRecords = useMemo(() => {
+    if (!certTargetUserId || certTargetUserId === user?.id) return myRecords;
+    return orgRecords.filter((r) => r.clerkUserId === certTargetUserId);
+  }, [certTargetUserId, user?.id, myRecords, orgRecords]);
+
+  const certStudentEmail = useMemo(() => {
+    const found = orgStudents.find((s) => s.clerkUserId === activeCertUserId);
+    return found?.studentEmail ?? studentEmail;
+  }, [orgStudents, activeCertUserId, studentEmail]);
+
+  const certReport = useMemo(
+    () => computeLpkGradeReport(certStudentRecords, activeCertUserId || "lpk-student"),
+    [certStudentRecords, activeCertUserId]
+  );
+
+  const handleSaveCertificate = async (payload: LpkCertificateFormPayload) => {
+    setSavingCertificate(true);
+    setStatusMsg(null);
+    const localCert: LpkCertificateRecord = {
+      clerkUserId: payload.targetUserId,
+      clerkOrgId: organization?.id || null,
+      lpkName: payload.lpkName,
+      lpkCity: payload.lpkCity,
+      officialStudentName: payload.officialStudentName,
+      studentNis: payload.studentNis,
+      cohortLabel: payload.cohortLabel,
+      certificateNumber: payload.certificateNumber,
+      directorName: payload.directorName,
+      senseiName: payload.senseiName,
+      issuedDate: payload.issuedDate,
+      published: payload.published,
+      issuedBy: studentName,
+      updatedAt: new Date().toISOString(),
+    };
+    setCertificateRecord(localCert);
+    try {
+      window.localStorage.setItem(
+        `${LOCAL_LPK_CERT_KEY}:${payload.targetUserId}`,
+        JSON.stringify(localCert)
+      );
+    } catch {
+      // ignore
+    }
+
+    try {
+      const res = await fetch("/api/lpk/certificate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        certificate?: LpkCertificateRecord | null;
+      };
+      if (!res.ok) {
+        setStatusMsg(json.error || "Gagal menyimpan sertifikat LPK.");
+        return;
+      }
+      if (json.certificate) {
+        setCertificateRecord(json.certificate);
+      }
+      setStatusMsg(
+        payload.published
+          ? `Sertifikat resmi atas nama "${payload.officialStudentName}" berhasil diterbitkan!`
+          : `Draft sertifikat atas nama "${payload.officialStudentName}" berhasil disimpan.`
+      );
+    } catch {
+      setStatusMsg("Data sertifikat tersimpan lokal (akan sinkron saat online).");
+    } finally {
+      setSavingCertificate(false);
+    }
+  };
 
   const myRecordMap = useMemo(
     () => new Map(myRecords.map((r) => [r.itemId, r])),
@@ -1311,11 +1465,17 @@ export default function LpkClassPage() {
       {/* TAB 4: RAPOR RESMI & SERTIFIKAT DIGITAL */}
       {tab === "sertifikat" && (
         <LpkCertificateView
-          studentName={studentName}
-          studentEmail={studentEmail}
-          orgName={orgName}
-          report={report}
-          records={myRecords}
+          targetUserId={activeCertUserId}
+          studentEmail={certStudentEmail}
+          defaultOrgName={orgName}
+          report={certReport}
+          records={certStudentRecords}
+          certificate={certificateRecord}
+          canManageCertificate={canManageCertificate}
+          orgStudents={orgStudents}
+          onSelectTargetUserId={(id) => setCertTargetUserId(id)}
+          onSaveCertificate={handleSaveCertificate}
+          savingCertificate={savingCertificate}
         />
       )}
     </div>

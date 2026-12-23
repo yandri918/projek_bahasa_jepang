@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import { GET, POST } from "@/app/api/lpk/records/route";
 import { POST as generateQuizPost } from "@/app/api/lpk/generate-quiz/route";
 import {
+  GET as certGet,
+  POST as certPost,
+} from "@/app/api/lpk/certificate/route";
+import {
   LPK_HOMEWORK_TASKS,
   LPK_LEARNING_STAGES,
   LPK_QUIZ_PACKS,
@@ -146,6 +150,25 @@ describe("LPK Curriculum, Grading Engine & API Auth", () => {
       })
     );
     expect(genRes.status).toBe(401);
+
+    const certGetRes = await certGet(
+      new Request("http://localhost:3000/api/lpk/certificate")
+    );
+    expect(certGetRes.status).toBe(401);
+
+    const certPostRes = await certPost(
+      new Request("http://localhost:3000/api/lpk/certificate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          lpkName: "LPK Sakura",
+          officialStudentName: "AHMAD FAUZI",
+          certificateNumber: "LPK-2026-001",
+          published: true,
+        }),
+      })
+    );
+    expect(certPostRes.status).toBe(401);
   });
 
   it("generates dynamic non-static 20Q daily quizzes and 25Q final exams with unique pack codes", () => {
