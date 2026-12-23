@@ -13,10 +13,13 @@ import {
   FileText,
   GraduationCap,
   MessageSquareText,
+  Monitor,
+  Printer,
   Send,
   XCircle,
 } from "lucide-react";
 import { LpkCertificateView } from "@/components/LpkCertificateView";
+import { LpkPrintableExamView } from "@/components/LpkPrintableExamView";
 import {
   LPK_HOMEWORK_TASKS,
   LPK_LEARNING_STAGES,
@@ -46,8 +49,15 @@ export default function LpkClassPage() {
 
   // Quiz state
   const [selectedQuizId, setSelectedQuizId] = useState<string>(LPK_QUIZ_PACKS[0].id);
+  const [examModeView, setExamModeView] = useState<"cbt" | "paper">("cbt");
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
+
+  // Manual paper/CBT score input state (Tab 3)
+  const [manualItemId, setManualItemId] = useState<string>(LPK_QUIZ_PACKS[0].id);
+  const [manualExamMode, setManualExamMode] = useState<string>("Ujian Kertas (Manual)");
+  const [manualScore, setManualScore] = useState<string>("85");
+  const [manualFeedback, setManualFeedback] = useState<string>("");
 
   // Sensei grading draft state (keyed by `${clerkUserId}:${itemId}`)
   const [gradeDrafts, setGradeDrafts] = useState<
@@ -279,6 +289,66 @@ export default function LpkClassPage() {
     }
   };
 
+  const handleManualGradeSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const scoreNum = Number(manualScore);
+    if (!Number.isFinite(scoreNum) || scoreNum < 0 || scoreNum > 100) {
+      setStatusMsg("Nilai manual harus antara 0 sampai 100.");
+      return;
+    }
+
+    const isHw = LPK_HOMEWORK_TASKS.some((h) => h.id === manualItemId);
+    const quizPack = LPK_QUIZ_PACKS.find((q) => q.id === manualItemId);
+    const itemType: LpkRecordItemType = isHw
+      ? "homework"
+      : quizPack?.kind ?? "daily_quiz";
+
+    setSavingId("manual-input");
+    const rounded = Math.round(scoreNum);
+    const feedback = manualFeedback.trim() || `Dinilai manual (${manualExamMode})`;
+
+    upsertLocalRecord({
+      clerkUserId: user?.id || "local",
+      clerkOrgId: organization?.id || null,
+      studentName,
+      studentEmail,
+      itemType,
+      itemId: manualItemId,
+      submissionText: `[Input Manual · ${manualExamMode}]`,
+      score: rounded,
+      feedbackSensei: feedback,
+      gradedBy: studentName,
+      gradedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+    });
+
+    try {
+      await fetch("/api/lpk/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "manual_grade",
+          itemType,
+          itemId: manualItemId,
+          examMode: manualExamMode,
+          score: rounded,
+          feedbackSensei: feedback,
+          studentName,
+          studentEmail,
+        }),
+      });
+      await loadRecords();
+      setManualFeedback("");
+      setStatusMsg(
+        `Nilai manual (${rounded}/100 · ${manualExamMode}) berhasil disimpan & masuk ke Rapor Digital!`
+      );
+    } catch {
+      setStatusMsg(`Nilai manual (${rounded}/100) tersimpan lokal.`);
+    } finally {
+      setSavingId(null);
+    }
+  };
+
   const handleExportCsv = () => {
     const headers = ["Nama Siswa", "Email", "Tipe", "ID Tugas/Ujian", "Nilai", "Feedback Sensei", "Update"];
     const rows = senseiList.map((r) => [
@@ -485,10 +555,41 @@ export default function LpkClassPage() {
         </div>
       )}
 
-      {/* TAB 2: ULANGAN HARIAN & UJIAN AKHIR */}
+      {/* TAB 2: ULANGAN HARIAN & UJIAN AKHIR (CBT vs KERTAS PDF) */}
       {tab === "ulangan" && (
         <div className="space-y-4">
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Mode Switcher: CBT Online vs Kertas PDF */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#E6DFD8] bg-white p-2.5 print:hidden">
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setExamModeView("cbt")}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  examModeView === "cbt"
+                    ? "bg-[#08665B] text-white shadow-xs"
+                    : "bg-[#FAF9F5] text-[#192741]/75 hover:text-[#141413]"
+                }`}
+              >
+                <Monitor className="h-3.5 w-3.5" /> Mode CBT (Ujian Online Otomatis)
+              </button>
+              <button
+                type="button"
+                onClick={() => setExamModeView("paper")}
+                className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+                  examModeView === "paper"
+                    ? "bg-[#CC785C] text-white shadow-xs"
+                    : "bg-[#FAF9F5] text-[#192741]/75 hover:text-[#141413]"
+                }`}
+              >
+                <Printer className="h-3.5 w-3.5" /> Mode Kertas / Cetak PDF A4
+              </button>
+            </div>
+            <span className="px-2 text-[11px] font-semibold text-[#192741]/60">
+              Pilih ujian di bawah, lalu kerjakan CBT atau cetak lembar soal kertas
+            </span>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4 print:hidden">
             {LPK_QUIZ_PACKS.map((qz) => {
               const rec = myRecordMap.get(qz.id);
               const active = qz.id === activeQuiz.id;
@@ -522,7 +623,10 @@ export default function LpkClassPage() {
             })}
           </div>
 
-          <div className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">
+          {examModeView === "paper" ? (
+            <LpkPrintableExamView orgName={orgName} quiz={activeQuiz} />
+          ) : (
+            <div className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6DFD8] pb-3">
               <div>
                 <h2 className="text-lg font-bold text-[#141413]">{activeQuiz.title}</h2>
@@ -608,12 +712,108 @@ export default function LpkClassPage() {
               </button>
             )}
           </div>
+          )}
         </div>
       )}
 
-      {/* TAB 3: PANEL PENILAIAN & FEEDBACK SENSEI */}
+      {/* TAB 3: PANEL PENILAIAN & FEEDBACK SENSEI + INPUT NILAI MANUAL */}
       {tab === "sensei" && (
         <div className="space-y-4">
+          {/* Manual Score Input Form (for Paper / Offline / Kaiwa Exams) */}
+          <form
+            onSubmit={(e) => void handleManualGradeSubmit(e)}
+            className="rounded-3xl border border-[#CC785C]/35 bg-[#FAF9F5] p-5 shadow-xs"
+          >
+            <h2 className="text-base font-bold text-[#141413]">
+              Input Nilai Manual (Hasil Ujian Kertas PDF / CBT / Praktik)
+            </h2>
+            <p className="mt-1 text-xs text-[#192741]/75">
+              Setelah siswa mengerjakan <strong>ujian kertas cetak PDF</strong> di kelas, Sensei
+              dapat langsung memasukkan nilainya di sini sebagai dasar perhitungan Rapor &amp;
+              Sertifikat Digital.
+            </p>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">
+                  Komponen Evaluasi
+                </label>
+                <select
+                  value={manualItemId}
+                  onChange={(e) => setManualItemId(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs font-semibold text-[#141413]"
+                >
+                  <optgroup label="Ulangan Harian & Ujian Akhir">
+                    {LPK_QUIZ_PACKS.map((q) => (
+                      <option key={q.id} value={q.id}>
+                        {q.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="PR / Tugas Tertulis">
+                    {LPK_HOMEWORK_TASKS.map((h) => (
+                      <option key={h.id} value={h.id}>
+                        {h.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">
+                  Metode Ujian
+                </label>
+                <select
+                  value={manualExamMode}
+                  onChange={(e) => setManualExamMode(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs font-semibold text-[#141413]"
+                >
+                  <option value="Ujian Kertas (Manual)">Ujian Kertas (Manual PDF)</option>
+                  <option value="Ujian CBT (Offline/Lab)">Ujian CBT (Lab LPK)</option>
+                  <option value="Ujian Praktik / Kaiwa">Ujian Praktik / Kaiwa</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">
+                  Nilai (0–100)
+                </label>
+                <input
+                  type="number"
+                  min={0}
+                  max={100}
+                  required
+                  value={manualScore}
+                  onChange={(e) => setManualScore(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs font-bold text-[#141413]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">
+                  Feedback Sensei
+                </label>
+                <input
+                  type="text"
+                  value={manualFeedback}
+                  onChange={(e) => setManualFeedback(e.target.value)}
+                  placeholder="Mis. Lulus ujian kertas, tingkatkan Kanji"
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs text-[#141413]"
+                />
+              </div>
+            </div>
+
+            <div className="mt-3 flex justify-end">
+              <button
+                type="submit"
+                disabled={savingId === "manual-input"}
+                className="rounded-xl bg-[#CC785C] px-5 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#A9583E] disabled:opacity-50"
+              >
+                {savingId === "manual-input" ? "Menyimpan..." : "Simpan Nilai Manual ke Rapor"}
+              </button>
+            </div>
+          </form>
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6DFD8] bg-white p-4">
             <div>
               <h2 className="text-base font-bold text-[#141413]">

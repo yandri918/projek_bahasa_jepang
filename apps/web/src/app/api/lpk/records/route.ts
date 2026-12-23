@@ -224,6 +224,70 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, configured: true, graded: true });
     }
 
+    if (action === "manual_grade") {
+      const itemType = body.itemType as LpkRecordItemType;
+      if (!VALID_TYPES.has(itemType)) {
+        return NextResponse.json({ error: "Tipe evaluasi tidak valid." }, { status: 400 });
+      }
+      const targetUserId =
+        typeof body.targetUserId === "string" && body.targetUserId.trim().length > 0
+          ? body.targetUserId.trim()
+          : session.userId;
+
+      if (targetUserId !== session.userId && !session.isSenseiOrAdmin) {
+        return NextResponse.json(
+          { error: "Hanya Sensei atau Admin LPK yang dapat menginput nilai siswa lain." },
+          { status: 403 }
+        );
+      }
+
+      const rawScore = Number(body.score);
+      if (!Number.isFinite(rawScore) || rawScore < 0 || rawScore > 100) {
+        return NextResponse.json({ error: "Nilai harus antara 0 sampai 100." }, { status: 400 });
+      }
+      const score = Math.round(rawScore);
+      const modeLabel =
+        typeof body.examMode === "string" && body.examMode.trim().length > 0
+          ? body.examMode.trim().slice(0, 60)
+          : "Ujian Kertas (Manual)";
+      const feedback =
+        typeof body.feedbackSensei === "string" ? body.feedbackSensei.trim().slice(0, 1500) : "";
+      const targetName =
+        typeof body.studentName === "string" && body.studentName.trim().length > 0
+          ? body.studentName.trim().slice(0, 120)
+          : session.name;
+      const targetEmail =
+        typeof body.studentEmail === "string" ? body.studentEmail.trim().slice(0, 160) : session.email;
+
+      await pool.query(
+        `INSERT INTO lpk_student_records
+          (clerk_user_id, clerk_org_id, student_name, student_email, item_type, item_id, submission_text, score, feedback_sensei, graded_by, graded_at, updated_at)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
+         ON CONFLICT (clerk_user_id, item_id)
+         DO UPDATE SET
+           submission_text = EXCLUDED.submission_text,
+           score = EXCLUDED.score,
+           feedback_sensei = EXCLUDED.feedback_sensei,
+           graded_by = EXCLUDED.graded_by,
+           graded_at = NOW(),
+           updated_at = NOW()`,
+        [
+          targetUserId,
+          session.orgId,
+          targetName,
+          targetEmail,
+          itemType,
+          itemId,
+          `[Input Manual · ${modeLabel}]`,
+          score,
+          feedback || `Dinilai manual (${modeLabel})`,
+          session.name,
+        ]
+      );
+
+      return NextResponse.json({ ok: true, configured: true, graded: true });
+    }
+
     return NextResponse.json({ error: "Action tidak dikenali." }, { status: 400 });
   } catch {
     return NextResponse.json({ error: "Gagal menyimpan data LPK ke PostgreSQL." }, { status: 500 });
