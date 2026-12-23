@@ -8,13 +8,17 @@ import {
 import { computeLpkGradeReport, type LpkStudentRecord } from "@/lib/lpkGrading";
 
 describe("LPK Curriculum, Grading Engine & API Auth", () => {
-  it("validates 4 learning stages, 4 PR tasks, 3 daily quizzes, and 1 final exam", () => {
+  it("validates 4 learning stages, 4 PR tasks, 3 daily quizzes (20Q each), and 1 final exam (25Q)", () => {
     expect(LPK_LEARNING_STAGES).toHaveLength(4);
     expect(LPK_HOMEWORK_TASKS).toHaveLength(4);
     expect(LPK_QUIZ_PACKS).toHaveLength(4);
 
     for (const qz of LPK_QUIZ_PACKS) {
-      expect(qz.questions.length).toBeGreaterThanOrEqual(5);
+      if (qz.kind === "daily_quiz") {
+        expect(qz.questions).toHaveLength(20);
+      } else {
+        expect(qz.questions).toHaveLength(25);
+      }
       for (const q of qz.questions) {
         expect(q.options).toHaveLength(4);
         expect(q.correctIndex).toBeGreaterThanOrEqual(0);

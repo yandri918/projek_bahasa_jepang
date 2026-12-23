@@ -1,3 +1,7 @@
+import { PEMULA_FUKUSHUU_EXAMS, type FukushuuQuestion } from "@/data/pemulaFukushuuData";
+import { PEMULA_FUKUSHUU_BOOK2_EXAMS } from "@/data/pemulaFukushuu2Data";
+import { JFT_PRACTICE_QUESTIONS } from "@/data/jftBasicData";
+
 export interface LpkQuizQuestion {
   id: string;
   promptJa: string;
@@ -89,163 +93,78 @@ export const LPK_HOMEWORK_TASKS: readonly LpkHomeworkTask[] = [
   },
 ];
 
+function fromFukushuu(prefix: string, items: readonly FukushuuQuestion[]): LpkQuizQuestion[] {
+  return items.map((q, idx) => ({
+    id: `${prefix}-${idx + 1}`,
+    promptJa: q.promptJa,
+    promptId: q.promptId,
+    options: [
+      q.options[0] ?? "",
+      q.options[1] ?? "",
+      q.options[2] ?? "",
+      q.options[3] ?? "",
+    ],
+    correctIndex: q.answerIndex,
+    explanationId: q.explanationId,
+  }));
+}
+
+const fuk1To8 = PEMULA_FUKUSHUU_EXAMS.find((e) => e.id === "fuk-1-8")?.questions ?? [];
+const fuk9To17 = PEMULA_FUKUSHUU_EXAMS.find((e) => e.id === "fuk-9-17")?.questions ?? [];
+const fuk18To25 = PEMULA_FUKUSHUU_EXAMS.find((e) => e.id === "fuk-18-25")?.questions ?? [];
+const fuk2Final = PEMULA_FUKUSHUU_BOOK2_EXAMS.find((e) => e.id === "fuk2-26-50")?.questions ?? [];
+
+const jftExtra15: LpkQuizQuestion[] = JFT_PRACTICE_QUESTIONS.filter(
+  (q) =>
+    q.section !== "choukai" &&
+    q.options.length === 4 &&
+    !q.showCouponTable &&
+    Boolean(q.contextJa)
+)
+  .slice(0, 15)
+  .map((q, idx) => ({
+    id: `ua-jft-${idx + 1}`,
+    promptJa: q.contextJa ?? q.promptId,
+    promptId: `${q.situation}: ${q.promptId}`,
+    options: [q.options[0], q.options[1], q.options[2], q.options[3]],
+    correctIndex: Math.max(0, q.options.indexOf(q.correctAnswer)),
+    explanationId: q.explanationId,
+  }));
+
 export const LPK_QUIZ_PACKS: readonly LpkQuizPack[] = [
   {
     id: "lpk-uh-1",
     stageNum: 1,
     kind: "daily_quiz",
-    title: "Ulangan Harian 1 (Minna I · Bab 1–12)",
-    chapterRange: "Minna I · Bab 1–12",
+    title: "Ulangan Harian 1 (Minna I · Bab 1–8)",
+    chapterRange: "Minna I · Bab 1–8 · 20 Soal",
     passingScore: 75,
-    questions: [
-      {
-        id: "uh1-1",
-        promptJa: "毎朝 6時（　）起きて、バス（　）学校へ 行きます。",
-        promptId: "Pilih pasangan partikel waktu & sarana transportasi:",
-        options: ["に / で", "で / に", "を / で", "が / に"],
-        correctIndex: 0,
-        explanationId: "Waktu spesifik memakai に (6時に), sarana transportasi memakai で (バスで).",
-      },
-      {
-        id: "uh1-2",
-        promptJa: "このかばんは【3,800円】です。",
-        promptId: "Cara baca 3,800円 yang benar adalah...",
-        options: ["さんぜんはっぴゃくえん", "さんせんはちひゃくえん", "さんぜんはちひゃくえん", "さんせんはっぴゃくえん"],
-        correctIndex: 0,
-        explanationId: "3,000 = さんぜん, 800 = はっぴゃく → さんぜんはっぴゃくえん.",
-      },
-      {
-        id: "uh1-3",
-        promptJa: "わたしの部屋は あまり（きれい）＿＿＿。",
-        promptId: "Bentuk negatif sopan untuk kata sifat-na きれい:",
-        options: ["きれいじゃありません", "きれくないです", "きれいなくないです", "きれくありません"],
-        correctIndex: 0,
-        explanationId: "きれい adalah kata sifat-na, sehingga negatifnya きれいじゃありません.",
-      },
-      {
-        id: "uh1-4",
-        promptJa: "きのうは とても（あつい）＿＿＿です。",
-        promptId: "Bentuk lampau sopan dari kata sifat-i あつい:",
-        options: ["あつかった", "あついでした", "あつくでした", "あつかた"],
-        correctIndex: 0,
-        explanationId: "Kata sifat-i lampau: い→かった (あつかったです).",
-      },
-      {
-        id: "uh1-5",
-        promptJa: "バスより 電車のほうが（　　　）。",
-        promptId: "Lengkapi kalimat perbandingan (Kereta lebih cepat daripada bus):",
-        options: ["はやいです", "はやくないより", "いちばんはやい", "ほどはやい"],
-        correctIndex: 0,
-        explanationId: "Pola perbandingan 2 benda: AよりBのほうが + kata sifat (はやいです).",
-      },
-    ],
+    questions: fromFukushuu("uh1", fuk1To8),
   },
   {
     id: "lpk-uh-2",
     stageNum: 2,
     kind: "daily_quiz",
-    title: "Ulangan Harian 2 (Minna I · Bab 13–25)",
-    chapterRange: "Minna I · Bab 13–25",
+    title: "Ulangan Harian 2 (Minna I · Bab 9–25)",
+    chapterRange: "Minna I · Bab 9–25 · 20 Soal",
     passingScore: 75,
-    questions: [
-      {
-        id: "uh2-1",
-        promptJa: "ここに 名前を（書く）＿＿＿ください。",
-        promptId: "Pilih bentuk -te dari 書く:",
-        options: ["書いて", "書きて", "書んで", "書って"],
-        correctIndex: 0,
-        explanationId: "Kata kerja berakhiran く berubah menjadi いて → 書いてください.",
-      },
-      {
-        id: "uh2-2",
-        promptJa: "図書館の中で たばこを（吸う）＿＿＿はいけません。",
-        promptId: "Pilih bentuk larangan 〜てはいけません:",
-        options: ["吸って", "吸いって", "吸うて", "吸んで"],
-        correctIndex: 0,
-        explanationId: "吸う → 吸ってはいけません (dilarang merokok).",
-      },
-      {
-        id: "uh2-3",
-        promptJa: "あした テストがありますから、今晩 勉強（する）＿＿＿なければなりません。",
-        promptId: "Pilih bentuk kewajiban 〜なければなりません:",
-        options: ["し", "す", "せ", "さ"],
-        correctIndex: 0,
-        explanationId: "する → しない → しなければなりません (harus belajar).",
-      },
-      {
-        id: "uh2-4",
-        promptJa: "わたしは すしを（食べる）＿＿＿ことがあります。",
-        promptId: "Pilih bentuk pengalaman 'pernah makan':",
-        options: ["食べた", "食べる", "食べて", "食べ"],
-        correctIndex: 0,
-        explanationId: "Pola pengalaman memakai V-た + ことがあります → 食べたことがあります.",
-      },
-      {
-        id: "uh2-5",
-        promptJa: "雨が（降る）＿＿＿ら、ハイキングは中止になります。",
-        promptId: "Pilih bentuk pengandaian 〜たら dari 降る:",
-        options: ["降った", "降るた", "降りた", "降って"],
-        correctIndex: 0,
-        explanationId: "V-た + ら: 降る → 降ったら (kalau turun hujan).",
-      },
-    ],
+    questions: fromFukushuu("uh2", [...fuk9To17.slice(0, 10), ...fuk18To25.slice(0, 10)]),
   },
   {
     id: "lpk-uh-3",
     stageNum: 3,
     kind: "daily_quiz",
     title: "Ulangan Harian 3 (Minna II · Bab 26–50)",
-    chapterRange: "Minna II · Bab 26–50",
+    chapterRange: "Minna II · Bab 26–50 · 20 Soal",
     passingScore: 75,
-    questions: [
-      {
-        id: "uh3-1",
-        promptJa: "A：どうして早く帰るんですか。\nB：ちょっと 気分が（悪い）＿＿＿んです。",
-        promptId: "Pilih bentuk biasa yang tepat sebelum んです:",
-        options: ["悪い", "悪いだ", "悪いな", "悪く"],
-        correctIndex: 0,
-        explanationId: "Kata sifat-i + んです tetap bentuk biasa langsung (悪いんです).",
-      },
-      {
-        id: "uh3-2",
-        promptJa: "わたしは 日本語が少し（話す）＿＿＿ます。",
-        promptId: "Pilih bentuk potensial ('bisa berbicara'):",
-        options: ["話せ", "話され", "話させ", "話し"],
-        correctIndex: 0,
-        explanationId: "Golongan 1 (u→e + る): 話す → 話せる → 話せます.",
-      },
-      {
-        id: "uh3-3",
-        promptJa: "電車の中に 傘を（忘れる）＿＿＿しまいました。",
-        promptId: "Pilih bentuk penyesalan 'terlanjur lupa':",
-        options: ["忘れて", "忘れる", "忘れた", "忘れ"],
-        correctIndex: 0,
-        explanationId: "V-て + しまいました menyatakan ketidaksengajaan/penyesalan.",
-      },
-      {
-        id: "uh3-4",
-        promptJa: "会議の前に 資料を（コピーする）＿＿＿おきます。",
-        promptId: "Pilih pola melakukan persiapan terlebih dahulu (〜ておきます):",
-        options: ["コピーして", "コピーし", "コピーした", "コピーする"],
-        correctIndex: 0,
-        explanationId: "V-て + おきます = menyiapkan/melakukan lebih awal.",
-      },
-      {
-        id: "uh3-5",
-        promptJa: "熱がありますから、きょうは 早く（休む）＿＿＿ほうがいいですよ。",
-        promptId: "Pilih bentuk saran positif 〜たほうがいいです:",
-        options: ["休んだ", "休む", "休んで", "休み"],
-        correctIndex: 0,
-        explanationId: "Saran positif memakai V-た + ほうがいいです (sebaiknya istirahat).",
-      },
-    ],
+    questions: fromFukushuu("uh3", fuk2Final),
   },
   {
     id: "lpk-ujian-akhir",
     stageNum: 4,
     kind: "final_exam",
     title: "Ujian Akhir Angkatan LPK (Fokus JFT-Basic A2)",
-    chapterRange: "Minna I–II & JFT-Basic A2",
+    chapterRange: "Minna I–II & JFT-Basic A2 · 25 Soal",
     passingScore: 70,
     questions: [
       {
@@ -338,6 +257,7 @@ export const LPK_QUIZ_PACKS: readonly LpkQuizPack[] = [
         correctIndex: 0,
         explanationId: "参加費無料 (gratis ikut), テキスト代のみ500円 (hanya biaya buku 500 yen), 予約はいりません (tanpa reservasi).",
       },
+      ...jftExtra15,
     ],
   },
 ];
