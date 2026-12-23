@@ -1,3 +1,6 @@
+import { JFT_PDF_PACK_VOCAB } from "@/data/jftPdfPackVocab";
+import { JFT_PDF_PACK_KAIWA_DOKKAI } from "@/data/jftPdfPackKaiwaDokkai";
+
 export type JftSectionId = "moji_goi" | "kaiwa" | "choukai" | "dokkai";
 
 export interface JftKeyExpression {
@@ -23,6 +26,9 @@ export interface JftQuestion {
   contextJa?: string;
   contextReading?: string;
   audioScriptJa?: string;
+  visualEmoji?: string;
+  visualCaptionId?: string;
+  showCouponTable?: boolean;
   promptId: string;
   options: string[];
   correctAnswer: string;
@@ -820,4 +826,6 @@ export const JFT_PRACTICE_QUESTIONS: JftQuestion[] = [
       "Syarat (対象): tinggal ATAU bekerja di kota tersebut (住んでいる、または働いている). Biaya (料金): gratis, namun ada biaya buku 1.000 yen sekali di awal (最初だけ1,000円).",
     distractorNote: "Perhatikan kata または (atau) dan 最初だけ (hanya di awal).",
   },
+  ...JFT_PDF_PACK_VOCAB,
+  ...JFT_PDF_PACK_KAIWA_DOKKAI,
 ];

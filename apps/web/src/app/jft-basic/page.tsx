@@ -18,6 +18,7 @@ import {
   JFT_SECTION_GUIDES,
   type JftSectionId,
 } from "@/data/jftBasicData";
+import { JFT_COUPON_TABLE_ITEMS } from "@/data/jftPdfPackKaiwaDokkai";
 import { NIHONGO_CHALLENGE_LESSONS } from "@/data/nihongoChallengeData";
 import { addUserXpCloud } from "@/lib/accountSync";
 
@@ -43,6 +44,8 @@ export default function JftBasicPage() {
 
   // JFT 4-section & practice state
   const [section, setSection] = useState<JftSectionId>("moji_goi");
+  const [packFilter, setPackFilter] = useState<"all" | "core" | "pdf132">("all");
+  const [visibleLimit, setVisibleLimit] = useState<number>(15);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [showScripts, setShowScripts] = useState<Record<string, boolean>>({});
@@ -96,9 +99,20 @@ export default function JftBasicPage() {
   );
 
   const sectionQuestions = useMemo(
-    () => JFT_PRACTICE_QUESTIONS.filter((q) => q.section === section),
-    [section]
+    () =>
+      JFT_PRACTICE_QUESTIONS.filter((q) => {
+        if (q.section !== section) return false;
+        const isPdfPack = q.id.startsWith("jft-pdf-");
+        if (packFilter === "pdf132") return isPdfPack;
+        if (packFilter === "core") return !isPdfPack;
+        return true;
+      }),
+    [section, packFilter]
   );
+
+  useEffect(() => {
+    setVisibleLimit(15);
+  }, [section, packFilter]);
 
   const handleCheckQuestion = (qId: string, correctAnswer: string) => {
     if (!answers[qId] || revealed[qId]) return;
@@ -453,10 +467,40 @@ export default function JftBasicPage() {
         </div>
       )}
 
-      {/* MODE 3: LATIHAN & PEMBAHASAN (28 SOAL) */}
+      {/* MODE 3: LATIHAN & PEMBAHASAN */}
       {mode === "latihan" && (
         <div className="space-y-4">
-          {sectionQuestions.map((q, idx) => {
+          {/* Pack Filter & Counter */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#192741]/10 bg-white px-4 py-3 text-xs">
+            <div className="flex flex-wrap gap-1.5">
+              {(
+                [
+                  { id: "all", label: "Semua Soal" },
+                  { id: "pdf132", label: "Paket Latihan PDF (132 Soal)" },
+                  { id: "core", label: "Paket Inti (44 Soal)" },
+                ] as const
+              ).map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  onClick={() => setPackFilter(f.id)}
+                  className={`rounded-lg px-3 py-1.5 font-bold transition ${
+                    packFilter === f.id
+                      ? "bg-[#08665B] text-white"
+                      : "bg-[#FAF8F3] text-[#192741]/70 hover:text-[#192741]"
+                  }`}
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+            <span className="font-semibold text-[#192741]/65">
+              Menampilkan {Math.min(visibleLimit, sectionQuestions.length)} dari{" "}
+              {sectionQuestions.length} soal di bagian ini
+            </span>
+          </div>
+
+          {sectionQuestions.slice(0, visibleLimit).map((q, idx) => {
             const picked = answers[q.id];
             const isRevealed = Boolean(revealed[q.id]);
             const isCorrect = isRevealed && picked === q.correctAnswer;
@@ -472,6 +516,41 @@ export default function JftBasicPage() {
                   </span>
                   <span className="text-[#192741]/55">{activeGuide.jpTitle}</span>
                 </div>
+
+                {q.visualEmoji && (
+                  <div className="mt-4 flex items-center gap-4 rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4">
+                    <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white text-3xl shadow-xs">
+                      {q.visualEmoji}
+                    </div>
+                    <div className="text-xs leading-relaxed text-[#192741]/80">
+                      <p className="font-bold text-[#08665B]">Ilustrasi Soal</p>
+                      <p className="mt-0.5">{q.visualCaptionId}</p>
+                    </div>
+                  </div>
+                )}
+
+                {q.showCouponTable && (
+                  <div className="mt-4 rounded-2xl border border-[#192741]/15 bg-[#FAF8F3] p-3">
+                    <p className="mb-2 text-xs font-bold text-[#192741]">
+                      Tabel Kupon Diskon Supermarket (①–⑮)
+                    </p>
+                    <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+                      {JFT_COUPON_TABLE_ITEMS.map((c) => (
+                        <div
+                          key={c.num}
+                          className="rounded-xl border border-[#192741]/10 bg-white p-2 text-[11px]"
+                        >
+                          <div className="flex items-center justify-between font-bold text-[#08665B]">
+                            <span>{c.num}</span>
+                            <span className="text-[10px] text-[#192741]/60">{c.period}</span>
+                          </div>
+                          <p className="mt-0.5 font-bold text-[#192741]">{c.item}</p>
+                          <p className="text-[10px] text-[#b8462c] font-semibold">{c.discount}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 {q.audioScriptJa && (
                   <div className="mt-4 rounded-2xl border border-[#08665B]/20 bg-[#08665B]/5 p-4">
@@ -583,6 +662,18 @@ export default function JftBasicPage() {
               </div>
             );
           })}
+
+          {visibleLimit < sectionQuestions.length && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((prev) => prev + 15)}
+                className="rounded-xl border border-[#08665B]/30 bg-white px-6 py-3 text-xs font-bold text-[#08665B] shadow-xs hover:bg-[#08665B] hover:text-white transition"
+              >
+                Tampilkan 15 Soal Berikutnya ({sectionQuestions.length - visibleLimit} tersisa)
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
