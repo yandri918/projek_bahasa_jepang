@@ -17,6 +17,11 @@ import {
 import { PEMULA_FUKUSHUU_BOOK2_EXAMS } from "@/data/pemulaFukushuu2Data";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
+import {
+  loadCloudProgress,
+  mergeScoreMap,
+  saveCloudProgress,
+} from "@/lib/progressCloudSync";
 
 const BEST_SCORE_KEY = "ai_sensei_pemula_fukushuu_best_v1";
 
@@ -41,14 +46,30 @@ export function PemulaFukushuuPanel() {
     selectedBook === "I" ? PEMULA_FUKUSHUU_EXAMS : PEMULA_FUKUSHUU_BOOK2_EXAMS;
 
   useEffect(() => {
+    let localMap: Record<string, number> = {};
     try {
       const raw = window.localStorage.getItem(BEST_SCORE_KEY);
       if (raw) {
-        setBestScores(JSON.parse(raw) as Record<string, number>);
+        localMap = JSON.parse(raw) as Record<string, number>;
+        setBestScores(localMap);
       }
     } catch {
       // ignore
     }
+    let cancelled = false;
+    void loadCloudProgress<Record<string, number>>(BEST_SCORE_KEY).then((cloud) => {
+      if (cancelled || !cloud) return;
+      const merged = mergeScoreMap(localMap, cloud);
+      setBestScores(merged);
+      try {
+        window.localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(merged));
+      } catch {
+        // ignore
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const exam =
@@ -108,6 +129,7 @@ export function PemulaFukushuuPanel() {
       } catch {
         // ignore
       }
+      void saveCloudProgress(BEST_SCORE_KEY, next);
       return next;
     });
     void addUserXpCloud(40);

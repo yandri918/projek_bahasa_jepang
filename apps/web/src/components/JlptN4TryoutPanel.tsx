@@ -32,6 +32,11 @@ import {
   type JlptN4SessionId,
 } from "@/lib/jlptN4Scoring";
 import { recordMistake } from "@/lib/mistakeNotebook";
+import {
+  loadCloudProgress,
+  mergeNumericBestScore,
+  saveCloudProgress,
+} from "@/lib/progressCloudSync";
 
 const N4_TRYOUT_BEST_KEY = "ai_sensei_jlpt_n4_tryout_best_v1";
 
@@ -99,15 +104,35 @@ export function JlptN4TryoutPanel() {
   answersRef.current = answers;
 
   useEffect(() => {
+    let localVal: number | null = null;
     try {
       const raw = window.localStorage.getItem(N4_TRYOUT_BEST_KEY);
       if (raw) {
         const parsed = Number(raw);
-        if (Number.isFinite(parsed) && parsed > 0) setBestScore(parsed);
+        if (Number.isFinite(parsed) && parsed > 0) {
+          localVal = parsed;
+          setBestScore(parsed);
+        }
       }
     } catch {
       // ignore
     }
+    let cancelled = false;
+    void loadCloudProgress<{ bestScore: number }>(N4_TRYOUT_BEST_KEY).then((cloud) => {
+      if (cancelled || !cloud || typeof cloud.bestScore !== "number") return;
+      const merged = mergeNumericBestScore(localVal, cloud.bestScore);
+      if (merged !== null) {
+        setBestScore(merged);
+        try {
+          window.localStorage.setItem(N4_TRYOUT_BEST_KEY, String(merged));
+        } catch {
+          // ignore
+        }
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const finalizeExam = useCallback(() => {
@@ -143,6 +168,7 @@ export function JlptN4TryoutPanel() {
       } catch {
         // ignore
       }
+      void saveCloudProgress(N4_TRYOUT_BEST_KEY, { bestScore: next });
       return next;
     });
 

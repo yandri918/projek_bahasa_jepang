@@ -28,6 +28,7 @@ import {
 } from "@/data/imJapanCurriculum";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
+import { loadCloudProgress, saveCloudProgress } from "@/lib/progressCloudSync";
 import type { ImPhaseGroup } from "@/types/imJapan";
 
 type ActiveTab = "kyoukasho" | "aisatsu" | "k3_horenso" | "evaluasi";
@@ -63,17 +64,36 @@ export default function ImJapanPage() {
   const [evalFinished, setEvalFinished] = useState<boolean>(false);
 
   useEffect(() => {
+    let localNums: number[] = [];
     try {
       const raw = window.localStorage.getItem(COMPLETED_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          setCompletedChapters(parsed.filter((n) => typeof n === "number"));
+          localNums = parsed.filter((n) => typeof n === "number");
+          setCompletedChapters(localNums);
         }
       }
     } catch {
       // ignore storage errors
     }
+
+    let cancelled = false;
+    void loadCloudProgress<{ completedChapters: number[] }>(COMPLETED_KEY).then((cloud) => {
+      if (cancelled || !cloud || !Array.isArray(cloud.completedChapters)) return;
+      const merged = Array.from(
+        new Set([...localNums, ...cloud.completedChapters.filter((n) => typeof n === "number")])
+      );
+      setCompletedChapters(merged);
+      try {
+        window.localStorage.setItem(COMPLETED_KEY, JSON.stringify(merged));
+      } catch {
+        // ignore
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const chaptersInPhase = useMemo(
@@ -93,6 +113,7 @@ export default function ImJapanPage() {
       } catch {
         // ignore
       }
+      void saveCloudProgress(COMPLETED_KEY, { completedChapters: next });
       void addUserXpCloud(20);
       return next;
     });

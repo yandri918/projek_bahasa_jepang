@@ -31,6 +31,11 @@ import {
   scoreJftCbtExam,
 } from "@/lib/jftCbtScoring";
 import { recordMistake } from "@/lib/mistakeNotebook";
+import {
+  loadCloudProgress,
+  mergeNumericBestScore,
+  saveCloudProgress,
+} from "@/lib/progressCloudSync";
 
 const CBT_BEST_SCORE_KEY = "ai_sensei_jft_cbt_best_v1";
 
@@ -64,15 +69,36 @@ export function JftCbtSimulator() {
   questionsRef.current = questions;
 
   useEffect(() => {
+    let localVal: number | null = null;
     try {
       const raw = window.localStorage.getItem(CBT_BEST_SCORE_KEY);
       if (raw) {
         const parsed = Number(raw);
-        if (Number.isFinite(parsed) && parsed > 0) setBestScore(parsed);
+        if (Number.isFinite(parsed) && parsed > 0) {
+          localVal = parsed;
+          setBestScore(parsed);
+        }
       }
     } catch {
       // ignore
     }
+
+    let cancelled = false;
+    void loadCloudProgress<{ bestScore: number }>(CBT_BEST_SCORE_KEY).then((cloud) => {
+      if (cancelled || !cloud || typeof cloud.bestScore !== "number") return;
+      const merged = mergeNumericBestScore(localVal, cloud.bestScore);
+      if (merged !== null) {
+        setBestScore(merged);
+        try {
+          window.localStorage.setItem(CBT_BEST_SCORE_KEY, String(merged));
+        } catch {
+          // ignore
+        }
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const finalizeExam = useCallback(() => {
@@ -109,6 +135,7 @@ export function JftCbtSimulator() {
       } catch {
         // ignore
       }
+      void saveCloudProgress(CBT_BEST_SCORE_KEY, { bestScore: next });
       return next;
     });
 
