@@ -309,16 +309,16 @@ export default function LpkClassPage() {
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3 py-1 text-xs font-bold text-[#A9583E]">
-              <Building2 className="h-3.5 w-3.5" /> {orgName} · Program Terstruktur 16 Minggu
+              <Building2 className="h-3.5 w-3.5" /> {orgName} · Alur Minna I–II → Fokus JFT-Basic A2
             </span>
             <h1 className="mt-2.5 text-2xl font-bold text-[#141413]">
-              Kelas LPK — Alur Belajar, PR, Ulangan, Feedback &amp; Sertifikat Digital
+              Kelas LPK — Alur Minna no Nihongo, PR, Ulangan &amp; Sertifikat JFT
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/75 sm:text-sm">
-              Sistem kurikulum LPK lengkap: 4 tahap belajar berurutan, pengumpulan{" "}
-              <strong>PR dengan penilaian &amp; feedback Sensei</strong>,{" "}
-              <strong>3 Ulangan Harian</strong>, <strong>Ujian Akhir Angkatan</strong>, dan{" "}
-              <strong>Rapor + Sertifikat Digital Resmi</strong> (siap cetak PDF).
+              Alur belajar terstruktur 4 tahap berbasis <strong>Minna no Nihongo I &amp; II (Bab 1–50)</strong>{" "}
+              yang difokuskan untuk lulus <strong>JFT-Basic A2 (CBT 250 Poin)</strong>: dilengkapi{" "}
+              <strong>PR + Penilaian &amp; Feedback Sensei</strong>, <strong>3 Ulangan Harian</strong>,{" "}
+              <strong>Ujian Akhir JFT</strong>, dan <strong>Rapor + Sertifikat Digital Resmi</strong>.
             </p>
           </div>
 
