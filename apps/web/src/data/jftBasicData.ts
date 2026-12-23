@@ -1,5 +1,7 @@
 import { JFT_PDF_PACK_VOCAB } from "@/data/jftPdfPackVocab";
 import { JFT_PDF_PACK_KAIWA_DOKKAI } from "@/data/jftPdfPackKaiwaDokkai";
+import { JFT_PDF_PACK2_VOCAB } from "@/data/jftPdfPack2Vocab";
+import { JFT_PDF_PACK2_KAIWA_DOKKAI } from "@/data/jftPdfPack2KaiwaDokkai";
 
 export type JftSectionId = "moji_goi" | "kaiwa" | "choukai" | "dokkai";
 
@@ -828,4 +830,6 @@ export const JFT_PRACTICE_QUESTIONS: JftQuestion[] = [
   },
   ...JFT_PDF_PACK_VOCAB,
   ...JFT_PDF_PACK_KAIWA_DOKKAI,
+  ...JFT_PDF_PACK2_VOCAB,
+  ...JFT_PDF_PACK2_KAIWA_DOKKAI,
 ];
