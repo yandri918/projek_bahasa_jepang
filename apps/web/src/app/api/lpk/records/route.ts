@@ -4,7 +4,7 @@ import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { checkRateLimit } from "@/lib/rateLimit";
 import type { LpkRecordItemType, LpkStudentRecord } from "@/lib/lpkGrading";
 
-const VALID_ITEM_ID_RE = /^[a-z0-9-]{4,40}$/;
+const VALID_ITEM_ID_RE = /^[a-z0-9-]{4,64}$/;
 const VALID_TYPES = new Set<LpkRecordItemType>(["homework", "daily_quiz", "final_exam"]);
 
 interface DbRow {
@@ -250,6 +250,13 @@ export async function POST(request: Request) {
         typeof body.examMode === "string" && body.examMode.trim().length > 0
           ? body.examMode.trim().slice(0, 60)
           : "Ujian Kertas (Manual)";
+      const customTitle =
+        typeof body.customTitle === "string"
+          ? body.customTitle.trim().replace(/[\r\n\]]+/g, " ").slice(0, 120)
+          : "";
+      const submissionLabel = customTitle
+        ? `[PR Manual: ${customTitle}]\n[Input Manual · ${modeLabel}]`
+        : `[Input Manual · ${modeLabel}]`;
       const feedback =
         typeof body.feedbackSensei === "string" ? body.feedbackSensei.trim().slice(0, 1500) : "";
       const targetName =
@@ -278,7 +285,7 @@ export async function POST(request: Request) {
           targetEmail,
           itemType,
           itemId,
-          `[Input Manual · ${modeLabel}]`,
+          submissionLabel,
           score,
           feedback || `Dinilai manual (${modeLabel})`,
           session.name,

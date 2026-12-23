@@ -5,7 +5,14 @@ import {
   LPK_LEARNING_STAGES,
   LPK_QUIZ_PACKS,
 } from "@/data/lpkCurriculumData";
-import { computeLpkGradeReport, type LpkStudentRecord } from "@/lib/lpkGrading";
+import {
+  buildCustomHomeworkId,
+  computeLpkGradeReport,
+  encodeCustomHomeworkSubmission,
+  extractCustomHomeworkTitle,
+  isCustomHomeworkId,
+  type LpkStudentRecord,
+} from "@/lib/lpkGrading";
 
 describe("LPK Curriculum, Grading Engine & API Auth", () => {
   it("validates 4 learning stages, 4 PR tasks, 3 daily quizzes (20Q each), and 1 final exam (25Q)", () => {
@@ -62,6 +69,58 @@ describe("LPK Curriculum, Grading Engine & API Auth", () => {
     expect(report.letterGrade).toBe("A");
     expect(report.passed).toBe(true);
     expect(report.certificateNumber).toMatch(/^LPK-AIS-\d{4}-\d{6}$/);
+  });
+
+  it("includes custom manual PRs outside the 4 standard stages in the PR average and transcript helpers", () => {
+    const customId = buildCustomHomeworkId("PR Tambahan: Kanji Bab 15", "abc12");
+    expect(isCustomHomeworkId(customId)).toBe(true);
+    expect(customId).toMatch(/^[a-z0-9-]{4,64}$/);
+
+    const encoded = encodeCustomHomeworkSubmission(
+      "PR Tambahan: Kanji Bab 15",
+      "[Input Manual · PR Kertas / Buku Tulis]"
+    );
+    expect(
+      extractCustomHomeworkTitle({ itemId: customId, submissionText: encoded })
+    ).toBe("PR Tambahan: Kanji Bab 15");
+
+    const mk = (
+      itemId: string,
+      itemType: LpkStudentRecord["itemType"],
+      score: number,
+      submissionText = "ok"
+    ): LpkStudentRecord => ({
+      clerkUserId: "user_1",
+      clerkOrgId: "org_lpk_1",
+      studentName: "Ali",
+      studentEmail: "ali@example.com",
+      itemType,
+      itemId,
+      submissionText,
+      score,
+      feedbackSensei: "Bagus",
+      gradedBy: "Sensei",
+      gradedAt: "2026-12-23T00:00:00Z",
+      updatedAt: "2026-12-23T00:00:00Z",
+    });
+
+    const records: LpkStudentRecord[] = [
+      mk("lpk-pr-1", "homework", 80),
+      mk("lpk-pr-2", "homework", 80),
+      mk("lpk-pr-3", "homework", 80),
+      mk("lpk-pr-4", "homework", 80),
+      mk(customId, "homework", 100, encoded), // 5 PRs total => (320+100)/5 = 84
+      mk("lpk-uh-1", "daily_quiz", 80),
+      mk("lpk-uh-2", "daily_quiz", 80),
+      mk("lpk-uh-3", "daily_quiz", 80),
+      mk("lpk-ujian-akhir", "final_exam", 80),
+    ];
+
+    const report = computeLpkGradeReport(records, "user_1");
+    expect(report.customPrCount).toBe(1);
+    expect(report.prTotalCount).toBe(5);
+    expect(report.prGradedCount).toBe(5);
+    expect(report.prAverage).toBe(84);
   });
 
   it("rejects unauthenticated requests to /api/lpk/records with 401", async () => {

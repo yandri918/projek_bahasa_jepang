@@ -14,6 +14,7 @@ import {
   GraduationCap,
   MessageSquareText,
   Monitor,
+  PlusCircle,
   Printer,
   Send,
   XCircle,
@@ -26,12 +27,17 @@ import {
   LPK_QUIZ_PACKS,
 } from "@/data/lpkCurriculumData";
 import {
+  buildCustomHomeworkId,
   computeLpkGradeReport,
+  encodeCustomHomeworkSubmission,
+  extractCustomHomeworkTitle,
+  isCustomHomeworkId,
   type LpkRecordItemType,
   type LpkStudentRecord,
 } from "@/lib/lpkGrading";
 
 const LOCAL_LPK_KEY = "ai_sensei_lpk_records_v1";
+const NEW_CUSTOM_PR_OPTION = "__NEW_CUSTOM_PR__";
 
 type LpkTab = "alur" | "ulangan" | "sensei" | "sertifikat";
 
@@ -47,14 +53,20 @@ export default function LpkClassPage() {
   const [hwDrafts, setHwDrafts] = useState<Record<string, string>>({});
   const [savingId, setSavingId] = useState<string | null>(null);
 
+  // Custom / Manual PR outside standard curriculum (Tab 1)
+  const [customPrTitle, setCustomPrTitle] = useState<string>("");
+  const [customPrMethod, setCustomPrMethod] = useState<string>("PR Kertas / Buku Tulis");
+  const [customPrNote, setCustomPrNote] = useState<string>("");
+
   // Quiz state
   const [selectedQuizId, setSelectedQuizId] = useState<string>(LPK_QUIZ_PACKS[0].id);
   const [examModeView, setExamModeView] = useState<"cbt" | "paper">("cbt");
   const [quizAnswers, setQuizAnswers] = useState<Record<string, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<boolean>(false);
 
-  // Manual paper/CBT score input state (Tab 3)
+  // Manual paper/CBT/PR score input state (Tab 3)
   const [manualItemId, setManualItemId] = useState<string>(LPK_QUIZ_PACKS[0].id);
+  const [manualCustomTitle, setManualCustomTitle] = useState<string>("");
   const [manualExamMode, setManualExamMode] = useState<string>("Ujian Kertas (Manual)");
   const [manualScore, setManualScore] = useState<string>("85");
   const [manualFeedback, setManualFeedback] = useState<string>("");
@@ -122,6 +134,11 @@ export default function LpkClassPage() {
     [myRecords]
   );
 
+  const customPrRecords = useMemo(
+    () => myRecords.filter((r) => r.itemType === "homework" && isCustomHomeworkId(r.itemId)),
+    [myRecords]
+  );
+
   const report = useMemo(
     () => computeLpkGradeReport(myRecords, user?.id || studentEmail || "lpk-student"),
     [myRecords, user?.id, studentEmail]
@@ -181,6 +198,57 @@ export default function LpkClassPage() {
       setStatusMsg("PR berhasil dikumpulkan! Menunggu penilaian & feedback dari Sensei.");
     } catch {
       setStatusMsg("PR tersimpan di perangkat (akan sinkron saat online).");
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const handleSubmitCustomHomework = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const title = customPrTitle.trim();
+    if (!title) {
+      setStatusMsg("Isi judul PR manual terlebih dahulu.");
+      return;
+    }
+    const itemId = buildCustomHomeworkId(title);
+    const noteBody = `[Metode: ${customPrMethod}]${customPrNote.trim() ? `\n${customPrNote.trim()}` : ""}`;
+    const submissionText = encodeCustomHomeworkSubmission(title, noteBody);
+
+    setSavingId("custom-pr");
+    setStatusMsg(null);
+
+    upsertLocalRecord({
+      clerkUserId: user?.id || "local",
+      clerkOrgId: organization?.id || null,
+      studentName,
+      studentEmail,
+      itemType: "homework",
+      itemId,
+      submissionText,
+      score: null,
+      feedbackSensei: null,
+      gradedBy: null,
+      gradedAt: null,
+      updatedAt: new Date().toISOString(),
+    });
+
+    try {
+      await fetch("/api/lpk/records", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "submit",
+          itemType: "homework" satisfies LpkRecordItemType,
+          itemId,
+          submissionText,
+        }),
+      });
+      await loadRecords();
+      setCustomPrTitle("");
+      setCustomPrNote("");
+      setStatusMsg(`PR Manual "${title}" berhasil dicatat! Sensei dapat memberi nilai di Tab 3.`);
+    } catch {
+      setStatusMsg(`PR Manual "${title}" tersimpan lokal.`);
     } finally {
       setSavingId(null);
     }
@@ -297,8 +365,21 @@ export default function LpkClassPage() {
       return;
     }
 
-    const isHw = LPK_HOMEWORK_TASKS.some((h) => h.id === manualItemId);
-    const quizPack = LPK_QUIZ_PACKS.find((q) => q.id === manualItemId);
+    const isNewCustomPr = manualItemId === NEW_CUSTOM_PR_OPTION;
+    const cleanCustomTitle = manualCustomTitle.trim();
+    if (isNewCustomPr && !cleanCustomTitle) {
+      setStatusMsg("Isi judul PR Manual (di luar alur belajar) terlebih dahulu.");
+      return;
+    }
+
+    const resolvedItemId = isNewCustomPr
+      ? buildCustomHomeworkId(cleanCustomTitle)
+      : manualItemId;
+    const isHw =
+      isNewCustomPr ||
+      isCustomHomeworkId(resolvedItemId) ||
+      LPK_HOMEWORK_TASKS.some((h) => h.id === resolvedItemId);
+    const quizPack = LPK_QUIZ_PACKS.find((q) => q.id === resolvedItemId);
     const itemType: LpkRecordItemType = isHw
       ? "homework"
       : quizPack?.kind ?? "daily_quiz";
@@ -306,6 +387,9 @@ export default function LpkClassPage() {
     setSavingId("manual-input");
     const rounded = Math.round(scoreNum);
     const feedback = manualFeedback.trim() || `Dinilai manual (${manualExamMode})`;
+    const submissionText = isNewCustomPr
+      ? encodeCustomHomeworkSubmission(cleanCustomTitle, `[Input Manual · ${manualExamMode}]`)
+      : `[Input Manual · ${manualExamMode}]`;
 
     upsertLocalRecord({
       clerkUserId: user?.id || "local",
@@ -313,8 +397,8 @@ export default function LpkClassPage() {
       studentName,
       studentEmail,
       itemType,
-      itemId: manualItemId,
-      submissionText: `[Input Manual · ${manualExamMode}]`,
+      itemId: resolvedItemId,
+      submissionText,
       score: rounded,
       feedbackSensei: feedback,
       gradedBy: studentName,
@@ -329,7 +413,8 @@ export default function LpkClassPage() {
         body: JSON.stringify({
           action: "manual_grade",
           itemType,
-          itemId: manualItemId,
+          itemId: resolvedItemId,
+          customTitle: isNewCustomPr ? cleanCustomTitle : undefined,
           examMode: manualExamMode,
           score: rounded,
           feedbackSensei: feedback,
@@ -339,6 +424,7 @@ export default function LpkClassPage() {
       });
       await loadRecords();
       setManualFeedback("");
+      if (isNewCustomPr) setManualCustomTitle("");
       setStatusMsg(
         `Nilai manual (${rounded}/100 · ${manualExamMode}) berhasil disimpan & masuk ke Rapor Digital!`
       );
@@ -552,6 +638,114 @@ export default function LpkClassPage() {
               </div>
             );
           })}
+
+          {/* PR MANUAL / PR TAMBAHAN DI LUAR ALUR BELAJAR */}
+          <div className="rounded-3xl border border-[#CC785C]/35 bg-[#FAF9F5] p-5 shadow-xs sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#CC785C]/15 px-3 py-0.5 text-[11px] font-bold text-[#A9583E]">
+                  <PlusCircle className="h-3.5 w-3.5" /> PR Tambahan / Manual (Di Luar Alur Belajar)
+                </span>
+                <h2 className="mt-2 text-lg font-bold text-[#141413]">
+                  Kumpulkan atau Catat PR Tambahan dari Sensei
+                </h2>
+                <p className="mt-1 text-xs text-[#192741]/75">
+                  Punya PR tambahan di luar 4 tahap Minna (misal: tugas buku tulis, latihan menulis
+                  Kanji kertas, sakubun, atau rekaman kaiwa)? Catat di sini agar tetap masuk ke
+                  penilaian Sensei &amp; Rapor Digital.
+                </p>
+              </div>
+            </div>
+
+            <form
+              onSubmit={(e) => void handleSubmitCustomHomework(e)}
+              className="mt-4 space-y-3 rounded-2xl border border-[#E6DFD8] bg-white p-4"
+            >
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-[11px] font-bold text-[#192741]/70">
+                    Judul PR Tambahan / Manual
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={customPrTitle}
+                    onChange={(e) => setCustomPrTitle(e.target.value)}
+                    placeholder="Mis. PR Tambahan: Menulis 30 Kanji Bab 12 (Buku Tulis)"
+                    className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs text-[#141413] outline-none focus:border-[#08665B]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-bold text-[#192741]/70">
+                    Bentuk / Metode Pengumpulan
+                  </label>
+                  <select
+                    value={customPrMethod}
+                    onChange={(e) => setCustomPrMethod(e.target.value)}
+                    className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs font-semibold text-[#141413]"
+                  >
+                    <option value="PR Kertas / Buku Tulis">PR Kertas / Buku Tulis (Serahkan ke Sensei)</option>
+                    <option value="PR Teks / Catatan Online">PR Teks / Catatan Online</option>
+                    <option value="PR Praktik / Kaiwa / Audio">PR Praktik / Kaiwa / Audio</option>
+                    <option value="PR Lembar Kerja PDF">PR Lembar Kerja PDF / Fotokopi</option>
+                  </select>
+                </div>
+              </div>
+
+              <textarea
+                rows={2}
+                value={customPrNote}
+                onChange={(e) => setCustomPrNote(e.target.value)}
+                placeholder="Tulis jawaban PR atau catatan pengumpulan (mis. Sudah diserahkan di buku tulis halaman 14 tanggal hari ini)..."
+                className="w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] p-3 text-xs text-[#141413] outline-none focus:border-[#08665B]"
+              />
+
+              <button
+                type="submit"
+                disabled={savingId === "custom-pr"}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#CC785C] px-4 py-2 text-xs font-bold text-white hover:bg-[#A9583E] disabled:opacity-50"
+              >
+                <Send className="h-3.5 w-3.5" />
+                {savingId === "custom-pr" ? "Menyimpan..." : "Catat / Kumpulkan PR Manual"}
+              </button>
+            </form>
+
+            {customPrRecords.length > 0 && (
+              <div className="mt-4 space-y-2.5">
+                <p className="text-xs font-bold text-[#141413]">
+                  Daftar PR Manual / Tambahan ({customPrRecords.length}):
+                </p>
+                {customPrRecords.map((rec) => (
+                  <div
+                    key={rec.itemId}
+                    className="rounded-2xl border border-[#E6DFD8] bg-white p-3.5 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-bold text-[#141413]">
+                        {extractCustomHomeworkTitle(rec)}
+                      </p>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          rec.score !== null && rec.score !== undefined
+                            ? "bg-emerald-100 text-emerald-800"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        {rec.score !== null && rec.score !== undefined
+                          ? `Dinilai Sensei: ${rec.score}/100`
+                          : "Terkumpul · Menunggu Nilai"}
+                      </span>
+                    </div>
+                    {rec.feedbackSensei && (
+                      <p className="mt-1.5 text-[#08665B]">
+                        <strong>Feedback Sensei:</strong> {rec.feedbackSensei}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
 
@@ -719,18 +913,19 @@ export default function LpkClassPage() {
       {/* TAB 3: PANEL PENILAIAN & FEEDBACK SENSEI + INPUT NILAI MANUAL */}
       {tab === "sensei" && (
         <div className="space-y-4">
-          {/* Manual Score Input Form (for Paper / Offline / Kaiwa Exams) */}
+          {/* Manual Score Input Form (for Paper / Offline / Kaiwa Exams & Custom Manual PR) */}
           <form
             onSubmit={(e) => void handleManualGradeSubmit(e)}
             className="rounded-3xl border border-[#CC785C]/35 bg-[#FAF9F5] p-5 shadow-xs"
           >
             <h2 className="text-base font-bold text-[#141413]">
-              Input Nilai Manual (Hasil Ujian Kertas PDF / CBT / Praktik)
+              Input Nilai Manual (Ujian Kertas PDF, PR Manual di Luar Alur, &amp; Praktik)
             </h2>
             <p className="mt-1 text-xs text-[#192741]/75">
-              Setelah siswa mengerjakan <strong>ujian kertas cetak PDF</strong> di kelas, Sensei
-              dapat langsung memasukkan nilainya di sini sebagai dasar perhitungan Rapor &amp;
-              Sertifikat Digital.
+              Sensei dapat langsung memasukkan nilai dari <strong>ujian kertas cetak PDF</strong>,{" "}
+              <strong>PR kertas / buku tulis</strong>, maupun{" "}
+              <strong>PR tambahan baru di luar alur belajar</strong> agar langsung terhitung ke
+              Rapor &amp; Sertifikat Digital.
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -740,9 +935,25 @@ export default function LpkClassPage() {
                 </label>
                 <select
                   value={manualItemId}
-                  onChange={(e) => setManualItemId(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setManualItemId(val);
+                    if (val === NEW_CUSTOM_PR_OPTION) {
+                      setManualExamMode("PR Kertas / Manual (Di Luar Alur)");
+                    }
+                  }}
                   className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs font-semibold text-[#141413]"
                 >
+                  <optgroup label="PR Manual di Luar Alur Belajar">
+                    <option value={NEW_CUSTOM_PR_OPTION}>
+                      + Tambah PR Manual Baru (Di Luar Alur)
+                    </option>
+                    {customPrRecords.map((rec) => (
+                      <option key={rec.itemId} value={rec.itemId}>
+                        PR Manual: {extractCustomHomeworkTitle(rec)}
+                      </option>
+                    ))}
+                  </optgroup>
                   <optgroup label="Ulangan Harian & Ujian Akhir">
                     {LPK_QUIZ_PACKS.map((q) => (
                       <option key={q.id} value={q.id}>
@@ -750,7 +961,7 @@ export default function LpkClassPage() {
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="PR / Tugas Tertulis">
+                  <optgroup label="PR Alur Belajar (Minna I–II)">
                     {LPK_HOMEWORK_TASKS.map((h) => (
                       <option key={h.id} value={h.id}>
                         {h.title}
@@ -762,7 +973,7 @@ export default function LpkClassPage() {
 
               <div>
                 <label className="block text-[11px] font-bold text-[#192741]/70">
-                  Metode Ujian
+                  Metode Ujian / PR
                 </label>
                 <select
                   value={manualExamMode}
@@ -770,6 +981,8 @@ export default function LpkClassPage() {
                   className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs font-semibold text-[#141413]"
                 >
                   <option value="Ujian Kertas (Manual)">Ujian Kertas (Manual PDF)</option>
+                  <option value="PR Kertas / Manual (Di Luar Alur)">PR Kertas / Manual (Buku Tulis)</option>
+                  <option value="PR Praktik / Kaiwa / Audio">PR Praktik / Kaiwa / Audio</option>
                   <option value="Ujian CBT (Offline/Lab)">Ujian CBT (Lab LPK)</option>
                   <option value="Ujian Praktik / Kaiwa">Ujian Praktik / Kaiwa</option>
                 </select>
@@ -798,11 +1011,27 @@ export default function LpkClassPage() {
                   type="text"
                   value={manualFeedback}
                   onChange={(e) => setManualFeedback(e.target.value)}
-                  placeholder="Mis. Lulus ujian kertas, tingkatkan Kanji"
+                  placeholder="Mis. Lulus ujian kertas / PR buku tulis rapi"
                   className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-white px-3 py-2 text-xs text-[#141413]"
                 />
               </div>
             </div>
+
+            {manualItemId === NEW_CUSTOM_PR_OPTION && (
+              <div className="mt-3">
+                <label className="block text-[11px] font-bold text-[#A9583E]">
+                  Judul PR Manual Baru (Di Luar Alur Belajar)
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={manualCustomTitle}
+                  onChange={(e) => setManualCustomTitle(e.target.value)}
+                  placeholder="Mis. PR Tambahan: Latihan Kanji Bab 15 / Sakubun Pengalaman Kerja"
+                  className="mt-1 w-full rounded-xl border border-[#CC785C]/50 bg-white px-3 py-2 text-xs font-semibold text-[#141413] outline-none focus:border-[#08665B]"
+                />
+              </div>
+            )}
 
             <div className="mt-3 flex justify-end">
               <button
@@ -854,7 +1083,9 @@ export default function LpkClassPage() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="rounded-full bg-[#F5F0E8] px-2.5 py-0.5 text-[10px] font-bold text-[#A9583E] uppercase">
-                          {rec.itemType} · {rec.itemId}
+                          {isCustomHomeworkId(rec.itemId)
+                            ? `PR MANUAL · ${extractCustomHomeworkTitle(rec)}`
+                            : `${rec.itemType} · ${rec.itemId}`}
                         </span>
                         <p className="mt-1 text-sm font-bold text-[#141413]">
                           {rec.studentName}{" "}

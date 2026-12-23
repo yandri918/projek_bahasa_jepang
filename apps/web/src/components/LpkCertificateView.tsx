@@ -3,7 +3,12 @@
 import React from "react";
 import { Award, CheckCircle2, Printer, ShieldCheck } from "lucide-react";
 import { LPK_HOMEWORK_TASKS, LPK_QUIZ_PACKS } from "@/data/lpkCurriculumData";
-import type { LpkGradeReport, LpkStudentRecord } from "@/lib/lpkGrading";
+import {
+  extractCustomHomeworkTitle,
+  isCustomHomeworkId,
+  type LpkGradeReport,
+  type LpkStudentRecord,
+} from "@/lib/lpkGrading";
 
 interface Props {
   studentName: string;
@@ -21,6 +26,9 @@ export function LpkCertificateView({
   records,
 }: Props) {
   const byId = new Map(records.map((r) => [r.itemId, r]));
+  const customPrRecords = records.filter(
+    (r) => r.itemType === "homework" && isCustomHomeworkId(r.itemId)
+  );
   const issueDate = new Date().toLocaleDateString("id-ID", {
     day: "numeric",
     month: "long",
@@ -151,6 +159,23 @@ export function LpkCertificateView({
                   </tr>
                 );
               })}
+              {customPrRecords.map((rec) => (
+                <tr key={rec.itemId} className="border-b border-[#E6DFD8]/70 bg-[#FAF9F5]/60">
+                  <td className="py-2 pr-3 font-bold text-[#141413]">
+                    {extractCustomHomeworkTitle(rec)}{" "}
+                    <span className="ml-1 rounded bg-[#CC785C]/15 px-1.5 py-0.5 text-[10px] font-bold text-[#A9583E]">
+                      PR Manual
+                    </span>
+                  </td>
+                  <td className="py-2 pr-3 text-[#192741]/70">PR di Luar Alur</td>
+                  <td className="py-2 pr-3 font-bold text-[#08665B]">
+                    {rec.score !== null && rec.score !== undefined ? `${rec.score}/100` : "—"}
+                  </td>
+                  <td className="py-2 text-[#192741]/80">
+                    {rec.feedbackSensei || "Terkumpul · Menunggu nilai Sensei"}
+                  </td>
+                </tr>
+              ))}
               {LPK_QUIZ_PACKS.map((qz) => {
                 const rec = byId.get(qz.id);
                 return (
