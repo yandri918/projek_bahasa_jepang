@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs";
 import {
   Award,
   BarChart3,
@@ -136,6 +137,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </Link>
         <div className="flex items-center gap-2">
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button
+                type="button"
+                className="rounded-xl bg-[#08665B] px-3 py-1.5 text-xs font-bold text-white"
+              >
+                Masuk
+              </button>
+            </SignInButton>
+          </Show>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
           <button
             type="button"
             onClick={toggleDarkMode}
@@ -235,7 +249,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Desktop Left Sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col overflow-y-auto border-r border-[#192741]/10 bg-white/90 px-4 py-6 backdrop-blur md:flex print:hidden">
-        <div className="mb-6 px-2">
+        <div className="mb-4 px-2">
           <div className="flex items-center gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#08665B] text-lg font-bold text-white">
               先
@@ -244,6 +258,35 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <div className="text-base font-bold tracking-tight text-[#192741]">AI Sensei</div>
               <div className="text-[11px] font-medium text-[#192741]/60">JLPT N5–N1 · Individu</div>
             </div>
+          </div>
+
+          {/* Clerk Auth Controls */}
+          <div className="mt-3 rounded-xl border border-[#192741]/10 bg-[#FAF8F3] p-2">
+            <Show when="signed-out">
+              <div className="grid grid-cols-2 gap-1.5">
+                <SignInButton mode="modal">
+                  <button
+                    type="button"
+                    className="rounded-lg bg-[#08665B] px-2.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#065249]"
+                  >
+                    Masuk
+                  </button>
+                </SignInButton>
+                <SignUpButton mode="modal">
+                  <button
+                    type="button"
+                    className="rounded-lg border border-[#08665B]/30 bg-white px-2.5 py-1.5 text-xs font-bold text-[#08665B] transition hover:bg-[#08665B]/5"
+                  >
+                    Daftar
+                  </button>
+                </SignUpButton>
+              </div>
+            </Show>
+            <Show when="signed-in">
+              <div className="flex items-center justify-between gap-2 px-1">
+                <UserButton showName />
+              </div>
+            </Show>
           </div>
         </div>
 
@@ -276,6 +319,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="mt-4 space-y-2">
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button
+                type="button"
+                className="rounded-xl bg-[#08665B] px-3 py-1.5 text-xs font-bold text-white"
+              >
+                Masuk
+              </button>
+            </SignInButton>
+          </Show>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
           <button
             type="button"
             onClick={toggleDarkMode}

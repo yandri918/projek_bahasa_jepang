@@ -1,5 +1,6 @@
 import { timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
+import { currentUser } from "@clerk/nextjs/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { checkRateLimit } from "@/lib/rateLimit";
 
@@ -85,7 +86,29 @@ async function verifyAdminRequest(
     };
   }
 
-  // Option 2: Verified Supabase Bearer JWT + Admin Email/Role check
+  // Option 2: Verified Clerk Server Session + Admin Email/Role check
+  try {
+    const clerkUser = await currentUser();
+    if (clerkUser) {
+      const clerkEmails = clerkUser.emailAddresses
+        .map((e) => e.emailAddress.trim().toLowerCase())
+        .filter(Boolean);
+      const isClerkRoleAdmin = clerkUser.publicMetadata?.role === "admin";
+      const isClerkAllowlisted = clerkEmails.some((e) => allowedEmails.has(e));
+      if (isClerkRoleAdmin || isClerkAllowlisted) {
+        return { authorized: true, actor: clerkEmails[0] || clerkUser.id };
+      }
+      return {
+        authorized: false,
+        status: 403,
+        error: "Akun Clerk Anda tidak memiliki izin admin untuk mengubah katalog global.",
+      };
+    }
+  } catch {
+    // Outside Clerk middleware context (e.g. unit tests) — fall through to Bearer JWT check
+  }
+
+  // Option 3: Verified Supabase Bearer JWT + Admin Email/Role check
   const authHeader = request.headers.get("authorization") ?? "";
   const match = authHeader.match(/^Bearer\s+(.+)$/i);
   const token = match?.[1]?.trim();

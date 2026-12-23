@@ -1,3 +1,4 @@
+import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/AppShell";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
@@ -81,7 +82,9 @@ export default function RootLayout({
   return (
     <html lang="id">
       <body>
-        <AppShell>{children}</AppShell>
+        <ClerkProvider>
+          <AppShell>{children}</AppShell>
+        </ClerkProvider>
       </body>
     </html>
   );
