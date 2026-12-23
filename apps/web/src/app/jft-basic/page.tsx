@@ -11,6 +11,7 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react";
+import { MarugotoKanjiPanel } from "@/components/MarugotoKanjiPanel";
 import { NihongoChallengePanel } from "@/components/NihongoChallengePanel";
 import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
 import {
@@ -34,7 +35,7 @@ function speakJapanese(text: string) {
 }
 
 export default function JftBasicPage() {
-  const [mode, setMode] = useState<"irodori" | "challenge" | "materi" | "latihan">("irodori");
+  const [mode, setMode] = useState<"irodori" | "challenge" | "marugoto" | "materi" | "latihan">("irodori");
 
   // Irodori 36-lesson state
   const [irodoriBook, setIrodoriBook] = useState<"A2-1" | "A2-2">("A2-1");
@@ -169,6 +170,17 @@ export default function JftBasicPage() {
             </button>
             <button
               type="button"
+              onClick={() => setMode("marugoto")}
+              className={`rounded-lg px-3.5 py-2 transition ${
+                mode === "marugoto"
+                  ? "bg-[#08665B] text-white shadow-xs"
+                  : "text-[#192741]/70 hover:text-[#192741]"
+              }`}
+            >
+              Marugoto Kanji (494 Kata)
+            </button>
+            <button
+              type="button"
               onClick={() => setMode("materi")}
               className={`rounded-lg px-3.5 py-2 transition ${
                 mode === "materi"
@@ -195,6 +207,9 @@ export default function JftBasicPage() {
 
       {/* MODE 1B: NIHONGO CHALLENGE KANJI N5-N4 (31 BAB · 310 KANJI) */}
       {mode === "challenge" && <NihongoChallengePanel />}
+
+      {/* MODE 1C: MARUGOTO KANJI WORD LIST (494 KATA · A1–B1) */}
+      {mode === "marugoto" && <MarugotoKanjiPanel />}
 
       {/* MODE 1: KURIKULUM IRODORI A2 (36 BAB LENGKAP) */}
       {mode === "irodori" && (
