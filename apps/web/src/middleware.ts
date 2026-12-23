@@ -1,6 +1,38 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
 
-export default clerkMiddleware();
+const PUBLIC_EXACT_PATHS = new Set([
+  "/api/health",
+  "/api/admin/content",
+  "/robots.txt",
+  "/sitemap.xml",
+  "/manifest.json",
+  "/sw.js",
+]);
+
+function isPublicPath(pathname: string): boolean {
+  if (PUBLIC_EXACT_PATHS.has(pathname)) return true;
+  if (pathname.startsWith("/sign-in") || pathname.startsWith("/sign-up")) return true;
+  return false;
+}
+
+export default clerkMiddleware(async (auth, req) => {
+  const { pathname } = req.nextUrl;
+  if (isPublicPath(pathname)) {
+    return;
+  }
+
+  const { isAuthenticated } = await auth();
+  if (!isAuthenticated) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json(
+        { error: "Silakan masuk atau daftar terlebih dahulu untuk mengakses fitur ini." },
+        { status: 401 }
+      );
+    }
+    await auth.protect();
+  }
+});
 
 export const config = {
   matcher: [

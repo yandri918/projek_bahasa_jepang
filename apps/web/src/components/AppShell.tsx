@@ -116,6 +116,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     });
   };
 
+  const isAuthPage =
+    pathname?.startsWith("/sign-in") || pathname?.startsWith("/sign-up");
+
+  if (isAuthPage) {
+    return (
+      <div className="min-h-screen bg-[#FAF9F5] text-[#141413]">
+        {children}
+      </div>
+    );
+  }
+
   const activeItem =
     NAV_ITEMS.find((i) => i.href === pathname) ??
     (pathname === "/admin" ? { label: "Admin CMS" } : { label: "AI Sensei" });
