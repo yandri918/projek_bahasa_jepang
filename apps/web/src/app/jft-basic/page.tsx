@@ -14,6 +14,7 @@ import {
 import { JftCbtSimulator } from "@/components/JftCbtSimulator";
 import { MarugotoKanjiPanel } from "@/components/MarugotoKanjiPanel";
 import { NihongoChallengePanel } from "@/components/NihongoChallengePanel";
+import { QwenSvgSceneGallery } from "@/components/QwenSvgSceneGallery";
 import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
 import {
   JFT_PRACTICE_QUESTIONS,
@@ -221,6 +222,9 @@ export default function JftBasicPage() {
 
       {/* MODE 1D: SIMULASI CBT RESMI JFT-BASIC (60 SOAL · 60 MENIT · SKOR 250) */}
       {mode === "cbt" && <JftCbtSimulator />}
+
+      {/* QWEN-SVG ANIMATED SITUATION SCENES (Visible outside CBT exam mode) */}
+      {mode !== "cbt" && <QwenSvgSceneGallery category="jft" />}
 
       {/* MODE 1B: NIHONGO CHALLENGE KANJI N5-N4 (31 BAB · 310 KANJI) */}
       {mode === "challenge" && <NihongoChallengePanel />}

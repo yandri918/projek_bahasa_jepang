@@ -5,6 +5,7 @@ import Link from "next/link";
 import { BookOpen, Database, Search } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { KanjiCanvas } from "@/components/KanjiCanvas";
+import { QwenSvgKakijunPlayer } from "@/components/QwenSvgKakijunPlayer";
 import { KANJI_LEVEL_TOTALS, KANJI_TOTAL } from "@/data/jlptCounts";
 import { KANJI_STARTER_DATA } from "@/data/kanjiStarter";
 import { recordKanjiAttemptCloud } from "@/lib/accountSync";
@@ -277,6 +278,9 @@ export default function KanjiPage() {
           />
         </div>
       </div>
+
+      {/* Qwen-SVG Kakijun Animated Stroke-Order Player (CodeLanguage + CodeVideo) */}
+      <QwenSvgKakijunPlayer kanji={activeKanji} />
 
       {/* Interactive Canvas */}
       <KanjiCanvas kanji={activeKanji} onAttemptComplete={handleAttemptComplete} />

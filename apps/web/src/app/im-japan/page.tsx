@@ -26,6 +26,7 @@ import {
   IM_JAPAN_CHAPTERS,
   IM_PHASE_GROUPS,
 } from "@/data/imJapanCurriculum";
+import { QwenSvgSceneGallery } from "@/components/QwenSvgSceneGallery";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
 import { loadCloudProgress, saveCloudProgress } from "@/lib/progressCloudSync";
@@ -254,6 +255,9 @@ export default function ImJapanPage() {
           })}
         </div>
       </section>
+
+      {/* QWEN-SVG ANIMATED SITUATION SCENES (Visible outside evaluation test) */}
+      {tab !== "evaluasi" && <QwenSvgSceneGallery category="im_japan" />}
 
       {/* TAB 1: KYOUKASHO BAB 1–25 */}
       {tab === "kyoukasho" && (
