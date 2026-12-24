@@ -119,7 +119,7 @@ export function JftCbtSimulator() {
           source: "simulasi",
           jlptLevel: 4,
           categoryLabel: `JFT-Basic CBT · ${q.situation}`,
-          promptJa: q.contextJa ?? q.audioScriptJa ?? q.promptId,
+          promptJa: [q.contextJa ?? q.audioScriptJa ?? q.visualCaptionJa, q.promptJa].filter(Boolean).join("\n"),
           options: q.options,
           correctAnswer: q.correctAnswer,
           lastWrongAnswer: picked ?? "(Belum dijawab)",
@@ -289,7 +289,7 @@ export function JftCbtSimulator() {
               Soal {currentIndex + 1} / {questions.length}
             </span>
             <span className="rounded-lg bg-[#F5F0E8] px-2.5 py-1 text-xs font-bold text-[#A9583E]">
-              {activeSectionSpec.label} ({activeSectionSpec.jpLabel})
+              {activeSectionSpec.jpLabel}
             </span>
             <span className="text-xs text-[#192741]/65">
               Terjawab: <strong>{answeredCount}/{questions.length}</strong>
@@ -385,7 +385,7 @@ export function JftCbtSimulator() {
           <div className="rounded-3xl border border-[#E6DFD8] bg-white p-5 shadow-xs sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="rounded-full bg-[#F5F0E8] px-3 py-1 text-xs font-bold text-[#A9583E]">
-                {currentQuestion.situation}
+                問題 {currentIndex + 1}
               </span>
               <button
                 type="button"
@@ -410,9 +410,9 @@ export function JftCbtSimulator() {
             {currentQuestion.visualEmoji && (
               <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-3.5">
                 <span className="text-3xl">{currentQuestion.visualEmoji}</span>
-                {currentQuestion.visualCaptionId && (
+                {currentQuestion.visualCaptionJa && (
                   <p className="text-xs font-medium text-[#192741]/80">
-                    {currentQuestion.visualCaptionId}
+                    {currentQuestion.visualCaptionJa}
                   </p>
                 )}
               </div>
@@ -424,10 +424,10 @@ export function JftCbtSimulator() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold text-[#08665B]">
-                      Audio Choukai (Bahasa Jepang · TTS)
+                      聴解
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#192741]/65">
-                      Dengarkan dengan saksama. Transkrip disembunyikan selama simulasi CBT.
+                      音声を聞いて答えてください。
                     </p>
                   </div>
                   <button
@@ -435,7 +435,7 @@ export function JftCbtSimulator() {
                     onClick={() => speakJa(currentQuestion.audioScriptJa!)}
                     className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
                   >
-                    <Volume2 className="h-4 w-4" /> Putar Audio
+                    <Volume2 className="h-4 w-4" /> 音声を聞く
                   </button>
                 </div>
               </div>
@@ -454,7 +454,7 @@ export function JftCbtSimulator() {
             {currentQuestion.showCouponTable && (
               <div className="mt-4 overflow-x-auto rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-3">
                 <p className="mb-2 text-xs font-bold text-[#192741]">
-                  Daftar Kupon / Tiket Referensi (①–⑮)
+                  スーパーの割引クーポン (①–⑮)
                 </p>
                 <div className="grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-2">
                   {JFT_COUPON_TABLE_ITEMS.map((c) => (
@@ -474,7 +474,7 @@ export function JftCbtSimulator() {
 
             {/* Prompt */}
             <p className="mt-5 text-sm font-bold text-[#141413]">
-              {currentIndex + 1}. {currentQuestion.promptId}
+              {currentIndex + 1}. {currentQuestion.promptJa}
             </p>
 
             {/* Options */}
@@ -761,7 +761,8 @@ export function JftCbtSimulator() {
                     </div>
                   )}
 
-                  <p className="mt-3 text-sm font-bold text-[#141413]">{q.promptId}</p>
+                  <p className="mt-3 text-sm font-bold text-[#141413]">{q.promptJa}</p>
+                  <p>{q.promptId}</p>
 
                   <div className="mt-2 space-y-1 text-xs">
                     <p className={isCorrect ? "text-emerald-700" : "text-red-700"}>

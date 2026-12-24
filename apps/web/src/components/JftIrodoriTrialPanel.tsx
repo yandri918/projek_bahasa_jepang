@@ -182,7 +182,7 @@ export function JftIrodoriTrialPanel() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="rounded-full bg-[#F5F0E8] px-3 py-0.5 font-bold text-[#A9583E]">
-                  Soal No. {q.number} · {q.topicTag}
+                  問題 {q.number} {submitted && q.topicTag}
                 </span>
                 {submitted && (
                   <span
@@ -200,7 +200,7 @@ export function JftIrodoriTrialPanel() {
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white text-2xl shadow-xs">
                     {q.visualEmoji}
                   </div>
-                  <p className="text-xs text-[#192741]/80">{q.visualCaptionId}</p>
+                  <p className="text-xs text-[#192741]/80">{submitted && q.visualCaptionId}</p>
                 </div>
               )}
 
@@ -212,7 +212,7 @@ export function JftIrodoriTrialPanel() {
                       onClick={() => speakJapanese(q.audioScriptJa!)}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#065249]"
                     >
-                      <Volume2 className="h-3.5 w-3.5" /> Putar Audio Choukai (ja-JP)
+                      <Volume2 className="h-3.5 w-3.5" /> 音声を聞く
                     </button>
                     <button
                       type="button"
@@ -222,7 +222,7 @@ export function JftIrodoriTrialPanel() {
                       className="inline-flex items-center gap-1 rounded-xl border border-[#08665B]/30 bg-white px-3 py-2 text-xs font-bold text-[#08665B]"
                     >
                       <Eye className="h-3.5 w-3.5" />
-                      {scriptVisible ? "Sembunyikan Transkrip" : "Lihat Transkrip"}
+                      {scriptVisible ? "スクリプトを隠す" : "スクリプトを見る"}
                     </button>
                   </div>
                   {scriptVisible && (
@@ -242,7 +242,7 @@ export function JftIrodoriTrialPanel() {
               <p className="mt-3 whitespace-pre-line text-sm font-bold text-[#141413]">
                 {q.promptJa}
               </p>
-              <p className="mt-1 text-xs font-medium text-[#08665B]">{q.promptId}</p>
+              {submitted && <p className="mt-1 text-xs font-medium text-[#08665B]">{q.promptId}</p>}
 
               <div className="mt-3 grid gap-2 sm:grid-cols-2">
                 {q.options.map((opt, idx) => {

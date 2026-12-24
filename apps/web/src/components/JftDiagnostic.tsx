@@ -69,7 +69,7 @@ function Session({ storageKey, practice }: Props & { storageKey: string }) {
         <h2 className="mt-2 text-xl font-bold" aria-live="polite">
           {!test ? "Mulai dari kemampuanmu sekarang" : test.done
             ? "Hasil diagnostik · " + sections.reduce((sum,s) => sum+s.correct,0) + "/20 benar"
-            : names[items[test.index].section] + " · Soal " + (test.index+1) + "/20"}
+            : JFT_SECTION_GUIDES.find(g => g.id === items[test.index].section)?.jpTitle + " · 問題 " + (test.index+1) + "/20"}
         </h2>
         <p className="mt-1 text-xs" role="status">{saveError ? "Penyimpanan gagal. Jangan tutup halaman selama tes." :
           "Progres dan hasil terakhir disimpan di browser ini."}</p>
@@ -80,10 +80,10 @@ function Session({ storageKey, practice }: Props & { storageKey: string }) {
       </>}
       {test && !test.done && q && <>
         <progress aria-label="Soal terjawab" value={answered} max={items.length} className="h-2 w-full accent-[#08665B]" />
-        <p className="text-sm font-bold">{q.situation} · {answered} dari 20 terjawab</p>
+        <p className="text-sm font-bold">回答済み {answered} / 20</p>
         {q.contextJa && <p lang="ja" className="whitespace-pre-line rounded-2xl bg-[#FAF8F3] p-4 text-lg leading-loose">{q.contextJa}</p>}
-        <p className="font-semibold">{q.promptId}</p>
-        {q.audioScriptJa && <button className={secondary} onClick={() => play(q.audioScriptJa!)}>Putar audio Jepang</button>}
+        <p className="font-semibold">{q.promptJa}</p>
+        {q.audioScriptJa && <button className={secondary} onClick={() => play(q.audioScriptJa!)}>音声を聞く</button>}
         {audioError && <p role="alert">Audio gagal diputar. Periksa dukungan suara Jepang di browser, lalu coba lagi. Progres dapat dilanjutkan nanti.</p>}
         <div className="grid gap-2">
           {q.options.map((opt,i) => <button key={opt} aria-pressed={test.answers[q.id] === opt}

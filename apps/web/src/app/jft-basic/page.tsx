@@ -729,11 +729,11 @@ export default function JftBasicPage() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="rounded-full bg-[#08665B]/10 px-3 py-1 font-bold text-[#08665B]">
-                    {activePracticePack.shortTitle} · Soal {idx + 1}/
-                    {activePracticePack.questions.length} (#{activePracticePack.globalStart + idx}) ·{" "}
-                    {q.situation}
+                    第{activePracticePack.packNumber}セット · 問題 {idx + 1}/
+                    {activePracticePack.questions.length} (#{activePracticePack.globalStart + idx})
+                    {isRevealed && " · " + q.situation}
                   </span>
-                  <span className="text-[#192741]/55">{activePracticePack.sectionLabel}</span>
+                  <span className="text-[#192741]/55">{JFT_SECTION_GUIDES.find(g => g.id === q.section)?.jpTitle}</span>
                 </div>
 
                 {q.visualEmoji && (
@@ -742,8 +742,8 @@ export default function JftBasicPage() {
                       {q.visualEmoji}
                     </div>
                     <div className="text-xs leading-relaxed text-[#192741]/80">
-                      <p className="font-bold text-[#08665B]">Ilustrasi Soal</p>
-                      <p className="mt-0.5">{q.visualCaptionId}</p>
+                      <p className="font-bold text-[#08665B]">イラスト</p>
+                      <p className="mt-0.5">{isRevealed ? q.visualCaptionId : q.visualCaptionJa}</p>
                     </div>
                   </div>
                 )}
@@ -751,7 +751,7 @@ export default function JftBasicPage() {
                 {q.showCouponTable && (
                   <div className="mt-4 rounded-2xl border border-[#192741]/15 bg-[#FAF8F3] p-3">
                     <p className="mb-2 text-xs font-bold text-[#192741]">
-                      Tabel Kupon Diskon Supermarket (①–⑮)
+                      スーパーの割引クーポン (①–⑮)
                     </p>
                     <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
                       {JFT_COUPON_TABLE_ITEMS.map((c) => (
@@ -779,7 +779,7 @@ export default function JftBasicPage() {
                         onClick={() => speakJapanese(q.audioScriptJa!)}
                         className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
                       >
-                        <Volume2 className="h-4 w-4" /> Putar Audio Choukai (ja-JP)
+                        <Volume2 className="h-4 w-4" /> 音声を聞く
                       </button>
                       <button
                         type="button"
@@ -789,7 +789,7 @@ export default function JftBasicPage() {
                         className="inline-flex items-center gap-1 text-xs font-semibold text-[#192741]/70 hover:text-[#08665B]"
                       >
                         <Eye className="h-3.5 w-3.5" />
-                        {showScripts[q.id] ? "Sembunyikan Skrip" : "Lihat Skrip Audio"}
+                        {showScripts[q.id] ? "スクリプトを隠す" : "スクリプトを見る"}
                       </button>
                     </div>
                     {showScripts[q.id] && (
@@ -811,7 +811,7 @@ export default function JftBasicPage() {
                   </div>
                 )}
 
-                <p className="mt-4 text-sm font-semibold text-[#08665B]">{q.promptId}</p>
+                <p className="mt-4 text-sm font-semibold text-[#08665B]">{q.promptJa}</p>
 
                 <div className="mt-3 grid gap-2 sm:grid-cols-2">
                   {q.options.map((opt) => {
@@ -847,7 +847,7 @@ export default function JftBasicPage() {
                     onClick={() => handleCheckQuestion(q.id, q.correctAnswer)}
                     className="mt-4 rounded-xl bg-[#08665B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-40"
                   >
-                    Periksa &amp; Buka Pembahasan
+                    答えと解説を見る
                   </button>
                 ) : (
                   <div
@@ -872,9 +872,10 @@ export default function JftBasicPage() {
                         </>
                       )}
                     </div>
+                    <p className="mt-2">{q.promptId}</p>
                     <p className="mt-2 text-[#192741]">{q.explanationId}</p>
                     <p className="mt-1.5 text-[#192741]/70">
-                      <strong>Catatan jebakan:</strong> {q.distractorNote}
+                      <strong>Catatan:</strong> {q.distractorNote}
                     </p>
                   </div>
                 )}

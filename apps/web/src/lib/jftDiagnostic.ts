@@ -38,6 +38,13 @@ export function restoreDiagnostic(raw: string | null): Diagnostic | null {
         !Number.isInteger(d.index) || d.index < 0 || d.index >= pairs.length ||
         typeof d.done !== "boolean" || !d.answers || typeof d.answers !== "object" ||
         Array.isArray(d.answers)) return null;
+    // Previously saved answers used Indonesian labels. Keep their original choice index.
+    for (const [id, value] of Object.entries(d.answers)) {
+      const item = bank.get(id);
+      if (!item || typeof value !== "string") return null;
+      const oldIndex = item.originalOptions?.indexOf(value) ?? -1;
+      if (oldIndex >= 0) d.answers[id] = item.options[oldIndex];
+    }
     const valid = Object.entries(d.answers).every(([id,value]) =>
       d.ids.includes(id) && bank.get(id)?.options.includes(value as string));
     if (!valid || (d.done && Object.keys(d.answers).length !== pairs.length)) return null;

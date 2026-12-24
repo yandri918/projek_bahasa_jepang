@@ -192,8 +192,8 @@ function buildJftPool(): LpkQuizQuestion[] {
     const idx = q.options.indexOf(q.correctAnswer);
     return {
       id: `gen-jft-${q.id}`,
-      promptJa: q.contextJa ?? q.promptId,
-      promptId: `${q.situation}: ${q.promptId}`,
+      promptJa: q.contextJa ?? "",
+      promptId: q.promptJa,
       options: [q.options[0], q.options[1], q.options[2], q.options[3]],
       correctIndex: idx >= 0 ? idx : 0,
       explanationId: q.explanationId,

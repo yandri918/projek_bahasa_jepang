@@ -20,6 +20,12 @@ describe("JFT diagnostic", () => {
       }
     }
   });
+  it("preserves the choice index for previously stored Indonesian answers", () => {
+    const d = startDiagnostic();
+    const q = diagnosticItems(d)[10];
+    d.answers[q.id] = q.originalOptions![1];
+    expect(restoreDiagnostic(JSON.stringify(d))?.answers[q.id]).toBe(q.options[1]);
+  });
   it("resumes, rejects broken sessions, and reports tied weaknesses", () => {
     const d = startDiagnostic();
     const items = diagnosticItems(d);

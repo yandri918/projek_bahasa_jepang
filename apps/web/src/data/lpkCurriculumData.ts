@@ -124,8 +124,8 @@ const jftExtra15: LpkQuizQuestion[] = JFT_PRACTICE_QUESTIONS.filter(
   .slice(0, 15)
   .map((q, idx) => ({
     id: `ua-jft-${idx + 1}`,
-    promptJa: q.contextJa ?? q.promptId,
-    promptId: `${q.situation}: ${q.promptId}`,
+    promptJa: q.contextJa ?? "",
+    promptId: q.promptJa,
     options: [q.options[0], q.options[1], q.options[2], q.options[3]],
     correctIndex: Math.max(0, q.options.indexOf(q.correctAnswer)),
     explanationId: q.explanationId,

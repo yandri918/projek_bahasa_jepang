@@ -51,11 +51,11 @@ describe("JFT-Basic practice bank (1000 questions)", () => {
     }
     expect(texts.size).toBe(daily.length);
     for (const section of ["choukai", "dokkai"]) {
-      const exam = buildJftCbtExam([...daily, ...JFT_PRACTICE_QUESTIONS.filter(q => !daily.includes(q))], () => 0.999);
-      expect(exam.filter(q => q.section === section).some(q => daily.includes(q))).toBe(true);
+      const exam = buildJftCbtExam([...daily, ...JFT_PRACTICE_QUESTIONS.filter(q => !daily.some(item => item.id === q.id))], () => 0.999);
+      expect(exam.filter(q => q.section === section).some(q => daily.some(item => item.id === q.id))).toBe(true);
       const packs = buildJftPracticePacks(JFT_PRACTICE_QUESTIONS);
       expect(packs.filter(p => p.section === section).flatMap(p => p.questions)
-        .filter(q => daily.includes(q))).toHaveLength(section === "choukai" ? 16 : 12);
+        .filter(q => daily.some(item => item.id === q.id))).toHaveLength(section === "choukai" ? 16 : 12);
     }
   });
 
@@ -79,6 +79,18 @@ describe("JFT-Basic practice bank (1000 questions)", () => {
         const texts = exam.filter(q => q.section === section).map(q => q.stimulusId || q.audioScriptJa || q.contextJa || q.id);
         expect(new Set(texts).size).toBe(15);
       }
+    }
+  });
+
+  it("keeps Japanese questions and choices separate from Indonesian review text", () => {
+    for (const q of [...JFT_PRACTICE_QUESTIONS, ...JFT_IRODORI_TRIAL_EXAM]) {
+      expect(q.promptJa, q.id).toMatch(/[ぁ-んァ-ン一-龯]/);
+      const visible = [q.promptJa, q.contextJa, q.audioScriptJa, ...q.options,
+        "visualCaptionJa" in q ? q.visualCaptionJa : ""].join(" ");
+      const words = visible.match(/[A-Za-z]{2,}/g) ?? [];
+      expect(words.filter(w => !["DVD","KUMASUKE","XX","JFT","POP","ATM","cm","ST","kg","CR","AS","AED"].includes(w)), q.id).toEqual([]);
+      expect(new Set(q.options).size, q.id).toBe(q.options.length);
+      expect(q.options, q.id).toContain(q.correctAnswer);
     }
   });
 

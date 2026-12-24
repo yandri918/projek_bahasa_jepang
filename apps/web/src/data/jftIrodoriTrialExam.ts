@@ -1,3 +1,4 @@
+import { trialChoices } from "./jftJapanese";
 import type { JftSectionId } from "@/data/jftBasicData";
 
 export interface JftTrialQuestion {
@@ -45,18 +46,22 @@ function buildTrial(rows: CompactTrial[]): JftTrialQuestion[] {
       ansIdx,
       explanationId,
       extra,
-    ]) => ({
-      id: `irodori-trial-${String(number).padStart(2, "0")}`,
-      number,
-      section,
-      topicTag,
-      promptJa,
-      promptId,
-      options,
-      correctAnswer: options[ansIdx],
-      explanationId,
-      ...extra,
-    })
+    ]) => {
+      const japanese = trialChoices(number, options);
+      return {
+        id: `irodori-trial-${String(number).padStart(2, "0")}`,
+        number,
+        section,
+        topicTag,
+        promptJa,
+        promptId,
+        options: japanese,
+        correctAnswer: japanese[ansIdx],
+        explanationId,
+        ...extra,
+        contextJa: extra?.contextJa?.replaceAll("Model ", "型番").replaceAll("From: ", "").replaceAll("To: ", ""),
+      };
+    }
   );
 }
 

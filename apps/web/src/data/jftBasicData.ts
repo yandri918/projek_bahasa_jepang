@@ -1,3 +1,4 @@
+import { japaneseQuestion } from "./jftJapanese";
 import { PLUS_MOJI_GOI } from "./jftPlus_moji_goi";
 import { PLUS_KAIWA } from "./jftPlus_kaiwa";
 import { PLUS_CHOUKAI } from "./jftPlus_choukai";
@@ -39,6 +40,9 @@ export interface JftQuestion {
   visualEmoji?: string;
   visualCaptionId?: string;
   showCouponTable?: boolean;
+  promptJa?: string;
+  originalOptions?: string[];
+  visualCaptionJa?: string;
   promptId: string;
   options: string[];
   correctAnswer: string;
@@ -116,7 +120,7 @@ export const JFT_SECTION_GUIDES: JftSectionGuide[] = [
   },
 ];
 
-export const JFT_PRACTICE_QUESTIONS: JftQuestion[] = [
+const sourceQuestions: JftQuestion[] = [
   // MOJI TO GOI (4)
   {
     id: "jft-mg-1",
@@ -939,3 +943,5 @@ export const JFT_PRACTICE_QUESTIONS: JftQuestion[] = [
   ...PLUS_CHOUKAI,
   ...PLUS_DOKKAI,
 ];
+
+export const JFT_PRACTICE_QUESTIONS = sourceQuestions.map(japaneseQuestion);
