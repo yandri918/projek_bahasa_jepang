@@ -13,7 +13,7 @@ export interface JftCbtSectionSpec {
 export const JFT_CBT_DURATION_SECONDS = 60 * 60; // 60 minutes
 export const JFT_CBT_BASE_BONUS = 10;
 export const JFT_CBT_MAX_SCORE = 250;
-export const JFT_CBT_PASSING_SCORE = 200;
+export const JFT_SIMULATION_TARGET = 200;
 
 export const JFT_CBT_SECTION_SPECS: readonly JftCbtSectionSpec[] = [
   {
@@ -77,7 +77,19 @@ export function buildJftCbtExam(
   for (const spec of JFT_CBT_SECTION_SPECS) {
     const bySection = pool.filter((q) => q.section === spec.id);
     const shuffled = shuffleCopy(bySection, rng);
-    selected.push(...shuffled.slice(0, spec.questionCount));
+    // Sample at most one item from each recording or shared passage.
+    const seen = new Set<string>();
+    const unique = shuffled.filter((q) => {
+      const stimulus = q.stimulusId || q.audioScriptJa || q.contextJa || q.id;
+      if (seen.has(stimulus)) return false;
+      seen.add(stimulus);
+      return true;
+    });
+    const draw = unique.slice(0, spec.questionCount);
+    if (draw.length < spec.questionCount) {
+      draw.push(...shuffled.filter(q => !draw.includes(q)).slice(0, spec.questionCount - draw.length));
+    }
+    selected.push(...draw);
   }
   return selected;
 }
@@ -86,6 +98,7 @@ export interface JftCbtSectionScore {
   id: JftSectionId;
   label: string;
   shortLabel: string;
+  percentage: number;
   correct: number;
   total: number;
   pointsPerQuestion: number;
@@ -98,36 +111,41 @@ export interface JftCbtScoreResult {
   baseBonus: number;
   totalScore: number;
   maxScore: number;
-  passingScore: number;
-  passed: boolean;
+  targetScore: number;
+  targetReached: boolean;
   totalCorrect: number;
   totalQuestions: number;
 }
 
+export function summarizeJftSections(
+  questions: readonly Pick<JftQuestion, "id" | "section" | "correctAnswer">[],
+  answers: Readonly<Record<string, string>>
+) {
+  return JFT_CBT_SECTION_SPECS.map((spec) => {
+    const items = questions.filter((q) => q.section === spec.id);
+    const correct = items.filter((q) => answers[q.id] === q.correctAnswer).length;
+    const total = items.length;
+    return {
+      ...spec, correct, total,
+      percentage: total ? Math.round((correct / total) * 100) : 0,
+    };
+  });
+}
+
 /**
- * Official-style 250-point JFT-Basic CBT scoring:
+ * Internal 250-point JFT-Basic CBT scoring:
  * (moji * 3) + (kaiwa * 4) + (choukai * 4) + (dokkai * 5) + 10 = max 250.
- * Passing score >= 200 / 250.
+ * Practice target >= 200 / 250.
  */
 export function scoreJftCbtExam(
   questions: readonly JftQuestion[],
   answers: Readonly<Record<string, string>>
 ): JftCbtScoreResult {
-  const sectionScores: JftCbtSectionScore[] = JFT_CBT_SECTION_SPECS.map((spec) => {
-    const sectionQs = questions.filter((q) => q.section === spec.id);
-    const correct = sectionQs.filter((q) => answers[q.id] === q.correctAnswer).length;
-    const points = correct * spec.pointsPerQuestion;
-    return {
-      id: spec.id,
-      label: spec.label,
-      shortLabel: spec.shortLabel,
-      correct,
-      total: sectionQs.length,
-      pointsPerQuestion: spec.pointsPerQuestion,
-      points,
-      maxPoints: sectionQs.length * spec.pointsPerQuestion,
-    };
-  });
+  const sectionScores = summarizeJftSections(questions, answers).map((section) => ({
+    ...section,
+    points: section.correct * section.pointsPerQuestion,
+    maxPoints: section.total * section.pointsPerQuestion,
+  }));
 
   const earnedPoints = sectionScores.reduce((sum, s) => sum + s.points, 0);
   const totalScore = Math.min(JFT_CBT_MAX_SCORE, earnedPoints + JFT_CBT_BASE_BONUS);
@@ -138,8 +156,8 @@ export function scoreJftCbtExam(
     baseBonus: JFT_CBT_BASE_BONUS,
     totalScore,
     maxScore: JFT_CBT_MAX_SCORE,
-    passingScore: JFT_CBT_PASSING_SCORE,
-    passed: totalScore >= JFT_CBT_PASSING_SCORE,
+    targetScore: JFT_SIMULATION_TARGET,
+    targetReached: totalScore >= JFT_SIMULATION_TARGET,
     totalCorrect,
     totalQuestions: questions.length,
   };

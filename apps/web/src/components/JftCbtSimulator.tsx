@@ -26,7 +26,7 @@ import {
   formatCbtTimer,
   JFT_CBT_DURATION_SECONDS,
   JFT_CBT_MAX_SCORE,
-  JFT_CBT_PASSING_SCORE,
+  JFT_SIMULATION_TARGET,
   JFT_CBT_SECTION_SPECS,
   scoreJftCbtExam,
 } from "@/lib/jftCbtScoring";
@@ -139,7 +139,7 @@ export function JftCbtSimulator() {
       return next;
     });
 
-    void addUserXpCloud(result.passed ? 80 : 50);
+    void addUserXpCloud(result.targetReached ? 80 : 50);
   }, []);
 
   useEffect(() => {
@@ -204,31 +204,30 @@ export function JftCbtSimulator() {
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3 py-1 text-xs font-bold text-[#A9583E]">
-                <ShieldCheck className="h-3.5 w-3.5" /> Mode Ujian Resmi · Format Prometric CBT
+                <ShieldCheck className="h-3.5 w-3.5" /> Latihan berbatas waktu
               </span>
               <h2 className="mt-3 text-2xl font-bold text-[#141413]">
-                Simulasi CBT JFT-Basic A2 (60 Soal · 60 Menit · Skor 250)
+                Simulasi CBT JFT-Basic A2 (60 Soal · 60 Menit)
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#192741]/75">
                 Latih stamina dan manajemen waktu seperti ujian komputer (CBT) JFT-Basic asli.
                 Soal diacak dari <strong>{JFT_PRACTICE_QUESTIONS.length} bank soal</strong> menjadi{" "}
                 <strong>60 soal</strong> lintas 4 bagian lengkap dengan{" "}
                 <strong>Lembar Jawab Digital (LJD)</strong>, tombol <em>Ragu-ragu</em>, audio Choukai,
-                dan penilaian skala resmi <strong>250 poin</strong> (batas lulus{" "}
-                <strong>≥ {JFT_CBT_PASSING_SCORE}/250</strong>).
+                dan <strong>Skor Simulasi</strong>. Target internal AI Sensei adalah {JFT_SIMULATION_TARGET}/250 poin. Skor ini belum dikalibrasi terhadap ujian resmi.
               </p>
             </div>
 
             {bestScore !== null && (
               <div className="rounded-2xl border border-[#08665B]/20 bg-white px-5 py-3.5 text-center shadow-xs">
                 <p className="text-[11px] font-bold tracking-wide text-[#192741]/55 uppercase">
-                  Skor Terbaikmu
+                  Skor Simulasi Terbaik
                 </p>
                 <p className="mt-0.5 text-2xl font-black text-[#08665B]">
                   {bestScore} <span className="text-sm font-semibold text-[#192741]/45">/ {JFT_CBT_MAX_SCORE}</span>
                 </p>
                 <p className="text-[11px] font-semibold text-[#08665B]">
-                  {bestScore >= JFT_CBT_PASSING_SCORE ? "Sudah Tembus Lulus!" : `Target ≥ ${JFT_CBT_PASSING_SCORE}`}
+                  {bestScore >= JFT_SIMULATION_TARGET ? "Target internal tercapai" : `Target internal ≥ ${JFT_SIMULATION_TARGET}`}
                 </p>
               </div>
             )}
@@ -254,7 +253,7 @@ export function JftCbtSimulator() {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#08665B]/15 bg-[#08665B]/5 p-4 text-xs text-[#192741]/80">
             <div className="space-y-1">
               <p>
-                <strong>Rumus Skor 250:</strong> (Moji×3) + (Kaiwa×4) + (Choukai×4) + (Dokkai×5) + 10 poin dasar ={" "}
+                <strong>Rumus Skor Simulasi:</strong> (Moji×3) + (Kaiwa×4) + (Choukai×4) + (Dokkai×5) + 10 poin dasar ={" "}
                 <strong>250 poin</strong>.
               </p>
               <p>
@@ -367,7 +366,7 @@ export function JftCbtSimulator() {
                 onClick={finalizeExam}
                 className="rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
               >
-                Ya, Kumpulkan &amp; Lihat Skor 250
+                Ya, Kumpulkan &amp; Lihat Skor Simulasi
               </button>
               <button
                 type="button"
@@ -600,10 +599,10 @@ export function JftCbtSimulator() {
   if (phase === "result" && scoreResult) {
     return (
       <div className="space-y-6">
-        {/* Official 250 Score Banner */}
+        {/* Simulation results */}
         <div
           className={`rounded-3xl border p-6 shadow-sm sm:p-7 ${
-            scoreResult.passed
+            scoreResult.targetReached
               ? "border-[#08665B]/30 bg-[#08665B]/8"
               : "border-[#CC785C]/35 bg-[#FAF9F5]"
           }`}
@@ -612,24 +611,25 @@ export function JftCbtSimulator() {
             <div>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold ${
-                  scoreResult.passed
+                  scoreResult.targetReached
                     ? "bg-[#08665B] text-white"
                     : "bg-[#CC785C] text-white"
                 }`}
               >
                 <Award className="h-3.5 w-3.5" />
-                {scoreResult.passed
-                  ? "LULUS STANDAR JFT-BASIC A2 (≥ 200)"
-                  : "BELUM LULUS — TARGET ≥ 200 / 250"}
+                {scoreResult.targetReached
+                  ? "Target internal tercapai"
+                  : "Target internal belum tercapai"}
               </span>
               <h2 className="mt-3 text-3xl font-black text-[#141413]">
-                {scoreResult.totalScore}{" "}
+                Skor Simulasi {scoreResult.totalScore}{" "}
                 <span className="text-base font-bold text-[#192741]/55">
                   / {scoreResult.maxScore} Poin
                 </span>
               </h2>
               <p className="mt-1 text-xs text-[#192741]/75">
-                Benar <strong>{scoreResult.totalCorrect} / {scoreResult.totalQuestions} soal</strong>{" "}
+                Target internal AI Sensei {scoreResult.targetScore}/250. Skor latihan ini tidak menentukan kelulusan JFT-Basic.
+                <br />Benar <strong>{scoreResult.totalCorrect} / {scoreResult.totalQuestions} soal</strong>{" "}
                 (+{scoreResult.baseBonus} poin dasar) · Soal yang salah otomatis disimpan ke{" "}
                 <strong>Mistake Notebook</strong>.
               </p>
@@ -644,7 +644,9 @@ export function JftCbtSimulator() {
             </button>
           </div>
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <h3 className="mt-5 text-sm font-bold">Penguasaan per bagian</h3>
+          <p className="text-xs">Persentase jawaban benar dari seluruh soal, termasuk soal kosong.</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {scoreResult.sectionScores.map((sec) => (
               <div
                 key={sec.id}
@@ -652,9 +654,9 @@ export function JftCbtSimulator() {
               >
                 <p className="text-xs font-bold text-[#192741]/65">{sec.label}</p>
                 <p className="mt-1 text-xl font-black text-[#141413]">
-                  {sec.points}{" "}
+                  {sec.percentage}%{" "}
                   <span className="text-xs font-semibold text-[#192741]/45">
-                    / {sec.maxPoints} pt
+                    · {sec.points}/{sec.maxPoints} pt
                   </span>
                 </p>
                 <p className="text-xs text-[#08665B]">

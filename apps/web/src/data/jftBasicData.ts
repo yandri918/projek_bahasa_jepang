@@ -1,3 +1,8 @@
+import { PLUS_MOJI_GOI } from "./jftPlus_moji_goi";
+import { PLUS_KAIWA } from "./jftPlus_kaiwa";
+import { PLUS_CHOUKAI } from "./jftPlus_choukai";
+import { PLUS_DOKKAI } from "./jftPlus_dokkai";
+import { JFT_DAILY_PRACTICE } from "./jftDailyPractice";
 import { JFT_PDF_PACK_VOCAB } from "@/data/jftPdfPackVocab";
 import { JFT_PDF_PACK_KAIWA_DOKKAI } from "@/data/jftPdfPackKaiwaDokkai";
 import { JFT_PDF_PACK2_VOCAB } from "@/data/jftPdfPack2Vocab";
@@ -27,6 +32,7 @@ export interface JftQuestion {
   id: string;
   section: JftSectionId;
   situation: string;
+  stimulusId?: string;
   contextJa?: string;
   contextReading?: string;
   audioScriptJa?: string;
@@ -927,4 +933,9 @@ export const JFT_PRACTICE_QUESTIONS: JftQuestion[] = [
   ...JFT_PDF_PACK2_KAIWA_DOKKAI,
   ...JFT_PDF_PACK3,
   ...JFT_PDF_PACK4,
+  ...JFT_DAILY_PRACTICE,
+  ...PLUS_MOJI_GOI,
+  ...PLUS_KAIWA,
+  ...PLUS_CHOUKAI,
+  ...PLUS_DOKKAI,
 ];

@@ -1,5 +1,6 @@
 "use client";
 
+import { JFT_SIMULATION_TARGET } from "@/lib/jftCbtScoring";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -284,12 +285,12 @@ export default function AkunPage() {
             className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 transition hover:border-[#08665B]/40"
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#A9583E]">
-              <Compass className="h-3.5 w-3.5" /> JFT-Basic CBT
+              <Compass className="h-3.5 w-3.5" /> Skor Simulasi Terbaik · JFT-Basic CBT
             </div>
             <p className="mt-1.5 text-xl font-black text-[#141413]">
               {stats.jftCbtBest !== null ? `${stats.jftCbtBest} / 250` : "Belum ujian"}
             </p>
-            <p className="text-[11px] text-[#192741]/60">Batas lulus ≥ 200/250</p>
+            <p className="text-[11px] text-[#192741]/60">Target internal ≥ {JFT_SIMULATION_TARGET}/250</p>
           </Link>
 
           <Link

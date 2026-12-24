@@ -60,8 +60,8 @@ const PRICING_PLANS = [
     desc: "Khusus calon pekerja Tokutei Ginou (SSW) & peserta IM Japan yang target lulus cepat.",
     features: [
       "Semua fitur Pro JLPT (N5–N1) tanpa batas",
-      "Bank 362 Soal JFT-Basic A2 + Pembahasan Indonesia",
-      "Simulasi CBT Resmi JFT-Basic Unlimited (Skor 250 + LJD)",
+      "Bank 1.000 Soal JFT-Basic A2 + Pembahasan Indonesia",
+      "Simulasi CBT JFT-Basic Unlimited (Skor Simulasi + LJD)",
       "36 Bab Irodori A2 · 310 Kanji Challenge · 494 Marugoto",
       "Kyoukasho IM Japan (25 Bab + Aisatsu + K3/5S + Horenso)",
       "Alat Karier & Dokumen Resmi Jepang",
@@ -94,7 +94,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Apakah materi JFT-Basic & Tryout JLPT dilengkapi audio Choukai?",
-    a: "Ya! Simulasi CBT JFT-Basic (60 soal · Skor 250) dan seluruh Tryout JLPT N5–N1 (Skor 180) dilengkapi audio Choukai ja-JP dan transkrip pada layar pembahasan.",
+    a: "Ya! Simulasi CBT JFT-Basic (60 soal · Skor Simulasi) dan seluruh Tryout JLPT N5–N1 (Skor 180) dilengkapi audio Choukai ja-JP dan transkrip pada layar pembahasan.",
   },
   {
     q: "Apakah bisa diakses dari HP Android maupun Laptop?",
@@ -209,7 +209,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                 {[
                   { val: "2.384", label: "Kanji N5–N1 + Kakijun SVG" },
                   { val: "10.031", label: "Kosakata FSRS + Audio" },
-                  { val: "398 Soal", label: "Bank JFT-Basic + CBT 250pt" },
+                  { val: "1.000 Soal", label: "Bank JFT-Basic + CBT 250pt" },
                   { val: "5 Level", label: "Tryout Resmi JLPT N5–N1" },
                 ].map((s) => (
                   <div key={s.label} className="rounded-2xl bg-[#FAF9F5] p-3.5">
@@ -242,8 +242,8 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                     1. Jalur SSW / JFT-Basic A2
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#192741]/75">
-                    36 Bab Irodori A2, 310 Kanji Nihongo Challenge, 494 Kata Marugoto, 362 soal
-                    pembahasan lengkap, dan <strong>Simulasi CBT 60 Menit (Skor 250 + LJD)</strong>.
+                    36 Bab Irodori A2, 310 Kanji Nihongo Challenge, 494 Kata Marugoto, 1.000 soal
+                    pembahasan lengkap, dan <strong>Simulasi CBT 60 Menit (Skor Simulasi + LJD)</strong>.
                   </p>
                 </div>
 

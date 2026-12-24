@@ -9,6 +9,7 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react";
+import { JFT_SIMULATION_TARGET, summarizeJftSections } from "@/lib/jftCbtScoring";
 import type { JftSectionId } from "@/data/jftBasicData";
 import { JFT_IRODORI_TRIAL_EXAM } from "@/data/jftIrodoriTrialExam";
 
@@ -47,11 +48,10 @@ export function JftIrodoriTrialPanel() {
   const totalCount = JFT_IRODORI_TRIAL_EXAM.length;
 
   const scoreSummary = useMemo(() => {
-    const correct = JFT_IRODORI_TRIAL_EXAM.filter(
-      (q) => answers[q.id] === q.correctAnswer
-    ).length;
+    const sections = summarizeJftSections(JFT_IRODORI_TRIAL_EXAM, answers);
+    const correct = sections.reduce((sum, section) => sum + section.correct, 0);
     const scale250 = Math.round((correct / totalCount) * 250);
-    return { correct, scale250, passed: scale250 >= 200 };
+    return { correct, scale250, sections, targetReached: scale250 >= JFT_SIMULATION_TARGET };
   }, [answers, totalCount]);
 
   const handleReset = () => {
@@ -74,8 +74,7 @@ export function JftIrodoriTrialPanel() {
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/75">
               Paket ujian terpisah dari bank latihan umum agar fokus seperti ujian asli: 15 Moji-Goi,
-              15 Kaiwa, 15 Choukai (Audio TTS ja-JP), dan 15 Dokkai (poster, tabel, email). Standar
-              lulus JFT-Basic ≥ <strong>200 / 250 poin</strong>.
+              15 Kaiwa, 15 Choukai (Audio TTS ja-JP), dan 15 Dokkai (poster, tabel, email). Target internal AI Sensei adalah {JFT_SIMULATION_TARGET}/250 poin. Skor Simulasi dihitung dari proporsi jawaban benar dikali 250.
             </p>
           </div>
 
@@ -92,7 +91,7 @@ export function JftIrodoriTrialPanel() {
                 onClick={() => setSubmitted(true)}
                 className="rounded-2xl bg-[#08665B] px-4 py-3 text-xs font-bold text-white shadow-xs hover:bg-[#065249]"
               >
-                Koreksi &amp; Hitung Skor (250pt)
+                Lihat Skor Simulasi
               </button>
             ) : (
               <button
@@ -109,25 +108,36 @@ export function JftIrodoriTrialPanel() {
         {submitted && (
           <div
             className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border p-4 ${
-              scoreSummary.passed
+              scoreSummary.targetReached
                 ? "border-emerald-300 bg-emerald-50 text-emerald-900"
                 : "border-amber-300 bg-amber-50 text-amber-900"
             }`}
           >
             <div>
               <p className="text-sm font-black">
-                Hasil Trial Exam Irodori: {scoreSummary.scale250} / 250 Poin (Benar{" "}
+                Skor Simulasi Irodori {scoreSummary.scale250} / 250 Poin (Benar{" "}
                 {scoreSummary.correct}/{totalCount})
               </p>
               <p className="text-xs">
-                {scoreSummary.passed
-                  ? "Selamat! Skor Anda sudah mencapai standar kelulusan JFT-Basic A2 (≥ 200 poin)."
-                  : "Belum mencapai 200 poin. Cek pembahasan setiap soal di bawah lalu ulangi."}
+                Target internal {JFT_SIMULATION_TARGET}/250. Skor latihan ini tidak menentukan kelulusan JFT-Basic.
               </p>
             </div>
             <span className="rounded-full bg-white px-3 py-1 text-xs font-black shadow-xs">
-              {scoreSummary.passed ? "LULUS (A2)" : "PERLU LATIHAN"}
+              {scoreSummary.targetReached ? "Target internal tercapai" : "Target internal belum tercapai"}
             </span>
+            <div className="w-full">
+              <h3 className="text-sm font-bold">Penguasaan per bagian</h3>
+              <p className="text-xs">Persentase jawaban benar dari seluruh soal, termasuk soal kosong.</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {scoreSummary.sections.map((sec) => (
+                  <div key={sec.id} className="rounded-xl bg-white p-3 text-xs text-[#192741]">
+                    <p className="font-bold">{sec.label}</p>
+                    <strong className="text-xl">{sec.percentage}%</strong>
+                    <p>Benar {sec.correct} / {sec.total} soal</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         )}
 

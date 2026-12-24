@@ -18,6 +18,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { JftCbtSimulator } from "@/components/JftCbtSimulator";
+import { JftDiagnostic } from "@/components/JftDiagnostic";
 import { JftIrodoriTrialPanel } from "@/components/JftIrodoriTrialPanel";
 import { JftSession2SummaryPanel } from "@/components/JftSession2SummaryPanel";
 import { MarugotoKanjiPanel } from "@/components/MarugotoKanjiPanel";
@@ -46,7 +47,7 @@ function speakJapanese(text: string) {
 }
 
 export default function JftBasicPage() {
-  const [mode, setMode] = useState<"irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt">("irodori");
+  const [mode, setMode] = useState<"diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt">("irodori");
 
   // Irodori 36-lesson state
   const [irodoriBook, setIrodoriBook] = useState<"A2-1" | "A2-2">("A2-1");
@@ -131,11 +132,11 @@ export default function JftBasicPage() {
     [filteredPracticePacks, selectedPackId, allPracticePacks]
   );
 
-  const activePackIdx = allPracticePacks.findIndex((p) => p.id === activePracticePack.id);
-  const prevPracticePack = activePackIdx > 0 ? allPracticePacks[activePackIdx - 1] : null;
+  const activePackIdx = filteredPracticePacks.findIndex((p) => p.id === activePracticePack.id);
+  const prevPracticePack = activePackIdx > 0 ? filteredPracticePacks[activePackIdx - 1] : null;
   const nextPracticePack =
-    activePackIdx >= 0 && activePackIdx < allPracticePacks.length - 1
-      ? allPracticePacks[activePackIdx + 1]
+    activePackIdx >= 0 && activePackIdx < filteredPracticePacks.length - 1
+      ? filteredPracticePacks[activePackIdx + 1]
       : null;
 
   const handleCheckQuestion = (qId: string, correctAnswer: string) => {
@@ -163,7 +164,7 @@ export default function JftBasicPage() {
                 Belajar bertahap dari kurikulum <strong>Irodori A2</strong>,{" "}
                 <strong>Kanji Challenge &amp; Marugoto</strong>, rangkuman Sesi 2,{" "}
                 <strong>{allPracticePacks.length} paket latihan (per 25 soal)</strong>, hingga{" "}
-                <strong>Trial Exam &amp; Simulasi CBT 250 poin</strong>.
+                <strong>Trial Irodori &amp; Simulasi CBT</strong>.
               </p>
             </div>
 
@@ -173,7 +174,7 @@ export default function JftBasicPage() {
                 { val: `${doneLessons.length}/${IRODORI_A2_LESSONS.length}`, label: "Bab Irodori" },
                 { val: "804", label: "Kanji & Kata" },
                 { val: `${allPracticePacks.length} Paket`, label: `${JFT_PRACTICE_QUESTIONS.length} Soal Latihan` },
-                { val: "250 Pt", label: "2 Mode Ujian" },
+                { val: "2", label: "Mode Simulasi" },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -198,6 +199,7 @@ export default function JftBasicPage() {
               <div className="flex flex-wrap gap-1">
                 {(
                   [
+                    { id: "diagnostic", label: "Tes Diagnostik", icon: ClipboardList },
                     { id: "irodori", label: "Irodori A2", icon: BookOpen },
                     { id: "challenge", label: "310 Kanji", icon: Layers },
                     { id: "marugoto", label: "494 Marugoto", icon: Sparkles },
@@ -246,7 +248,7 @@ export default function JftBasicPage() {
             {/* Group C: Ujian & Simulasi */}
             <div className="rounded-2xl border border-[#CC785C]/30 bg-white p-2.5">
               <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#A9583E] uppercase">
-                3. Ujian &amp; Simulasi 250 Poin
+                3. Simulasi Ujian
               </p>
               <div className="flex flex-wrap gap-1">
                 <button
@@ -269,7 +271,7 @@ export default function JftBasicPage() {
                       : "bg-[#CC785C]/12 text-[#A9583E] hover:bg-[#CC785C]/20"
                   }`}
                 >
-                  <Monitor className="h-3.5 w-3.5" /> CBT Resmi
+                  <Monitor className="h-3.5 w-3.5" /> Simulasi CBT
                 </button>
               </div>
             </div>
@@ -277,7 +279,17 @@ export default function JftBasicPage() {
         </div>
       </section>
 
-      {/* MODE 1D: SIMULASI CBT RESMI JFT-BASIC (60 SOAL · 60 MENIT · SKOR 250) */}
+      {mode === "diagnostic" && (
+        <JftDiagnostic practice={(id, excluded) => {
+          const packs = allPracticePacks.filter(p => p.section === id);
+          const pack = packs.find(p => p.questions.every(q => !excluded.includes(q.id))) ?? packs[0];
+          setPracticeSectionFilter(id);
+          setSelectedPackId(pack.id);
+          setMode("latihan");
+        }} />
+      )}
+
+      {/* MODE 1D: SIMULASI CBT JFT-BASIC (60 SOAL · 60 MENIT · SKOR 250) */}
       {mode === "cbt" && <JftCbtSimulator />}
 
       {/* MODE 1E: TRIAL EXAM IRODORI TERPISAH (60 SOAL · 4 BAGIAN · AUDIO TTS) */}
@@ -575,7 +587,7 @@ export default function JftBasicPage() {
         </div>
       )}
 
-      {/* MODE 3: LATIHAN PER 25 SOAL (17 PAKET BERURUTAN · 398 SOAL) */}
+      {/* MODE 3: LATIHAN PER 25 SOAL (40 PAKET BERURUTAN · 1.000 SOAL) */}
       {mode === "latihan" && (
         <div className="space-y-5">
           {/* Category Filter & Ordered 25-Question Pack Grid */}
@@ -793,7 +805,7 @@ export default function JftBasicPage() {
                     <div className="whitespace-pre-line text-base font-bold leading-relaxed text-[#192741]">
                       {q.contextJa}
                     </div>
-                    {q.contextReading && (
+                    {q.contextReading && (isRevealed || !q.contextReading.includes(q.correctAnswer)) && (
                       <div className="mt-1 text-xs text-[#192741]/60">{q.contextReading}</div>
                     )}
                   </div>
