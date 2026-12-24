@@ -10,6 +10,11 @@ import { JFT_PDF_PACK2_KAIWA_DOKKAI } from "@/data/jftPdfPack2KaiwaDokkai";
 import { JFT_PDF_PACK3 } from "@/data/jftPdfPack3";
 import { JFT_PDF_PACK4 } from "@/data/jftPdfPack4";
 import { JFT_IRODORI_TRIAL_EXAM } from "@/data/jftIrodoriTrialExam";
+import {
+  JFT_S2_EXPRESSIONS,
+  JFT_S2_GRAMMAR_SUMMARY,
+  JFT_S2_TIPS,
+} from "@/data/jftSession2Summary";
 
 describe("JFT-Basic practice bank (398 questions)", () => {
   it("contains PDF pack 1 (132), PDF pack 2 (131), PDF pack 3 (50), PDF pack 4 (36), core (49), and 398 total questions", () => {
@@ -60,5 +65,11 @@ describe("JFT-Basic practice bank (398 questions)", () => {
       }
     }
     expect(counts).toEqual({ moji_goi: 15, kaiwa: 15, choukai: 15, dokkai: 15 });
+  });
+
+  it("provides complete Session 2 summary (6 tips, 16 core grammar patterns, 12 key expressions)", () => {
+    expect(JFT_S2_TIPS).toHaveLength(6);
+    expect(JFT_S2_GRAMMAR_SUMMARY).toHaveLength(16);
+    expect(JFT_S2_EXPRESSIONS).toHaveLength(12);
   });
 });

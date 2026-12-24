@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { JftCbtSimulator } from "@/components/JftCbtSimulator";
 import { JftIrodoriTrialPanel } from "@/components/JftIrodoriTrialPanel";
+import { JftSession2SummaryPanel } from "@/components/JftSession2SummaryPanel";
 import { MarugotoKanjiPanel } from "@/components/MarugotoKanjiPanel";
 import { NihongoChallengePanel } from "@/components/NihongoChallengePanel";
 import { QwenSvgSceneGallery } from "@/components/QwenSvgSceneGallery";
@@ -471,6 +472,7 @@ export default function JftBasicPage() {
 
       {/* MODE 2: STRATEGI 4 BAGIAN JFT */}
       {mode === "materi" && (
+        <div className="space-y-5">
         <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
           <div className="text-xs font-bold uppercase tracking-wide text-[#08665B]">
             {activeGuide.jpTitle}
@@ -519,6 +521,10 @@ export default function JftBasicPage() {
               <BookOpenCheck className="h-4 w-4" /> Latih Soal Bagian Ini →
             </button>
           </div>
+        </div>
+
+        {/* Rangkuman Lengkap Sesi 2: Tips, 16 Grammar Inti & 12 Expression */}
+        <JftSession2SummaryPanel />
         </div>
       )}
 
