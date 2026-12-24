@@ -1,8 +1,16 @@
 # AI Sensei
 
-AI Sensei membantu pelajar berbahasa Indonesia mempersiapkan JFT-Basic. Peserta dapat mengerjakan tes awal, melihat kesalahan per kompetensi, lalu membuka bab Irodori A2 yang sesuai. Aplikasi juga menyediakan materi JLPT N5–N1, latihan kanji, dan persiapan kerja di Jepang.
+AI Sensei membantu pelajar berbahasa Indonesia mempersiapkan JFT-Basic. Peserta dapat mengerjakan tes awal, melihat kesalahan per kompetensi, lalu membuka bab Irodori A2 yang sesuai.
 
 [Buka aplikasi](https://web-production-e6ce1ae8.up.railway.app/) · [Masuk ke JFT-Basic](https://web-production-e6ce1ae8.up.railway.app/jft-basic) · [Status layanan](https://web-production-e6ce1ae8.up.railway.app/api/health)
+
+## Status fitur
+
+| Status | Fitur | Cakupan dan batasan |
+| --- | --- | --- |
+| **Ready** | Tes diagnostik JFT-Basic, rekomendasi Irodori A2, dan simulasi CBT internal | Peserta dapat melihat hasil per kompetensi dan membuka bab yang disarankan. Skor CBT hanya untuk latihan dan tidak menentukan kelulusan resmi. |
+| **Partial/Local-only** | Penyimpanan hasil diagnostik, progres bab Irodori, dan audio menyimak | Hasil tes dan progres bab tersimpan di browser yang digunakan. Ketersediaan dan kualitas suara Jepang bergantung pada browser dan perangkat. |
+| **Planned** | Jalur belajar lengkap JLPT N5–N1 dan sinkronisasi server penuh | Rencana pengembangan mencakup penyempurnaan materi JLPT yang sudah ada dan sinkronisasi seluruh progres belajar antarperangkat. |
 
 ## Mulai belajar
 
