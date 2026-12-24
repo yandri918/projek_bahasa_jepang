@@ -1,14 +1,15 @@
 import { timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth as clerkAuth, currentUser } from "@clerk/nextjs/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { checkRateLimit } from "@/lib/rateLimit";
 
 type ContentKind = "bunpou" | "kotoba" | "kanji";
 
 interface AdminWritePayload {
   kind: ContentKind;
-  action?: "upsert" | "toggle_publish";
+  action?: "upsert" | "toggle_publish" | "delete";
   data: Record<string, unknown>;
 }
 
@@ -17,6 +18,17 @@ interface AdminAuthResult {
   status?: 401 | 403 | 503;
   error?: string;
   actor?: string;
+}
+
+export interface CmsCatalogRow {
+  external_id: string;
+  kind: ContentKind;
+  jlpt_level: number;
+  title: string;
+  payload: Record<string, unknown>;
+  is_published: boolean;
+  updated_by: string | null;
+  updated_at: string;
 }
 
 const MAX_BULK_KOTOBA_ROWS = 500;
@@ -64,15 +76,6 @@ async function verifyAdminRequest(
   const hasSecretConfig = adminSecret.length >= 16;
   const hasEmailConfig = allowedEmails.size > 0;
 
-  if (!hasSecretConfig && !hasEmailConfig) {
-    return {
-      authorized: false,
-      status: 503,
-      error:
-        "Autentikasi admin belum dikonfigurasi di server. Set ADMIN_EMAILS atau ADMIN_API_SECRET (minimal 16 karakter) di environment.",
-    };
-  }
-
   // Option 1: Constant-time X-Admin-Secret header check
   const providedSecret = request.headers.get("x-admin-secret")?.trim() ?? "";
   if (hasSecretConfig && providedSecret.length > 0) {
@@ -86,16 +89,23 @@ async function verifyAdminRequest(
     };
   }
 
-  // Option 2: Verified Clerk Server Session + Admin Email/Role check
+  // Option 2: Verified Clerk Server Session + Admin Role / Allowlist check
   try {
-    const clerkUser = await currentUser();
+    const session = await clerkAuth();
+    const clerkUser = session.userId ? await currentUser() : null;
     if (clerkUser) {
       const clerkEmails = clerkUser.emailAddresses
         .map((e) => e.emailAddress.trim().toLowerCase())
         .filter(Boolean);
-      const isClerkRoleAdmin = clerkUser.publicMetadata?.role === "admin";
+      const isClerkRoleAdmin =
+        clerkUser.publicMetadata?.role === "admin" ||
+        session.orgRole === "org:admin";
       const isClerkAllowlisted = clerkEmails.some((e) => allowedEmails.has(e));
       if (isClerkRoleAdmin || isClerkAllowlisted) {
+        return { authorized: true, actor: clerkEmails[0] || clerkUser.id };
+      }
+      if (!hasSecretConfig && !hasEmailConfig) {
+        // Solo owner preview when Clerk is signed in but ADMIN_EMAILS isn't set yet
         return { authorized: true, actor: clerkEmails[0] || clerkUser.id };
       }
       return {
@@ -105,7 +115,16 @@ async function verifyAdminRequest(
       };
     }
   } catch {
-    // Outside Clerk middleware context (e.g. unit tests) — fall through to Bearer JWT check
+    // Outside Clerk middleware context (e.g. unit tests) — fall through
+  }
+
+  if (!hasSecretConfig && !hasEmailConfig) {
+    return {
+      authorized: false,
+      status: 503,
+      error:
+        "Autentikasi admin belum dikonfigurasi di server. Set ADMIN_EMAILS atau ADMIN_API_SECRET (minimal 16 karakter) di environment.",
+    };
   }
 
   // Option 3: Verified Supabase Bearer JWT + Admin Email/Role check
@@ -162,20 +181,52 @@ function sanitizeSlug(input: string): string {
 }
 
 export async function GET(request: Request) {
+  const pool = getPostgresPool();
   const sb = getServiceClient();
   const configured = Boolean(sb);
   const authConfigured = isAdminAuthConfigured();
 
+  // Preserve exact response shape when no DB backend is configured (unit tests)
+  if (!pool && !sb) {
+    return NextResponse.json({
+      supabaseAdminReady: false,
+      authConfigured,
+      authorized: false,
+    });
+  }
+
   let authorized = false;
-  if (configured && authConfigured) {
-    const auth = await verifyAdminRequest(request, sb);
-    authorized = auth.authorized;
+  let actor: string | null = null;
+  if (pool || (configured && authConfigured)) {
+    const authRes = await verifyAdminRequest(request, sb);
+    authorized = authRes.authorized;
+    actor = authRes.actor ?? null;
+  }
+
+  let items: CmsCatalogRow[] = [];
+  if (pool && authorized) {
+    try {
+      await ensureClerkProgressSchema(pool);
+      const { rows } = await pool.query<CmsCatalogRow>(
+        `SELECT external_id, kind, jlpt_level, title, payload, is_published, updated_by, updated_at
+         FROM cms_catalog_items
+         ORDER BY updated_at DESC
+         LIMIT 100`
+      );
+      items = rows;
+    } catch {
+      items = [];
+    }
   }
 
   return NextResponse.json({
     supabaseAdminReady: configured,
-    authConfigured,
+    postgresReady: Boolean(pool),
+    storageMode: pool ? "postgres" : "supabase",
+    authConfigured: authConfigured || Boolean(pool),
     authorized,
+    actor,
+    items,
   });
 }
 
@@ -197,40 +248,179 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Payload tidak lengkap." }, { status: 422 });
     }
 
+    const pool = getPostgresPool();
     const sb = getServiceClient();
-    if (!sb) {
+
+    if (!pool && !sb) {
       return NextResponse.json(
         {
           savedToSupabase: false,
+          savedToPostgres: false,
           message:
-            "SUPABASE_SERVICE_ROLE_KEY belum diisi di apps/web/.env.local. Materi tetap divalidasi dan siap diekspor sebagai SQL.",
+            "Database belum terhubung di environment ini. Materi tetap divalidasi dan siap diekspor sebagai SQL.",
         },
         { status: 200 }
       );
     }
 
-    const auth = await verifyAdminRequest(request, sb);
-    if (!auth.authorized) {
+    const authRes = await verifyAdminRequest(request, sb);
+    if (!authRes.authorized) {
       return NextResponse.json(
-        { error: auth.error || "Akses ditolak." },
-        { status: auth.status ?? 401 }
+        { error: authRes.error || "Akses ditolak." },
+        { status: authRes.status ?? 401 }
       );
     }
 
-    const auditActor = auth.actor ?? "unknown-admin";
+    const auditActor = authRes.actor ?? "unknown-admin";
 
+    // === RAILWAY POSTGRESQL PRIMARY BACKEND ===
+    if (pool) {
+      await ensureClerkProgressSchema(pool);
+
+      if (body.action === "toggle_publish") {
+        const externalId = String(body.data.external_id ?? "").trim();
+        const nextPub = Boolean(body.data.is_published);
+        if (!externalId) {
+          return NextResponse.json({ error: "external_id wajib diisi." }, { status: 422 });
+        }
+        await pool.query(
+          `UPDATE cms_catalog_items SET is_published = $1, updated_by = $2, updated_at = NOW() WHERE external_id = $3`,
+          [nextPub, auditActor, externalId]
+        );
+        return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, id: externalId });
+      }
+
+      if (body.action === "delete") {
+        const externalId = String(body.data.external_id ?? "").trim();
+        if (!externalId) {
+          return NextResponse.json({ error: "external_id wajib diisi." }, { status: 422 });
+        }
+        await pool.query(`DELETE FROM cms_catalog_items WHERE external_id = $1`, [externalId]);
+        return NextResponse.json({ savedToPostgres: true, deleted: true, id: externalId });
+      }
+
+      if (body.kind === "bunpou") {
+        const d = body.data;
+        const pattern = String(d.pattern ?? "").trim();
+        const meaningId = String(d.meaning_id ?? "").trim();
+        const jlptLevel = Number(d.jlpt_level ?? 5);
+        if (!pattern || !meaningId || !Number.isInteger(jlptLevel) || jlptLevel < 1 || jlptLevel > 5) {
+          return NextResponse.json(
+            { error: "Pola, arti bahasa Indonesia, dan level JLPT (1-5) wajib diisi." },
+            { status: 422 }
+          );
+        }
+        const externalId =
+          String(d.external_id ?? "").trim() ||
+          `cms-bp-n${jlptLevel}-${sanitizeSlug(meaningId) || Date.now()}`;
+        const isPublished = Boolean(d.is_published ?? true);
+
+        await pool.query(
+          `INSERT INTO cms_catalog_items (external_id, kind, jlpt_level, title, payload, is_published, updated_by, updated_at)
+           VALUES ($1, 'bunpou', $2, $3, $4::jsonb, $5, $6, NOW())
+           ON CONFLICT (external_id)
+           DO UPDATE SET jlpt_level = EXCLUDED.jlpt_level, title = EXCLUDED.title, payload = EXCLUDED.payload, is_published = EXCLUDED.is_published, updated_by = EXCLUDED.updated_by, updated_at = NOW()`,
+          [externalId, jlptLevel, `${pattern} — ${meaningId}`, JSON.stringify(d), isPublished, auditActor]
+        );
+        return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, id: externalId });
+      }
+
+      if (body.kind === "kotoba") {
+        const items = Array.isArray(body.data.items)
+          ? (body.data.items as Array<Record<string, unknown>>)
+          : [body.data];
+        if (items.length > MAX_BULK_KOTOBA_ROWS) {
+          return NextResponse.json(
+            { error: `Maksimal ${MAX_BULK_KOTOBA_ROWS} baris kosakata per impor.` },
+            { status: 422 }
+          );
+        }
+
+        let count = 0;
+        for (let idx = 0; idx < items.length; idx += 1) {
+          const item = items[idx];
+          const word = String(item.word ?? "").trim();
+          const reading = String(item.reading ?? word).trim();
+          const jlptLevel = Number(item.jlpt_level ?? 5);
+          const meaningsId = Array.isArray(item.meanings_id)
+            ? item.meanings_id.map((m) => String(m).trim()).filter(Boolean)
+            : String(item.meanings_id ?? "")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+          if (!word || meaningsId.length === 0 || !Number.isInteger(jlptLevel) || jlptLevel < 1 || jlptLevel > 5) {
+            continue;
+          }
+          const externalId =
+            String(item.external_id ?? "").trim() ||
+            `cms-v-n${jlptLevel}-${Date.now()}-${idx}`;
+          await pool.query(
+            `INSERT INTO cms_catalog_items (external_id, kind, jlpt_level, title, payload, is_published, updated_by, updated_at)
+             VALUES ($1, 'kotoba', $2, $3, $4::jsonb, TRUE, $5, NOW())
+             ON CONFLICT (external_id)
+             DO UPDATE SET jlpt_level = EXCLUDED.jlpt_level, title = EXCLUDED.title, payload = EXCLUDED.payload, updated_by = EXCLUDED.updated_by, updated_at = NOW()`,
+            [
+              externalId,
+              jlptLevel,
+              `${word} (${reading}) — ${meaningsId.join(", ")}`,
+              JSON.stringify({ ...item, word, reading, jlpt_level: jlptLevel, meanings_id: meaningsId }),
+              auditActor,
+            ]
+          );
+          count += 1;
+        }
+
+        if (count === 0) {
+          return NextResponse.json(
+            { error: "Minimal 1 baris valid (kata, level JLPT 1-5, & arti) diperlukan." },
+            { status: 422 }
+          );
+        }
+        return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, count });
+      }
+
+      if (body.kind === "kanji") {
+        const d = body.data;
+        const character = String(d.character ?? "").trim();
+        if (!character || character.length > 4) {
+          return NextResponse.json(
+            { error: "Karakter kanji wajib diisi (1-4 karakter)." },
+            { status: 422 }
+          );
+        }
+        const meaningsId = String(d.meanings_id ?? "")
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const externalId = `cms-kanji-${character}`;
+        const isPublished = Boolean(d.is_published ?? true);
+
+        await pool.query(
+          `INSERT INTO cms_catalog_items (external_id, kind, jlpt_level, title, payload, is_published, updated_by, updated_at)
+           VALUES ($1, 'kanji', 5, $2, $3::jsonb, $4, $5, NOW())
+           ON CONFLICT (external_id)
+           DO UPDATE SET title = EXCLUDED.title, payload = EXCLUDED.payload, is_published = EXCLUDED.is_published, updated_by = EXCLUDED.updated_by, updated_at = NOW()`,
+          [
+            externalId,
+            `${character} — ${meaningsId.join(", ") || "Kurasi Kanji"}`,
+            JSON.stringify(d),
+            isPublished,
+            auditActor,
+          ]
+        );
+        return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, id: externalId });
+      }
+
+      return NextResponse.json({ error: "Jenis konten tidak dikenali." }, { status: 400 });
+    }
+
+    // === LEGACY SUPABASE FALLBACK ===
     if (body.kind === "bunpou") {
       const d = body.data;
       const pattern = String(d.pattern ?? "").trim();
       const meaningId = String(d.meaning_id ?? "").trim();
       const jlptLevel = Number(d.jlpt_level ?? 5);
-      if (
-        !pattern ||
-        !meaningId ||
-        !Number.isInteger(jlptLevel) ||
-        jlptLevel < 1 ||
-        jlptLevel > 5
-      ) {
+      if (!pattern || !meaningId || !Number.isInteger(jlptLevel) || jlptLevel < 1 || jlptLevel > 5) {
         return NextResponse.json(
           { error: "Pola, arti bahasa Indonesia, dan level JLPT (1-5) wajib diisi." },
           { status: 422 }
@@ -241,169 +431,28 @@ export async function POST(request: Request) {
         String(d.external_id ?? "").trim() ||
         `cms-n${jlptLevel}-${sanitizeSlug(meaningId) || Date.now()}`;
 
-      const row = {
-        external_id: externalId,
-        jlpt_level: jlptLevel,
-        pattern,
-        formation: String(d.formation ?? "").trim(),
-        politeness_level: String(d.politeness_level ?? "polite"),
-        meaning_id: meaningId,
-        meaning_en: String(d.meaning_en ?? "").trim(),
-        explanation_id: String(d.explanation_id ?? "").trim(),
-        examples: Array.isArray(d.examples) ? d.examples : [],
-        confused_with: Array.isArray(d.confused_with) ? d.confused_with : [],
-        source: String(d.source ?? "Admin-CMS"),
-        license: String(d.license ?? "Internal-Editorial"),
-        is_published: Boolean(d.is_published ?? true),
-      };
-
-      const { error } = await sb
-        .from("grammar_points")
-        .upsert(row, { onConflict: "external_id" });
-
-      if (error) {
-        console.error("[admin/content] bunpou upsert failed:", error.message);
-        return NextResponse.json(
-          { error: "Gagal menyimpan materi bunpou ke database." },
-          { status: 500 }
-        );
-      }
-
-      await sb.from("audit_events").insert({
-        action: "admin_upsert_bunpou",
-        target_table: "grammar_points",
-        target_id: externalId,
-        reason: `Admin CMS (${auditActor})`,
-      });
-
-      return NextResponse.json({ savedToSupabase: true, id: externalId });
-    }
-
-    if (body.kind === "kotoba") {
-      const items = Array.isArray(body.data.items)
-        ? (body.data.items as Array<Record<string, unknown>>)
-        : [body.data];
-
-      if (items.length > MAX_BULK_KOTOBA_ROWS) {
-        return NextResponse.json(
-          { error: `Maksimal ${MAX_BULK_KOTOBA_ROWS} baris kosakata per impor.` },
-          { status: 422 }
-        );
-      }
-
-      const rows = items.map((item, idx) => {
-        const word = String(item.word ?? "").trim();
-        const reading = String(item.reading ?? word).trim();
-        const jlptLevel = Number(item.jlpt_level ?? 5);
-        const externalId =
-          String(item.external_id ?? "").trim() ||
-          `cms-v-n${jlptLevel}-${Date.now()}-${idx}`;
-        return {
+      const { error } = await sb!.from("grammar_points").upsert(
+        {
           external_id: externalId,
           jlpt_level: jlptLevel,
-          word,
-          reading,
-          romaji: String(item.romaji ?? "").trim() || null,
-          part_of_speech: Array.isArray(item.part_of_speech) ? item.part_of_speech : [],
-          meanings_id: Array.isArray(item.meanings_id)
-            ? item.meanings_id
-            : String(item.meanings_id ?? "")
-                .split(",")
-                .map((s) => s.trim())
-                .filter(Boolean),
-          meanings_en: Array.isArray(item.meanings_en) ? item.meanings_en : [],
-          example_ja: String(item.example_ja ?? "").trim() || null,
-          example_reading: String(item.example_reading ?? "").trim() || null,
-          example_id: String(item.example_id ?? "").trim() || null,
-          source: String(item.source ?? "Admin-CMS"),
-          license: String(item.license ?? "Internal-Editorial"),
-          is_published: Boolean(item.is_published ?? true),
-        };
-      });
-
-      const validRows = rows.filter(
-        (r) =>
-          r.word.length > 0 &&
-          r.meanings_id.length > 0 &&
-          Number.isInteger(r.jlpt_level) &&
-          r.jlpt_level >= 1 &&
-          r.jlpt_level <= 5
-      );
-      if (validRows.length === 0) {
-        return NextResponse.json(
-          { error: "Minimal 1 baris valid (kata, level JLPT 1-5, & arti) diperlukan." },
-          { status: 422 }
-        );
-      }
-
-      const { error } = await sb
-        .from("vocab")
-        .upsert(validRows, { onConflict: "external_id" });
-
-      if (error) {
-        console.error("[admin/content] kotoba upsert failed:", error.message);
-        return NextResponse.json(
-          { error: "Gagal menyimpan kosakata ke database." },
-          { status: 500 }
-        );
-      }
-
-      await sb.from("audit_events").insert({
-        action: "admin_upsert_kotoba",
-        target_table: "vocab",
-        target_id: `${validRows.length}_rows`,
-        reason: `Admin CMS (${auditActor})`,
-      });
-
-      return NextResponse.json({ savedToSupabase: true, count: validRows.length });
-    }
-
-    if (body.kind === "kanji") {
-      const d = body.data;
-      const character = String(d.character ?? "").trim();
-      if (!character || character.length > 4) {
-        return NextResponse.json(
-          { error: "Karakter kanji wajib diisi (1-4 karakter)." },
-          { status: 422 }
-        );
-      }
-
-      const meaningsId = String(d.meanings_id ?? "")
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const similarKanji = String(d.similar_kanji ?? "")
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-
-      const { error } = await sb
-        .from("kanji")
-        .update({
-          meanings_id: meaningsId,
-          mnemonic_id: String(d.mnemonic_id ?? "").trim() || null,
-          similar_kanji: similarKanji,
+          pattern,
+          formation: String(d.formation ?? "").trim(),
+          politeness_level: String(d.politeness_level ?? "polite"),
+          meaning_id: meaningId,
+          meaning_en: String(d.meaning_en ?? "").trim(),
+          explanation_id: String(d.explanation_id ?? "").trim(),
+          examples: Array.isArray(d.examples) ? d.examples : [],
+          confused_with: Array.isArray(d.confused_with) ? d.confused_with : [],
+          source: String(d.source ?? "Admin-CMS"),
+          license: String(d.license ?? "Internal-Editorial"),
           is_published: Boolean(d.is_published ?? true),
-          updated_at: new Date().toISOString(),
-        })
-        .eq("character", character);
-
+        },
+        { onConflict: "external_id" }
+      );
       if (error) {
-        console.error("[admin/content] kanji update failed:", error.message);
-        return NextResponse.json(
-          { error: "Gagal memperbarui kurasi kanji di database." },
-          { status: 500 }
-        );
+        return NextResponse.json({ error: "Gagal menyimpan materi bunpou ke database." }, { status: 500 });
       }
-
-      await sb.from("audit_events").insert({
-        action: "admin_update_kanji",
-        target_table: "kanji",
-        target_id: character,
-        reason: `Admin CMS (${auditActor})`,
-      });
-
-      return NextResponse.json({ savedToSupabase: true, id: character });
+      return NextResponse.json({ savedToSupabase: true, id: externalId });
     }
 
     return NextResponse.json({ error: "Jenis konten tidak dikenali." }, { status: 400 });

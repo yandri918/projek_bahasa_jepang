@@ -2,22 +2,35 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useUser } from "@clerk/nextjs";
 import {
   AlertCircle,
   BookMarked,
   CheckCircle2,
-  Copy,
+  Database,
   Eye,
+  EyeOff,
   FileSpreadsheet,
   KeyRound,
   Layers,
   PenTool,
   Save,
   ShieldCheck,
+  Trash2,
 } from "lucide-react";
-import { getSupabaseClient } from "@/lib/supabase";
 
-type AdminTab = "bunpou" | "kotoba" | "kanji";
+type AdminTab = "bunpou" | "kotoba" | "kanji" | "katalog";
+
+interface CmsCatalogItem {
+  external_id: string;
+  kind: "bunpou" | "kotoba" | "kanji";
+  jlpt_level: number;
+  title: string;
+  payload: Record<string, unknown>;
+  is_published: boolean;
+  updated_by: string | null;
+  updated_at: string;
+}
 
 interface CsvValidationRow {
   lineNumber: number;
@@ -31,27 +44,22 @@ interface CsvValidationRow {
   error?: string;
 }
 
-function sqlQuote(v: string): string {
-  return `'${v.replace(/'/g, "''")}'`;
-}
-
 export default function AdminCmsPage() {
+  const { user } = useUser();
   const [tab, setTab] = useState<AdminTab>("bunpou");
-  const [supabaseAdminReady, setSupabaseAdminReady] = useState<boolean | null>(null);
-  const [authConfigured, setAuthConfigured] = useState<boolean>(false);
+  const [storageMode, setStorageMode] = useState<"postgres" | "supabase" | "preview">("preview");
   const [adminAuthorized, setAdminAuthorized] = useState<boolean>(false);
-  const [signedInEmail, setSignedInEmail] = useState<string | null>(null);
   const [adminSecretInput, setAdminSecretInput] = useState<string>("");
+  const [catalogItems, setCatalogItems] = useState<CmsCatalogItem[]>([]);
   const [statusMsg, setStatusMsg] = useState<{ type: "ok" | "warn" | "err"; text: string } | null>(
     null
   );
   const [saving, setSaving] = useState(false);
-  const [generatedSql, setGeneratedSql] = useState<string>("");
 
   // Bunpou Form State
   const [bpLevel, setBpLevel] = useState(5);
   const [bpPattern, setBpPattern] = useState("〜てもいいですか");
-  const [bpFormation, setBpFormation] = useState("Kata kerja bentuk て + もいいですか");
+  const [bpFormation, setBpFormation] = useState("KK bentuk て + もいいですか");
   const [bpPoliteness, setBpPoliteness] = useState("polite");
   const [bpMeaningId, setBpMeaningId] = useState("bolehkah ~?");
   const [bpExplanationId, setBpExplanationId] = useState(
@@ -65,11 +73,11 @@ export default function AdminCmsPage() {
   const [bpConfused, setBpConfused] = useState("〜てはいけません (tidak boleh)");
   const [bpPublished, setBpPublished] = useState(true);
 
-  // Kotoba Single + Bulk CSV State
+  // Kotoba Bulk CSV State
   const [csvText, setCsvText] = useState(
     "external_id,jlpt_level,word,reading,meanings_id,example_ja,example_id\n" +
       "cms-n5-eki,5,駅,えき,stasiun,駅で友達を待ちます。,Saya menunggu teman di stasiun.\n" +
-      "cms-n3-shimekiru,3,締め切り,しめきり,tenggat waktu,レポートの締め切りは金曜日です。,Tenggat laporan adalah hari Jumat."
+      "cms-n4-shimekiru,4,締め切り,しめきり,tenggat waktu,レポートの締め切りは金曜日です。,Tenggat laporan adalah hari Jumat."
   );
   const [csvRows, setCsvRows] = useState<CsvValidationRow[]>([]);
 
@@ -82,43 +90,43 @@ export default function AdminCmsPage() {
   const [kjSimilar, setKjSimilar] = useState("持, 特, 時");
   const [kjPublished, setKjPublished] = useState(true);
 
-  const buildAdminHeaders = useCallback(async (includeJson = true): Promise<Record<string, string>> => {
-    const headers: Record<string, string> = {};
-    if (includeJson) {
-      headers["Content-Type"] = "application/json";
-    }
-    const sb = getSupabaseClient();
-    if (sb) {
-      const { data } = await sb.auth.getSession();
-      const token = data.session?.access_token;
-      setSignedInEmail(data.session?.user?.email ?? null);
-      if (token) {
-        headers.Authorization = `Bearer ${token}`;
-      }
-    }
-    if (adminSecretInput.trim()) {
-      headers["X-Admin-Secret"] = adminSecretInput.trim();
-    }
-    return headers;
-  }, [adminSecretInput]);
+  const signedInEmail = user?.primaryEmailAddress?.emailAddress ?? null;
+
+  const buildHeaders = useCallback(
+    (includeJson = true): Record<string, string> => {
+      const headers: Record<string, string> = {};
+      if (includeJson) headers["Content-Type"] = "application/json";
+      if (adminSecretInput.trim()) headers["X-Admin-Secret"] = adminSecretInput.trim();
+      return headers;
+    },
+    [adminSecretInput]
+  );
 
   const refreshAdminStatus = useCallback(async () => {
     try {
-      const headers = await buildAdminHeaders(false);
-      const res = await fetch("/api/admin/content", { headers });
+      const res = await fetch("/api/admin/content", {
+        headers: buildHeaders(false),
+        cache: "no-store",
+      });
       const d = (await res.json()) as {
+        postgresReady?: boolean;
         supabaseAdminReady?: boolean;
-        authConfigured?: boolean;
+        storageMode?: "postgres" | "supabase" | "preview";
         authorized?: boolean;
+        items?: CmsCatalogItem[];
       };
-      setSupabaseAdminReady(Boolean(d.supabaseAdminReady));
-      setAuthConfigured(Boolean(d.authConfigured));
+      setStorageMode(
+        d.storageMode ?? (d.postgresReady ? "postgres" : d.supabaseAdminReady ? "supabase" : "preview")
+      );
       setAdminAuthorized(Boolean(d.authorized));
+      if (Array.isArray(d.items)) {
+        setCatalogItems(d.items);
+      }
     } catch {
-      setSupabaseAdminReady(false);
+      setStorageMode("preview");
       setAdminAuthorized(false);
     }
-  }, [buildAdminHeaders]);
+  }, [buildHeaders]);
 
   useEffect(() => {
     void refreshAdminStatus();
@@ -128,58 +136,47 @@ export default function AdminCmsPage() {
     e.preventDefault();
     setSaving(true);
     setStatusMsg(null);
-
-    const payload = {
-      jlpt_level: bpLevel,
-      pattern: bpPattern,
-      formation: bpFormation,
-      politeness_level: bpPoliteness,
-      meaning_id: bpMeaningId,
-      explanation_id: bpExplanationId,
-      examples: bpExampleJa.trim()
-        ? [{ ja: bpExampleJa.trim(), reading: bpExampleReading.trim(), id: bpExampleId.trim() }]
-        : [],
-      confused_with: bpConfused
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean),
-      is_published: bpPublished,
-    };
-
-    const extId = `cms-n${bpLevel}-${Date.now()}`;
-    const sqlPreview =
-      `insert into public.grammar_points (external_id, jlpt_level, pattern, formation, politeness_level, meaning_id, explanation_id, examples, confused_with, source, license, is_published)\n` +
-      `values (${sqlQuote(extId)}, ${bpLevel}, ${sqlQuote(bpPattern)}, ${sqlQuote(bpFormation)}, ${sqlQuote(bpPoliteness)}, ${sqlQuote(bpMeaningId)}, ${sqlQuote(bpExplanationId)}, ${sqlQuote(JSON.stringify(payload.examples))}::jsonb, array[${payload.confused_with.map(sqlQuote).join(", ")}]::text[], 'Admin-CMS', 'Internal-Editorial', ${bpPublished})\n` +
-      `on conflict (external_id) do update set pattern = excluded.pattern, updated_at = now();`;
-
     try {
-      const headers = await buildAdminHeaders(true);
       const res = await fetch("/api/admin/content", {
         method: "POST",
-        headers,
-        body: JSON.stringify({ kind: "bunpou", data: payload }),
+        headers: buildHeaders(true),
+        body: JSON.stringify({
+          kind: "bunpou",
+          data: {
+            jlpt_level: bpLevel,
+            pattern: bpPattern,
+            formation: bpFormation,
+            politeness_level: bpPoliteness,
+            meaning_id: bpMeaningId,
+            explanation_id: bpExplanationId,
+            examples: bpExampleJa.trim()
+              ? [{ ja: bpExampleJa.trim(), reading: bpExampleReading.trim(), id: bpExampleId.trim() }]
+              : [],
+            confused_with: bpConfused
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean),
+            is_published: bpPublished,
+          },
+        }),
       });
       const data = (await res.json()) as {
+        savedToPostgres?: boolean;
         savedToSupabase?: boolean;
         id?: string;
         message?: string;
         error?: string;
       };
-
       if (!res.ok) {
         setStatusMsg({ type: "err", text: data.error || "Gagal menyimpan bunpou." });
-      } else if (data.savedToSupabase) {
+      } else if (data.savedToPostgres || data.savedToSupabase) {
         setStatusMsg({
           type: "ok",
-          text: `Bunpou "${bpPattern}" berhasil diterbitkan langsung ke Supabase (ID: ${data.id})!`,
+          text: `Bunpou "${bpPattern}" berhasil disimpan ke Katalog Global (ID: ${data.id})!`,
         });
-        setGeneratedSql("");
+        await refreshAdminStatus();
       } else {
-        setStatusMsg({
-          type: "warn",
-          text: data.message || "Mode Pratinjau SQL aktif (SUPABASE_SERVICE_ROLE_KEY belum diisi).",
-        });
-        setGeneratedSql(sqlPreview);
+        setStatusMsg({ type: "warn", text: data.message || "Mode pratinjau aktif." });
       }
     } catch {
       setStatusMsg({ type: "err", text: "Gagal menghubungi server Admin CMS." });
@@ -201,8 +198,7 @@ export default function AdminCmsPage() {
 
     const seenIds = new Set<string>();
     const parsed: CsvValidationRow[] = [];
-
-    for (let i = 1; i < lines.length; i++) {
+    for (let i = 1; i < lines.length; i += 1) {
       const cols = lines[i].split(",").map((c) => c.trim());
       const [external_id = "", lvlStr = "", word = "", reading = "", meaningStr = "", example_ja = "", example_id = ""] =
         cols;
@@ -216,7 +212,7 @@ export default function AdminCmsPage() {
       if (!external_id) error = "external_id kosong";
       else if (seenIds.has(external_id)) error = `ID ganda: ${external_id}`;
       else if (!Number.isInteger(jlpt_level) || jlpt_level < 1 || jlpt_level > 5)
-        error = "jlpt_level harus 1-5";
+        error = "jlpt_level harus 1–5";
       else if (!word) error = "kolom word kosong";
       else if (meanings_id.length === 0) error = "kolom meanings_id kosong";
 
@@ -247,39 +243,26 @@ export default function AdminCmsPage() {
     const valid = csvRows.filter((r) => !r.error);
     if (valid.length === 0) return;
     setSaving(true);
-
-    const sqlLines = valid.map(
-      (r) =>
-        `insert into public.vocab (external_id, jlpt_level, word, reading, meanings_id, example_ja, example_id, source, license, is_published) values (${sqlQuote(r.external_id)}, ${r.jlpt_level}, ${sqlQuote(r.word)}, ${sqlQuote(r.reading)}, array[${r.meanings_id.map(sqlQuote).join(", ")}]::text[], ${sqlQuote(r.example_ja)}, ${sqlQuote(r.example_id)}, 'Admin-CMS-CSV', 'Internal-Editorial', true) on conflict (external_id) do update set meanings_id = excluded.meanings_id, updated_at = now();`
-    );
-
     try {
-      const headers = await buildAdminHeaders(true);
       const res = await fetch("/api/admin/content", {
         method: "POST",
-        headers,
+        headers: buildHeaders(true),
         body: JSON.stringify({ kind: "kotoba", data: { items: valid } }),
       });
       const data = (await res.json()) as {
+        savedToPostgres?: boolean;
         savedToSupabase?: boolean;
         count?: number;
-        message?: string;
         error?: string;
       };
       if (!res.ok) {
         setStatusMsg({ type: "err", text: data.error || "Gagal impor kosakata." });
-      } else if (data.savedToSupabase) {
+      } else if (data.savedToPostgres || data.savedToSupabase) {
         setStatusMsg({
           type: "ok",
-          text: `${data.count} kosakata valid berhasil disimpan ke Supabase!`,
+          text: `${data.count} kosakata valid berhasil disimpan ke Railway PostgreSQL!`,
         });
-        setGeneratedSql("");
-      } else {
-        setStatusMsg({
-          type: "warn",
-          text: data.message || "SQL siap disalin untuk dijalankan di Supabase.",
-        });
-        setGeneratedSql(sqlLines.join("\n"));
+        await refreshAdminStatus();
       }
     } finally {
       setSaving(false);
@@ -290,24 +273,10 @@ export default function AdminCmsPage() {
     e.preventDefault();
     setSaving(true);
     setStatusMsg(null);
-
-    const sqlPreview = `update public.kanji set meanings_id = array[${kjMeaningsId
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map(sqlQuote)
-      .join(", ")}]::text[], mnemonic_id = ${sqlQuote(kjMnemonicId)}, similar_kanji = array[${kjSimilar
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean)
-      .map(sqlQuote)
-      .join(", ")}]::text[], is_published = ${kjPublished}, updated_at = now() where character = ${sqlQuote(kjChar)};`;
-
     try {
-      const headers = await buildAdminHeaders(true);
       const res = await fetch("/api/admin/content", {
         method: "POST",
-        headers,
+        headers: buildHeaders(true),
         body: JSON.stringify({
           kind: "kanji",
           data: {
@@ -320,167 +289,178 @@ export default function AdminCmsPage() {
         }),
       });
       const data = (await res.json()) as {
+        savedToPostgres?: boolean;
         savedToSupabase?: boolean;
-        message?: string;
         error?: string;
       };
       if (!res.ok) {
-        setStatusMsg({ type: "err", text: data.error || "Gagal memperbarui kanji." });
-      } else if (data.savedToSupabase) {
+        setStatusMsg({ type: "err", text: data.error || "Gagal memperbarui kurasi kanji." });
+      } else if (data.savedToPostgres || data.savedToSupabase) {
         setStatusMsg({
           type: "ok",
-          text: `Kurasi Kanji "${kjChar}" berhasil diperbarui di Supabase!`,
+          text: `Kurasi Kanji "${kjChar}" berhasil disimpan ke Katalog Global!`,
         });
-        setGeneratedSql("");
-      } else {
-        setStatusMsg({
-          type: "warn",
-          text: data.message || "SQL update Kanji siap disalin.",
-        });
-        setGeneratedSql(sqlPreview);
+        await refreshAdminStatus();
       }
     } finally {
       setSaving(false);
     }
   };
 
+  const handleTogglePublish = async (item: CmsCatalogItem) => {
+    await fetch("/api/admin/content", {
+      method: "POST",
+      headers: buildHeaders(true),
+      body: JSON.stringify({
+        kind: item.kind,
+        action: "toggle_publish",
+        data: { external_id: item.external_id, is_published: !item.is_published },
+      }),
+    });
+    await refreshAdminStatus();
+  };
+
+  const handleDeleteItem = async (item: CmsCatalogItem) => {
+    await fetch("/api/admin/content", {
+      method: "POST",
+      headers: buildHeaders(true),
+      body: JSON.stringify({
+        kind: item.kind,
+        action: "delete",
+        data: { external_id: item.external_id },
+      }),
+    });
+    setStatusMsg({ type: "ok", text: `Item "${item.title}" dihapus dari katalog CMS.` });
+    await refreshAdminStatus();
+  };
+
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
-            <ShieldCheck className="h-6 w-6 text-[#08665B]" />
-            Admin CMS Tanpa Coding (Katalog Global)
-          </h1>
-          <p className="mt-1 text-sm text-[#192741]/70">
-            Susun, validasi, pratinjau, dan terbitkan materi Bunpou, Kotoba (CSV massal), dan
-            kurasi Kanji tanpa mengubah kode.
-          </p>
-        </div>
-        <div
-          className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${
-            supabaseAdminReady && adminAuthorized
-              ? "bg-[#08665B]/12 text-[#08665B]"
-              : "bg-[#E77960]/15 text-[#b8462c]"
-          }`}
-        >
-          {!supabaseAdminReady
-            ? "Mode Draft / Export SQL (Isi SERVICE_ROLE_KEY untuk simpan langsung)"
-            : adminAuthorized
-              ? `Admin Terverifikasi${signedInEmail ? ` (${signedInEmail})` : ""}`
-              : !authConfigured
-                ? "Set ADMIN_EMAILS / ADMIN_API_SECRET di Server"
-                : "Perlu Login Admin / Kunci Admin"}
-        </div>
-      </div>
-
-      {/* Admin Auth Bar (ditampilkan saat Supabase Write aktif) */}
-      {supabaseAdminReady && !adminAuthorized && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E77960]/30 bg-[#FFF7F5] p-4 text-xs text-[#192741]">
-          <div className="space-y-1">
-            <p className="font-bold text-[#b8462c]">
-              Autentikasi Admin Diperlukan untuk Simpan ke Supabase
-            </p>
-            <p className="text-[#192741]/75">
-              {signedInEmail
-                ? `Login saat ini: ${signedInEmail} (belum terdaftar di ADMIN_EMAILS).`
-                : "Login dengan akun admin di halaman Akun, atau masukkan kunci X-Admin-Secret di samping."}
+      {/* Modern Editorial Header */}
+      <section className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 shadow-xs">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-[11px] font-bold text-[#08665B]">
+              <ShieldCheck className="h-3.5 w-3.5" /> Admin CMS Tanpa Coding · Katalog Global
+            </span>
+            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#141413]">
+              Kelola Bunpou, Kosakata CSV &amp; Kurasi Kanji
+            </h1>
+            <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
+              Tambah, terbitkan, atau perbarui materi belajar langsung ke{" "}
+              <strong>Railway PostgreSQL</strong> melalui akun Clerk Admin tanpa perlu edit kode.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Link
-              href="/akun"
-              className="rounded-xl border border-[#192741]/15 bg-white px-3 py-2 font-semibold text-[#192741] hover:bg-[#FAF8F3]"
+
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-bold ${
+                storageMode === "postgres"
+                  ? "bg-emerald-100 text-emerald-800"
+                  : "bg-amber-100 text-amber-800"
+              }`}
             >
-              Ke Halaman Akun
-            </Link>
-            <div className="flex items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white px-2.5 py-1.5">
-              <KeyRound className="h-3.5 w-3.5 text-[#192741]/50" />
-              <input
-                type="password"
-                value={adminSecretInput}
-                onChange={(e) => setAdminSecretInput(e.target.value)}
-                placeholder="ADMIN_API_SECRET (opsional)"
-                className="w-44 bg-transparent text-xs outline-none"
-              />
-            </div>
+              <Database className="h-3.5 w-3.5" />
+              {storageMode === "postgres"
+                ? "Railway PostgreSQL Aktif"
+                : storageMode === "supabase"
+                  ? "Supabase Aktif"
+                  : "Mode Pratinjau"}
+            </span>
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-bold ${
+                adminAuthorized ? "bg-[#08665B] text-white" : "bg-white text-[#192741]/75 border border-[#E6DFD8]"
+              }`}
+            >
+              <KeyRound className="h-3.5 w-3.5" />
+              {adminAuthorized ? `Admin: ${signedInEmail || "Terverifikasi"}` : "Perlu Akses Admin"}
+            </span>
+          </div>
+        </div>
+
+        {/* Optional Admin Secret Bar (only if not yet authorized via Clerk) */}
+        {!adminAuthorized && (
+          <div className="mt-4 flex flex-wrap items-center gap-2 rounded-2xl border border-[#CC785C]/30 bg-white p-3.5 text-xs">
+            <input
+              type="password"
+              value={adminSecretInput}
+              onChange={(e) => setAdminSecretInput(e.target.value)}
+              placeholder="Masukkan ADMIN_API_SECRET (opsional jika akun belum ada di ADMIN_EMAILS)..."
+              className="min-w-[260px] flex-1 rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs outline-none focus:border-[#08665B]"
+            />
             <button
               type="button"
               onClick={() => void refreshAdminStatus()}
-              className="rounded-xl bg-[#08665B] px-3 py-2 font-semibold text-white hover:bg-[#065249]"
+              className="rounded-xl bg-[#08665B] px-4 py-2 font-bold text-white hover:bg-[#065249]"
             >
-              Verifikasi
+              Verifikasi Akses
             </button>
           </div>
+        )}
+
+        {/* 4 Clean Tabs */}
+        <div className="mt-5 flex flex-wrap gap-1.5 rounded-xl bg-white p-1.5 text-xs font-bold">
+          {(
+            [
+              { id: "bunpou", label: "1. Tambah Bunpou", icon: BookMarked },
+              { id: "kotoba", label: "2. Impor Kotoba (CSV)", icon: FileSpreadsheet },
+              { id: "kanji", label: "3. Kurasi Kanji", icon: PenTool },
+              { id: "katalog", label: `4. Katalog Tersimpan (${catalogItems.length})`, icon: Layers },
+            ] as const
+          ).map((t) => {
+            const Icon = t.icon;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 transition ${
+                  tab === t.id
+                    ? "bg-[#08665B] text-white shadow-xs"
+                    : "text-[#192741]/75 hover:bg-[#FAF9F5]"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" /> {t.label}
+              </button>
+            );
+          })}
         </div>
-      )}
 
-      {/* Tabs */}
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-[#192741]/10 bg-white p-2 shadow-sm">
-        {(
-          [
-            { id: "bunpou", label: "Editor Bunpou", icon: BookMarked },
-            { id: "kotoba", label: "Impor Massal Kotoba (CSV)", icon: Layers },
-            { id: "kanji", label: "Kurasi Kanji & Mnemonik", icon: PenTool },
-          ] as const
-        ).map((t) => {
-          const Icon = t.icon;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => {
-                setTab(t.id);
-                setStatusMsg(null);
-                setGeneratedSql("");
-              }}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
-                tab === t.id
-                  ? "bg-[#08665B] text-white shadow-xs"
-                  : "text-[#192741]/70 hover:bg-[#FAF8F3] hover:text-[#192741]"
-              }`}
-            >
-              <Icon className="h-4 w-4" /> {t.label}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Status Banner */}
-      {statusMsg && (
-        <div
-          className={`flex items-center gap-2 rounded-2xl border p-3.5 text-sm font-medium ${
-            statusMsg.type === "ok"
-              ? "border-[#08665B]/30 bg-[#08665B]/10 text-[#08665B]"
-              : statusMsg.type === "warn"
-                ? "border-amber-400/50 bg-amber-50 text-amber-900"
-                : "border-[#E77960]/40 bg-[#E77960]/10 text-[#b8462c]"
-          }`}
-        >
-          {statusMsg.type === "ok" ? (
-            <CheckCircle2 className="h-4 w-4 shrink-0" />
-          ) : (
-            <AlertCircle className="h-4 w-4 shrink-0" />
-          )}
-          <span>{statusMsg.text}</span>
-        </div>
-      )}
-
-      {/* TAB 1: BUNPOU EDITOR + LIVE STUDENT PREVIEW */}
-      {tab === "bunpou" && (
-        <div className="grid gap-6 lg:grid-cols-2">
-          <form
-            onSubmit={handleSaveBunpou}
-            className="space-y-4 rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm"
+        {statusMsg && (
+          <div
+            className={`mt-4 flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-semibold ${
+              statusMsg.type === "ok"
+                ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                : statusMsg.type === "warn"
+                  ? "border-amber-300 bg-amber-50 text-amber-900"
+                  : "border-red-300 bg-red-50 text-red-900"
+            }`}
           >
-            <div className="grid grid-cols-2 gap-3">
-              <label className="text-xs font-semibold text-[#192741]">
-                Level JLPT
+            {statusMsg.type === "ok" ? (
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+            ) : (
+              <AlertCircle className="h-4 w-4 shrink-0" />
+            )}
+            <span>{statusMsg.text}</span>
+          </div>
+        )}
+      </section>
+
+      {/* TAB 1: BUNPOU FORM + LIVE PREVIEW */}
+      {tab === "bunpou" && (
+        <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+          <form
+            onSubmit={(e) => void handleSaveBunpou(e)}
+            className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs"
+          >
+            <h2 className="text-base font-bold text-[#141413]">Tambah / Perbarui Pola Bunpou</h2>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Level JLPT</label>
                 <select
                   value={bpLevel}
                   onChange={(e) => setBpLevel(Number(e.target.value))}
-                  className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs font-bold"
                 >
                   {[5, 4, 3, 2, 1].map((l) => (
                     <option key={l} value={l}>
@@ -488,163 +468,170 @@ export default function AdminCmsPage() {
                     </option>
                   ))}
                 </select>
-              </label>
-              <label className="text-xs font-semibold text-[#192741]">
-                Tingkat Kesopanan
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Pola Kalimat *</label>
+                <input
+                  type="text"
+                  required
+                  value={bpPattern}
+                  onChange={(e) => setBpPattern(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs font-bold"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Kesopanan</label>
                 <select
                   value={bpPoliteness}
                   onChange={(e) => setBpPoliteness(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs font-bold"
                 >
-                  <option value="casual">Kasual</option>
-                  <option value="neutral">Netral</option>
                   <option value="polite">Sopan (Teineigo)</option>
-                  <option value="keigo">Keigo / Bisnis</option>
-                  <option value="written">Bahasa Tulis / Formal</option>
+                  <option value="casual">Kasual</option>
+                  <option value="formal">Formal / Keigo</option>
                 </select>
-              </label>
+              </div>
             </div>
 
-            <label className="block text-xs font-semibold text-[#192741]">
-              Pola Tata Bahasa
-              <input
-                type="text"
-                value={bpPattern}
-                onChange={(e) => setBpPattern(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
-                required
-              />
-            </label>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Rumus Pembentukan</label>
+                <input
+                  type="text"
+                  value={bpFormation}
+                  onChange={(e) => setBpFormation(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Arti Bahasa Indonesia *</label>
+                <input
+                  type="text"
+                  required
+                  value={bpMeaningId}
+                  onChange={(e) => setBpMeaningId(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs font-semibold"
+                />
+              </div>
+            </div>
 
-            <label className="block text-xs font-semibold text-[#192741]">
-              Rumus Sambungan
-              <input
-                type="text"
-                value={bpFormation}
-                onChange={(e) => setBpFormation(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
-              />
-            </label>
-
-            <label className="block text-xs font-semibold text-[#192741]">
-              Arti Bahasa Indonesia
-              <input
-                type="text"
-                value={bpMeaningId}
-                onChange={(e) => setBpMeaningId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
-                required
-              />
-            </label>
-
-            <label className="block text-xs font-semibold text-[#192741]">
-              Penjelasan Bahasa Indonesia
+            <div>
+              <label className="block text-[11px] font-bold text-[#192741]/70">Penjelasan Singkat</label>
               <textarea
-                rows={3}
+                rows={2}
                 value={bpExplanationId}
                 onChange={(e) => setBpExplanationId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
-              />
-            </label>
-
-            <div className="space-y-2 rounded-2xl bg-[#FAF8F3] p-3.5">
-              <div className="text-xs font-bold text-[#08665B]">Contoh Kalimat</div>
-              <input
-                type="text"
-                value={bpExampleJa}
-                onChange={(e) => setBpExampleJa(e.target.value)}
-                placeholder="Kalimat Jepang"
-                className="w-full rounded-lg border border-[#192741]/15 bg-white px-3 py-2 text-sm"
-              />
-              <input
-                type="text"
-                value={bpExampleReading}
-                onChange={(e) => setBpExampleReading(e.target.value)}
-                placeholder="Furigana / Bacaan"
-                className="w-full rounded-lg border border-[#192741]/15 bg-white px-3 py-2 text-xs"
-              />
-              <input
-                type="text"
-                value={bpExampleId}
-                onChange={(e) => setBpExampleId(e.target.value)}
-                placeholder="Terjemahan Indonesia"
-                className="w-full rounded-lg border border-[#192741]/15 bg-white px-3 py-2 text-xs"
+                className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] p-3 text-xs"
               />
             </div>
 
-            <label className="block text-xs font-semibold text-[#192741]">
-              Sering Tertukar Dengan (pisahkan koma)
-              <input
-                type="text"
-                value={bpConfused}
-                onChange={(e) => setBpConfused(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
-              />
-            </label>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Contoh (Jepang)</label>
+                <input
+                  type="text"
+                  value={bpExampleJa}
+                  onChange={(e) => setBpExampleJa(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Furigana</label>
+                <input
+                  type="text"
+                  value={bpExampleReading}
+                  onChange={(e) => setBpExampleReading(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-[#192741]/70">Terjemahan</label>
+                <input
+                  type="text"
+                  value={bpExampleId}
+                  onChange={(e) => setBpExampleId(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs"
+                />
+              </div>
+            </div>
 
-            <label className="flex items-center gap-2 text-xs font-semibold text-[#192741]">
-              <input
-                type="checkbox"
-                checked={bpPublished}
-                onChange={(e) => setBpPublished(e.target.checked)}
-                className="h-4 w-4 accent-[#08665B]"
-              />
-              Langsung terbitkan ke katalog siswa (`is_published = true`)
-            </label>
-
-            <button
-              type="submit"
-              disabled={saving}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#08665B] px-5 py-3 text-sm font-bold text-white hover:bg-[#065249] disabled:opacity-50"
-            >
-              <Save className="h-4 w-4" />
-              {saving ? "Menyimpan..." : "Simpan & Terbitkan Bunpou"}
-            </button>
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <label className="inline-flex items-center gap-2 text-xs font-bold text-[#141413]">
+                <input
+                  type="checkbox"
+                  checked={bpPublished}
+                  onChange={(e) => setBpPublished(e.target.checked)}
+                  className="accent-[#08665B]"
+                />
+                Langsung Terbitkan ke Katalog
+              </label>
+              <button
+                type="submit"
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-50"
+              >
+                <Save className="h-3.5 w-3.5" />
+                {saving ? "Menyimpan..." : "Simpan Bunpou"}
+              </button>
+            </div>
           </form>
 
-          {/* Live Student Preview */}
-          <div className="space-y-4">
-            <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
-              <div className="mb-3 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-[#E77960]">
-                <Eye className="h-4 w-4" /> Pratinjau Tampilan Siswa
-              </div>
-              <span className="rounded-full bg-[#08665B]/12 px-3 py-0.5 text-xs font-bold text-[#08665B]">
-                JLPT N{bpLevel}
+          {/* Live Card Preview */}
+          <div className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6">
+            <p className="text-[11px] font-bold tracking-wider text-[#A9583E] uppercase">
+              Pratinjau Kartu Siswa
+            </p>
+            <div className="mt-3 rounded-2xl border border-[#E6DFD8] bg-white p-5 shadow-2xs">
+              <span className="rounded-full bg-[#08665B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
+                JLPT N{bpLevel} · {bpPoliteness}
               </span>
-              <h2 className="mt-2.5 text-2xl font-bold text-[#192741]">
-                {bpPattern || "(Pola Bunpou)"}
-              </h2>
-              <p className="mt-1 text-sm font-semibold text-[#08665B]">
-                Arti: {bpMeaningId || "—"}
-              </p>
-              <div className="mt-3 rounded-xl bg-[#08665B]/5 p-3 text-xs font-semibold text-[#192741]">
-                Rumus: {bpFormation || "—"}
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-[#192741]/85">{bpExplanationId}</p>
+              <h3 className="mt-2 text-xl font-black text-[#141413]">{bpPattern || "—"}</h3>
+              <p className="mt-1 font-mono text-xs text-[#08665B]">{bpFormation}</p>
+              <p className="mt-2 text-sm font-bold text-[#141413]">{bpMeaningId}</p>
+              <p className="mt-1 text-xs text-[#192741]/75">{bpExplanationId}</p>
               {bpExampleJa && (
-                <div className="mt-4 rounded-2xl bg-[#FAF8F3] p-3.5 text-sm">
-                  <div className="font-bold text-[#192741]">{bpExampleJa}</div>
-                  <div className="text-xs text-[#192741]/60">{bpExampleReading}</div>
-                  <div className="mt-1 text-xs font-medium text-[#08665B]">{bpExampleId}</div>
+                <div className="mt-3 rounded-xl bg-[#FAF9F5] p-3 text-xs">
+                  <p className="font-bold text-[#141413]">{bpExampleJa}</p>
+                  <p className="text-[#08665B]">{bpExampleReading}</p>
+                  <p className="mt-0.5 text-[#192741]/75">{bpExampleId}</p>
                 </div>
+              )}
+              {bpConfused && (
+                <p className="mt-2.5 text-[11px] text-[#A9583E]">
+                  <strong>Sering tertukar:</strong> {bpConfused}
+                </p>
               )}
             </div>
           </div>
         </div>
       )}
 
-      {/* TAB 2: BULK CSV KOTOBA IMPORTER WITH ROW VALIDATION */}
+      {/* TAB 2: KOTOBA CSV IMPORT */}
       {tab === "kotoba" && (
-        <div className="space-y-4 rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
-          <div className="flex items-center justify-between">
+        <div className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 className="flex items-center gap-2 text-base font-bold text-[#192741]">
-                <FileSpreadsheet className="h-5 w-5 text-[#08665B]" />
-                Impor Massal Kosakata (CSV UTF-8)
-              </h2>
-              <p className="mt-1 text-xs text-[#192741]/65">
+              <h2 className="text-base font-bold text-[#141413]">Impor Kosakata Massal (CSV)</h2>
+              <p className="text-xs text-[#192741]/70">
                 Format kolom: <code>external_id,jlpt_level,word,reading,meanings_id,example_ja,example_id</code>
               </p>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={handleValidateCsv}
+                className="rounded-xl border border-[#08665B] px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
+              >
+                1. Validasi CSV
+              </button>
+              <button
+                type="button"
+                disabled={saving || csvRows.filter((r) => !r.error).length === 0}
+                onClick={() => void handleImportValidCsv()}
+                className="rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-45"
+              >
+                2. Simpan ke PostgreSQL ({csvRows.filter((r) => !r.error).length})
+              </button>
             </div>
           </div>
 
@@ -652,54 +639,37 @@ export default function AdminCmsPage() {
             rows={6}
             value={csvText}
             onChange={(e) => setCsvText(e.target.value)}
-            className="w-full rounded-2xl border border-[#192741]/15 bg-[#FAF8F3] p-3.5 font-mono text-xs text-[#192741]"
+            className="w-full rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-3.5 font-mono text-xs text-[#141413] outline-none focus:border-[#08665B]"
           />
 
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={handleValidateCsv}
-              className="rounded-xl border border-[#08665B] px-4 py-2.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
-            >
-              1. Validasi Per Baris
-            </button>
-            <button
-              type="button"
-              disabled={saving || csvRows.filter((r) => !r.error).length === 0}
-              onClick={handleImportValidCsv}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-40"
-            >
-              <Save className="h-4 w-4" />
-              2. Simpan Baris Valid ({csvRows.filter((r) => !r.error).length})
-            </button>
-          </div>
-
           {csvRows.length > 0 && (
-            <div className="overflow-x-auto rounded-2xl border border-[#192741]/10">
+            <div className="overflow-x-auto rounded-2xl border border-[#E6DFD8]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#FAF8F3] text-[#192741]/70">
+                <thead className="bg-[#FAF9F5] text-[#A9583E]">
                   <tr>
-                    <th className="px-3 py-2">Baris</th>
-                    <th className="px-3 py-2">ID</th>
-                    <th className="px-3 py-2">Level</th>
-                    <th className="px-3 py-2">Kata</th>
-                    <th className="px-3 py-2">Arti ID</th>
-                    <th className="px-3 py-2">Status</th>
+                    <th className="p-2.5">Baris</th>
+                    <th className="p-2.5">ID</th>
+                    <th className="p-2.5">Level</th>
+                    <th className="p-2.5">Kata</th>
+                    <th className="p-2.5">Arti</th>
+                    <th className="p-2.5">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#192741]/10">
+                <tbody>
                   {csvRows.map((r) => (
-                    <tr key={r.lineNumber}>
-                      <td className="px-3 py-2">{r.lineNumber}</td>
-                      <td className="px-3 py-2 font-mono">{r.external_id}</td>
-                      <td className="px-3 py-2">N{r.jlpt_level}</td>
-                      <td className="px-3 py-2 font-bold">{r.word}</td>
-                      <td className="px-3 py-2">{r.meanings_id.join(", ")}</td>
-                      <td className="px-3 py-2">
+                    <tr key={`${r.lineNumber}-${r.external_id}`} className="border-t border-[#E6DFD8]">
+                      <td className="p-2.5">{r.lineNumber}</td>
+                      <td className="p-2.5 font-mono">{r.external_id}</td>
+                      <td className="p-2.5">N{r.jlpt_level}</td>
+                      <td className="p-2.5 font-bold">
+                        {r.word} ({r.reading})
+                      </td>
+                      <td className="p-2.5">{r.meanings_id.join(", ")}</td>
+                      <td className="p-2.5 font-bold">
                         {r.error ? (
-                          <span className="font-semibold text-[#c9563c]">{r.error}</span>
+                          <span className="text-red-600">{r.error}</span>
                         ) : (
-                          <span className="font-semibold text-[#08665B]">Valid</span>
+                          <span className="text-emerald-700">✓ Valid</span>
                         )}
                       </td>
                     </tr>
@@ -711,103 +681,145 @@ export default function AdminCmsPage() {
         </div>
       )}
 
-      {/* TAB 3: KANJI MNEMONIC & INDONESIAN MEANING CURATION */}
+      {/* TAB 3: KURASI KANJI */}
       {tab === "kanji" && (
         <form
-          onSubmit={handleSaveKanji}
-          className="max-w-2xl space-y-4 rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm"
+          onSubmit={(e) => void handleSaveKanji(e)}
+          className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs"
         >
-          <h2 className="text-base font-bold text-[#192741]">
-            Kurasi Arti Bahasa Indonesia &amp; Mnemonik Kanji
-          </h2>
-          <p className="text-xs text-[#192741]/65">
-            Data urutan goresan (KanjiVG) tetap terjaga otomatis; editor cukup melengkapi arti
-            bahasa Indonesia, cerita mnemonik, dan daftar kanji mirip.
-          </p>
-
-          <div className="grid grid-cols-[100px_1fr] gap-3">
-            <label className="text-xs font-semibold text-[#192741]">
-              Kanji
+          <h2 className="text-base font-bold text-[#141413]">Kurasi Arti &amp; Mnemonik Kanji</h2>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div>
+              <label className="block text-[11px] font-bold text-[#192741]/70">Karakter Kanji *</label>
               <input
                 type="text"
-                maxLength={2}
+                required
+                maxLength={4}
                 value={kjChar}
                 onChange={(e) => setKjChar(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-center text-2xl font-bold"
-                required
+                className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-lg font-bold"
               />
-            </label>
-            <label className="text-xs font-semibold text-[#192741]">
-              Arti Bahasa Indonesia (pisahkan koma)
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-[#192741]/70">Arti Indonesia (pisah koma)</label>
               <input
                 type="text"
                 value={kjMeaningsId}
                 onChange={(e) => setKjMeaningsId(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-3 text-sm"
-                required
+                className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs font-semibold"
               />
-            </label>
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-[#192741]/70">Kanji Mirip (pisah koma)</label>
+              <input
+                type="text"
+                value={kjSimilar}
+                onChange={(e) => setKjSimilar(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-2 text-xs"
+              />
+            </div>
           </div>
 
-          <label className="block text-xs font-semibold text-[#192741]">
-            Cerita Mnemonik Bahasa Indonesia
+          <div>
+            <label className="block text-[11px] font-bold text-[#192741]/70">Cerita Mnemonik Indonesia</label>
             <textarea
-              rows={3}
+              rows={2}
               value={kjMnemonicId}
               onChange={(e) => setKjMnemonicId(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] p-3 text-xs"
             />
-          </label>
+          </div>
 
-          <label className="block text-xs font-semibold text-[#192741]">
-            Kanji Mirip (pisahkan koma)
-            <input
-              type="text"
-              value={kjSimilar}
-              onChange={(e) => setKjSimilar(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-sm"
-            />
-          </label>
-
-          <label className="flex items-center gap-2 text-xs font-semibold text-[#192741]">
-            <input
-              type="checkbox"
-              checked={kjPublished}
-              onChange={(e) => setKjPublished(e.target.checked)}
-              className="h-4 w-4 accent-[#08665B]"
-            />
-            Tampilkan di katalog Kanji siswa (`is_published = true`)
-          </label>
-
-          <button
-            type="submit"
-            disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-5 py-3 text-sm font-bold text-white hover:bg-[#065249] disabled:opacity-50"
-          >
-            <Save className="h-4 w-4" />
-            {saving ? "Menyimpan..." : "Perbarui Kurasi Kanji"}
-          </button>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <label className="inline-flex items-center gap-2 text-xs font-bold text-[#141413]">
+              <input
+                type="checkbox"
+                checked={kjPublished}
+                onChange={(e) => setKjPublished(e.target.checked)}
+                className="accent-[#08665B]"
+              />
+              Terbitkan Kurasi Kanji
+            </label>
+            <button
+              type="submit"
+              disabled={saving}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-50"
+            >
+              <Save className="h-3.5 w-3.5" />
+              {saving ? "Menyimpan..." : "Simpan Kurasi Kanji"}
+            </button>
+          </div>
         </form>
       )}
 
-      {/* Generated SQL Fallback Box */}
-      {generatedSql && (
-        <div className="rounded-2xl border border-[#192741]/15 bg-[#192741] p-4 text-xs text-white">
-          <div className="mb-2 flex items-center justify-between">
-            <span className="font-semibold text-[#FAF8F3]">
-              SQL Siap Jalankan di Supabase SQL Editor
-            </span>
-            <button
-              type="button"
-              onClick={() => navigator.clipboard?.writeText(generatedSql)}
-              className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold hover:bg-white/25"
+      {/* TAB 4: KATALOG TERSIMPAN DI RAILWAY POSTGRESQL */}
+      {tab === "katalog" && (
+        <div className="space-y-3 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-bold text-[#141413]">
+                Katalog Global Tersimpan ({catalogItems.length} Item)
+              </h2>
+              <p className="text-xs text-[#192741]/70">
+                Semua materi yang ditambahkan lewat CMS tersimpan langsung di tabel{" "}
+                <code>cms_catalog_items</code> (Railway PostgreSQL).
+              </p>
+            </div>
+            <Link
+              href="/belajar"
+              className="rounded-xl border border-[#08665B]/30 bg-[#08665B]/8 px-3.5 py-2 text-xs font-bold text-[#08665B]"
             >
-              <Copy className="h-3 w-3" /> Salin SQL
-            </button>
+              Lihat Pusat Belajar →
+            </Link>
           </div>
-          <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[11px] text-emerald-200">
-            {generatedSql}
-          </pre>
+
+          {catalogItems.length === 0 ? (
+            <div className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 text-center text-xs text-[#192741]/65">
+              Belum ada materi custom di katalog CMS. Tambahkan Bunpou, Kotoba CSV, atau Kurasi Kanji
+              pada tab 1–3 untuk langsung tersimpan ke PostgreSQL.
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {catalogItems.map((item) => (
+                <div
+                  key={item.external_id}
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-3.5 text-xs"
+                >
+                  <div>
+                    <span className="rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-[#A9583E] uppercase">
+                      {item.kind} · N{item.jlpt_level}
+                    </span>
+                    <p className="mt-1 text-sm font-bold text-[#141413]">{item.title}</p>
+                    <p className="text-[11px] text-[#192741]/60">
+                      ID: {item.external_id} · Oleh: {item.updated_by || "Admin"}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleTogglePublish(item)}
+                      className={`inline-flex items-center gap-1 rounded-xl px-3 py-1.5 font-bold ${
+                        item.is_published
+                          ? "bg-emerald-100 text-emerald-800"
+                          : "bg-amber-100 text-amber-800"
+                      }`}
+                    >
+                      {item.is_published ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                      {item.is_published ? "Terbit" : "Draft"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteItem(item)}
+                      className="rounded-xl border border-red-200 bg-white p-2 text-red-600 hover:bg-red-50"
+                      title="Hapus item"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
     </div>

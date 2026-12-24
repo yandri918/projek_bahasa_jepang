@@ -96,6 +96,23 @@ export async function ensureClerkProgressSchema(pool: Pool): Promise<void> {
         CREATE INDEX IF NOT EXISTS idx_lpk_certificates_org
         ON lpk_certificates (clerk_org_id);
       `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS cms_catalog_items (
+          id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          external_id TEXT NOT NULL UNIQUE,
+          kind TEXT NOT NULL,
+          jlpt_level INTEGER NOT NULL DEFAULT 5,
+          title TEXT NOT NULL,
+          payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+          is_published BOOLEAN NOT NULL DEFAULT TRUE,
+          updated_by TEXT,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_cms_catalog_kind
+        ON cms_catalog_items (kind, updated_at DESC);
+      `);
     })().catch((err) => {
       globalThis.__aiSenseiPgSchemaReady = undefined;
       throw err;
