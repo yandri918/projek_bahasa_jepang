@@ -15,6 +15,7 @@ import {
   JFT_S2_GRAMMAR_SUMMARY,
   JFT_S2_TIPS,
 } from "@/data/jftSession2Summary";
+import { buildJftPracticePacks } from "@/lib/jftPracticePacks";
 
 describe("JFT-Basic practice bank (398 questions)", () => {
   it("contains PDF pack 1 (132), PDF pack 2 (131), PDF pack 3 (50), PDF pack 4 (36), core (49), and 398 total questions", () => {
@@ -71,5 +72,22 @@ describe("JFT-Basic practice bank (398 questions)", () => {
     expect(JFT_S2_TIPS).toHaveLength(6);
     expect(JFT_S2_GRAMMAR_SUMMARY).toHaveLength(16);
     expect(JFT_S2_EXPRESSIONS).toHaveLength(12);
+  });
+
+  it("organizes all 398 questions into neat sequential packs of at most 25 questions matching each section", () => {
+    const packs = buildJftPracticePacks(JFT_PRACTICE_QUESTIONS, 25);
+    expect(packs).toHaveLength(17);
+    let total = 0;
+    packs.forEach((p, idx) => {
+      expect(p.packNumber).toBe(idx + 1);
+      expect(p.questions.length).toBeGreaterThan(0);
+      expect(p.questions.length).toBeLessThanOrEqual(25);
+      expect(p.globalEnd - p.globalStart + 1).toBe(p.questions.length);
+      for (const q of p.questions) {
+        expect(q.section).toBe(p.section);
+      }
+      total += p.questions.length;
+    });
+    expect(total).toBe(398);
   });
 });

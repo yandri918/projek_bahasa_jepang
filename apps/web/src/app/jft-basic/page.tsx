@@ -26,6 +26,7 @@ import {
 import { JFT_COUPON_TABLE_ITEMS } from "@/data/jftPdfPackKaiwaDokkai";
 import { NIHONGO_CHALLENGE_LESSONS } from "@/data/nihongoChallengeData";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { buildJftPracticePacks } from "@/lib/jftPracticePacks";
 
 const IRODORI_DONE_KEY = "ai_sensei_irodori_done_v1";
 
@@ -47,10 +48,10 @@ export default function JftBasicPage() {
   const [selectedLessonId, setSelectedLessonId] = useState(IRODORI_A2_LESSONS[0].id);
   const [doneLessons, setDoneLessons] = useState<string[]>([]);
 
-  // JFT 4-section & practice state
+  // JFT 4-section & 25-question pack practice state
   const [section, setSection] = useState<JftSectionId>("moji_goi");
-  const [packFilter, setPackFilter] = useState<"all" | "core" | "pdf1" | "pdf2" | "pdf3" | "pdf4">("all");
-  const [visibleLimit, setVisibleLimit] = useState<number>(15);
+  const [practiceSectionFilter, setPracticeSectionFilter] = useState<"all" | JftSectionId>("all");
+  const [selectedPackId, setSelectedPackId] = useState<string>("jft-pack-01");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [showScripts, setShowScripts] = useState<Record<string, boolean>>({});
@@ -103,27 +104,33 @@ export default function JftBasicPage() {
     [section]
   );
 
-  const sectionQuestions = useMemo(
-    () =>
-      JFT_PRACTICE_QUESTIONS.filter((q) => {
-        if (q.section !== section) return false;
-        const isPdf1 = q.id.startsWith("jft-pdf-");
-        const isPdf2 = q.id.startsWith("jft-pdf2-");
-        const isPdf3 = q.id.startsWith("jft-pdf3-");
-        const isPdf4 = q.id.startsWith("jft-pdf4-");
-        if (packFilter === "pdf1") return isPdf1;
-        if (packFilter === "pdf2") return isPdf2;
-        if (packFilter === "pdf3") return isPdf3;
-        if (packFilter === "pdf4") return isPdf4;
-        if (packFilter === "core") return !isPdf1 && !isPdf2 && !isPdf3 && !isPdf4;
-        return true;
-      }),
-    [section, packFilter]
+  const allPracticePacks = useMemo(
+    () => buildJftPracticePacks(JFT_PRACTICE_QUESTIONS, 25),
+    []
   );
 
-  useEffect(() => {
-    setVisibleLimit(15);
-  }, [section, packFilter]);
+  const filteredPracticePacks = useMemo(
+    () =>
+      practiceSectionFilter === "all"
+        ? allPracticePacks
+        : allPracticePacks.filter((p) => p.section === practiceSectionFilter),
+    [allPracticePacks, practiceSectionFilter]
+  );
+
+  const activePracticePack = useMemo(
+    () =>
+      filteredPracticePacks.find((p) => p.id === selectedPackId) ??
+      filteredPracticePacks[0] ??
+      allPracticePacks[0],
+    [filteredPracticePacks, selectedPackId, allPracticePacks]
+  );
+
+  const activePackIdx = allPracticePacks.findIndex((p) => p.id === activePracticePack.id);
+  const prevPracticePack = activePackIdx > 0 ? allPracticePacks[activePackIdx - 1] : null;
+  const nextPracticePack =
+    activePackIdx >= 0 && activePackIdx < allPracticePacks.length - 1
+      ? allPracticePacks[activePackIdx + 1]
+      : null;
 
   const handleCheckQuestion = (qId: string, correctAnswer: string) => {
     if (!answers[qId] || revealed[qId]) return;
@@ -207,7 +214,7 @@ export default function JftBasicPage() {
                   : "text-[#192741]/70 hover:text-[#192741]"
               }`}
             >
-              Latihan ({JFT_PRACTICE_QUESTIONS.length} Soal)
+              Latihan ({allPracticePacks.length} Paket · {JFT_PRACTICE_QUESTIONS.length} Soal)
             </button>
             <button
               type="button"
@@ -443,8 +450,8 @@ export default function JftBasicPage() {
         </div>
       )}
 
-      {/* 4 Official Section Selector for Mode 2 & 3 */}
-      {(mode === "materi" || mode === "latihan") && (
+      {/* 4 Official Section Selector for Mode 2 (4 Bagian JFT) */}
+      {mode === "materi" && (
         <div className="grid gap-2 sm:grid-cols-4">
           {JFT_SECTION_GUIDES.map((g) => (
             <button
@@ -515,10 +522,15 @@ export default function JftBasicPage() {
           <div className="mt-6 flex justify-end">
             <button
               type="button"
-              onClick={() => setMode("latihan")}
+              onClick={() => {
+                setPracticeSectionFilter(section);
+                const firstSecPack = allPracticePacks.find((p) => p.section === section);
+                if (firstSecPack) setSelectedPackId(firstSecPack.id);
+                setMode("latihan");
+              }}
               className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#065249]"
             >
-              <BookOpenCheck className="h-4 w-4" /> Latih Soal Bagian Ini →
+              <BookOpenCheck className="h-4 w-4" /> Latih Paket Soal Bagian Ini →
             </button>
           </div>
         </div>
@@ -528,43 +540,137 @@ export default function JftBasicPage() {
         </div>
       )}
 
-      {/* MODE 3: LATIHAN & PEMBAHASAN */}
+      {/* MODE 3: LATIHAN PER 25 SOAL (17 PAKET BERURUTAN · 398 SOAL) */}
       {mode === "latihan" && (
-        <div className="space-y-4">
-          {/* Pack Filter & Counter */}
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-[#192741]/10 bg-white px-4 py-3 text-xs">
-            <div className="flex flex-wrap gap-1.5">
+        <div className="space-y-5">
+          {/* Category Filter & Ordered 25-Question Pack Grid */}
+          <div className="rounded-3xl border border-[#192741]/12 bg-white p-5 shadow-sm">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-base font-bold text-[#141413]">
+                  Kumpulan Latihan JFT-Basic — {allPracticePacks.length} Paket Berurutan (Per 25 Soal)
+                </h2>
+                <p className="text-xs text-[#192741]/70">
+                  Total <strong>{JFT_PRACTICE_QUESTIONS.length} soal</strong> dibagi rapi per{" "}
+                  <strong>25 soal</strong> sesuai bagian resmi agar fokus dan tidak membingungkan.
+                </p>
+              </div>
+              <span className="rounded-full bg-[#08665B]/10 px-3 py-1 text-xs font-bold text-[#08665B]">
+                Aktif: {activePracticePack.title} ({activePracticePack.questions.length} Soal)
+              </span>
+            </div>
+
+            {/* Filter Kategori */}
+            <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
               {(
                 [
-                  { id: "all", label: "Semua Soal" },
-                  { id: "pdf1", label: "Paket PDF 1 (132)" },
-                  { id: "pdf2", label: "Paket PDF 2 (131)" },
-                  { id: "pdf3", label: "Paket PDF 3 (50)" },
-                  { id: "pdf4", label: "Paket Kisi-Kisi 4 (36)" },
-                  { id: "core", label: "Paket Inti (49)" },
+                  { id: "all", label: `Semua (${allPracticePacks.length} Paket · ${JFT_PRACTICE_QUESTIONS.length})` },
+                  {
+                    id: "moji_goi",
+                    label: `1. Moji & Goi (${allPracticePacks.filter((p) => p.section === "moji_goi").length} Paket)`,
+                  },
+                  {
+                    id: "kaiwa",
+                    label: `2. Kaiwa (${allPracticePacks.filter((p) => p.section === "kaiwa").length} Paket)`,
+                  },
+                  {
+                    id: "choukai",
+                    label: `3. Choukai Audio (${allPracticePacks.filter((p) => p.section === "choukai").length} Paket)`,
+                  },
+                  {
+                    id: "dokkai",
+                    label: `4. Dokkai (${allPracticePacks.filter((p) => p.section === "dokkai").length} Paket)`,
+                  },
                 ] as const
               ).map((f) => (
                 <button
                   key={f.id}
                   type="button"
-                  onClick={() => setPackFilter(f.id)}
-                  className={`rounded-lg px-3 py-1.5 font-bold transition ${
-                    packFilter === f.id
+                  onClick={() => {
+                    setPracticeSectionFilter(f.id);
+                    const first =
+                      f.id === "all"
+                        ? allPracticePacks[0]
+                        : allPracticePacks.find((p) => p.section === f.id);
+                    if (first) setSelectedPackId(first.id);
+                  }}
+                  className={`rounded-xl px-3 py-1.5 font-bold transition ${
+                    practiceSectionFilter === f.id
                       ? "bg-[#08665B] text-white"
-                      : "bg-[#FAF8F3] text-[#192741]/70 hover:text-[#192741]"
+                      : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#141413]"
                   }`}
                 >
                   {f.label}
                 </button>
               ))}
             </div>
-            <span className="font-semibold text-[#192741]/65">
-              Menampilkan {Math.min(visibleLimit, sectionQuestions.length)} dari{" "}
-              {sectionQuestions.length} soal di bagian ini
-            </span>
+
+            {/* Grid Pilihan Paket Berurutan (Paket 01 – Paket 17) */}
+            <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+              {filteredPracticePacks.map((pack) => {
+                const isSelected = pack.id === activePracticePack.id;
+                const checkedCount = pack.questions.filter((q) => revealed[q.id]).length;
+                const rightCount = pack.questions.filter(
+                  (q) => revealed[q.id] && answers[q.id] === q.correctAnswer
+                ).length;
+
+                return (
+                  <button
+                    key={pack.id}
+                    type="button"
+                    onClick={() => setSelectedPackId(pack.id)}
+                    className={`rounded-2xl border p-3 text-left transition ${
+                      isSelected
+                        ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+                        : "border-[#E6DFD8] bg-[#FAF9F5] text-[#141413] hover:border-[#08665B]/50"
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1 text-xs font-bold">
+                      <span>{pack.title}</span>
+                    </div>
+                    <div
+                      className={`mt-1 flex items-center justify-between text-[11px] ${
+                        isSelected ? "text-white/85" : "text-[#192741]/65"
+                      }`}
+                    >
+                      <span>
+                        {pack.questions.length} soal · No. {pack.globalStart}–{pack.globalEnd}
+                      </span>
+                      {checkedCount > 0 && (
+                        <span className="font-bold">
+                          {rightCount}/{checkedCount} ✓
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          {sectionQuestions.slice(0, visibleLimit).map((q, idx) => {
+          {/* Active Pack Header */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#08665B]/25 bg-[#FAF9F5] px-5 py-3.5 text-xs">
+            <div>
+              <p className="text-sm font-bold text-[#141413]">{activePracticePack.title}</p>
+              <p className="text-[#192741]/70">
+                Bagian: <strong>{activePracticePack.sectionLabel}</strong> · Soal No.{" "}
+                {activePracticePack.globalStart}–{activePracticePack.globalEnd} (
+                {activePracticePack.questions.length} soal)
+              </p>
+            </div>
+            <div className="font-bold text-[#08665B]">
+              Diperiksa:{" "}
+              {activePracticePack.questions.filter((q) => revealed[q.id]).length} /{" "}
+              {activePracticePack.questions.length} · Benar:{" "}
+              {
+                activePracticePack.questions.filter(
+                  (q) => revealed[q.id] && answers[q.id] === q.correctAnswer
+                ).length
+              }
+            </div>
+          </div>
+
+          {activePracticePack.questions.map((q, idx) => {
             const picked = answers[q.id];
             const isRevealed = Boolean(revealed[q.id]);
             const isCorrect = isRevealed && picked === q.correctAnswer;
@@ -576,9 +682,11 @@ export default function JftBasicPage() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="rounded-full bg-[#08665B]/10 px-3 py-1 font-bold text-[#08665B]">
-                    Soal {idx + 1} · {q.situation}
+                    {activePracticePack.shortTitle} · Soal {idx + 1}/
+                    {activePracticePack.questions.length} (#{activePracticePack.globalStart + idx}) ·{" "}
+                    {q.situation}
                   </span>
-                  <span className="text-[#192741]/55">{activeGuide.jpTitle}</span>
+                  <span className="text-[#192741]/55">{activePracticePack.sectionLabel}</span>
                 </div>
 
                 {q.visualEmoji && (
@@ -727,17 +835,35 @@ export default function JftBasicPage() {
             );
           })}
 
-          {visibleLimit < sectionQuestions.length && (
-            <div className="flex justify-center pt-2">
-              <button
-                type="button"
-                onClick={() => setVisibleLimit((prev) => prev + 15)}
-                className="rounded-xl border border-[#08665B]/30 bg-white px-6 py-3 text-xs font-bold text-[#08665B] shadow-xs hover:bg-[#08665B] hover:text-white transition"
-              >
-                Tampilkan 15 Soal Berikutnya ({sectionQuestions.length - visibleLimit} tersisa)
-              </button>
-            </div>
-          )}
+          {/* Prev / Next Pack Navigation */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button
+              type="button"
+              disabled={!prevPracticePack}
+              onClick={() => {
+                if (!prevPracticePack) return;
+                setPracticeSectionFilter("all");
+                setSelectedPackId(prevPracticePack.id);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="rounded-xl border border-[#E6DFD8] bg-white px-5 py-2.5 text-xs font-bold text-[#141413] hover:border-[#08665B] disabled:opacity-40"
+            >
+              ← {prevPracticePack ? prevPracticePack.title : "Paket Pertama"}
+            </button>
+            <button
+              type="button"
+              disabled={!nextPracticePack}
+              onClick={() => {
+                if (!nextPracticePack) return;
+                setPracticeSectionFilter("all");
+                setSelectedPackId(nextPracticePack.id);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="rounded-xl bg-[#08665B] px-5 py-2.5 text-xs font-bold text-white shadow-xs hover:bg-[#065249] disabled:opacity-40"
+            >
+              {nextPracticePack ? `Lanjut: ${nextPracticePack.title} →` : "Semua Paket Selesai ✓"}
+            </button>
+          </div>
         </div>
       )}
     </div>
