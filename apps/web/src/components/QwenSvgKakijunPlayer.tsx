@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -16,89 +16,22 @@ import {
   extractStrokeStartPoint,
   playQwenMdctChime,
 } from "@/lib/qwenSvgBuilder";
-import type { KanjiEntry, SvgStrokePath } from "@/types/learning";
-
-interface KanaPreset {
-  char: string;
-  label: string;
-  reading: string;
-  strokes: SvgStrokePath[];
-}
-
-/** Built-in Qwen-SVG vector stroke-order presets for core Hiragana & Katakana starters. */
-const KANA_PRESETS: readonly KanaPreset[] = [
-  {
-    char: "あ",
-    label: "Hiragana A",
-    reading: "a",
-    strokes: [
-      { order: 1, d: "M24,30 C42,28 65,25 82,23", type: "horizontal" },
-      { order: 2, d: "M50,14 C48,38 46,62 50,86", type: "vertical" },
-      { order: 3, d: "M68,42 C58,64 38,84 26,80 C16,76 22,56 44,50 C68,44 86,56 84,74 C82,86 68,92 56,94", type: "curve" },
-    ],
-  },
-  {
-    char: "い",
-    label: "Hiragana I",
-    reading: "i",
-    strokes: [
-      { order: 1, d: "M28,26 C26,48 28,70 36,80 C41,85 46,79 50,70", type: "curve" },
-      { order: 2, d: "M72,30 C80,44 84,60 82,76", type: "curve" },
-    ],
-  },
-  {
-    char: "の",
-    label: "Hiragana NO",
-    reading: "no",
-    strokes: [
-      { order: 1, d: "M58,28 C52,54 38,78 26,76 C16,74 18,46 36,34 C56,22 86,32 88,58 C90,78 74,90 56,92", type: "loop" },
-    ],
-  },
-  {
-    char: "ア",
-    label: "Katakana A",
-    reading: "a",
-    strokes: [
-      { order: 1, d: "M20,28 C44,26 68,24 88,24 C82,36 70,48 58,56", type: "hook" },
-      { order: 2, d: "M52,44 C52,64 46,80 30,92", type: "sweep" },
-    ],
-  },
-  {
-    char: "カ",
-    label: "Katakana KA",
-    reading: "ka",
-    strokes: [
-      { order: 1, d: "M22,38 C44,36 66,34 82,34 C80,58 76,78 68,88 C64,92 58,88 52,82", type: "hook" },
-      { order: 2, d: "M52,18 C48,46 40,72 22,90", type: "sweep" },
-    ],
-  },
-];
+import type { KanjiEntry } from "@/types/learning";
 
 interface Props {
   kanji: KanjiEntry;
 }
 
 export function QwenSvgKakijunPlayer({ kanji }: Props) {
-  const [sourceMode, setSourceMode] = useState<"kanji" | "kana">("kanji");
-  const [selectedKanaIdx, setSelectedKanaIdx] = useState<number>(0);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [speedMs, setSpeedMs] = useState<number>(800);
   const [activeStep, setActiveStep] = useState<number>(0);
   const [showNumbers, setShowNumbers] = useState<boolean>(true);
 
-  const activeKana = KANA_PRESETS[selectedKanaIdx] ?? KANA_PRESETS[0];
-  const activeChar = sourceMode === "kanji" ? kanji.character : activeKana.char;
-  const strokes = useMemo(
-    () => (sourceMode === "kanji" ? kanji.svg_paths : activeKana.strokes),
-    [sourceMode, kanji.svg_paths, activeKana.strokes]
-  );
-
-  const readingLabel =
-    sourceMode === "kanji"
-      ? [...kanji.onyomi, ...kanji.kunyomi].slice(0, 3).join(" / ")
-      : activeKana.reading;
-  const meaningLabel =
-    sourceMode === "kanji" ? kanji.meanings_id.slice(0, 2).join(", ") : activeKana.label;
+  const activeChar = kanji.character;
+  const strokes = kanji.svg_paths;
+  const readingLabel = [...kanji.onyomi, ...kanji.kunyomi].slice(0, 3).join(" / ");
+  const meaningLabel = kanji.meanings_id.slice(0, 2).join(", ");
 
   // Reset step whenever character changes
   useEffect(() => {
@@ -144,64 +77,18 @@ export function QwenSvgKakijunPlayer({ kanji }: Props) {
 
   return (
     <div className="rounded-3xl border border-[#08665B]/25 bg-[#FAF9F5] p-5 shadow-xs">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-0.5 text-[11px] font-bold text-[#08665B]">
-            <Sparkles className="h-3.5 w-3.5" /> Qwen-SVG · Animasi Urutan Guratan (Kakijun)
-          </span>
-          <h2 className="mt-1.5 text-base font-bold text-[#141413]">
-            Kaligrafi Vektor Guratan demi Guratan —「{activeChar}」({strokes.length} goresan)
-          </h2>
-          <p className="mt-0.5 text-xs text-[#192741]/70">
-            Format pure-code SVG (layer <code>ink</code> + <code>median</code>). Putar urutan
-            goresan, pelankan kecepatan, atau unduh file <code>.svg</code> animasi mandiri.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          <button
-            type="button"
-            onClick={() => setSourceMode("kanji")}
-            className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
-              sourceMode === "kanji"
-                ? "bg-[#08665B] text-white"
-                : "border border-[#E6DFD8] bg-white text-[#141413]"
-            }`}
-          >
-            Kanji Aktif ({kanji.character})
-          </button>
-          <button
-            type="button"
-            onClick={() => setSourceMode("kana")}
-            className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
-              sourceMode === "kana"
-                ? "bg-[#CC785C] text-white"
-                : "border border-[#E6DFD8] bg-white text-[#141413]"
-            }`}
-          >
-            Kana Dasar (あ・い・の・ア・カ)
-          </button>
-        </div>
+      <div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-0.5 text-[11px] font-bold text-[#08665B]">
+          <Sparkles className="h-3.5 w-3.5" /> Qwen-SVG · Animasi Urutan Guratan (Kakijun)
+        </span>
+        <h2 className="mt-1.5 text-base font-bold text-[#141413]">
+          Kaligrafi Vektor Guratan demi Guratan —「{activeChar}」({strokes.length} goresan)
+        </h2>
+        <p className="mt-0.5 text-xs text-[#192741]/70">
+          Format pure-code SVG (layer <code>ink</code> + <code>median</code>). Putar urutan
+          goresan, pelankan kecepatan, atau unduh file <code>.svg</code> animasi mandiri.
+        </p>
       </div>
-
-      {sourceMode === "kana" && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {KANA_PRESETS.map((k, idx) => (
-            <button
-              key={k.char}
-              type="button"
-              onClick={() => setSelectedKanaIdx(idx)}
-              className={`rounded-xl border px-3 py-1.5 text-xs font-bold transition ${
-                selectedKanaIdx === idx
-                  ? "border-[#CC785C] bg-[#CC785C] text-white"
-                  : "border-[#E6DFD8] bg-white text-[#141413] hover:border-[#CC785C]/50"
-              }`}
-            >
-              {k.char} ({k.reading})
-            </button>
-          ))}
-        </div>
-      )}
 
       <div className="mt-4 grid items-center gap-5 md:grid-cols-[220px_1fr]">
         {/* Animated Qwen-SVG Box */}
