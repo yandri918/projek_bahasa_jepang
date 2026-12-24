@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Berita NHK Easy Reader & Ekstraktor Kosakata",
+  title: "Belajar dari Berita Jepang · Bacaan, Kosakata dan Kuis",
   description:
     "Baca berita Jepang terkini dengan furigana, terjemahan bantuan, audio bacaan, dan ekstraktor kosakata otomatis untuk melatih Dokkai.",
   path: "/berita",

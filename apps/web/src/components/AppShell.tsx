@@ -60,7 +60,7 @@ const NAV_GROUPS = [
       { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
       { href: "/karier", label: "Karier", icon: Briefcase },
       { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
-      { href: "/berita", label: "Berita NHK", icon: Newspaper },
+      { href: "/berita", label: "Berita Jepang", icon: Newspaper },
       { href: "/sumber-belajar", label: "Sumber & YT", icon: Youtube },
     ],
   },

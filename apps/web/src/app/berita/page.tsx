@@ -1,5 +1,7 @@
 "use client";
 
+import { NewsPractice } from "@/components/NewsPractice";
+import { featuredLesson as lesson } from "@/lib/newsLesson";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
@@ -108,7 +110,9 @@ export default function BeritaJepangPage() {
   const [aiMap, setAiMap] = useState<Record<string, NhkReaderResult>>({});
   const [openAiIds, setOpenAiIds] = useState<Record<string, boolean>>({});
 
+  const latestFeed = React.useRef(0);
   const loadFeed = useCallback(async (cat: string, forceRefresh = false) => {
+    const request = ++latestFeed.current;
     if (forceRefresh) {
       setRefreshing(true);
     } else {
@@ -120,9 +124,12 @@ export default function BeritaJepangPage() {
       );
       if (res.ok) {
         const data = (await res.json()) as NewsApiResponse;
-        setFeed(data);
-      }
+        if(request===latestFeed.current) setFeed(data);
+      } else if(request===latestFeed.current) setFeed(null);
+    } catch {
+      if(request===latestFeed.current) setFeed(null);
     } finally {
+      if(request!==latestFeed.current) return;
       setLoading(false);
       setRefreshing(false);
     }
@@ -163,6 +170,19 @@ export default function BeritaJepangPage() {
     return all.filter((v) => v.pos === vocabFilter);
   }, [feed, vocabFilter]);
 
+  async function getArticle(item: NhkNewsItem) {
+    if (fullMap[item.id]) return fullMap[item.id];
+    try {
+      const res = await fetch("/api/news-full?url="+encodeURIComponent(item.link), {signal:AbortSignal.timeout(12000)});
+      if (res.ok) {
+        const article = await res.json() as FullArticleResponse;
+        setFullMap(prev=>({...prev,[item.id]:article}));
+        return article;
+      }
+    } catch { /* Gunakan ringkasan RSS jika artikel tidak tersedia. */ }
+    return undefined;
+  }
+
   const handleOpenFullArticle = async (item: NhkNewsItem) => {
     if (fullMap[item.id]) {
       setOpenFullIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
@@ -171,28 +191,23 @@ export default function BeritaJepangPage() {
     setOpenFullIds((prev) => ({ ...prev, [item.id]: true }));
     setFullLoadingId(item.id);
     try {
-      const res = await fetch(`/api/news-full?url=${encodeURIComponent(item.link)}`);
-      if (res.ok) {
-        const data = (await res.json()) as FullArticleResponse;
-        setFullMap((prev) => ({ ...prev, [item.id]: data }));
-      }
+      await getArticle(item);
     } finally {
       setFullLoadingId(null);
     }
   };
 
   const handleOpenAiReader = async (item: NhkNewsItem) => {
-    if (aiMap[item.id]) {
+    if (aiMap[item.id]?.mode==="gemini") {
       setOpenAiIds((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
       return;
     }
     setOpenAiIds((prev) => ({ ...prev, [item.id]: true }));
     setAiLoadingId(item.id);
     try {
-      const fullLoaded = fullMap[item.id];
-      const textBody = fullLoaded
-        ? fullLoaded.paragraphsPlain.slice(0, 4).join("\n")
-        : item.description;
+      const fullLoaded = fullMap[item.id] ?? (item.supportsFullReader && item.description.trim().length < 100
+        ? await getArticle(item) : undefined);
+      const textBody = fullLoaded?.paragraphsPlain.slice(0, 4).join("\n") || item.description;
 
       const res = await fetch("/api/nhk-reader", {
         method: "POST",
@@ -200,13 +215,15 @@ export default function BeritaJepangPage() {
         body: JSON.stringify({
           id: item.id,
           title: item.title,
-          description: textBody,
+          description: textBody.slice(0,6000),
         }),
       });
       if (res.ok) {
         const data = (await res.json()) as NhkReaderResult;
         setAiMap((prev) => ({ ...prev, [item.id]: data }));
       }
+    } catch {
+      // Panel menampilkan opsi untuk mencoba lagi.
     } finally {
       setAiLoadingId(null);
     }
@@ -222,15 +239,13 @@ export default function BeritaJepangPage() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
               <Newspaper className="h-3.5 w-3.5 text-[#F6C48B]" />
-              Portal Berita Jepang Multi-Sumber · Update Otomatis 2 Hari Sekali
+              日本語で読む · Bahasa Jepang sehari-hari
             </div>
             <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Berita Jepang Full Teks &amp; Kosakata JLPT
+              Belajar dari berita Jepang
             </h1>
             <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
-              Baca <strong>artikel penuh</strong> langsung dari <strong>MATCHA Easy (Furigana)</strong>,{" "}
-              <strong>FNN Prime Online</strong>, <strong>Nippon.com</strong>, dan{" "}
-              <strong>NHK News</strong> lengkap dengan ekstraksi kosakata N5–N1, audio pelafalan Jepang, dan bedah terjemahan AI Sensei.
+              Pilih berita dari MATCHA Easy, FNN, Nippon.com, atau NHK. Baca versi sederhana, pelajari kosakata, lalu uji pemahamanmu dalam bahasa Jepang.
             </p>
           </div>
 
@@ -246,11 +261,11 @@ export default function BeritaJepangPage() {
             <div className="mt-2 space-y-1 text-[11px] text-white/85">
               <div>
                 Terakhir diperbarui:{" "}
-                <strong>{feed ? formatDateId(feed.updatedAt) : "Memuat..."}</strong>
+                <strong>{feed?.source==="live_rss" ? formatDateId(feed.updatedAt) : "—"}</strong>
               </div>
               <div>
                 Jadwal otomatis berikut:{" "}
-                <strong>{feed ? formatDateId(feed.nextUpdateAt) : "—"}</strong>
+                <strong>{feed?.source==="live_rss" ? formatDateId(feed.nextUpdateAt) : "—"}</strong>
               </div>
             </div>
             <button
@@ -265,6 +280,28 @@ export default function BeritaJepangPage() {
           </div>
         </div>
       </section>
+
+      <details className="rounded-3xl border border-teal-800/20 bg-teal-50 p-5 text-sm text-[#192741]">
+        <summary className="cursor-pointer font-bold text-teal-900">
+          Latihan pilihan · 食べ物 · {lesson.title} · 3 soal
+        </summary>
+        <div className="mt-4 space-y-4">
+          <p>Adaptasi untuk belajar bahasa Jepang sehari-hari dari <a href={lesson.url} target="_blank" rel="noreferrer" className="underline">Nippon.com ↗</a></p>
+          <div className="flex flex-wrap items-center gap-4">
+            <label><input type="checkbox" checked={showFurigana} onChange={e=>setShowFurigana(e.target.checked)}/> Furigana</label>
+            <button className="rounded-lg bg-teal-800 px-3 py-2 text-white" onClick={()=>speakJa(lesson.plain,0.78)}>Dengar pelan</button>
+            <button onClick={stopSpeak}>Hentikan</button>
+          </div>
+          <p className="text-base leading-loose" lang="ja">{showFurigana?lesson.ruby:lesson.plain}</p>
+          <details><summary className="cursor-pointer font-semibold">Terjemahan dan pola kalimat</summary>
+            <p className="my-2">{lesson.translation}</p><p>{lesson.grammar}</p>
+          </details>
+          <NewsPractice quiz={lesson.quiz} words={lesson.words} speak={speakJa}/>
+        </div>
+      </details>
+      {!loading && (!feed || feed.source==="fallback") && <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm">
+        Sumber belum dapat diperbarui. {feed?.items.length ? "Menampilkan artikel tersimpan." : "Buka latihan pilihan di atas atau coba sumber lain."}
+      </p>}
 
       {/* 4 Multi-Source Cards */}
       <section className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
@@ -483,7 +520,7 @@ export default function BeritaJepangPage() {
                   {item.supportsFullReader && (
                     <button
                       type="button"
-                      disabled={isLoadingFull}
+                      disabled={!!fullLoadingId || isLoadingAi}
                       onClick={() => void handleOpenFullArticle(item)}
                       className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#065249] disabled:opacity-50"
                     >
@@ -500,7 +537,7 @@ export default function BeritaJepangPage() {
 
                   <button
                     type="button"
-                    disabled={isLoadingAi}
+                    disabled={!!aiLoadingId || isLoadingFull}
                     onClick={() => void handleOpenAiReader(item)}
                     className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition disabled:opacity-50 ${
                       item.supportsFullReader
@@ -511,11 +548,11 @@ export default function BeritaJepangPage() {
                     <Sparkles className="h-3.5 w-3.5 text-[#E77960]" />
                     {isLoadingAi
                       ? "AI Sensei sedang membedah berita..."
-                      : aiReader
+                      : aiReader?.mode==="gemini"
                         ? isAiOpen
                           ? "Tutup Bedah AI"
                           : "Buka Bedah & Terjemahan AI"
-                        : "Terjemahkan & Versi やさしい日本語 (AI Sensei)"}
+                        : "Belajar dari artikel · Ringkasan & kuis AI"}
                   </button>
                 </div>
 
@@ -528,6 +565,7 @@ export default function BeritaJepangPage() {
                       </div>
                     )}
 
+                    {!fullArticle && !isLoadingFull && <p>Artikel tidak dapat dimuat. Buka tautan sumber atau coba lagi.</p>}
                     {fullArticle && !isLoadingFull && (
                       <div className="space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#192741]/10 pb-3">
@@ -636,13 +674,16 @@ export default function BeritaJepangPage() {
                       </div>
                     )}
 
-                    {aiReader && !isLoadingAi && (
+                    {!isLoadingAi && aiReader?.mode!=="gemini" && <p role="status">
+                      Materi AI belum tersedia. Baca sumber asli atau buka artikel penuh jika tersedia, lalu coba lagi.
+                    </p>}
+                    {aiReader?.mode==="gemini" && !isLoadingAi && (
                       <div className="space-y-4">
                         <div className="rounded-2xl bg-white p-4">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="inline-flex items-center gap-1.5 font-extrabold text-[#08665B]">
                               <GraduationCap className="h-4 w-4" />
-                              Ringkasan Pelajar · やさしい日本語 (N4–N3)
+                              Adaptasi AI · やさしい日本語 (N4–N3)
                             </span>
                             <button
                               type="button"
@@ -657,6 +698,9 @@ export default function BeritaJepangPage() {
                           </p>
                         </div>
 
+                        <label><input type="checkbox" checked={showFurigana} onChange={e=>setShowFurigana(e.target.checked)}/> Furigana</label>
+                        <details className="rounded-xl bg-white p-3">
+                          <summary className="cursor-pointer font-semibold">Lihat terjemahan dan pola kalimat</summary>
                         <div className="grid gap-3 sm:grid-cols-2">
                           <div className="rounded-2xl bg-white p-3.5">
                             <div className="text-[11px] font-bold uppercase tracking-wide text-[#08665B]">
@@ -685,43 +729,8 @@ export default function BeritaJepangPage() {
                           </div>
                         </div>
 
-                        {aiReader.key_vocab.length > 0 && (
-                          <div className="grid gap-2 sm:grid-cols-2">
-                            {aiReader.key_vocab.map((kv, idx) => (
-                              <div
-                                key={idx}
-                                className="flex items-center justify-between gap-2 rounded-xl bg-white p-2.5"
-                              >
-                                <div>
-                                  <div className="flex flex-wrap items-center gap-1.5">
-                                    <span className="text-sm font-extrabold text-[#192741]">
-                                      {kv.word}
-                                    </span>
-                                    <span className="text-[11px] text-[#192741]/60">
-                                      ({kv.reading})
-                                    </span>
-                                    <span className="rounded bg-[#08665B]/10 px-1.5 py-0.5 text-[10px] font-bold text-[#08665B]">
-                                      {kv.jlpt}
-                                    </span>
-                                    <span className="rounded bg-[#FAF8F3] px-1.5 py-0.5 text-[10px] font-semibold text-[#192741]/70">
-                                      {kv.pos}
-                                    </span>
-                                  </div>
-                                  <div className="mt-0.5 text-xs font-semibold text-[#08665B]">
-                                    {kv.meaning_id}
-                                  </div>
-                                </div>
-                                <button
-                                  type="button"
-                                  onClick={() => speakJa(kv.word, 0.85)}
-                                  className="shrink-0 rounded-lg bg-[#FAF8F3] p-1.5 text-[#08665B] hover:bg-[#08665B] hover:text-white"
-                                >
-                                  <Volume2 className="h-3.5 w-3.5" />
-                                </button>
-                              </div>
-                            ))}
-                          </div>
-                        )}
+                        </details>
+                        <NewsPractice quiz={aiReader.quiz} words={aiReader.key_vocab} speak={speakJa}/>
                       </div>
                     )}
                   </div>

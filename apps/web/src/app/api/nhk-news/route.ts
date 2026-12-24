@@ -108,13 +108,13 @@ function parseRssFeed(xml: string, category: string, def: FeedSourceDef): NhkNew
     const rawLink = linkMatch ? decodeXmlEntities(linkMatch[1]) : "";
     const link = rawLink.replace(/^http:\/\//i, "https://");
     const description = descMatch ? decodeXmlEntities(descMatch[1]).slice(0, 320) : "";
-    const pubDate = dateMatch ? decodeXmlEntities(dateMatch[1]) : new Date().toUTCString();
+    const pubDate = dateMatch ? decodeXmlEntities(dateMatch[1]) : "";
 
-    if (!title) continue;
+    if (!title || !link.startsWith("https://") || items.some(item=>item.link===link)) continue;
     const vocab = extractVocabFromText(`${title} ${description}`, 8);
 
     items.push({
-      id: `${category}-${i}-${Buffer.from(link || title).toString("base64").slice(0, 12)}`,
+      id: JSON.stringify([category,link,title]),
       title,
       description,
       link,
@@ -129,25 +129,10 @@ function parseRssFeed(xml: string, category: string, def: FeedSourceDef): NhkNew
   return items;
 }
 
-const FALLBACK_ITEMS: NhkNewsItem[] = [
-  {
-    id: "fallback-1",
-    title: "外国人労働者の受け入れ拡大 日本語教育の支援強化へ",
-    description:
-      "政府は人手不足が続く分野で外国人労働者の受け入れを広げるとともに、生活や仕事に必要な日本語教育の支援を強化する方針です。",
-    link: "https://www3.nhk.or.jp/news/",
-    pubDate: new Date().toUTCString(),
-    category: "cat0",
-    sourceName: "NHK News",
-    supportsFullReader: false,
-    vocab: [],
-  },
-];
-
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
   const catParam = searchParams.get("category") ?? "fnn";
-  const category = FEED_SOURCES[catParam] ? catParam : "fnn";
+  const category = Object.prototype.hasOwnProperty.call(FEED_SOURCES,catParam) ? catParam : "fnn";
   const def = FEED_SOURCES[category];
   const forceRefresh = searchParams.get("refresh") === "1";
 
@@ -180,7 +165,8 @@ export async function GET(req: Request) {
         "User-Agent": "Mozilla/5.0 (compatible; AI-Sensei-Nihongo/1.0)",
         Accept: "application/rss+xml, application/xml, text/xml;q=0.9",
       },
-      next: { revalidate: 172800 },
+      signal: AbortSignal.timeout(10000),
+      cache: "no-store",
     });
 
     if (!res.ok) {
@@ -214,20 +200,15 @@ export async function GET(req: Request) {
       }
     );
   } catch {
-    const enrichedFallback = FALLBACK_ITEMS.map((item) => ({
-      ...item,
-      vocab: extractVocabFromText(`${item.title} ${item.description}`, 8),
-    }));
-
     return NextResponse.json({
       category,
       categoryLabel: def.label,
       sourceName: def.sourceName,
       source: "fallback",
-      updatedAt: new Date(now).toISOString(),
-      nextUpdateAt: new Date(now + TWO_DAYS_MS).toISOString(),
+      updatedAt: cached ? new Date(cached.fetchedAt).toISOString() : "",
+      nextUpdateAt: "",
       intervalHours: 48,
-      items: enrichedFallback,
+      items: cached?.items ?? [],
     });
   }
 }
