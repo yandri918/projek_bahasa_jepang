@@ -9,6 +9,7 @@ import { JFT_PDF_PACK2_VOCAB } from "@/data/jftPdfPack2Vocab";
 import { JFT_PDF_PACK2_KAIWA_DOKKAI } from "@/data/jftPdfPack2KaiwaDokkai";
 import { JFT_PDF_PACK3 } from "@/data/jftPdfPack3";
 import { JFT_PDF_PACK4 } from "@/data/jftPdfPack4";
+import { JFT_IRODORI_TRIAL_EXAM } from "@/data/jftIrodoriTrialExam";
 
 describe("JFT-Basic practice bank (398 questions)", () => {
   it("contains PDF pack 1 (132), PDF pack 2 (131), PDF pack 3 (50), PDF pack 4 (36), core (49), and 398 total questions", () => {
@@ -42,5 +43,22 @@ describe("JFT-Basic practice bank (398 questions)", () => {
       expect(q.options).toContain(q.correctAnswer);
       expect(q.explanationId.trim().length).toBeGreaterThan(0);
     }
+  });
+
+  it("keeps the separate 60-question Irodori Trial Exam balanced (15 per section) with valid answers and Choukai audio scripts", () => {
+    expect(JFT_IRODORI_TRIAL_EXAM).toHaveLength(60);
+    const counts: Record<string, number> = {};
+    const ids = new Set<string>();
+    for (const q of JFT_IRODORI_TRIAL_EXAM) {
+      expect(ids.has(q.id)).toBe(false);
+      ids.add(q.id);
+      counts[q.section] = (counts[q.section] ?? 0) + 1;
+      expect(q.options).toContain(q.correctAnswer);
+      expect(q.explanationId.trim().length).toBeGreaterThan(0);
+      if (q.section === "choukai") {
+        expect((q.audioScriptJa ?? "").trim().length).toBeGreaterThan(15);
+      }
+    }
+    expect(counts).toEqual({ moji_goi: 15, kaiwa: 15, choukai: 15, dokkai: 15 });
   });
 });

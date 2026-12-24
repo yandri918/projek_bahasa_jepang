@@ -12,6 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { JftCbtSimulator } from "@/components/JftCbtSimulator";
+import { JftIrodoriTrialPanel } from "@/components/JftIrodoriTrialPanel";
 import { MarugotoKanjiPanel } from "@/components/MarugotoKanjiPanel";
 import { NihongoChallengePanel } from "@/components/NihongoChallengePanel";
 import { QwenSvgSceneGallery } from "@/components/QwenSvgSceneGallery";
@@ -37,7 +38,7 @@ function speakJapanese(text: string) {
 }
 
 export default function JftBasicPage() {
-  const [mode, setMode] = useState<"irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "cbt">("irodori");
+  const [mode, setMode] = useState<"irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt">("irodori");
 
   // Irodori 36-lesson state
   const [irodoriBook, setIrodoriBook] = useState<"A2-1" | "A2-2">("A2-1");
@@ -209,6 +210,17 @@ export default function JftBasicPage() {
             </button>
             <button
               type="button"
+              onClick={() => setMode("trial_irodori")}
+              className={`rounded-lg px-3.5 py-2 transition ${
+                mode === "trial_irodori"
+                  ? "bg-[#08665B] text-white shadow-xs"
+                  : "bg-[#08665B]/10 text-[#08665B] hover:bg-[#08665B]/20"
+              }`}
+            >
+              Trial Exam Irodori (60 Soal)
+            </button>
+            <button
+              type="button"
               onClick={() => setMode("cbt")}
               className={`rounded-lg px-3.5 py-2 transition ${
                 mode === "cbt"
@@ -225,8 +237,11 @@ export default function JftBasicPage() {
       {/* MODE 1D: SIMULASI CBT RESMI JFT-BASIC (60 SOAL · 60 MENIT · SKOR 250) */}
       {mode === "cbt" && <JftCbtSimulator />}
 
-      {/* QWEN-SVG ANIMATED SITUATION SCENES (Visible outside CBT exam mode) */}
-      {mode !== "cbt" && <QwenSvgSceneGallery category="jft" />}
+      {/* MODE 1E: TRIAL EXAM IRODORI TERPISAH (60 SOAL · 4 BAGIAN · AUDIO TTS) */}
+      {mode === "trial_irodori" && <JftIrodoriTrialPanel />}
+
+      {/* QWEN-SVG ANIMATED SITUATION SCENES (Visible outside CBT & Trial Exam mode) */}
+      {mode !== "cbt" && mode !== "trial_irodori" && <QwenSvgSceneGallery category="jft" />}
 
       {/* MODE 1B: NIHONGO CHALLENGE KANJI N5-N4 (31 BAB · 310 KANJI) */}
       {mode === "challenge" && <NihongoChallengePanel />}
