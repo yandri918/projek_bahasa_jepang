@@ -81,19 +81,6 @@ export function JftSession2SummaryPanel() {
         </div>
       </div>
 
-      {/* Glosarium Singkatan KK / KB / KS */}
-      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-        {JFT_S2_ABBREVIATIONS.map((a) => (
-          <div key={a.code} className="rounded-xl border border-[#E6DFD8] bg-white p-2.5 text-[11px]">
-            <span className="rounded bg-[#08665B]/12 px-1.5 py-0.5 font-mono font-bold text-[#08665B]">
-              {a.code}
-            </span>
-            <p className="mt-1 font-bold text-[#141413]">{a.label}</p>
-            <p className="mt-0.5 text-[10px] text-[#192741]/65">{a.example}</p>
-          </div>
-        ))}
-      </div>
-
       {/* SUBTAB 1: TIPS & TRIK */}
       {subTab === "tips" && (
         <div className="mt-4 grid gap-3 md:grid-cols-2">
@@ -131,6 +118,25 @@ export function JftSession2SummaryPanel() {
       {/* SUBTAB 2: 16 POLA GRAMMAR INTI */}
       {subTab === "grammar" && (
         <div className="mt-4 space-y-3">
+          {/* Compact Contextual Legend specifically for Grammar Formulas */}
+          <div className="rounded-2xl border border-[#E6DFD8] bg-white px-4 py-3 text-xs">
+            <p className="font-bold text-[#141413]">
+              Cara Membaca Singkatan pada Rumus Pola Kalimat di Bawah:
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
+              {JFT_S2_ABBREVIATIONS.map((a) => (
+                <span
+                  key={a.code}
+                  title={`Contoh: ${a.example}`}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#FAF9F5] px-2.5 py-1 text-[#192741]/85"
+                >
+                  <strong className="font-mono text-[#08665B]">{a.code}</strong>
+                  <span>= {a.label}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap gap-1.5">
             {(["Semua", ...GRAMMAR_CLUSTERS] as const).map((c) => (
               <button
