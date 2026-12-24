@@ -29,7 +29,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "ひっこし",
     "explanationId": "引っ越し（ひっこし） berarti pindah rumah.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: 来月、ひっこします。"
+    "distractorNote": "引っ越し dibaca ひっこし. Huruf kecil っ memberi jeda sebelum こ. Bunyi こ tidak berubah menjadi ご."
   },
   {
     "id": "jft-plus-moji_goi-3",
@@ -74,7 +74,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "にもつ",
     "explanationId": "荷物（にもつ） berarti barang bawaan.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: にもつはあそこです。"
+    "distractorNote": "荷物 dibaca にもつ untuk barang bawaan. かもつ adalah bacaan 貨物, yaitu barang angkutan."
   },
   {
     "id": "jft-plus-moji_goi-6",
@@ -89,7 +89,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "しんごう",
     "explanationId": "信号（しんごう） berarti lampu lalu lintas.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: 次のしんごうで曲がります。"
+    "distractorNote": "信号 dibaca しんごう. Pertahankan bunyi panjang ごう. しんこう dapat berarti 進行, misalnya kemajuan suatu kegiatan."
   },
   {
     "id": "jft-plus-moji_goi-7",
@@ -164,7 +164,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "でぐち",
     "explanationId": "出口（でぐち） berarti pintu keluar.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: でぐちで会いましょう。"
+    "distractorNote": "出口 dibaca でぐち. Dalam gabungan ini 口 berubah dari くち menjadi ぐち. いりぐち adalah 入口, pintu masuk."
   },
   {
     "id": "jft-plus-moji_goi-12",
@@ -179,7 +179,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "ぎゅうにく",
     "explanationId": "牛肉（ぎゅうにく） berarti daging sapi.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: ぎゅうにくを使います。"
+    "distractorNote": "牛肉 dibaca ぎゅうにく. Bunyi ぎゅう panjang, dan 牛 di sini memakai bacaan ぎゅう, bukan うし."
   },
   {
     "id": "jft-plus-moji_goi-13",
@@ -254,7 +254,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "くうこう",
     "explanationId": "空港（くうこう） berarti bandara.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: くうこうまでバスで行きます。"
+    "distractorNote": "空港 dibaca くうこう dengan dua vokal panjang. 港 dibaca こう, seperti pada 港内（こうない）."
   },
   {
     "id": "jft-plus-moji_goi-18",
@@ -284,7 +284,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "橋",
     "explanationId": "橋（はし） berarti jembatan.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: 橋を渡ります。"
+    "distractorNote": "渡ります berarti menyeberang. 橋 adalah jembatan, 箸 adalah sumpit, dan 端 berarti tepi."
   },
   {
     "id": "jft-plus-moji_goi-20",
@@ -329,7 +329,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "紙",
     "explanationId": "紙（かみ） berarti kertas.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: 紙に名前を書きます。"
+    "distractorNote": "名前を書く berarti menulis nama. Media untuk menulis adalah 紙 (kertas). 髪 berarti rambut dan 神 berarti dewa."
   },
   {
     "id": "jft-plus-moji_goi-23",
@@ -404,7 +404,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "図書館",
     "explanationId": "図書館（としょかん） berarti perpustakaan.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: 図書館で本を借ります。"
+    "distractorNote": "本を借ります berarti meminjam buku. 図書館 adalah perpustakaan, 美術館 museum seni, dan 体育館 gedung olahraga."
   },
   {
     "id": "jft-plus-moji_goi-28",
@@ -449,7 +449,7 @@ export const PLUS_MOJI_GOI: JftQuestion[] = [
     ],
     "correctAnswer": "予定",
     "explanationId": "予定（よてい） berarti rencana.",
-    "distractorNote": "Petunjuk konteks setelah dilengkapi: 来週の予定を教えてください。"
+    "distractorNote": "予定 adalah rencana atau jadwal, 予約 adalah pemesanan, dan 用事 adalah urusan. よてい dibaca dengan bunyi てい."
   },
   {
     "id": "jft-plus-moji_goi-31",

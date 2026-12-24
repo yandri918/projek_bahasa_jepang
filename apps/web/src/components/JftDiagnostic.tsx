@@ -5,19 +5,26 @@ import { useEffect, useState } from "react";
 import { JFT_SECTION_GUIDES, type JftSectionId } from "@/data/jftBasicData";
 import { diagnosticItems, diagnosticResults, restoreDiagnostic, startDiagnostic, type Diagnostic } from "@/lib/jftDiagnostic";
 
-type Props = { practice: (section: JftSectionId, excluded: string[]) => void };
+import { recommendIrodori } from "@/lib/jftRecommendations";
+import type { IrodoriLesson } from "@/data/irodoriA2Data";
+
+type Props = {
+  practice: (section: JftSectionId, excluded: string[]) => void;
+  doneLessons: string[];
+  study: (lesson: IrodoriLesson) => void;
+};
 const primary = "rounded-xl bg-[#08665B] px-4 py-3 text-sm font-bold text-white disabled:opacity-40";
 const secondary = "rounded-xl border border-[#08665B] px-4 py-3 text-sm font-bold text-[#08665B] disabled:opacity-40";
 const names = { moji_goi: "Huruf & kosakata", kaiwa: "Percakapan", choukai: "Menyimak", dokkai: "Membaca" };
 
-export function JftDiagnostic({ practice }: Props) {
+export function JftDiagnostic(props: Props) {
   const { user, isLoaded } = useUser();
   if (!isLoaded) return <p>Memuat tes diagnostik…</p>;
   const storageKey = "jft-diagnostic-v1:" + (user?.id ?? "guest");
-  return <Session key={storageKey} storageKey={storageKey} practice={practice} />;
+  return <Session key={storageKey} storageKey={storageKey} {...props} />;
 }
 
-function Session({ storageKey, practice }: Props & { storageKey: string }) {
+function Session({ storageKey, practice, doneLessons, study }: Props & { storageKey: string }) {
   const [test, setTest] = useState<Diagnostic | null>(null);
   const [ready, setReady] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -61,6 +68,7 @@ function Session({ storageKey, practice }: Props & { storageKey: string }) {
   const q = test && items[test.index];
   const sections = test?.done ? diagnosticResults(test) : [];
   const priorities = sections.filter(s => s.priority);
+  const recommendations = recommendIrodori(sections, doneLessons);
   const answered = test ? Object.keys(test.answers).length : 0;
   return (
     <section className="space-y-5 rounded-3xl border border-[#E6DFD8] bg-white p-5 text-[#192741] sm:p-7">
@@ -101,6 +109,34 @@ function Session({ storageKey, practice }: Props & { storageKey: string }) {
       </>}
       {test?.done && <>
         <p className="text-sm">{priorities.length ? "Prioritas latihan berikutnya — " + priorities.map(s => names[s.id]).join(", ") : "Semua jawaban benar. Lanjutkan dengan latihan atau simulasi CBT."} Hasil ini hanya menggambarkan sampel soal latihan dan tidak menentukan kelulusan.</p>
+        {recommendations.length > 0 && (
+          <section className="space-y-3 rounded-2xl bg-[#F1F7F5] p-4">
+            <h3 className="text-lg font-bold text-[#08665B]">Rekomendasi Irodori A2</h3>
+            <p className="text-sm">Mulai dari bagian terlemah. Bab yang terkait dengan beberapa kesalahan didahulukan.</p>
+            <div className="grid gap-3 md:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]">
+              {recommendations.slice(0,3).map(({lesson, activities, completed}) => (
+                <article key={lesson.id} className="flex flex-col gap-3 rounded-xl bg-white p-4">
+                  <p className="text-xs font-bold text-[#08665B]">{lesson.book} · Bab {lesson.lessonNumber} · {activities.length} soal keliru</p>
+                  <h4 className="font-bold">{lesson.titleId}</h4>
+                  <ul className="mb-2 space-y-2 text-sm">
+                    {activities.map(({section,task}) => <li key={task}><strong>{names[section]}</strong> · {task}</li>)}
+                  </ul>
+                  <button className={primary + " mt-auto"} onClick={() => study(lesson)}>
+                    {completed ? "Ulangi" : "Pelajari"} bab {lesson.lessonNumber}
+                  </button>
+                </article>
+              ))}
+            </div>
+            {recommendations.length > 3 && <details>
+              <summary className="cursor-pointer text-sm font-bold">Lihat {recommendations.length-3} bab lainnya</summary>
+              {recommendations.slice(3).map(({lesson,activities}) =>
+                <button key={lesson.id} onClick={() => study(lesson)} className="block w-full border-t py-3 text-left text-sm">
+                  <strong>{lesson.book} · Bab {lesson.lessonNumber} · {lesson.titleId}</strong>
+                  {activities.map(a => <span key={a.task} className="block">{a.task}</span>)}
+                </button>)}
+            </details>}
+          </section>
+        )}
         <div className="grid gap-4 sm:grid-cols-2">
           {sections.map(s => <article key={s.id} className="space-y-3 rounded-2xl border border-[#E6DFD8] p-4">
             <h3 className="font-bold">{names[s.id]} · {s.correct}/{s.total} ({s.percentage}%)</h3>

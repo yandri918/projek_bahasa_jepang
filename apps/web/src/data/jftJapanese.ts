@@ -164,7 +164,7 @@ const localized: Record<string, [string, Record<string,string> | null, string?]>
   "jft-daily-dk-6": ["セットに含まれる飲み物はどれですか。",{"Jus atau kopi":"ジュースかコーヒー","Jus atau teh hitam":"ジュースか紅茶","Kopi atau teh hitam":"コーヒーか紅茶"}],
   "jft-daily-dk-7": ["6月12日はどこに自転車を置きますか。",{"Di tempat biasa":"いつもの場所","Di belakang gedung":"建物の裏","Di depan pintu masuk":"入口の前"}],
   "jft-daily-dk-8": ["海で何をしましたか。",{"Berenang bersama teman":"友達と泳いだ","Membeli ikan":"魚を買った","Memancing":"釣りをした","Memotret laut":"海の写真を撮った"}],
-  "jft-daily-dk-9": ["16時20分に乗り場に着きました。次のバスは何時ですか。",null],
+  "jft-daily-dk-9": ["16時20分に乗り場に着きました。次のバスは何時ですか。",{"16.10":"16時10分","17.10":"17時10分","18.10":"18時10分"}],
   "jft-daily-dk-10": ["明日雨が降ったら練習に何が必要ですか。",{"Sepatu dalam ruangan":"室内用の靴","Payung untuk latihan di lapangan":"運動場用の傘","Sepatu khusus lapangan rumput":"芝生用の靴"}],
   "jft-daily-dk-11": ["金曜日に会員がちょうど千円買いました。プレゼントをもらうにはどうしますか。",{"Menambah belanja 100 yen":"あと100円買う","Datang kembali hari Sabtu":"土曜にまた来る","Menunjukkan kartu anggota di kasir":"レジで会員カードを見せる"}],
   "jft-daily-dk-12": ["木曜までに何を送りますか。",{"Karangan lengkap":"完成した作文","Jadwal kelas":"時間割","Foto guru":"先生の写真","Satu foto kota asal":"自分の町の写真一枚"}],

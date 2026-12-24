@@ -54,6 +54,12 @@ export default function JftBasicPage() {
   const [irodoriQuery, setIrodoriQuery] = useState("");
   const [selectedLessonId, setSelectedLessonId] = useState(IRODORI_A2_LESSONS[0].id);
   const [doneLessons, setDoneLessons] = useState<string[]>([]);
+  const [recommendedId, setRecommendedId] = useState<string | null>(null);
+  useEffect(() => {
+    if (mode === "irodori" && recommendedId === selectedLessonId) {
+      document.getElementById("irodori-detail")?.focus();
+    }
+  }, [mode, recommendedId, selectedLessonId]);
 
   // JFT 4-section & 25-question pack practice state
   const [section, setSection] = useState<JftSectionId>("moji_goi");
@@ -280,7 +286,13 @@ export default function JftBasicPage() {
       </section>
 
       {mode === "diagnostic" && (
-        <JftDiagnostic practice={(id, excluded) => {
+        <JftDiagnostic doneLessons={doneLessons} study={lesson => {
+          setIrodoriQuery("");
+          setIrodoriBook(lesson.book);
+          setSelectedLessonId(lesson.id);
+          setRecommendedId(lesson.id);
+          setMode("irodori");
+        }} practice={(id, excluded) => {
           const packs = allPracticePacks.filter(p => p.section === id);
           const pack = packs.find(p => p.questions.every(q => !excluded.includes(q.id))) ?? packs[0];
           setPracticeSectionFilter(id);
@@ -390,7 +402,12 @@ export default function JftBasicPage() {
             </div>
 
             {/* Right Lesson Detail */}
-            <div className="rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
+            <div id="irodori-detail" tabIndex={-1} className="scroll-mt-24 rounded-3xl border border-[#192741]/12 bg-white p-6 shadow-sm">
+              {recommendedId === activeLesson.id && (
+                <button onClick={() => setMode("diagnostic")} className="mb-4 text-sm font-bold text-[#08665B]">
+                  ← Kembali ke hasil diagnostik
+                </button>
+              )}
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <span className="rounded-full bg-[#08665B]/12 px-3 py-1 text-xs font-bold text-[#08665B]">
