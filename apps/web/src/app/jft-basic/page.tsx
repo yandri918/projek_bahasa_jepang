@@ -2,12 +2,18 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  Award,
+  BookOpen,
   BookOpenCheck,
   CheckCircle2,
+  ClipboardList,
   Compass,
   Eye,
   GraduationCap,
+  Layers,
+  Monitor,
   Search,
+  Sparkles,
   Volume2,
   XCircle,
 } from "lucide-react";
@@ -142,114 +148,140 @@ export default function JftBasicPage() {
 
   return (
     <div className="space-y-6">
-      {/* Header */}
-      <div className="rounded-3xl border border-[#192741]/10 bg-white p-6 shadow-sm">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-xs font-bold text-[#08665B]">
-              <Compass className="h-3.5 w-3.5" /> Irodori A2 (36 Bab) + Nihongo Challenge (310 Kanji) · JFT-Basic &amp; SSW 1
-            </span>
-            <h1 className="mt-2.5 text-2xl font-bold text-[#192741]">
-              Materi &amp; Pembahasan JFT-Basic (Irodori A2 + Nihongo Challenge)
-            </h1>
-            <p className="mt-1 max-w-2xl text-sm text-[#192741]/70">
-              Kurikulum lengkap <strong>36 Bab Irodori A2-1 &amp; A2-2</strong>,{" "}
-              <strong>{NIHONGO_CHALLENGE_LESSONS.length} Bab Nihongo Challenge Kanji N5–N4 (310 Kanji)</strong>,
-              strategi 4 bagian ujian, dan{" "}
-              <strong>{JFT_PRACTICE_QUESTIONS.length} soal pembahasan</strong> lengkap dengan audio Choukai.
-            </p>
-          </div>
+      {/* Modern Editorial Hero Header */}
+      <section className="overflow-hidden rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] shadow-xs">
+        <div className="bg-white p-6 sm:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-5">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/10 px-3 py-1 text-[11px] font-bold tracking-wide text-[#08665B]">
+                <Compass className="h-3.5 w-3.5" /> PROGRAM PERSIAPAN JFT-BASIC A2 &amp; SSW TOKUTEI GINOU
+              </span>
+              <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#141413] sm:text-3xl">
+                Pusat Materi, Latihan &amp; Simulasi JFT-Basic A2
+              </h1>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
+                Belajar bertahap dari kurikulum <strong>Irodori A2</strong>,{" "}
+                <strong>Kanji Challenge &amp; Marugoto</strong>, rangkuman Sesi 2,{" "}
+                <strong>{allPracticePacks.length} paket latihan (per 25 soal)</strong>, hingga{" "}
+                <strong>Trial Exam &amp; Simulasi CBT 250 poin</strong>.
+              </p>
+            </div>
 
-          <div className="flex flex-wrap gap-1.5 rounded-xl bg-[#FAF8F3] p-1 text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => setMode("irodori")}
-              className={`rounded-lg px-3.5 py-2 transition ${
-                mode === "irodori"
-                  ? "bg-[#08665B] text-white shadow-xs"
-                  : "text-[#192741]/70 hover:text-[#192741]"
-              }`}
-            >
-              Irodori A2 (36 Bab)
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("challenge")}
-              className={`rounded-lg px-3.5 py-2 transition ${
-                mode === "challenge"
-                  ? "bg-[#08665B] text-white shadow-xs"
-                  : "text-[#192741]/70 hover:text-[#192741]"
-              }`}
-            >
-              Nihongo Challenge (310 Kanji)
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("marugoto")}
-              className={`rounded-lg px-3.5 py-2 transition ${
-                mode === "marugoto"
-                  ? "bg-[#08665B] text-white shadow-xs"
-                  : "text-[#192741]/70 hover:text-[#192741]"
-              }`}
-            >
-              Marugoto Kanji (494 Kata)
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("materi")}
-              className={`rounded-lg px-3.5 py-2 transition ${
-                mode === "materi"
-                  ? "bg-[#08665B] text-white shadow-xs"
-                  : "text-[#192741]/70 hover:text-[#192741]"
-              }`}
-            >
-              4 Bagian JFT
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("latihan")}
-              className={`rounded-lg px-3.5 py-2 transition ${
-                mode === "latihan"
-                  ? "bg-[#08665B] text-white shadow-xs"
-                  : "text-[#192741]/70 hover:text-[#192741]"
-              }`}
-            >
-              Latihan ({allPracticePacks.length} Paket · {JFT_PRACTICE_QUESTIONS.length} Soal)
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("trial_irodori")}
-              className={`rounded-lg px-3.5 py-2 transition ${
-                mode === "trial_irodori"
-                  ? "bg-[#08665B] text-white shadow-xs"
-                  : "bg-[#08665B]/10 text-[#08665B] hover:bg-[#08665B]/20"
-              }`}
-            >
-              Trial Exam Irodori (60 Soal)
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode("cbt")}
-              className={`rounded-lg px-3.5 py-2 transition ${
-                mode === "cbt"
-                  ? "bg-[#CC785C] text-white shadow-xs"
-                  : "bg-[#CC785C]/12 text-[#A9583E] hover:bg-[#CC785C]/20"
-              }`}
-            >
-              Simulasi CBT (60 Soal · 250 Poin)
-            </button>
+            {/* Compact KPI Summary Strip */}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
+              {[
+                { val: `${doneLessons.length}/${IRODORI_A2_LESSONS.length}`, label: "Bab Irodori" },
+                { val: "804", label: "Kanji & Kata" },
+                { val: `${allPracticePacks.length} Paket`, label: `${JFT_PRACTICE_QUESTIONS.length} Soal Latihan` },
+                { val: "250 Pt", label: "2 Mode Ujian" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] px-3.5 py-2 text-center"
+                >
+                  <div className="text-sm font-black text-[#08665B]">{stat.val}</div>
+                  <div className="text-[10px] font-semibold text-[#192741]/60">{stat.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </div>
+
+        {/* Clean 3-Group Navigation Bar */}
+        <div className="border-t border-[#E6DFD8] bg-[#FAF9F5] px-5 py-4 sm:px-7">
+          <div className="grid gap-3 lg:grid-cols-[1.55fr_0.75fr_1fr]">
+            {/* Group A: Materi Belajar */}
+            <div className="rounded-2xl border border-[#E6DFD8] bg-white p-2.5">
+              <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#192741]/50 uppercase">
+                1. Materi &amp; Kurikulum
+              </p>
+              <div className="flex flex-wrap gap-1">
+                {(
+                  [
+                    { id: "irodori", label: "Irodori A2", icon: BookOpen },
+                    { id: "challenge", label: "310 Kanji", icon: Layers },
+                    { id: "marugoto", label: "494 Marugoto", icon: Sparkles },
+                    { id: "materi", label: "Strategi & Sesi 2", icon: Compass },
+                  ] as const
+                ).map((item) => {
+                  const Icon = item.icon;
+                  const active = mode === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setMode(item.id)}
+                      className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                        active
+                          ? "bg-[#08665B] text-white shadow-xs"
+                          : "text-[#192741]/75 hover:bg-[#FAF9F5] hover:text-[#141413]"
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5" /> {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Group B: Latihan Per 25 Soal */}
+            <div className="rounded-2xl border border-[#E6DFD8] bg-white p-2.5">
+              <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#192741]/50 uppercase">
+                2. Bank Latihan
+              </p>
+              <button
+                type="button"
+                onClick={() => setMode("latihan")}
+                className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                  mode === "latihan"
+                    ? "bg-[#08665B] text-white shadow-xs"
+                    : "bg-[#FAF9F5] text-[#141413] hover:bg-[#08665B]/10 hover:text-[#08665B]"
+                }`}
+              >
+                <ClipboardList className="h-3.5 w-3.5" />
+                {allPracticePacks.length} Paket ({JFT_PRACTICE_QUESTIONS.length} Soal)
+              </button>
+            </div>
+
+            {/* Group C: Ujian & Simulasi */}
+            <div className="rounded-2xl border border-[#CC785C]/30 bg-white p-2.5">
+              <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#A9583E] uppercase">
+                3. Ujian &amp; Simulasi 250 Poin
+              </p>
+              <div className="flex flex-wrap gap-1">
+                <button
+                  type="button"
+                  onClick={() => setMode("trial_irodori")}
+                  className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                    mode === "trial_irodori"
+                      ? "bg-[#08665B] text-white shadow-xs"
+                      : "bg-[#08665B]/10 text-[#08665B] hover:bg-[#08665B]/18"
+                  }`}
+                >
+                  <Award className="h-3.5 w-3.5" /> Trial Irodori (60)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode("cbt")}
+                  className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                    mode === "cbt"
+                      ? "bg-[#CC785C] text-white shadow-xs"
+                      : "bg-[#CC785C]/12 text-[#A9583E] hover:bg-[#CC785C]/20"
+                  }`}
+                >
+                  <Monitor className="h-3.5 w-3.5" /> CBT Resmi
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* MODE 1D: SIMULASI CBT RESMI JFT-BASIC (60 SOAL · 60 MENIT · SKOR 250) */}
       {mode === "cbt" && <JftCbtSimulator />}
 
       {/* MODE 1E: TRIAL EXAM IRODORI TERPISAH (60 SOAL · 4 BAGIAN · AUDIO TTS) */}
       {mode === "trial_irodori" && <JftIrodoriTrialPanel />}
-
-      {/* QWEN-SVG ANIMATED SITUATION SCENES (Visible outside CBT & Trial Exam mode) */}
-      {mode !== "cbt" && mode !== "trial_irodori" && <QwenSvgSceneGallery category="jft" />}
 
       {/* MODE 1B: NIHONGO CHALLENGE KANJI N5-N4 (31 BAB · 310 KANJI) */}
       {mode === "challenge" && <NihongoChallengePanel />}
@@ -537,6 +569,9 @@ export default function JftBasicPage() {
 
         {/* Rangkuman Lengkap Sesi 2: Tips, 16 Grammar Inti & 12 Expression */}
         <JftSession2SummaryPanel />
+
+        {/* Mini-Scene Situasi Animasi JFT-Basic (Qwen-SVG) */}
+        <QwenSvgSceneGallery category="jft" />
         </div>
       )}
 
