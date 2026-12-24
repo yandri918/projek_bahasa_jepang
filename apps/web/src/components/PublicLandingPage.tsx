@@ -94,7 +94,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Apakah materi JFT-Basic & Tryout JLPT dilengkapi audio Choukai?",
-    a: "Ya! Simulasi CBT JFT-Basic (60 soal · Skor Simulasi) dan seluruh Tryout JLPT N5–N1 (Skor 180) dilengkapi audio Choukai ja-JP dan transkrip pada layar pembahasan.",
+    a: "Ya! Simulasi CBT JFT-Basic (50 atau 60 soal · Skor Simulasi) dan seluruh Tryout JLPT N5–N1 (Skor 180) dilengkapi audio Choukai ja-JP dan transkrip pada layar pembahasan.",
   },
   {
     q: "Apakah bisa diakses dari HP Android maupun Laptop?",

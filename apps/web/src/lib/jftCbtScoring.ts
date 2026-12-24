@@ -148,7 +148,12 @@ export function scoreJftCbtExam(
   }));
 
   const earnedPoints = sectionScores.reduce((sum, s) => sum + s.points, 0);
-  const totalScore = Math.min(JFT_CBT_MAX_SCORE, earnedPoints + JFT_CBT_BASE_BONUS);
+  // The 50-question simulation has 200 raw points. Preserve the intensive scale.
+  const rawMax = sectionScores.reduce((sum, s) => sum + s.maxPoints, 0);
+  const weighted = questions.length === 50 && rawMax > 0
+    ? Math.round(earnedPoints * (JFT_CBT_MAX_SCORE - JFT_CBT_BASE_BONUS) / rawMax)
+    : earnedPoints;
+  const totalScore = Math.min(JFT_CBT_MAX_SCORE, weighted + JFT_CBT_BASE_BONUS);
   const totalCorrect = sectionScores.reduce((sum, s) => sum + s.correct, 0);
 
   return {

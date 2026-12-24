@@ -327,7 +327,7 @@ export default function JftBasicPage() {
         }} />
       )}
 
-      {/* MODE 1D: SIMULASI CBT JFT-BASIC (60 SOAL · 60 MENIT · SKOR 250) */}
+      {/* MODE 1D: SIMULASI CBT JFT-BASIC (50 ATAU 60 SOAL · 60 MENIT · SKOR 250) */}
       {mode === "cbt" && <JftCbtSimulator />}
 
       {/* MODE 1E: TRIAL EXAM IRODORI TERPISAH (60 SOAL · 4 BAGIAN · AUDIO TTS) */}

@@ -53,7 +53,9 @@ Saat peserta bertanya, server mengirim konteks soal, jawaban peserta, kunci, dan
 
 - **Irodori A2** memuat 36 bab dalam dua buku, A2-1 dan A2-2.
 - **Trial Irodori** berisi 60 soal terpisah. Soal diagnostik dan simulasi CBT diambil dari bank utama.
-- **Simulasi CBT** berisi 60 soal selama 60 menit. Target 200/250 adalah target latihan internal. Skor belum dikalibrasi terhadap ujian resmi dan tidak menentukan kelulusan.
+- **Simulasi CBT** menyediakan mode simulasi ujian (50 soal) dan latihan intensif (60 soal dengan navigasi bebas). Keduanya berlangsung 60 menit. Dalam simulasi ujian, bagian yang sudah ditutup terkunci. Soal menyimak dikerjakan berurutan dengan maksimal dua pemutaran per soal. Uji suara Jepang di browser sebelum mulai.
+- **Pemulihan sesi** menggunakan penyimpanan lokal per akun di browser yang sama. Waktu tetap berjalan saat halaman ditutup. Jika waktu habis saat halaman tertutup, hasil dihitung saat peserta kembali ke CBT.
+- **Skor Simulasi** menggunakan skala internal. Target 200/250 adalah target latihan internal. Skor belum dikalibrasi terhadap ujian resmi dan tidak menentukan kelulusan.
 - **Listening** memakai sintesis suara Jepang dari browser. Kualitas suara dapat berbeda antarperangkat. Beberapa pertanyaan berbagi naskah yang sama.
 
 Bank soal memadukan materi bawaan proyek dan soal pengembangan berbantuan AI. Validasi linguistik seluruh butir oleh pengajar masih diperlukan. Rujukan untuk mempelajari format ujian dan kurikulum tersedia di [Japan Foundation](https://www.jpf.go.jp/jft-basic/e/about/) dan [Irodori](https://www.irodori.jpf.go.jp/).

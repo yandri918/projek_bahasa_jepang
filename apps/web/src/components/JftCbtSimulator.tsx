@@ -1,4 +1,6 @@
 "use client";
+import { useUser } from "@clerk/nextjs";
+import { canPlay, canVisit, examSpecs, makeExam, remaining, restoreExam, type ExamSnapshot } from "@/lib/jftExamSession";
 import { JftTutor } from "./JftTutor";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -16,14 +18,12 @@ import {
   XCircle,
 } from "lucide-react";
 import {
-  JFT_PRACTICE_QUESTIONS,
   type JftQuestion,
   type JftSectionId,
 } from "@/data/jftBasicData";
 import { JFT_COUPON_TABLE_ITEMS } from "@/data/jftPdfPackKaiwaDokkai";
 import { addUserXpCloud } from "@/lib/accountSync";
 import {
-  buildJftCbtExam,
   formatCbtTimer,
   JFT_CBT_DURATION_SECONDS,
   JFT_CBT_MAX_SCORE,
@@ -52,6 +52,22 @@ function speakJa(text: string) {
 }
 
 export function JftCbtSimulator() {
+  const {user, isLoaded} = useUser();
+  if (!isLoaded) return <p>Memuat profil…</p>;
+  const storageKey = "jft-cbt-session-v1:" + (user?.id ?? "guest");
+  return <CbtSession key={storageKey} storageKey={storageKey} />;
+}
+
+function CbtSession({storageKey}: {storageKey: string}) {
+  const [strict, setStrict] = useState(true);
+  const [deadline, setDeadline] = useState(0);
+  const [plays, setPlays] = useState<Record<string,number>>({});
+  const [busy, setBusy] = useState(false);
+  const [audioError, setAudioError] = useState(false);
+  const audioRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const [ready, setReady] = useState(false);
+  const [saveError, setSaveError] = useState(false);
+  const specs = examSpecs(strict);
   const [phase, setPhase] = useState<CbtPhase>("intro");
   const [questions, setQuestions] = useState<JftQuestion[]>([]);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -105,6 +121,10 @@ export function JftCbtSimulator() {
   const finalizeExam = useCallback(() => {
     if (submittedRef.current) return;
     submittedRef.current = true;
+    audioRef.current = null;
+    window.speechSynthesis?.cancel();
+    setBusy(false);
+    try { localStorage.removeItem(storageKey); } catch { setSaveError(true); }
     setConfirmSubmit(false);
     setPhase("result");
 
@@ -141,25 +161,114 @@ export function JftCbtSimulator() {
     });
 
     void addUserXpCloud(result.targetReached ? 80 : 50);
-  }, []);
+  }, [storageKey]);
+
+  useEffect(() => {
+    const saved = (() => {
+      try { return restoreExam(localStorage.getItem(storageKey)); }
+      catch { setSaveError(true); return null; }
+    })();
+    if (saved) {
+      setStrict(saved.strict);
+      setDeadline(saved.deadline);
+      setSecondsLeft(remaining(saved.deadline));
+      setQuestions(saved.questions);
+      setCurrentIndex(saved.index);
+      setAnswers(saved.answers);
+      setFlagged(saved.flagged);
+      setPlays(saved.plays);
+      setPhase("active");
+    }
+    setReady(true);
+    return () => {
+      audioRef.current = null;
+      window.speechSynthesis?.cancel();
+    };
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (phase !== "active" || submittedRef.current) return;
+    const data: ExamSnapshot = {
+      ids: questions.map(q => q.id), strict, deadline, index: currentIndex, answers, flagged, plays,
+    };
+    try { localStorage.setItem(storageKey, JSON.stringify(data)); }
+    catch { setSaveError(true); }
+  }, [storageKey, phase, questions, strict, deadline, currentIndex, answers, flagged, plays]);
 
   useEffect(() => {
     if (phase !== "active") return;
-    const interval = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(interval);
-          finalizeExam();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(interval);
-  }, [phase, finalizeExam]);
+    const tick = () => {
+      const left = remaining(deadline);
+      setSecondsLeft(left);
+      if (!left) finalizeExam();
+    };
+    tick();
+    const interval = window.setInterval(tick, 500);
+    document.addEventListener("visibilitychange", tick);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", tick);
+    };
+  }, [phase, deadline, finalizeExam]);
+
+  function stopAudio() {
+    audioRef.current = null;
+    window.speechSynthesis?.cancel();
+    setBusy(false);
+    setAudioError(false);
+  }
+
+  function playAudio(text: string, id?: string) {
+    if (audioRef.current || !canPlay(strict, id ? plays[id] ?? 0 : 0, busy)) return;
+    setAudioError(false);
+    try {
+      const u = new SpeechSynthesisUtterance(text.replace(/(^|\n)(男|女|店員|客|アナウンサー)：/g, "$1"));
+      u.lang = "ja-JP";
+      u.rate = 0.88;
+      audioRef.current = u;
+      setBusy(true);
+      u.onend = () => {
+        if (audioRef.current === u) { audioRef.current = null; setBusy(false); }
+      };
+      u.onerror = () => {
+        if (audioRef.current !== u) return;
+        audioRef.current = null;
+        setBusy(false);
+        setAudioError(true);
+        if (id) setPlays(p => ({...p, [id]: Math.max(0,(p[id] ?? 0)-1)}));
+      };
+      window.speechSynthesis.speak(u);
+      if (id) setPlays(p => ({...p,[id]:(p[id] ?? 0)+1}));
+    } catch {
+      audioRef.current = null;
+      setBusy(false);
+      setAudioError(true);
+    }
+  }
+
+  function visit(target: number, sequential = false) {
+    if (Date.now() >= deadline) return finalizeExam();
+    const current = questions[currentIndex];
+    if (!questions[target]) return;
+    if (!canVisit(strict, questions, currentIndex, target)) {
+      if (!sequential || target !== currentIndex+1) return;
+      const crossing = current.section !== questions[target].section;
+      if (crossing) {
+        const empty = questions.filter(q => q.section === current.section && !answers[q.id]).length;
+        if (!window.confirm("Ada " + empty + " soal kosong di bagian ini. Setelah lanjut, bagian ini terkunci. Lanjutkan?")) return;
+      } else if (!answers[current.id] && !window.confirm("Jawaban masih kosong. Setelah lanjut, soal ini terkunci. Lanjutkan?")) return;
+    }
+    if (Date.now() >= deadline) return finalizeExam();
+    stopAudio();
+    setConfirmSubmit(false);
+    setCurrentIndex(target);
+  }
 
   const handleStartExam = () => {
-    const nextExam = buildJftCbtExam(JFT_PRACTICE_QUESTIONS);
+    const nextExam = makeExam(strict);
+    stopAudio();
+    setPlays({});
+    setDeadline(Date.now() + JFT_CBT_DURATION_SECONDS * 1000);
     submittedRef.current = false;
     setQuestions(nextExam);
     setCurrentIndex(0);
@@ -198,6 +307,7 @@ export function JftCbtSimulator() {
   }, [phase, questions, answers, reviewFilter]);
 
   // ── INTRO SCREEN ──────────────────────────────────────────────────────────────
+  if (!ready) return <p>Memuat sesi…</p>;
   if (phase === "intro") {
     return (
       <div className="space-y-6">
@@ -208,21 +318,30 @@ export function JftCbtSimulator() {
                 <ShieldCheck className="h-3.5 w-3.5" /> Latihan berbatas waktu
               </span>
               <h2 className="mt-3 text-2xl font-bold text-[#141413]">
-                Simulasi CBT JFT-Basic A2 (60 Soal · 60 Menit)
+                JFT-Basic · 60 menit
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#192741]/75">
-                Latih stamina dan manajemen waktu seperti ujian komputer (CBT) JFT-Basic asli.
-                Soal diacak dari <strong>{JFT_PRACTICE_QUESTIONS.length} bank soal</strong> menjadi{" "}
-                <strong>60 soal</strong> lintas 4 bagian lengkap dengan{" "}
-                <strong>Lembar Jawab Digital (LJD)</strong>, tombol <em>Ragu-ragu</em>, audio Choukai,
-                dan <strong>Skor Simulasi</strong>. Target internal AI Sensei adalah {JFT_SIMULATION_TARGET}/250 poin. Skor ini belum dikalibrasi terhadap ujian resmi.
-              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {[true,false].map(mode => (
+                  <button key={String(mode)} aria-pressed={mode===strict} onClick={()=>setStrict(mode)}
+                    className="rounded-xl border px-4 py-3 text-sm font-bold aria-pressed:bg-[#08665B] aria-pressed:text-white">
+                    {mode ? "Simulasi ujian · 50 soal" : "Latihan intensif · 60 soal"}
+                  </button>
+                ))}
+              </div>
+              <p className="mt-3 text-sm">{strict
+                ? "Tinjau soal hanya di bagian aktif. Saat menyimak, maju berurutan tanpa kembali. Audio maksimal dua kali per soal."
+                : "Berpindah bebas antarsoal dan bagian. Audio boleh diputar berulang kali."}</p>
+              <p className="mt-2 text-sm">Sesi dilanjutkan otomatis di browser ini. Waktu tetap berjalan saat halaman ditutup.</p>
+              <button className="mt-3 font-bold text-[#08665B]" disabled={busy} onClick={()=>playAudio("日本語の音声テストです。よく聞こえますか。")}>
+                {busy ? "Memutar…" : "Uji suara Jepang"}
+              </button>
+              {audioError && <p role="alert">Audio gagal. Periksa suara Jepang di perangkat sebelum mulai.</p>}
             </div>
 
             {bestScore !== null && (
               <div className="rounded-2xl border border-[#08665B]/20 bg-white px-5 py-3.5 text-center shadow-xs">
                 <p className="text-[11px] font-bold tracking-wide text-[#192741]/55 uppercase">
-                  Skor Simulasi Terbaik
+                  Skor terbaik kedua mode
                 </p>
                 <p className="mt-0.5 text-2xl font-black text-[#08665B]">
                   {bestScore} <span className="text-sm font-semibold text-[#192741]/45">/ {JFT_CBT_MAX_SCORE}</span>
@@ -235,7 +354,7 @@ export function JftCbtSimulator() {
           </div>
 
           <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {JFT_CBT_SECTION_SPECS.map((spec) => (
+            {specs.map((spec) => (
               <div
                 key={spec.id}
                 className="rounded-2xl border border-[#E6DFD8] bg-white p-4"
@@ -254,8 +373,7 @@ export function JftCbtSimulator() {
           <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#08665B]/15 bg-[#08665B]/5 p-4 text-xs text-[#192741]/80">
             <div className="space-y-1">
               <p>
-                <strong>Rumus Skor Simulasi:</strong> (Moji×3) + (Kaiwa×4) + (Choukai×4) + (Dokkai×5) + 10 poin dasar ={" "}
-                <strong>250 poin</strong>.
+                Skor internal = 10 + 240 × proporsi poin berbobot, dibulatkan. Target {JFT_SIMULATION_TARGET}/250. Hasil ini tidak menentukan kelulusan resmi.
               </p>
               <p>
                 <strong>Aturan Choukai:</strong> Transkrip audio disembunyikan saat ujian berlangsung dan otomatis dibuka pada layar pembahasan.
@@ -266,7 +384,7 @@ export function JftCbtSimulator() {
               onClick={handleStartExam}
               className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#065249]"
             >
-              <Play className="h-4 w-4" /> Mulai Simulasi CBT (60 Menit)
+              <Play className="h-4 w-4" /> Mulai {strict ? "simulasi ujian" : "latihan intensif"}
             </button>
           </div>
         </div>
@@ -283,6 +401,8 @@ export function JftCbtSimulator() {
 
     return (
       <div className="space-y-4">
+        <p className="text-sm font-bold">{strict ? (currentQuestion.section === "choukai" ? "Menyimak · Setelah lanjut, Anda tidak dapat kembali ke soal ini." : "Simulasi ujian · Bagian sebelumnya terkunci") : "Latihan intensif · Navigasi bebas"}</p>
+        {saveError && <p role="alert">Penyimpanan gagal. Jangan tutup halaman ini.</p>}
         {/* Top CBT Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E6DFD8] bg-white px-4 py-3 shadow-xs">
           <div className="flex flex-wrap items-center gap-2">
@@ -321,9 +441,9 @@ export function JftCbtSimulator() {
 
         {/* Section Quick-Jump Bar */}
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          {JFT_CBT_SECTION_SPECS.map((spec, sIdx) => {
-            const startIdx = sIdx * 15;
-            const endIdx = startIdx + 15;
+          {specs.map((spec) => {
+            const startIdx = questions.findIndex(q => q.section === spec.id);
+            const endIdx = startIdx + spec.questionCount;
             const secDone = questions
               .slice(startIdx, endIdx)
               .filter((q) => Boolean(answers[q.id])).length;
@@ -332,7 +452,7 @@ export function JftCbtSimulator() {
               <button
                 key={spec.id}
                 type="button"
-                onClick={() => setCurrentIndex(startIdx)}
+                disabled={!canVisit(strict, questions, currentIndex, startIdx)} onClick={() => visit(startIdx)}
                 className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                   isCurrentSec
                     ? "border-[#08665B] bg-[#08665B] text-white"
@@ -341,7 +461,7 @@ export function JftCbtSimulator() {
               >
                 <div className="font-bold">{spec.shortLabel}</div>
                 <div className={isCurrentSec ? "text-white/80" : "text-[#192741]/55"}>
-                  No. {startIdx + 1}–{endIdx} · {secDone}/15
+                  No. {startIdx + 1}–{endIdx} · {secDone}/{spec.questionCount}
                 </div>
               </button>
             );
@@ -390,6 +510,7 @@ export function JftCbtSimulator() {
               </span>
               <button
                 type="button"
+                disabled={strict && currentQuestion.section === "choukai"}
                 onClick={() =>
                   setFlagged((prev) => ({
                     ...prev,
@@ -428,15 +549,16 @@ export function JftCbtSimulator() {
                       聴解
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#192741]/65">
-                      音声を聞いて答えてください。
+                      音声を聞いて答えてください。{audioError && <span role="alert"> Audio gagal diputar. Silakan coba lagi.</span>}
                     </p>
                   </div>
                   <button
                     type="button"
-                    onClick={() => speakJa(currentQuestion.audioScriptJa!)}
+                    disabled={!canPlay(strict, plays[currentQuestion.id] ?? 0, busy)}
+                    onClick={() => playAudio(currentQuestion.audioScriptJa!,currentQuestion.id)}
                     className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
                   >
-                    <Volume2 className="h-4 w-4" /> 音声を聞く
+                    <Volume2 className="h-4 w-4" /> 音声を聞く {strict && " · " + (2-(plays[currentQuestion.id] ?? 0)) + " kali tersisa"}
                   </button>
                 </div>
               </div>
@@ -488,7 +610,7 @@ export function JftCbtSimulator() {
                     key={opt}
                     type="button"
                     onClick={() =>
-                      setAnswers((prev) => ({
+                      Date.now() >= deadline ? finalizeExam() : setAnswers((prev) => ({
                         ...prev,
                         [currentQuestion.id]: opt,
                       }))
@@ -518,8 +640,8 @@ export function JftCbtSimulator() {
             <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#E6DFD8] pt-4">
               <button
                 type="button"
-                disabled={currentIndex === 0}
-                onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
+                disabled={!canVisit(strict, questions, currentIndex, currentIndex-1)}
+                onClick={() => visit(currentIndex-1)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 px-3.5 py-2 text-xs font-bold text-[#192741] disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" /> Sebelumnya
@@ -528,10 +650,10 @@ export function JftCbtSimulator() {
               {currentIndex < questions.length - 1 ? (
                 <button
                   type="button"
-                  onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
+                  onClick={() => visit(currentIndex+1, true)}
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
                 >
-                  Berikutnya <ChevronRight className="h-4 w-4" />
+                  {strict && questions[currentIndex+1].section !== currentQuestion.section ? "Tutup bagian dan lanjut" : "Berikutnya"} <ChevronRight className="h-4 w-4" />
                 </button>
               ) : (
                 <button
@@ -581,7 +703,7 @@ export function JftCbtSimulator() {
                   <button
                     key={q.id}
                     type="button"
-                    onClick={() => setCurrentIndex(idx)}
+                    disabled={!canVisit(strict, questions, currentIndex, idx)} onClick={() => visit(idx)}
                     className={`flex h-8 items-center justify-center rounded-lg text-xs transition ${cls}`}
                     title={`Soal ${idx + 1} (${q.section})`}
                   >
@@ -623,7 +745,7 @@ export function JftCbtSimulator() {
                   : "Target internal belum tercapai"}
               </span>
               <h2 className="mt-3 text-3xl font-black text-[#141413]">
-                Skor Simulasi {scoreResult.totalScore}{" "}
+                {strict ? "Skor Simulasi" : "Skor Intensif"} {scoreResult.totalScore}{" "}
                 <span className="text-base font-bold text-[#192741]/55">
                   / {scoreResult.maxScore} Poin
                 </span>
@@ -631,7 +753,7 @@ export function JftCbtSimulator() {
               <p className="mt-1 text-xs text-[#192741]/75">
                 Target internal AI Sensei {scoreResult.targetScore}/250. Skor latihan ini tidak menentukan kelulusan JFT-Basic.
                 <br />Benar <strong>{scoreResult.totalCorrect} / {scoreResult.totalQuestions} soal</strong>{" "}
-                (+{scoreResult.baseBonus} poin dasar) · Soal yang salah otomatis disimpan ke{" "}
+                · Kosong {questions.length - answeredCount} · Salah {answeredCount - scoreResult.totalCorrect} · Soal yang salah otomatis disimpan ke{" "}
                 <strong>Mistake Notebook</strong>.
               </p>
             </div>
@@ -641,7 +763,7 @@ export function JftCbtSimulator() {
               onClick={handleStartExam}
               className="inline-flex items-center gap-2 rounded-xl bg-[#08665B] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#065249]"
             >
-              <RotateCcw className="h-4 w-4" /> Ulangi Simulasi (Acak Soal Baru)
+              <RotateCcw className="h-4 w-4" /> Ulangi mode ini
             </button>
           </div>
 
@@ -668,6 +790,7 @@ export function JftCbtSimulator() {
           </div>
         </div>
 
+        <button className="font-bold text-[#08665B]" onClick={() => setPhase("intro")}>Pilih mode lain</button>
         {/* Review Filter */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="text-base font-bold text-[#141413]">
@@ -677,7 +800,7 @@ export function JftCbtSimulator() {
             {(
               [
                 { id: "wrong", label: "Yang Salah / Kosong" },
-                { id: "all", label: "Semua (60)" },
+                { id: "all", label: "Semua (" + questions.length + ")" },
                 { id: "moji_goi", label: "Moji-Goi" },
                 { id: "kaiwa", label: "Kaiwa" },
                 { id: "choukai", label: "Choukai" },
