@@ -48,7 +48,7 @@ const links: Record<string, [string, string]> = {
 
 type Picked = {
   lesson: IrodoriLesson;
-  activities: { section: JftSectionId; task: string }[];
+  activities: { section: JftSectionId; task: string; questionId: string }[];
   priority: boolean;
   completed: boolean;
 };
@@ -66,7 +66,7 @@ export function recommendIrodori(results: ReturnType<typeof diagnosticResults>, 
         lesson, activities: [], priority: false, completed: done.includes(id),
       };
       entry.priority ||= section.priority;
-      entry.activities.push({ section: section.id, task });
+      entry.activities.push({ section: section.id, task, questionId: item.id });
       grouped.set(id, entry);
     }
   }

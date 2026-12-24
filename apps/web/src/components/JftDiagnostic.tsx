@@ -1,4 +1,5 @@
 "use client";
+import { JftTutor } from "./JftTutor";
 
 import { useUser } from "@clerk/nextjs";
 import { useEffect, useState } from "react";
@@ -9,9 +10,10 @@ import { recommendIrodori } from "@/lib/jftRecommendations";
 import type { IrodoriLesson } from "@/data/irodoriA2Data";
 
 type Props = {
+  adaptive: (section: JftSectionId) => void;
   practice: (section: JftSectionId, excluded: string[]) => void;
   doneLessons: string[];
-  study: (lesson: IrodoriLesson) => void;
+  study: (lesson: IrodoriLesson, questionId: string) => void;
 };
 const primary = "rounded-xl bg-[#08665B] px-4 py-3 text-sm font-bold text-white disabled:opacity-40";
 const secondary = "rounded-xl border border-[#08665B] px-4 py-3 text-sm font-bold text-[#08665B] disabled:opacity-40";
@@ -24,7 +26,7 @@ export function JftDiagnostic(props: Props) {
   return <Session key={storageKey} storageKey={storageKey} {...props} />;
 }
 
-function Session({ storageKey, practice, doneLessons, study }: Props & { storageKey: string }) {
+function Session({ storageKey, practice, doneLessons, study, adaptive }: Props & { storageKey: string }) {
   const [test, setTest] = useState<Diagnostic | null>(null);
   const [ready, setReady] = useState(false);
   const [saveError, setSaveError] = useState(false);
@@ -121,7 +123,7 @@ function Session({ storageKey, practice, doneLessons, study }: Props & { storage
                   <ul className="mb-2 space-y-2 text-sm">
                     {activities.map(({section,task}) => <li key={task}><strong>{names[section]}</strong> · {task}</li>)}
                   </ul>
-                  <button className={primary + " mt-auto"} onClick={() => study(lesson)}>
+                  <button className={primary + " mt-auto"} onClick={() => study(lesson, activities[0].questionId)}>
                     {completed ? "Ulangi" : "Pelajari"} bab {lesson.lessonNumber}
                   </button>
                 </article>
@@ -130,7 +132,7 @@ function Session({ storageKey, practice, doneLessons, study }: Props & { storage
             {recommendations.length > 3 && <details>
               <summary className="cursor-pointer text-sm font-bold">Lihat {recommendations.length-3} bab lainnya</summary>
               {recommendations.slice(3).map(({lesson,activities}) =>
-                <button key={lesson.id} onClick={() => study(lesson)} className="block w-full border-t py-3 text-left text-sm">
+                <button key={lesson.id} onClick={() => study(lesson, activities[0].questionId)} className="block w-full border-t py-3 text-left text-sm">
                   <strong>{lesson.book} · Bab {lesson.lessonNumber} · {lesson.titleId}</strong>
                   {activities.map(a => <span key={a.task} className="block">{a.task}</span>)}
                 </button>)}
@@ -148,8 +150,23 @@ function Session({ storageKey, practice, doneLessons, study }: Props & { storage
               <p>Jawabanmu — {test.answers[m.id]}</p>
               <p className="font-bold text-[#08665B]">Kunci — {m.correctAnswer}</p>
               <p>{m.explanationId}</p><p>{m.distractorNote}</p>
+              <JftTutor question={m} picked={test.answers[m.id]} />
             </details>)}
-            <button className={s.priority ? primary : secondary} onClick={() => practice(s.id, test.ids)}>Latih {names[s.id].toLowerCase()}</button>
+            {s.correct > 0 && <details>
+              <summary className="cursor-pointer text-sm font-bold">Ulas jawaban benar ({s.correct})</summary>
+              {items.filter(m => m.section === s.id && test.answers[m.id] === m.correctAnswer).map(m =>
+                <div key={m.id} className="mt-2 rounded-xl bg-[#FAF8F3] p-3 text-sm">
+                  <p lang="ja">{m.contextJa ?? m.audioScriptJa}</p>
+                  <p lang="ja">{m.promptJa}</p>
+                  <strong>{m.correctAnswer}</strong>
+                  <p>{m.explanationId}</p>
+                  <JftTutor question={m} picked={test.answers[m.id]} />
+                </div>)}
+            </details>}
+            <div className="flex flex-wrap gap-2">
+              <button className={s.priority ? primary : secondary} onClick={() => adaptive(s.id)}>Latihan adaptif · 10 soal</button>
+              <button className={secondary} onClick={() => practice(s.id, test.ids)}>Paket 25 soal</button>
+            </div>
           </article>)}
         </div>
         {confirm ? <div className="space-y-2">

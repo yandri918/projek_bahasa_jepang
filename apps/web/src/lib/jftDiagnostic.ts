@@ -22,6 +22,8 @@ const pairs = slots.map(([kind, a, b]) => [a,b].map(n =>
   (kind === "dk" || kind === "ch" ? "jft-daily-" : "jft-plus-") + kind + "-" + n
 ));
 
+export const diagnosticIds = new Set(pairs.flat());
+
 export function startDiagnostic(previous?: Diagnostic): Diagnostic {
   const ids = pairs.map(([a,b], i) => previous
     ? previous.ids[i] === a ? b : a

@@ -1,4 +1,5 @@
 "use client";
+import { JftTutor } from "./JftTutor";
 
 import React, { useMemo, useState } from "react";
 import {
@@ -289,6 +290,7 @@ export function JftIrodoriTrialPanel() {
                   <div>
                     <p className="font-bold">Jawaban Benar: {q.correctAnswer}</p>
                     <p className="mt-0.5">{q.explanationId}</p>
+                    <JftTutor question={q} picked={picked} />
                   </div>
                 </div>
               )}

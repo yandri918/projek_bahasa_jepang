@@ -1,4 +1,5 @@
 "use client";
+import { JftTutor } from "@/components/JftTutor";
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -19,6 +20,9 @@ import {
 } from "lucide-react";
 import { JftCbtSimulator } from "@/components/JftCbtSimulator";
 import { JftDiagnostic } from "@/components/JftDiagnostic";
+import { JftAdaptive } from "@/components/JftAdaptive";
+import { useUser } from "@clerk/nextjs";
+import { byId, recordAttempt } from "@/lib/jftAdaptive";
 import { JftIrodoriTrialPanel } from "@/components/JftIrodoriTrialPanel";
 import { JftSession2SummaryPanel } from "@/components/JftSession2SummaryPanel";
 import { MarugotoKanjiPanel } from "@/components/MarugotoKanjiPanel";
@@ -47,7 +51,13 @@ function speakJapanese(text: string) {
 }
 
 export default function JftBasicPage() {
-  const [mode, setMode] = useState<"diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt">("irodori");
+  const [mode, setMode] = useState<"adaptive" | "diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt">("irodori");
+  const {user, isLoaded} = useUser();
+  const account = user?.id ?? "guest";
+  const [lessonQuestion, setLessonQuestion] = useState("");
+  const related = byId.get(lessonQuestion)?.competency;
+  const [focusId, setFocusId] = useState("");
+  const [adaptiveSection, setAdaptiveSection] = useState<JftSectionId>();
 
   // Irodori 36-lesson state
   const [irodoriBook, setIrodoriBook] = useState<"A2-1" | "A2-2">("A2-1");
@@ -148,6 +158,10 @@ export default function JftBasicPage() {
   const handleCheckQuestion = (qId: string, correctAnswer: string) => {
     if (!answers[qId] || revealed[qId]) return;
     setRevealed((prev) => ({ ...prev, [qId]: true }));
+    if (isLoaded) {
+      try { recordAttempt(account, {id:qId, correct: answers[qId] === correctAnswer}); }
+      catch { /* Practice still works without browser storage. */ }
+    }
     if (answers[qId] === correctAnswer) {
       void addUserXpCloud(15);
     }
@@ -237,6 +251,10 @@ export default function JftBasicPage() {
               <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#192741]/50 uppercase">
                 2. Bank Latihan
               </p>
+              <button type="button" onClick={() => {setAdaptiveSection(undefined); setFocusId(""); setMode("adaptive");}}
+                className="mb-2 w-full rounded-xl bg-[#08665B] px-3 py-2 text-xs font-bold text-white">
+                Latihan Adaptif · 10 soal
+              </button>
               <button
                 type="button"
                 onClick={() => setMode("latihan")}
@@ -285,8 +303,16 @@ export default function JftBasicPage() {
         </div>
       </section>
 
+      {mode === "adaptive" && (isLoaded ?
+        <JftAdaptive key={account + (adaptiveSection ?? "all") + focusId} focusId={focusId} account={account} section={adaptiveSection}
+          diagnostic={() => setMode("diagnostic")} /> : <p>Memuat profil…</p>)}
       {mode === "diagnostic" && (
-        <JftDiagnostic doneLessons={doneLessons} study={lesson => {
+        <JftDiagnostic doneLessons={doneLessons} adaptive={id => {
+          setFocusId("");
+          setAdaptiveSection(id);
+          setMode("adaptive");
+        }} study={(lesson, questionId) => {
+          setLessonQuestion(questionId);
           setIrodoriQuery("");
           setIrodoriBook(lesson.book);
           setSelectedLessonId(lesson.id);
@@ -496,6 +522,17 @@ export default function JftBasicPage() {
                   ))}
                 </div>
               </div>
+
+              {activeLesson.id === recommendedId && related && (
+                <button className="mt-5 rounded-xl bg-[#08665B] px-4 py-3 text-sm font-bold text-white"
+                  onClick={() => {
+                    setAdaptiveSection(related.section);
+                    setFocusId(lessonQuestion);
+                    setMode("adaptive");
+                  }}>
+                  Mulai latihan adaptif · {related.label}
+                </button>
+              )}
 
               {/* JFT-Basic Exam Tip */}
               <div className="mt-5 rounded-2xl border border-[#E77960]/30 bg-[#E77960]/8 p-4">
@@ -894,6 +931,7 @@ export default function JftBasicPage() {
                     <p className="mt-1.5 text-[#192741]/70">
                       <strong>Catatan:</strong> {q.distractorNote}
                     </p>
+                    <JftTutor question={q} picked={picked} />
                   </div>
                 )}
               </div>

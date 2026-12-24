@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { retrieveCurriculumContext } from "@/lib/ragRetriever";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { tutorContext, tutorPrompt } from "@/lib/jftTutor";
 import type {
   AdaptiveQuizItem,
   DeepExplainResult,
@@ -10,7 +11,10 @@ import type {
 
 interface SenseiRequestBody {
   prompt: string;
+  questionId?: string;
+  picked?: string | null;
   contextType?:
+    | "jft_review"
     | "kanji_help"
     | "bunpou_help"
     | "mensetsu"
@@ -274,19 +278,26 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Prompt tidak boleh kosong." }, { status: 422 });
     }
 
+    const jft = body.contextType === "jft_review" ? tutorContext(body.questionId, body.picked) : null;
+    if (body.contextType === "jft_review" && (!jft || body.prompt.length > 400)) {
+      return NextResponse.json({ error: "Soal, jawaban, atau pertanyaan tidak valid." }, { status: 422 });
+    }
     const targetLevel = body.targetLevel ?? 4;
     const ragQuery = body.deepExplainContext
       ? `${body.deepExplainContext.title} ${body.deepExplainContext.reading ?? ""} ${body.deepExplainContext.meaningId}`
       : `${body.scenario ?? ""} ${body.prompt}`.trim();
-    const { cards: ragCards, promptBlock: ragBlock } = retrieveCurriculumContext(
+    const { cards: ragCards, promptBlock: ragBlock } = jft ? { cards: [], promptBlock: "" } : retrieveCurriculumContext(
       ragQuery,
       targetLevel,
       6
     );
 
+    const fallback = () => NextResponse.json(jft
+      ? { mode: "bank", reason_id: jft.explanation }
+      : buildEditorialFallback(body, ragCards));
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) {
-      return NextResponse.json(buildEditorialFallback(body, ragCards));
+      return fallback();
     }
 
     const controller = new AbortController();
@@ -347,7 +358,7 @@ export async function POST(request: Request) {
             ? `\nKonteks Karier/Wawancara: ${JSON.stringify(body.careerContext)}`
             : "";
 
-      const fullPrompt = [
+      const fullPrompt = jft ? tutorPrompt(jft, body.prompt.trim()) : [
         "Kamu adalah AI Sensei bahasa Jepang berbasis RAG untuk pelajar Indonesia.",
         modeInstruction,
         "\nREFERENSI KURIKULUM TERVERIFIKASI (RAG):",
@@ -379,7 +390,7 @@ export async function POST(request: Request) {
       clearTimeout(timeoutId);
 
       if (!geminiRes.ok) {
-        return NextResponse.json(buildEditorialFallback(body, ragCards));
+        return fallback();
       }
 
       const data = (await geminiRes.json()) as {
@@ -387,7 +398,7 @@ export async function POST(request: Request) {
       };
       const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!rawText) {
-        return NextResponse.json(buildEditorialFallback(body, ragCards));
+        return fallback();
       }
 
       const parsed = JSON.parse(rawText) as {
@@ -400,6 +411,10 @@ export async function POST(request: Request) {
         confidence?: number;
       };
 
+      if (jft) {
+        if (typeof parsed.reason_id !== "string" || !parsed.reason_id.trim()) return fallback();
+        return NextResponse.json({ mode: "gemini", reason_id: parsed.reason_id.trim() });
+      }
       const response: SenseiStructuredResponse = {
         feedback_id: `gem-${Date.now()}`,
         corrected_ja: parsed.corrected_ja ?? "",
@@ -419,7 +434,7 @@ export async function POST(request: Request) {
       return NextResponse.json(response);
     } catch {
       clearTimeout(timeoutId);
-      return NextResponse.json(buildEditorialFallback(body, ragCards));
+      return fallback();
     }
   } catch {
     return NextResponse.json({ error: "Permintaan tidak valid." }, { status: 400 });

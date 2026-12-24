@@ -27,6 +27,20 @@ Tes memilih satu soal dari setiap pasangan dalam kumpulan 40 soal. Jika tes diul
 
 Rekomendasi menggunakan pemetaan soal ke bab yang disusun dalam proyek. Sistem mengutamakan bagian dengan nilai terendah, lalu bab yang mencakup lebih banyak kesalahan. Jika keduanya sama, bab yang belum selesai didahulukan. Halaman menampilkan hingga tiga rekomendasi utama dan menyediakan daftar sisanya. Jika semua jawaban benar, peserta dapat langsung berlatih atau mengikuti simulasi.
 
+### Latihan adaptif
+
+Pilih **Bank Latihan → Latihan Adaptif** untuk sesi campuran berisi 10 soal. Dari hasil diagnostik, pilih satu bagian untuk latihan terfokus. Jika masuk dari bab Irodori yang direkomendasikan, soal pertama mengikuti kompetensi dari kesalahan pertama yang terkait dengan bab tersebut.
+
+Setiap soal utama memiliki satu dari 16 label kompetensi internal. Aplikasi menggabungkan hasil diagnostik terakhir yang tersedia dengan riwayat latihan, lalu menimbang hingga lima jawaban terbaru per kompetensi dalam tiap bagian. Kesalahan meningkatkan prioritas latihan. Aplikasi menyelingi keterampilan lain dan menghindari pengulangan naskah dalam satu sesi. Seluruh 40 alternatif soal diagnostik dikecualikan dari latihan adaptif.
+
+Riwayat latihan menyimpan hingga 500 jawaban yang sudah diperiksa di browser per akun. Sesi aktif berakhir saat peserta meninggalkan menu. Label kompetensi dan asal seri soal masih perlu ditinjau oleh pengajar.
+
+### Tanya AI Sensei
+
+Setelah memeriksa jawaban atau mengumpulkan tes, buka **Tanya AI Sensei** di ulasan diagnostik, paket latihan, latihan adaptif, Trial Irodori, atau CBT. Pilih kosakata, tata bahasa, perbandingan pilihan, contoh kalimat, atau tulis pertanyaan hingga 400 karakter.
+
+Saat peserta bertanya, server mengirim konteks soal, jawaban peserta, kunci, dan pertanyaan ke Gemini. Setiap pertanyaan diproses secara mandiri. Jika Gemini tidak tersedia, panel menampilkan pembahasan bank soal dengan label sumbernya. **Latihan serupa** memakai soal lain dari bank utama dan tidak mengubah nilai sesi.
+
 ## Materi JFT-Basic
 
 | Bagian | Soal utama | Paket latihan |

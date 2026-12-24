@@ -1,4 +1,5 @@
 import { japaneseQuestion } from "./jftJapanese";
+import { competencyFor } from "./jftCompetencies";
 import { PLUS_MOJI_GOI } from "./jftPlus_moji_goi";
 import { PLUS_KAIWA } from "./jftPlus_kaiwa";
 import { PLUS_CHOUKAI } from "./jftPlus_choukai";
@@ -944,4 +945,6 @@ const sourceQuestions: JftQuestion[] = [
   ...PLUS_DOKKAI,
 ];
 
-export const JFT_PRACTICE_QUESTIONS = sourceQuestions.map(japaneseQuestion);
+export const JFT_PRACTICE_QUESTIONS = sourceQuestions.map(q => ({
+  ...japaneseQuestion(q), competency: competencyFor(q),
+}));

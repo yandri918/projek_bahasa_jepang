@@ -1,4 +1,5 @@
 "use client";
+import { JftTutor } from "./JftTutor";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -779,6 +780,7 @@ export function JftCbtSimulator() {
                     <p>
                       <strong>Pembahasan:</strong> {q.explanationId}
                     </p>
+                    <JftTutor question={q} picked={userAns} />
                     {q.distractorNote && (
                       <p className="mt-1 text-[#A9583E]">
                         <strong>Catatan Jebakan:</strong> {q.distractorNote}
