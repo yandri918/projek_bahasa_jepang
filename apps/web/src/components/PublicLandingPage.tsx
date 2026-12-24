@@ -209,7 +209,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                 {[
                   { val: "2.384", label: "Kanji N5–N1 + Kakijun SVG" },
                   { val: "10.031", label: "Kosakata FSRS + Audio" },
-                  { val: "362 Soal", label: "Bank JFT-Basic + CBT 250pt" },
+                  { val: "398 Soal", label: "Bank JFT-Basic + CBT 250pt" },
                   { val: "5 Level", label: "Tryout Resmi JLPT N5–N1" },
                 ].map((s) => (
                   <div key={s.label} className="rounded-2xl bg-[#FAF9F5] p-3.5">
