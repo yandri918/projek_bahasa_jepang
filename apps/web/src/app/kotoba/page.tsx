@@ -151,13 +151,65 @@ export default function KotobaPage() {
           }
         }
 
+        // Fetch published custom Kotoba from Admin CMS (Railway PostgreSQL)
+        const cmsRows: VocabEntry[] = [];
+        try {
+          const cmsRes = await fetch(
+            `/api/catalog/published?kind=kotoba&level=${targetLevel}`,
+            { cache: "no-store" }
+          );
+          if (cmsRes.ok) {
+            const cmsJson = (await cmsRes.json()) as {
+              items?: Array<{
+                external_id: string;
+                jlpt_level: number;
+                payload?: Record<string, unknown>;
+              }>;
+            };
+            for (const [idx, row] of (cmsJson.items ?? []).entries()) {
+              const p = row.payload ?? {};
+              const word = String(p.word ?? "").trim();
+              if (!word) continue;
+              const reading = String(p.reading ?? word).trim();
+              const meaningsId = Array.isArray(p.meanings_id)
+                ? p.meanings_id.map((m) => String(m).trim()).filter(Boolean)
+                : String(p.meanings_id ?? "")
+                    .split(/[;,]/)
+                    .map((m) => m.trim())
+                    .filter(Boolean);
+              if (meaningsId.length === 0) continue;
+              cmsRows.push({
+                id: 900000 + idx,
+                external_id: row.external_id,
+                jlpt_level: targetLevel,
+                word,
+                reading,
+                romaji: String(p.romaji ?? "").trim(),
+                part_of_speech: Array.isArray(p.part_of_speech)
+                  ? p.part_of_speech.map(String)
+                  : [],
+                meanings_id: meaningsId,
+                meanings_en: [],
+                example_ja: String(p.example_ja ?? "").trim(),
+                example_reading: String(p.example_reading ?? "").trim(),
+                example_id: String(p.example_id ?? "").trim(),
+              });
+            }
+          }
+        } catch {
+          // ignore CMS fetch fallback
+        }
+
         const seenWords = new Set<string>();
         const combined: VocabEntry[] = [];
 
-        // Put curated Supabase Indonesian entries first
-        for (const r of sbRows) {
-          seenWords.add(`${r.word}|${r.reading}`);
-          combined.push(r);
+        // Put published Admin CMS entries first, then curated Supabase, then full JLPT bank
+        for (const r of [...cmsRows, ...sbRows]) {
+          const key = `${r.word}|${r.reading}`;
+          if (!seenWords.has(key)) {
+            seenWords.add(key);
+            combined.push(r);
+          }
         }
         // Then full JLPT N5-N1 dataset
         for (const r of bundleRows) {
@@ -178,7 +230,11 @@ export default function KotobaPage() {
         setVocabList(finalRows);
         setDataSourceLabel(
           `JLPT N${targetLevel} · ${finalRows.length} kosakata (${
-            sbRows.length > 0 ? "Supabase + Full Bank" : "Full Bank"
+            cmsRows.length > 0
+              ? `+${cmsRows.length} Admin CMS · Full Bank`
+              : sbRows.length > 0
+                ? "Supabase + Full Bank"
+                : "Full Bank"
           })`
         );
       } catch {

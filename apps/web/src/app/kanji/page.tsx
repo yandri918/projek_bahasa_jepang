@@ -103,36 +103,76 @@ export default function KanjiPage() {
           }
         }
 
+        // 2b. Overlay published Admin CMS Kanji curations from Railway PostgreSQL
+        const cmsKanjiMap = new Map<
+          string,
+          { meanings_id: string[]; mnemonic_id: string; similar_kanji: string[] }
+        >();
+        try {
+          const cmsRes = await fetch("/api/catalog/published?kind=kanji", { cache: "no-store" });
+          if (cmsRes.ok) {
+            const cmsJson = (await cmsRes.json()) as {
+              items?: Array<{ payload?: Record<string, unknown> }>;
+            };
+            for (const row of cmsJson.items ?? []) {
+              const p = row.payload ?? {};
+              const ch = String(p.character ?? "").trim();
+              if (!ch) continue;
+              const meaningsId = String(p.meanings_id ?? "")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const similarKanji = String(p.similar_kanji ?? "")
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+              cmsKanjiMap.set(ch, {
+                meanings_id: meaningsId,
+                mnemonic_id: String(p.mnemonic_id ?? "").trim(),
+                similar_kanji: similarKanji,
+              });
+            }
+          }
+        } catch {
+          // ignore CMS fetch fallback
+        }
+
         const merged: KanjiEntry[] = bundleRows.map((item) => {
           const starter = starterMap.get(item.character);
           const sbRow = sbMap.get(item.character);
+          const cmsRow = cmsKanjiMap.get(item.character);
           return {
             ...item,
             meanings_id:
-              sbRow?.meanings_id && sbRow.meanings_id.length > 0
-                ? sbRow.meanings_id
-                : starter?.meanings_id ??
-                  (item.meanings_id && item.meanings_id.length > 0
-                    ? item.meanings_id
-                    : item.meanings_en),
+              cmsRow?.meanings_id && cmsRow.meanings_id.length > 0
+                ? cmsRow.meanings_id
+                : sbRow?.meanings_id && sbRow.meanings_id.length > 0
+                  ? sbRow.meanings_id
+                  : starter?.meanings_id ??
+                    (item.meanings_id && item.meanings_id.length > 0
+                      ? item.meanings_id
+                      : item.meanings_en),
             mnemonic_id:
+              cmsRow?.mnemonic_id ||
               sbRow?.mnemonic_id ||
               starter?.mnemonic_id ||
               `Kanji JLPT N${targetLevel} (${item.stroke_count} goresan${
                 item.radical ? `, radikal ${item.radical}` : ""
               }). Klik 'Tanya Sensei' untuk dibuatkan cerita mnemonik bahasa Indonesia.`,
             similar_kanji:
-              sbRow?.similar_kanji && sbRow.similar_kanji.length > 0
-                ? sbRow.similar_kanji
-                : starter?.similar_kanji ?? [],
+              cmsRow?.similar_kanji && cmsRow.similar_kanji.length > 0
+                ? cmsRow.similar_kanji
+                : sbRow?.similar_kanji && sbRow.similar_kanji.length > 0
+                  ? sbRow.similar_kanji
+                  : starter?.similar_kanji ?? [],
             examples: starter?.examples ?? [],
           };
         });
 
-        // Ensure starter items appear first so curated Indonesian examples are immediately visible
+        // Ensure CMS & starter items appear first so curated Indonesian examples are immediately visible
         merged.sort((a, b) => {
-          const aCurated = starterMap.has(a.character) ? 0 : 1;
-          const bCurated = starterMap.has(b.character) ? 0 : 1;
+          const aCurated = cmsKanjiMap.has(a.character) ? 0 : starterMap.has(a.character) ? 1 : 2;
+          const bCurated = cmsKanjiMap.has(b.character) ? 0 : starterMap.has(b.character) ? 1 : 2;
           if (aCurated !== bCurated) return aCurated - bCurated;
           return a.stroke_count - b.stroke_count;
         });
@@ -148,7 +188,11 @@ export default function KanjiPage() {
         setSelectedChar(finalRows[0]?.character ?? "日");
         setDataSourceLabel(
           `JLPT N${targetLevel} · ${finalRows.length} kanji (${
-            sbMap.size > 0 ? "Supabase + KanjiVG" : "KanjiVG Lengkap"
+            cmsKanjiMap.size > 0
+              ? `Admin CMS + KanjiVG`
+              : sbMap.size > 0
+                ? "Supabase + KanjiVG"
+                : "KanjiVG Lengkap"
           })`
         );
       } catch {

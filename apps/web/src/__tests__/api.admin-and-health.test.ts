@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { GET as healthGet } from "@/app/api/health/route";
 import { GET as adminGet, POST as adminPost } from "@/app/api/admin/content/route";
+import { GET as catalogPublishedGet } from "@/app/api/catalog/published/route";
 
 const ORIGINAL_ENV = { ...process.env };
 
@@ -134,5 +135,12 @@ describe("/api/admin/content security", () => {
       body: JSON.stringify({ kind: "bunpou", data: { jlpt_level: 99, pattern: "" } }),
     });
     expect((await adminPost(badPayloadReq)).status).toBe(422);
+  });
+
+  it("rejects unauthenticated GET /api/catalog/published with 401", async () => {
+    const res = await catalogPublishedGet(
+      new Request("http://localhost/api/catalog/published?kind=kotoba&level=5")
+    );
+    expect(res.status).toBe(401);
   });
 });

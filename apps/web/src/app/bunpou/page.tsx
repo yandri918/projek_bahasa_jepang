@@ -140,17 +140,70 @@ export default function BunpouPage() {
           }
         }
 
+        // 1b. Load published custom Bunpou from Admin CMS (Railway PostgreSQL)
+        const cmsList: GrammarPoint[] = [];
+        try {
+          const cmsRes = await fetch(
+            `/api/catalog/published?kind=bunpou&level=${targetLevel}`,
+            { cache: "no-store" }
+          );
+          if (cmsRes.ok) {
+            const cmsJson = (await cmsRes.json()) as {
+              items?: Array<{
+                external_id: string;
+                jlpt_level: number;
+                payload?: Record<string, unknown>;
+              }>;
+            };
+            for (const [idx, row] of (cmsJson.items ?? []).entries()) {
+              const p = row.payload ?? {};
+              const pattern = String(p.pattern ?? "").trim();
+              const meaningId = String(p.meaning_id ?? "").trim();
+              if (!pattern || !meaningId) continue;
+              const rawPol = String(p.politeness_level ?? "polite");
+              const politeness: GrammarPoint["politeness_level"] =
+                rawPol === "casual" ||
+                rawPol === "neutral" ||
+                rawPol === "polite" ||
+                rawPol === "keigo" ||
+                rawPol === "written"
+                  ? rawPol
+                  : "polite";
+              cmsList.push({
+                id: 900000 + idx,
+                external_id: row.external_id,
+                jlpt_level: targetLevel,
+                pattern,
+                formation: String(p.formation ?? "").trim(),
+                politeness_level: politeness,
+                meaning_id: meaningId,
+                meaning_en: String(p.meaning_en ?? "").trim(),
+                explanation_id: String(p.explanation_id ?? "").trim(),
+                examples: Array.isArray(p.examples) ? (p.examples as GrammarExample[]) : [],
+                confused_with: Array.isArray(p.confused_with)
+                  ? p.confused_with.map(String)
+                  : [],
+              });
+            }
+          }
+        } catch {
+          // ignore CMS fetch fallback
+        }
+
         // 2. Load complete OpenJLPT N5-N1 grammar bundle
         const res = await fetch(`/data/bunpou-n${targetLevel}.json`);
         const openList: GrammarPoint[] = res.ok ? ((await res.json()) as GrammarPoint[]) : [];
 
-        // Merge with curated Indonesian entries first, deduplicating identical patterns
+        // Merge with Admin CMS entries first, then curated Supabase, then OpenJLPT
         const seen = new Set<string>();
         const combined: GrammarPoint[] = [];
 
-        for (const item of sbList) {
-          seen.add(normalizePatternKey(item.pattern));
-          combined.push(item);
+        for (const item of [...cmsList, ...sbList]) {
+          const key = normalizePatternKey(item.pattern);
+          if (!seen.has(key)) {
+            seen.add(key);
+            combined.push(item);
+          }
         }
         for (const item of openList) {
           const key = normalizePatternKey(item.pattern);
@@ -171,7 +224,11 @@ export default function BunpouPage() {
         setSelectedId(finalRows[0]?.external_id ?? "");
         setDataSourceLabel(
           `JLPT N${targetLevel} · ${finalRows.length} pola (${
-            sbList.length > 0 ? "Supabase ID + OpenJLPT" : "OpenJLPT Lengkap"
+            cmsList.length > 0
+              ? `+${cmsList.length} Admin CMS · OpenJLPT`
+              : sbList.length > 0
+                ? "Supabase ID + OpenJLPT"
+                : "OpenJLPT Lengkap"
           })`
         );
       } catch {
