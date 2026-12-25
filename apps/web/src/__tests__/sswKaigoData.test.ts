@@ -11,6 +11,7 @@ import {
   KAIGO_CHAPTER_3_QUESTIONS,
   KAIGO_CHAPTER_4_QUESTIONS,
   KAIGO_EXAM_PACKS,
+  KAIGO_JAPANESE_EXAM_QUESTIONS,
 } from "@/data/sswKaigoExtraBank";
 import {
   KAIGO_NIHONGO_PHRASE_SCENES,
@@ -59,17 +60,18 @@ describe("SSW Kaigo Bab 1 dataset integrity", () => {
     }
   });
 
-  it("contains 80 total unique SSW Kaigo CBT questions across 4 MHLW packs", () => {
-    expect(KAIGO_EXAM_PACKS).toHaveLength(4);
+  it("contains 100 total unique SSW Kaigo CBT questions across 5 Prometric packs", () => {
+    expect(KAIGO_EXAM_PACKS).toHaveLength(5);
     const all = [
       ...KAIGO_CHAPTER_1_QUESTIONS,
       ...KAIGO_CHAPTER_2_QUESTIONS,
       ...KAIGO_CHAPTER_3_QUESTIONS,
       ...KAIGO_CHAPTER_4_QUESTIONS,
+      ...KAIGO_JAPANESE_EXAM_QUESTIONS,
     ];
-    expect(all).toHaveLength(80);
+    expect(all).toHaveLength(100);
     const ids = new Set(all.map((q) => q.id));
-    expect(ids.size).toBe(80);
+    expect(ids.size).toBe(100);
     for (const q of all) {
       expect(q.options).toHaveLength(4);
       expect(q.options.some((o) => o.key === q.correctKey)).toBe(true);

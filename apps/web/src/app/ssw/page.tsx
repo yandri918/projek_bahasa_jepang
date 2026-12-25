@@ -37,6 +37,7 @@ import {
   KAIGO_DEMENTIA_TABLE,
   KAIGO_EXAM_CHEATSHEET,
   KAIGO_EXAM_PACKS,
+  KAIGO_JAPANESE_EXAM_QUESTIONS,
   KAIGO_SYMPATHETIC_TABLE,
   type KaigoPackId,
 } from "@/data/sswKaigoExtraBank";
@@ -132,6 +133,7 @@ export default function SswModulePage() {
       ...KAIGO_CHAPTER_2_QUESTIONS,
       ...KAIGO_CHAPTER_3_QUESTIONS,
       ...KAIGO_CHAPTER_4_QUESTIONS,
+      ...KAIGO_JAPANESE_EXAM_QUESTIONS,
     ],
     []
   );
@@ -141,6 +143,7 @@ export default function SswModulePage() {
     if (cbtPack === "bab2") return KAIGO_CHAPTER_2_QUESTIONS;
     if (cbtPack === "bab3") return KAIGO_CHAPTER_3_QUESTIONS;
     if (cbtPack === "bab4") return KAIGO_CHAPTER_4_QUESTIONS;
+    if (cbtPack === "nihongo") return KAIGO_JAPANESE_EXAM_QUESTIONS;
     return allKaigoQuestions;
   }, [cbtPack, allKaigoQuestions]);
 
@@ -723,10 +726,10 @@ export default function SswModulePage() {
             </div>
           )}
 
-          {/* TAB 4: LATIHAN CBT KAIGO (4 PAKET · 80 SOAL) */}
+          {/* TAB 4: LATIHAN CBT KAIGO (5 PAKET · 100 SOAL) */}
           {tab === "cbt" && (
             <div className="space-y-4">
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
                 {KAIGO_EXAM_PACKS.map((pk) => {
                   const isSel = cbtPack === pk.id;
                   return (
@@ -773,14 +776,14 @@ export default function SswModulePage() {
                       cbtPack === "all" ? "text-white/85" : "text-[#08665B]"
                     }`}
                   >
-                    全80問 · Bab 1–4
+                    全{allKaigoQuestions.length}問 · Bab 1–4 + Bahasa Kaigo
                   </div>
                   <p
                     className={`mt-1 text-[10.5px] ${
                       cbtPack === "all" ? "text-white/80" : "text-[#192741]/60"
                     }`}
                   >
-                    Gabungan seluruh 80 soal resmi bergaya Prometric.
+                    Gabungan seluruh {allKaigoQuestions.length} soal resmi bergaya Prometric.
                   </p>
                 </button>
               </div>
