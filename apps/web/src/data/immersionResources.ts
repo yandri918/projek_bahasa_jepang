@@ -29,7 +29,8 @@ export type VideoTopic =
   | "minna"
   | "choukai-n4"
   | "jlpt-n3"
-  | "kaiwa-kerja";
+  | "kaiwa-kerja"
+  | "podcast-jp";
 
 export interface CuratedYoutubeVideo {
   id: string;
@@ -52,6 +53,7 @@ export const VIDEO_TOPIC_LABELS: Record<VideoTopic, string> = {
   "choukai-n4": "Choukai JLPT N4",
   "jlpt-n3": "Bunpou JLPT N3",
   "kaiwa-kerja": "Kaiwa Kerja & 5S",
+  "podcast-jp": "Podcast Jepang (N3–N1)",
 };
 
 export const IMMERSION_RESOURCES: ImmersionResource[] = [
@@ -237,6 +239,18 @@ export const IMMERSION_RESOURCES: ImmersionResource[] = [
     descriptionId:
       "Podcast pendek 10–15 menit tentang topik kehidupan nyata di Jepang dengan kecepatan natural, ideal didengarkan sambil beraktivitas.",
     bestFor: "Immersion audio harian (15 menit/hari)",
+  },
+  {
+    id: "yt-harunonihongo",
+    name: "Haru no Nihongo",
+    handleOrDomain: "youtube.com/@harunonihongo",
+    url: "https://www.youtube.com/@harunonihongo",
+    category: "youtube-jp",
+    levelTag: "N3 – N1 · Podcast",
+    language: "Jepang Asli (Natural)",
+    descriptionId:
+      "Podcast bahasa Jepang natural oleh Haru-sensei (67K+ subscriber) membahas kehidupan sehari-hari, bahasa santai (tameguchi), dan obrolan panjang untuk melatih Choukai tingkat menengah–lanjut.",
+    bestFor: "Latihan listening natural & transisi ke N3–N1",
   },
 
   // Bacaan & Buku Gratis
@@ -625,5 +639,59 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
     viewsLabel: "2.6K views",
     topic: "kaiwa-kerja",
     levelTag: "Wawancara Kerja",
+  },
+
+  // Podcast Jepang (N3–N1) — Haru no Nihongo
+  {
+    id: "vid-haru-tameguchi",
+    videoId: "m85TzAJeyTQ",
+    title: "日本人は友達とどう話す？自然なタメ口を学ぼう！｜日本語ポッドキャスト (N2–N1)",
+    channelName: "Haru no Nihongo",
+    channelHandle: "@harunonihongo",
+    url: "https://www.youtube.com/watch?v=m85TzAJeyTQ",
+    thumbnailUrl: "https://i.ytimg.com/vi/m85TzAJeyTQ/hqdefault.jpg",
+    duration: "28:11",
+    viewsLabel: "10K views",
+    topic: "podcast-jp",
+    levelTag: "JLPT N2–N1 · Tameguchi",
+  },
+  {
+    id: "vid-haru-1hour",
+    videoId: "9FrreQ-WrmQ",
+    title: "自分のこと好きですか？自己肯定感と生きやすさ｜1 Hour Japanese Podcast (N3–N1)",
+    channelName: "Haru no Nihongo",
+    channelHandle: "@harunonihongo",
+    url: "https://www.youtube.com/watch?v=9FrreQ-WrmQ",
+    thumbnailUrl: "https://i.ytimg.com/vi/9FrreQ-WrmQ/hqdefault.jpg",
+    duration: "59:20",
+    viewsLabel: "57K views",
+    topic: "podcast-jp",
+    levelTag: "JLPT N3–N1 · 1 Jam",
+  },
+  {
+    id: "vid-haru-kuse",
+    videoId: "84Rslfl5WVU",
+    title: "変な癖、ありますか？日常の癖やこだわり｜日本語ポッドキャスト",
+    channelName: "Haru no Nihongo",
+    channelHandle: "@harunonihongo",
+    url: "https://www.youtube.com/watch?v=84Rslfl5WVU",
+    thumbnailUrl: "https://i.ytimg.com/vi/84Rslfl5WVU/hqdefault.jpg",
+    duration: "39:34",
+    viewsLabel: "26K views",
+    topic: "podcast-jp",
+    levelTag: "Podcast Natural",
+  },
+  {
+    id: "vid-haru-oya",
+    videoId: "dVNJ8t-xSVY",
+    title: "親はいつの間にか年を取る。今できることを考えた｜日本語ポッドキャスト",
+    channelName: "Haru no Nihongo",
+    channelHandle: "@harunonihongo",
+    url: "https://www.youtube.com/watch?v=dVNJ8t-xSVY",
+    thumbnailUrl: "https://i.ytimg.com/vi/dVNJ8t-xSVY/hqdefault.jpg",
+    duration: "39:05",
+    viewsLabel: "20K views",
+    topic: "podcast-jp",
+    levelTag: "Podcast N3–N1",
   },
 ];
