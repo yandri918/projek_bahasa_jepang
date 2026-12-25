@@ -9,6 +9,7 @@ import {
   Play,
   Search,
   Send,
+  ShieldCheck,
   Sparkles,
   Square,
   Volume2,
@@ -400,6 +401,36 @@ export default function SumberBelajarPage() {
           ))}
         </div>
       </section>
+
+      {/* Copyright & Creator Attribution Disclaimer */}
+      <aside className="rounded-3xl border border-[#192741]/12 bg-[#FAF8F3] p-5 text-xs leading-relaxed text-[#192741]/75">
+        <div className="flex items-center gap-2 font-bold text-[#192741]">
+          <ShieldCheck className="h-4 w-4 text-[#08665B]" />
+          Disclaimer Hak Cipta &amp; Atribusi Kreator
+        </div>
+        <ul className="mt-2 list-disc space-y-1 pl-5">
+          <li>
+            Seluruh video, thumbnail, nama channel, dan materi eksternal di halaman ini merupakan{" "}
+            <strong>hak cipta penuh milik masing-masing kreator YouTube dan penerbit resmi</strong>{" "}
+            yang bersangkutan.
+          </li>
+          <li>
+            AI Sensei <strong>tidak mengunduh, menyimpan, atau meng-upload ulang</strong> video
+            tersebut. Pemutaran dilakukan langsung melalui{" "}
+            <strong>Official YouTube Embed Player</strong> sehingga seluruh tayangan (views) dan
+            monetisasi tetap masuk sepenuhnya ke kreator asli.
+          </li>
+          <li>
+            Halaman kurasi sumber belajar ini disediakan secara <strong>gratis</strong> sebagai
+            referensi pendamping dan tidak diperjualbelikan sebagai konten berbayar.
+          </li>
+          <li>
+            Jika Anda adalah pemilik hak cipta atau kreator yang tidak berkenan channel/video Anda
+            ditampilkan di daftar referensi ini, silakan hubungi tim kami untuk penghapusan segera
+            (<em>takedown request</em>).
+          </li>
+        </ul>
+      </aside>
 
       {/* Fixed Modal YouTube Player (always visible on screen + clear Stop button) */}
       {activeVideo && (
