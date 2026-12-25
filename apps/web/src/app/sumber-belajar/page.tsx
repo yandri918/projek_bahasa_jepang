@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
   Clock,
@@ -10,6 +10,7 @@ import {
   Search,
   Send,
   Sparkles,
+  Square,
   Volume2,
   X,
   Youtube,
@@ -39,6 +40,15 @@ export default function SumberBelajarPage() {
   const [videoTopic, setVideoTopic] = useState<VideoTopic | "all">("all");
   const [activeVideo, setActiveVideo] = useState<CuratedYoutubeVideo | null>(null);
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeVideo]);
 
   // Quick "Ask AI Sensei about a phrase heard on YouTube" helper
   const [phraseInput, setPhraseInput] = useState("");
@@ -283,34 +293,6 @@ export default function SumberBelajarPage() {
           </div>
         </div>
 
-        {/* Inline YouTube Player */}
-        {activeVideo && (
-          <div className="overflow-hidden rounded-2xl border border-[#08665B]/30 bg-[#141413] text-white shadow-md">
-            <div className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs">
-              <div className="min-w-0 truncate font-bold">
-                {activeVideo.title} ·{" "}
-                <span className="font-normal text-white/75">{activeVideo.channelName}</span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveVideo(null)}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-white/20"
-              >
-                <X className="h-3.5 w-3.5" /> Tutup Player
-              </button>
-            </div>
-            <div className="aspect-video w-full">
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?autoplay=1`}
-                title={activeVideo.title}
-                className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
-          </div>
-        )}
-
         {/* Topic Filter */}
         <div className="flex flex-wrap gap-1.5">
           <button
@@ -386,13 +368,23 @@ export default function SumberBelajarPage() {
                 </div>
 
                 <div className="mt-3 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setActiveVideo(v)}
-                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[#08665B] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#065249]"
-                  >
-                    <Play className="h-3 w-3 fill-current" /> Tonton di Sini
-                  </button>
+                  {activeVideo?.id === v.id ? (
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideo(null)}
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-rose-700"
+                    >
+                      <Square className="h-3 w-3 fill-current" /> Berhenti
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setActiveVideo(v)}
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[#08665B] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#065249]"
+                    >
+                      <Play className="h-3 w-3 fill-current" /> Tonton di Sini
+                    </button>
+                  )}
                   <a
                     href={v.url}
                     target="_blank"
@@ -408,6 +400,72 @@ export default function SumberBelajarPage() {
           ))}
         </div>
       </section>
+
+      {/* Fixed Modal YouTube Player (always visible on screen + clear Stop button) */}
+      {activeVideo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          onClick={() => setActiveVideo(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeVideo.title}
+        >
+          <div
+            className="w-full max-w-4xl overflow-hidden rounded-3xl border border-white/15 bg-[#141413] text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-xs sm:px-5">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-bold text-white">{activeVideo.title}</p>
+                <p className="mt-0.5 text-[11px] text-white/70">
+                  {activeVideo.channelName} ({activeVideo.channelHandle}) · {activeVideo.duration}
+                </p>
+              </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={activeVideo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/10 px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-white/20"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> Buka YouTube
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-rose-600 px-3.5 py-1.5 text-[11px] font-bold text-white transition hover:bg-rose-700"
+                >
+                  <Square className="h-3 w-3 fill-current" /> Berhenti &amp; Tutup
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="aspect-video w-full bg-black">
+              <iframe
+                key={activeVideo.videoId}
+                src={`https://www.youtube.com/embed/${activeVideo.videoId}?autoplay=1&rel=0`}
+                title={activeVideo.title}
+                referrerPolicy="strict-origin-when-cross-origin"
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+
+            <div className="flex items-center justify-between bg-[#1c1c1a] px-4 py-2.5 text-[11px] text-white/70 sm:px-5">
+              <span>Tekan tombol ESC atau klik area gelap di luar video untuk berhenti.</span>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                className="font-bold text-rose-400 hover:text-rose-300"
+              >
+                Berhenti
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
