@@ -99,7 +99,7 @@ export const SSW_SECTORS: SswSectorOverview[] = [
     nameJa: "農業",
     reading: "のうぎょう",
     status: "active",
-    badge: "4 Paket · 75 Soal ASAT",
+    badge: "12 Paket · 300 Soal ASAT",
     examSummary: "Budidaya tanaman (Crop Farming), tanah & pupuk, padi/mesin/K3, & kotoba pertanian",
     passingScore: "Standar ASAT (≥ 60%)",
   },

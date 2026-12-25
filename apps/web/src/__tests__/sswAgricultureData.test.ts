@@ -9,11 +9,12 @@ import {
 } from "@/data/sswAgricultureData";
 import { SSW_SECTORS } from "@/data/sswKaigoData";
 
-describe("sswAgricultureData (ASAT Crop Farming)", () => {
-  it("activates the agriculture sector in SSW_SECTORS", () => {
+describe("sswAgricultureData (ASAT Crop Farming — 300 Questions)", () => {
+  it("activates the agriculture sector in SSW_SECTORS with 300-question badge", () => {
     const agri = SSW_SECTORS.find((s) => s.id === "agriculture");
     expect(agri).toBeDefined();
     expect(agri?.status).toBe("active");
+    expect(agri?.badge).toContain("300");
   });
 
   it("provides 3 official verified asat-nca.jp PDF download links", () => {
@@ -32,17 +33,19 @@ describe("sswAgricultureData (ASAT Crop Farming)", () => {
     expect(vocabIds.size).toBe(36);
   });
 
-  it("provides 75 unique CBT questions across 4 packs with valid answer keys", () => {
-    expect(AGRI_EXAM_PACKS.length).toBe(4);
-    expect(AGRI_CBT_QUESTIONS.length).toBe(75);
+  it("provides 300 unique CBT questions across 12 packs (25 each) with balanced A/B/C/D keys", () => {
+    expect(AGRI_EXAM_PACKS.length).toBe(12);
+    expect(AGRI_CBT_QUESTIONS.length).toBe(300);
 
     const ids = new Set<string>();
     const packCounts: Record<string, number> = {};
+    const keyCounts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
 
     for (const q of AGRI_CBT_QUESTIONS) {
       expect(ids.has(q.id)).toBe(false);
       ids.add(q.id);
       packCounts[q.packId] = (packCounts[q.packId] ?? 0) + 1;
+      keyCounts[q.correctKey] += 1;
 
       expect(q.options.length).toBe(4);
       const keys = q.options.map((o) => o.key);
@@ -51,11 +54,14 @@ describe("sswAgricultureData (ASAT Crop Farming)", () => {
       expect(q.explanationId.length).toBeGreaterThan(10);
     }
 
-    expect(packCounts).toEqual({
-      dasar: 20,
-      tanah: 20,
-      padi: 20,
-      kotoba: 15,
-    });
+    for (const pk of AGRI_EXAM_PACKS) {
+      expect(packCounts[pk.id]).toBe(25);
+    }
+
+    // Ensure answer distribution is balanced across A, B, C, D
+    expect(keyCounts.A).toBeGreaterThanOrEqual(50);
+    expect(keyCounts.B).toBeGreaterThanOrEqual(50);
+    expect(keyCounts.C).toBeGreaterThanOrEqual(50);
+    expect(keyCounts.D).toBeGreaterThanOrEqual(50);
   });
 });

@@ -1,0 +1,477 @@
+import type { AgriPackId, AgriQuestion } from "./sswAgricultureData";
+import { mapRawAgriQuestions } from "./sswAgricultureBank1";
+
+type ChoiceKey = "A" | "B" | "C" | "D";
+type RawAgriQ = [
+  id: string,
+  packId: AgriPackId,
+  subTopic: string,
+  questionId: string,
+  options: [string, string, string, string],
+  correctKey: ChoiceKey,
+  explanationId: string,
+  questionJa?: string,
+];
+
+// PAKET 4 (25 soal): Tanah, Tekstur, Struktur, pH & Pembajakan
+// PAKET 5 (25 soal): Pupuk NPK, Jenis Pupuk & Latihan Hitung Pupuk
+// PAKET 6 (25 soal): Pemulsaan, Irigasi, Rumah Kaca, Hidroponik & Pasca Panen
+const RAW_BANK_2: RawAgriQ[] = [
+  // ==================== PAKET 4 (25 SOAL) ====================
+  [
+    "ag-076", "p4", "Tekstur Tanah Jepang",
+    "Dalam standar klasifikasi tekstur tanah Jepang, empat kategori utama berdasarkan proporsi liat dan pasir adalah...",
+    ["Pasir, geluh, geluh lempung, dan lempung", "Batu, kerikil, aspal, dan beton", "Andosol, Venlo, rockwool, dan mulsa", "Asam, netral, basa, dan garam"],
+    "A", "Klasifikasi tekstur tanah berdasarkan ukuran partikel di Jepang meliputi pasir, geluh, geluh lempung, dan lempung.",
+  ],
+  [
+    "ag-077", "p4", "Kadar Liat Geluh Lempung",
+    "Berapakah persentase kandungan partikel liat pada tanah 'geluh lempung' menurut klasifikasi tanah Jepang?",
+    ["25,0% – 37,5%", "1,0% – 5,0%", "55,0% – 70,0%", "85,0% – 95,0%"],
+    "A", "Tanah geluh lempung memiliki kandungan liat sebesar 25,0% hingga 37,5%.",
+  ],
+  [
+    "ag-078", "p4", "Tanah Andosol",
+    "Tanah berwarna kehitaman khas dataran tinggi/ladang Jepang yang terbentuk dari endapan abu vulkanik disebut...",
+    ["Tanah Andosol (Kurobokudo)", "Tanah Pasir Gurun", "Tanah Kapur Karang", "Tanah Liat Merah Tropis"],
+    "A", "Andosol berasal dari abu vulkanik, ringan, kaya bahan organik, dan banyak dijumpai di lahan ladang Jepang.",
+  ],
+  [
+    "ag-079", "p4", "Sifat Tanah Pasir",
+    "Ciri utama tanah bertekstur pasir dibandingkan tanah lempung adalah...",
+    ["Drainase dan ventilasi udara sangat cepat, tetapi daya simpan air dan pupuk rendah", "Menahan air sangat lama hingga selalu tergenang", "Sangat lengket dan sulit dibajak saat basah", "Memiliki kadar liat di atas 60%"],
+    "A", "Pori besar pada tanah pasir membuat air dan pupuk cepat meresap/tercuci, sehingga perlu pemupukan bertahap dan bahan organik.",
+  ],
+  [
+    "ag-080", "p4", "Sifat Tanah Lempung",
+    "Keunggulan sekaligus tantangan pada tanah bertekstur lempung adalah...",
+    ["Daya simpan air dan pupuk tinggi, tetapi drainase serta sirkulasi udaranya cenderung lambat", "Tidak bisa menahan air sedikit pun", "Partikelnya lebih besar dari kerikil", "Selalu memiliki pH di atas 10"],
+    "A", "Tanah lempung kaya daya ikat hara dan air, namun mudah becek dan padat bila tidak dibajak dan diberi kompos.",
+  ],
+  [
+    "ag-081", "p4", "Struktur Tanah Remah",
+    "Mengapa struktur tanah remah (agregat / danryu kouzou) sangat diidamkan dalam budidaya tanaman?",
+    ["Karena menyeimbangkan ventilasi udara, daya simpan air, dan daya simpan unsur hara", "Karena membuat tanah mengeras seperti semen", "Karena mencegah akar menembus lapisan tanah", "Karena menghilangkan seluruh bahan organik"],
+    "A", "Agregat tanah menciptakan pori makro (udara & drainase) dan pori mikro (retensi air & hara) secara ideal.",
+  ],
+  [
+    "ag-082", "p4", "Cara Membentuk Struktur Remah",
+    "Tindakan yang paling efektif membantu pembentukan struktur tanah remah secara berkelanjutan adalah...",
+    ["Menambahkan bahan organik seperti kompos dan melakukan pengolahan tanah tepat waktu", "Menyiram bensin campuran ke permukaan ladang", "Memadatkan tanah basah terus-menerus dengan roda berat", "Membuang seluruh lapisan tanah atas"],
+    "A", "Kompos dan aktivitas mikroorganisme tanah merekatkan partikel tanah menjadi agregat remah yang stabil.",
+  ],
+  [
+    "ag-083", "p4", "Skala pH Tanah",
+    "Tanah dengan nilai pH kurang dari 7 (< 7) bersifat...",
+    ["Asam", "Basa (alkali)", "Netral sempurna", "Bebas air"],
+    "A", "Skala pH: < 7 asam, = 7 netral, > 7 basa. Curah hujan tinggi di Jepang cenderung membuat tanah menjadi asam.",
+  ],
+  [
+    "ag-084", "p4", "pH Ideal Bayam",
+    "Bayam sensitif terhadap tanah terlalu asam. Kisaran pH tanah yang paling sesuai untuk budidaya bayam adalah...",
+    ["pH 6,6 – 7,0", "pH 3,5 – 4,2", "pH 8,5 – 9,5", "pH 10,5 – 11,5"],
+    "A", "Bayam tumbuh optimal pada pH 6,6–7,0 (agak asam mendekati netral).",
+  ],
+  [
+    "ag-085", "p4", "Memperbaiki Tanah Asam",
+    "Bahan pembenah tanah yang umum ditaburkan petani untuk menaikkan pH tanah yang terlalu asam adalah...",
+    ["Kapur pertanian (sekkai / dolomit)", "Minyak berat pengering", "Bensin campuran", "Garam dapur murni"],
+    "A", "Pemberian kapur pertanian menetralkan keasaman tanah sehingga unsur hara kembali mudah diserap akar.",
+  ],
+  [
+    "ag-086", "p4", "Tujuan Pembajakan Tanah",
+    "Pembajakan tanah sebelum tanam terutama berfungsi memperbaiki...",
+    ["Sifat fisik tanah (menggemburkan, melancarkan udara dan air)", "Sifat kimia tanah secara otomatis tanpa kapur/pupuk", "Warna sinar matahari", "Kadar air gabah yang sudah di gudang"],
+    "A", "Pembajakan memperbaiki sifat fisik tanah (porositas, kegemburan, drainase), bukan mengubah sifat kimia tanah secara langsung.",
+  ],
+  [
+    "ag-087", "p4", "Tiga Sifat Tanah",
+    "Kesuburan tanah pertanian dinilai dari keseimbangan tiga aspek, yaitu...",
+    ["Sifat fisik, sifat kimia, dan sifat biologis tanah", "Sifat warna, berat traktor, dan harga jual", "Sifat atap, jendela, dan pintu gudang", "Sifat angin, salju, dan petir"],
+    "A", "Tanah sehat memiliki sifat fisik (remah/gembur), kimia (pH & hara seimbang), dan biologis (mikroorganisme baik aktif).",
+  ],
+  [
+    "ag-088", "p4", "Gangguan Tanam Berulang",
+    "Dampak buruk dari penanaman berurutan tanaman satu famili di lahan yang sama terus-menerus adalah...",
+    ["Patogen spesifik meningkat dan unsur hara tertentu terkuras habis", "Tanah otomatis menjadi semakin subur tiap tahun", "Gulma hilang permanen tanpa penyiangan", "pH tanah terkunci di angka 7,0"],
+    "A", "Penanaman monokultur berulang memicu penyakit tular tanah dan defisiensi hara tertentu.",
+  ],
+  [
+    "ag-089", "p4", "Solusi Penanaman Bergilir",
+    "Cara budidaya paling mendasar untuk mencegah gangguan tanam berulang di ladang adalah...",
+    ["Penanaman bergilir (rotasi tanaman berbeda famili)", "Menanam varietas yang sama 10 kali berturut-turut", "Menghentikan seluruh penyiraman selama 6 bulan", "Membakar seluruh lapisan atas tanah"],
+    "A", "Rotasi tanaman lintas famili memutus rantai patogen tular tanah dan menyeimbangkan serapan hara.",
+  ],
+  [
+    "ag-090", "p4", "Lapisan Olah Tanah",
+    "Lapisan tanah bagian atas yang digemburkan dengan bajak/rotary tempat sebagian besar akar tanaman berkembang disebut...",
+    ["Lapisan olah (sakudo)", "Lapisan batuan dasar", "Lapisan membran vinil", "Lapisan sekam"],
+    "A", "Lapisan olah yang cukup dalam dan gembur memberi ruang optimal bagi perakaran untuk menyerap air dan pupuk.",
+  ],
+  [
+    "ag-091", "p4", "Drainase Lahan Air Tanah Tinggi",
+    "Jika permukaan air tanah di suatu ladang tinggi sehingga mudah tergenang, tindakan yang benar sebelum menanam sayuran adalah...",
+    ["Membuat bedengan tinggi (taka-une) dan saluran pembuangan air", "Membuat lubang tanam sedalam mungkin tanpa saluran", "Menutup seluruh ladang dengan air setinggi 30 cm", "Memadatkan tanah agar air tidak bergerak"],
+    "A", "Bedengan tinggi menjaga zona perakaran tetap memiliki oksigen dan terhindar dari busuk akar.",
+  ],
+  [
+    "ag-092", "p4", "Pengaruh Hujan Deras pada Tanah",
+    "Di Jepang yang bercurah hujan cukup tinggi, air hujan yang meresap ke bawah secara terus-menerus cenderung menyebabkan...",
+    ["Tercucinya basa (kalsium/magnesium) sehingga tanah perlahan menjadi asam", "Tanah berubah menjadi sangat basa (pH 12)", "Kadar pasir berubah menjadi plastik", "Pupuk langsung naik ke permukaan atap"],
+    "A", "Pencucian (leaching) kation basa oleh hujan membuat tanah Jepang secara alami cenderung bersifat asam.",
+  ],
+  [
+    "ag-093", "p4", "Sifat Biologis Tanah",
+    "Peran penting mikroorganisme tanah yang menguntungkan bagi tanaman budidaya adalah...",
+    ["Menguraikan bahan organik menjadi unsur hara yang dapat diserap akar dan menekan patogen", "Menghancurkan mesin traktor di gudang", "Menghalangi cahaya masuk ke daun", "Menguapkan seluruh air irigasi"],
+    "A", "Mikroorganisme pengurai mengubah kompos/sisa tanaman menjadi hara tersedia dan menjaga keseimbangan ekosistem tanah.",
+  ],
+  [
+    "ag-094", "p4", "Pengukuran EC Tanah",
+    "Selain pH, nilai EC (Electrical Conductivity) pada tanah rumah kaca sering diukur untuk mengetahui...",
+    ["Tingkat konsentrasi garam/pupuk terlarut agar tidak terjadi penumpukan garam berlebih", "Kecepatan angin di luar rumah kaca", "Umur pakai mesin combine", "Kadar air gabah padi"],
+    "A", "Di rumah kaca yang tidak terkena hujan, sisa pupuk mudah menumpuk (EC tinggi) sehingga dapat merusak akar tanaman.",
+  ],
+  [
+    "ag-095", "p4", "Penumpukan Garam di Rumah Kaca",
+    "Mengapa penumpukan garam pupuk (enrui shuseki) lebih sering terjadi di dalam rumah kaca dibanding lahan terbuka?",
+    ["Karena tanah di dalam rumah kaca tidak terkena pencucian alami air hujan", "Karena di rumah kaca tidak pernah memakai pupuk", "Karena rumah kaca selalu terendam air laut", "Karena suhu rumah kaca selalu di bawah 0°C"],
+    "A", "Atap rumah kaca menghalangi air hujan sehingga kelebihan garam pupuk mengendap di permukaan tanah.",
+  ],
+  [
+    "ag-096", "p4", "Sterilisasi Tanah dengan Panas Matahari",
+    "Teknik ramah lingkungan di musim panas untuk menekan hama/patogen tanah di rumah kaca tertutup disebut...",
+    ["Solarisasi tanah (pemanasan tanah dengan sinar matahari)", "Pembekuan tanah dengan es kering", "Penyiraman minyak ringan", "Pembakaran jerami di dalam ruangan tertutup"],
+    "A", "Solarisasi memanfaatkan panas matahari pada tanah lembap tertutup plastik di musim panas untuk mematikan patogen tular tanah.",
+  ],
+  [
+    "ag-097", "p4", "Fungsi Bahan Organik (Kompos)",
+    "Pemberian kompos matang pada tanah pertanian bermanfaat sekaligus bagi tiga sifat tanah, yaitu...",
+    ["Menggemburkan tanah (fisik), menyuplai hara (kimia), dan menghidupkan mikroba baik (biologis)", "Membuat tanah menjadi kedap udara total", "Menggantikan fungsi mesin pemanen padi", "Menghapus kebutuhan penyinaran matahari"],
+    "A", "Kompos matang memperbaiki struktur remah, meningkatkan daya ikat hara, serta menjadi sumber energi mikroorganisme tanah.",
+  ],
+  [
+    "ag-098", "p4", "Bahaya Kompos Belum Matang",
+    "Mengapa pemberian pupuk kandang/kompos yang belum matang sempurna tepat sebelum tanam berbahaya bagi tanaman?",
+    ["Karena fermentasi lanjutan di tanah menghasilkan panas dan gas berbahaya serta mengikat Nitrogen tanah", "Karena kompos belum matang langsung berubah menjadi batu kerikil", "Karena membuat daun langsung berwarna perak", "Karena menaikkan tegangan listrik rumah kaca"],
+    "A", "Kompos mentah masih berfermentasi sehingga dapat membakar akar dan memicu kekurangan Nitrogen sementara.",
+  ],
+  [
+    "ag-099", "p4", "Pengolahan Tanah Saat Terlalu Basah",
+    "Apa akibatnya jika petani membajak tanah lempung saat kondisi tanah masih terlalu basah berlumpur?",
+    ["Struktur tanah rusak, menggumpal keras saat kering, dan membentuk lapisan padat", "Tanah langsung berubah menjadi struktur remah sempurna", "pH tanah langsung naik menjadi 7,0", "Bibit langsung berbuah dalam seminggu"],
+    "A", "Membajak tanah ladang saat terlalu basah merusak agregat tanah dan menyebabkan pemadatan.",
+  ],
+  [
+    "ag-100", "p4", "Analisis Tanah Sebelum Tanam",
+    "Manfaat melakukan uji/analisis tanah secara berkala sebelum menentukan dosis pemupukan adalah...",
+    ["Mengetahui kondisi pH dan kadar hara yang ada agar pemupukan tepat sasaran dan hemat biaya", "Menentukan merek topi yang dipakai pekerja", "Mengetahui jumlah jam kerja harian traktor", "Menggantikan fungsi kacamata pelindung pestisida"],
+    "A", "Analisis tanah mencegah pemupukan berlebih (boros & mencemari) maupun kekurangan hara.",
+  ],
+
+  // ==================== PAKET 5 (25 SOAL) ====================
+  [
+    "ag-101", "p5", "Tiga Unsur Utama Pupuk",
+    "Tiga unsur hara makro yang dikenal sebagai '3 elemen utama pupuk' adalah...",
+    ["Nitrogen (N), Fosfor (P), dan Kalium (K)", "Oksigen, Hidrogen, dan Karbon", "Natrium, Klorin, dan Timbal", "Emas, Perak, dan Tembaga"],
+    "A", "Nitrogen (N), Fosfor (P), dan Kalium (K) adalah 3 unsur utama yang selalu dicantumkan pada label pupuk majemuk.",
+  ],
+  [
+    "ag-102", "p5", "Urutan Angka NPK",
+    "Pada karung pupuk tertulis rasio '14-10-12'. Urutan persentase unsur yang benar adalah...",
+    ["14% Nitrogen (N), 10% Fosfor (P), dan 12% Kalium (K)", "14% Kalium, 10% Nitrogen, dan 12% Fosfor", "14% Air, 10% Tanah, dan 12% Kapur", "14% Fosfor, 10% Kalium, dan 12% Nitrogen"],
+    "A", "Standar internasional dan Jepang selalu menuliskan urutan N – P – K.",
+  ],
+  [
+    "ag-103", "p5", "Hitung NPK Multi Karung",
+    "Tersedia 4 karung pupuk seberat 25 kg per karung dengan rasio NPK 11-6-8. Berapakah total berat Nitrogen (N)?",
+    ["11 kg", "6 kg", "8 kg", "25 kg"],
+    "A", "Total pupuk = 4 × 25 kg = 100 kg. Kandungan N = 100 kg × 11% = 11 kg.",
+  ],
+  [
+    "ag-104", "p5", "Hitung NPK Multi Karung",
+    "Dari 4 karung pupuk seberat 25 kg per karung dengan rasio NPK 11-6-8, berapakah total berat unsur Fosfor (P)?",
+    ["6 kg", "11 kg", "8 kg", "24 kg"],
+    "A", "Total pupuk = 100 kg. Rasio P = 6%, maka Fosfor = 100 kg × 6% = 6 kg.",
+  ],
+  [
+    "ag-105", "p5", "Hitung NPK Multi Karung",
+    "Dari 4 karung pupuk seberat 25 kg per karung dengan rasio NPK 11-6-8, berapakah total berat unsur Kalium (K)?",
+    ["8 kg", "6 kg", "11 kg", "32 kg"],
+    "A", "Total pupuk = 100 kg. Rasio K = 8%, maka Kalium = 100 kg × 8% = 8 kg.",
+  ],
+  [
+    "ag-106", "p5", "Hitung Pupuk Superfosfat",
+    "Untuk mendapatkan 15 kg unsur Fosfor (P) menggunakan pupuk Superfosfat berkadar 30%, berapa kg pupuk yang dibutuhkan?",
+    ["50 kg", "4,5 kg", "30 kg", "45 kg"],
+    "A", "Berat pupuk = Target unsur ÷ Persentase = 15 kg ÷ 0,30 = 50 kg.",
+  ],
+  [
+    "ag-107", "p5", "Hitung Pupuk Tunggal",
+    "Jika lahan membutuhkan 12 kg unsur Fosfor (P) dan tersedia pupuk Superfosfat berkadar 20%, berapa kg pupuk yang harus disiapkan?",
+    ["60 kg", "2,4 kg", "24 kg", "40 kg"],
+    "A", "12 kg ÷ 0,20 = 60 kg pupuk Superfosfat.",
+  ],
+  [
+    "ag-108", "p5", "Hitung Pupuk NPK 20 kg",
+    "Dalam 1 karung pupuk seberat 20 kg dengan rasio NPK 10-8-8, berapa kg kandungan unsur Fosfor (P)?",
+    ["1,6 kg", "2,0 kg", "8,0 kg", "16,0 kg"],
+    "A", "20 kg × 8% (0,08) = 1,6 kg Fosfor.",
+  ],
+  [
+    "ag-109", "p5", "Hitung Pupuk NPK 50 kg",
+    "Dalam 1 karung pupuk seberat 50 kg dengan rasio NPK 10-8-8, berapakah kandungan unsur Kalium (K)?",
+    ["4 kg", "5 kg", "8 kg", "10 kg"],
+    "A", "50 kg × 8% (0,08) = 4 kg Kalium.",
+  ],
+  [
+    "ag-110", "p5", "Hitung Pupuk NPK 20 kg",
+    "Dalam 1 karung pupuk seberat 20 kg dengan rasio NPK 10-8-8, berapakah kandungan unsur Nitrogen (N)?",
+    ["2 kg", "1,6 kg", "10 kg", "4 kg"],
+    "A", "20 kg × 10% (0,10) = 2 kg Nitrogen.",
+  ],
+  [
+    "ag-111", "p5", "Hitung Pupuk Urea",
+    "Jika dibutuhkan 9,2 kg unsur Nitrogen (N) dengan memakai pupuk Urea berkadar Nitrogen 46%, berapa kg Urea yang dibutuhkan?",
+    ["20 kg", "4,2 kg", "46 kg", "10 kg"],
+    "A", "9,2 kg ÷ 0,46 = 20 kg pupuk Urea.",
+  ],
+  [
+    "ag-112", "p5", "Hitung Pupuk 3 Karung",
+    "Petani menebar 3 karung pupuk seberat 20 kg per karung dengan rasio NPK 15-15-15. Berapa kg total unsur Nitrogen (N) yang diberikan?",
+    ["9 kg", "3 kg", "15 kg", "45 kg"],
+    "A", "Total pupuk = 3 × 20 kg = 60 kg. Kandungan N = 60 kg × 15% = 9 kg.",
+  ],
+  [
+    "ag-113", "p5", "Hitung Dosis per Area",
+    "Dosis anjuran pupuk majemuk adalah 40 kg per 10 are (10a). Berapa kg pupuk yang dibutuhkan untuk lahan seluas 25 are?",
+    ["100 kg", "80 kg", "60 kg", "120 kg"],
+    "A", "40 kg × (25 ÷ 10) = 40 × 2,5 = 100 kg.",
+  ],
+  [
+    "ag-114", "p5", "Hitung Total Unsur",
+    "Dalam 2 karung pupuk masing-masing 25 kg berlabel NPK 8-8-8, berapa kg kandungan unsur Kalium (K)?",
+    ["4 kg", "2 kg", "8 kg", "16 kg"],
+    "A", "Total pupuk = 50 kg. Kalium = 50 kg × 8% = 4 kg.",
+  ],
+  [
+    "ag-115", "p5", "Pupuk Kerja Cepat",
+    "Karakteristik utama pupuk kerja cepat (sokkousei hiryou) adalah...",
+    ["Cepat larut dan segera bekerja bagi tanaman dengan masa efektif hingga sekitar 30 hari", "Baru mulai larut setelah 12 bulan di dalam tanah", "Hanya tersedia dalam bentuk kayu gelondongan", "Tidak bisa dipakai untuk pupuk tambahan"],
+    "A", "Pupuk kerja cepat bereaksi segera setelah diberikan dan bertahan efektif sekitar 30 hari.",
+  ],
+  [
+    "ag-116", "p5", "Pupuk Lepas Lambat",
+    "Keunggulan utama pupuk lepas lambat (kankousei hiryou) adalah...",
+    ["Melepaskan unsur hara secara bertahap dalam jangka panjang sehingga menghemat frekuensi pemupukan", "Langsung habis tercuci dalam 1 jam", "Membuat akar tanaman terbakar seketika", "Hanya boleh dipakai untuk padi kering di gudang"],
+    "A", "Pupuk lepas lambat (seperti pupuk bersalut) menyuplai hara perlahan sesuai kebutuhan tumbuh tanaman.",
+  ],
+  [
+    "ag-117", "p5", "Pupuk Dasar (Motogoe)",
+    "Pupuk yang dicampurkan ke tanah sebelum penanaman benih atau pemindahan bibit disebut...",
+    ["Pupuk dasar (motogoe)", "Pupuk malai", "Herbisida kontak", "Larutan pra-pendinginan"],
+    "A", "Pupuk dasar (motogoe) menyediakan cadangan nutrisi awal saat akar mulai berkembang.",
+  ],
+  [
+    "ag-118", "p5", "Pupuk Tambahan (Tsuigi)",
+    "Pupuk yang diberikan pada saat tanaman sedang tumbuh untuk menambah nutrisi sesuai fase perkembangan disebut...",
+    ["Pupuk tambahan (tsuigi)", "Pupuk dasar (motogoe)", "Kain kanreisha", "Pelumpuran sawah"],
+    "A", "Pupuk tambahan (tsuigi) melengkapi kekurangan hara selama masa pertumbuhan dan pembuahan.",
+  ],
+  [
+    "ag-119", "p5", "Pupuk Organik vs Anorganik",
+    "Contoh pupuk organik yang berasal dari bahan alami makhluk hidup adalah...",
+    ["Kompos, tepung tulang, bungkil minyak, dan pupuk kandang", "Urea sintetis dan superfosfat kimia", "Minyak ringan dan bensin", "Membran vinil klorida"],
+    "A", "Pupuk organik berasal dari sisa tanaman/hewan dan umumnya bersifat lepas lambat sekaligus memperbaiki struktur tanah.",
+  ],
+  [
+    "ag-120", "p5", "Pupuk Cair",
+    "Kelebihan penggunaan pupuk cair (ekihi) pada budidaya sayuran atau rumah kaca adalah...",
+    ["Sangat cepat diserap tanaman dan mudah diatur dosisnya lewat sistem penyiraman", "Tidak memerlukan air sama sekali", "Bertahan selama 5 tahun tanpa perlu ditambah", "Berfungsi sebagai bahan bakar traktor"],
+    "A", "Pupuk cair bekerja sangat cepat sehingga ideal untuk pupuk tambahan atau sistem fertigasi tetes.",
+  ],
+  [
+    "ag-121", "p5", "Pemupukan Berlebihan",
+    "Apa risiko utama apabila petani memberikan pupuk kimia jauh melebihi dosis anjuran?",
+    ["Akar rusak akibat konsentrasi garam tinggi (gangguan pupuk) dan mencemari air tanah", "Tanaman menjadi kebal terhadap semua hama", "Biaya produksi turun menjadi nol", "pH tanah otomatis menjadi 7,0"],
+    "A", "Over-fertilizing menyebabkan plasmolisis/kerusakan akar, pertumbuhan tidak seimbang, serta pencemaran nitrat pada air tanah.",
+  ],
+  [
+    "ag-122", "p5", "Unsur Hara Sekunder & Mikro",
+    "Selain N, P, dan K, unsur Kalsium (Ca) dan Magnesium (Mg) penting bagi tanaman. Kekurangan Kalsium pada tomat sering menyebabkan...",
+    ["Busuk ujung buah (shiri-gusare)", "Buah berubah menjadi biji padi", "Batang tumbuh lurus sepanjang 10 meter", "Daun menjadi tahan suhu 90°C"],
+    "A", "Defisiensi Kalsium (sering dipicu pengairan tidak stabil) menyebabkan bercak hitam/busuk pada ujung buah tomat.",
+  ],
+  [
+    "ag-123", "p5", "Cara Menebar Pupuk Tambahan",
+    "Saat memberikan pupuk tambahan berupa butiran di bedengan, sebaiknya pupuk diletakkan...",
+    ["Pada jarak tertentu di sekitar zona akar/samping tanaman, tidak menempel langsung pada pangkal batang atau daun", "Ditumpuk langsung menutupi seluruh pucuk daun muda", "Dibuang ke saluran pembuangan di luar ladang", "Dicampur dengan bensin sebelum ditebar"],
+    "A", "Kontak langsung butiran pupuk pekat dengan daun atau pangkal batang dapat menyebabkan luka bakar pupuk.",
+  ],
+  [
+    "ag-124", "p5", "Penyimpanan Pupuk",
+    "Bagaimana cara menyimpan karung pupuk kimia di gudang pertanian yang benar?",
+    ["Di tempat kering, tidak lembap, beralas palet, dan terpisah dari bahan bakar/pestisida", "Di luar ruangan terkena hujan agar langsung larut", "Bersebelahan dengan kompor menyala", "Di dalam tangki air minum"],
+    "A", "Kelembapan membuat pupuk menggumpal dan rusak; pemisahan dari BBM/pestisida penting untuk keselamatan gudang.",
+  ],
+  [
+    "ag-125", "p5", "Hitung Pupuk Kalium",
+    "Untuk memenuhi kebutuhan 10 kg Kalium (K) memakai pupuk Kalium Klorida berkadar 50%, berapa kg pupuk yang diperlukan?",
+    ["20 kg", "5 kg", "50 kg", "15 kg"],
+    "A", "10 kg ÷ 0,50 = 20 kg pupuk Kalium Klorida.",
+  ],
+
+  // ==================== PAKET 6 (25 SOAL) ====================
+  [
+    "ag-126", "p6", "Fungsi Pemulsaan",
+    "Manfaat utama pemasangan mulsa plastik (mulching) pada permukaan bedengan sayuran adalah...",
+    ["Mengatur suhu tanah, menjaga kelembapan, menekan gulma, dan mencegah erosi pupuk", "Menghalangi akar menyerap air dari bawah tanah", "Menggantikan fungsi mesin combine saat panen", "Menghasilkan listrik 200V tiga fasa"],
+    "A", "Mulsa menstabilkan suhu dan kadar air tanah, menekan pertumbuhan gulma, serta mencegah percikan patogen tanah ke daun.",
+  ],
+  [
+    "ag-127", "p6", "Mulsa Bening vs Mulsa Hitam",
+    "Jenis mulsa plastik yang paling tinggi efeknya dalam menaikkan suhu tanah adalah...",
+    ["Mulsa bening (transparan)", "Mulsa hitam pekat", "Mulsa putih-perak", "Mulsa jerami kering"],
+    "A", "Mulsa bening meneruskan radiasi matahari langsung ke tanah sehingga efek pemanasan tanahnya tertinggi (namun gulma masih bisa tumbuh di bawahnya).",
+  ],
+  [
+    "ag-128", "p6", "Keunggulan Mulsa Hitam",
+    "Alasan utama petani memilih mulsa plastik berwarna hitam adalah...",
+    ["Sangat efektif menghalangi cahaya matahari sehingga menekan pertumbuhan gulma", "Menaikkan suhu tanah lebih tinggi daripada mulsa bening", "Bisa dimakan langsung oleh ternak", "Otomatis larut dalam 2 hari"],
+    "A", "Mulsa hitam memblokir cahaya di permukaan tanah sehingga gulma tidak dapat berfotosintesis dan mati.",
+  ],
+  [
+    "ag-129", "p6", "Mulsa Perak (Silver)",
+    "Selain mengatur suhu tanah, mulsa berwarna perak (silver mulch) sering dimanfaatkan petani untuk...",
+    ["Memantulkan cahaya guna mengusir hama kutu daun (aphid) yang membawa virus", "Menarik lebih banyak serangga hama ke daun", "Menggelapkan bagian dalam rumah kaca", "Mempercepat pembekuan air irigasi"],
+    "A", "Pantulan sinar ultraviolet dari mulsa perak mengganggu orientasi kutu daun dan thrips sehingga menekan penularan virus.",
+  ],
+  [
+    "ag-130", "p6", "Penanganan Limbah Plastik Mulsa",
+    "Setelah panen selesai, bagaimana cara membuang limbah plastik mulsa atau membran rumah kaca bekas sesuai hukum di Jepang?",
+    ["Dikumpulkan bersih dan diserahkan ke pengelola/ahli limbah industri berizin", "Dibakar di pinggir ladang pada sore hari", "Dibuang ke sungai irigasi agar terbawa arus", "Ditinggalkan dan dibajak masuk ke dalam tanah"],
+    "A", "Plastik pertanian termasuk limbah industri; membakar sembarangan atau membuang ke sungai dilarang keras di Jepang.",
+  ],
+  [
+    "ag-131", "p6", "Penyiraman Hemat Air",
+    "Metode penyiraman yang paling hemat air dan langsung menyasar zona perakaran di pangkal tanaman adalah...",
+    ["Penyiraman tetes menggunakan selang tetes (tube penyiram air)", "Menggenangi seluruh jalan gudang dengan air", "Menyemprotkan air ke atap luar rumah kaca", "Menunggu hujan satu tahun sekali"],
+    "A", "Selang tetes (drip tube) mengalirkan air tepat ke pangkal tanaman dengan penguapan minimal dan tidak membasahi daun.",
+  ],
+  [
+    "ag-132", "p6", "Alat Penyiraman",
+    "Alat penyiraman berbentuk pancuran berputar untuk menyiram area lahan luas secara merata seperti hujan disebut...",
+    ["Sprinkler", "Tensiometer", "Rotary harrow", "Combine"],
+    "A", "Sprinkler menyemprotkan air secara melingkar/merata di lahan luas; untuk skala kecil/bibit digunakan gembor (mulut gembor).",
+  ],
+  [
+    "ag-133", "p6", "Alat Ukur Kadar Air Tanah",
+    "Alat yang ditancapkan ke tanah untuk mengukur tegangan/kadar air tanah guna menentukan waktu penyiraman disebut...",
+    ["Tensiometer", "Speed sprayer", "Hammer knife", "Transplanter"],
+    "A", "Tensiometer mengukur ketersediaan air tanah (nilai pF) agar penyiraman dilakukan tepat waktu.",
+  ],
+  [
+    "ag-134", "p6", "Kadar Air Tanah Optimal",
+    "Berapakah kisaran kadar air tanah yang umumnya dianggap tepat untuk pertumbuhan sebagian besar tanaman sayuran?",
+    ["35% – 55%", "2% – 5%", "85% – 98%", "100% terendam penuh"],
+    "A", "Kadar air tanah optimal berada pada kisaran 35–55% sehingga ketersediaan air dan oksigen akar tetap seimbang.",
+  ],
+  [
+    "ag-135", "p6", "Waktu Penyiraman Terbaik",
+    "Pada musim panas, waktu penyiraman yang paling dianjurkan adalah...",
+    ["Pagi hari saat suhu masih sejuk agar air terserap optimal dan daun cepat kering", "Tepat tengah hari saat matahari paling terik menyengat", "Larut malam hingga seluruh daun basah kuyup sampai pagi", "Saat badai angin kencang"],
+    "A", "Penyiraman pagi hari mendukung fotosintesis siang hari dan mencegah kelembapan malam berlebih yang memicu jamur.",
+  ],
+  [
+    "ag-136", "p6", "Tipe Rumah Kaca",
+    "Beberapa bentuk konstruksi rumah kaca yang dikenal di Jepang antara lain...",
+    ["Tipe atap kedua sisi, tipe bulat (pipe house), tipe Venlo, dan tipe three-quarter", "Tipe traktor, tipe combine, dan tipe rotary", "Tipe Andosol, tipe geluh, dan tipe pasir", "Tipe Indica dan tipe Japonica"],
+    "A", "Keempat tipe tersebut adalah desain utama fasilitas rumah kaca/greenhouse dalam kurikulum ASAT.",
+  ],
+  [
+    "ag-137", "p6", "Kekurangan Rumah Kaca Tipe Venlo",
+    "Meskipun efisien dan berstruktur kokoh, kekurangan yang perlu diperhatikan pada rumah kaca tipe Venlo (atap bersambung) adalah...",
+    ["Intensitas cahaya sedikit berkurang di bagian sambungan/talang rangka atap", "Tidak dapat dipasang sistem pemanas sama sekali", "Hanya bisa dipakai satu minggu lalu dibuang", "Atapnya terbuat dari tanah lempung"],
+    "A", "Banyaknya rangka dan talang sambungan pada tipe Venlo sedikit menghalangi masuknya sinar matahari.",
+  ],
+  [
+    "ag-138", "p6", "Ventilasi Alami vs Paksa",
+    "Perbedaan antara ventilasi alami dan ventilasi paksa di dalam rumah kaca adalah...",
+    ["Ventilasi alami membuka jendela atap/samping, sedangkan ventilasi paksa memakai kipas angin (exhaust fan)", "Ventilasi alami memakai AC listrik 200V, ventilasi paksa membuka pintu", "Ventilasi alami hanya dipakai saat malam hari", "Ventilasi paksa tidak memerlukan listrik"],
+    "A", "Ventilasi alami mengandalkan bukaan jendela & perbedaan suhu/angin; ventilasi paksa menggunakan kipas mekanis.",
+  ],
+  [
+    "ag-139", "p6", "Membran Vinil Klorida",
+    "Keunggulan utama membran vinil klorida (noubi) sebagai bahan penutup rumah kaca adalah...",
+    ["Daya tembus cahaya tinggi dan kemampuan retensi panas (insulasi malam) yang sangat baik", "Berwarna hitam pekat tidak tembus cahaya", "Hanya tahan dipakai 3 hari", "Terbuat dari besi baja tebal"],
+    "A", "Membran vinil klorida terkenal transparan dan mampu menahan radiasi panas agar suhu malam rumah kaca tidak cepat turun.",
+  ],
+  [
+    "ag-140", "p6", "Membran Plastik Tegar",
+    "Berapa lama rata-rata ketahanan (umur pakai) membran plastik tegar (hard plastic film/sheet) untuk penutup rumah kaca?",
+    ["Lebih dari 10 tahun", "Hanya 3–6 bulan", "1–2 tahun saja", "Maksimal 30 hari"],
+    "A", "Penutup plastik tegar (seperti fluororesin/polikarbonat) memiliki daya tahan tinggi lebih dari 10 tahun.",
+  ],
+  [
+    "ag-141", "p6", "Kain Kanreisha",
+    "Fungsi utama pemasangan kain 'kanreisha' pada rumah kaca atau bedengan di musim panas adalah...",
+    ["Menghalangi cahaya matahari berlebih (naungan) sambil tetap menjaga sirkulasi ventilasi udara", "Menutup rapat udara agar suhu naik hingga 60°C", "Menjadi media tanam pengganti tanah sawah", "Menyaring bahan bakar solar traktor"],
+    "A", "Kanreisha berbentuk jaring tenun sehingga mengurangi terik matahari dan serangan serangga tanpa menyumbat aliran udara.",
+  ],
+  [
+    "ag-142", "p6", "Kain Nonwoven (Fushokufu)",
+    "Dalam budidaya rumah kaca, kain nonwoven (kain bukan tenunan) paling sering digunakan sebagai...",
+    ["Tirai/gorden retensi panas di dalam rumah kaca atau penutup ringan pelindung embun beku", "Bahan bakar mesin pengering gabah", "Rangka tiang besi utama rumah kaca", "Pengganti pisau pemotong rumput"],
+    "A", "Kain nonwoven ringan, meneruskan sebagian cahaya dan udara, serta efektif menahan panas saat dipasang sebagai tirai/penutup.",
+  ],
+  [
+    "ag-143", "p6", "Pengertian Hidroponik",
+    "Sistem budidaya tanaman tanpa menggunakan tanah, di mana akar langsung disuplai air dan larutan unsur hara disebut...",
+    ["Hidroponik (suikou saibai / youeki saibai)", "Shirokaki", "Lahan terbuka (roji)", "Pembajakan dalam"],
+    "A", "Hidroponik menggantikan tanah dengan larutan nutrisi terukur sehingga kebersihan dan keseragaman pertumbuhan tinggi.",
+  ],
+  [
+    "ag-144", "p6", "Sistem Hiponika",
+    "Ciri khas budidaya hidroponik sistem 'hiponika' dibandingkan kultur rockwool adalah...",
+    ["Tidak menggunakan media padat; akar langsung terendam dalam aliran larutan nutrisi beroksigen", "Memakai campuran tanah lempung dan pasir 50%", "Hanya bisa dipakai untuk pohon apel", "Tidak membutuhkan air maupun listrik"],
+    "A", "Sistem hiponika (NFT/DFT tanpa media padat) mensirkulasikan larutan nutrisi kaya oksigen langsung ke perakaran.",
+  ],
+  [
+    "ag-145", "p6", "Kultur Rockwool",
+    "Media tanam padat buatan berbentuk serat wol batu yang steril dan banyak dipakai dalam hidroponik tomat/paprika di Jepang adalah...",
+    ["Rockwool", "Jerami padi mentah", "Tanah Andosol", "Sekam bakar"],
+    "A", "Rockwool menahan air dan udara dengan baik, ringan, steril, dan menjadi penopang akar pada sistem irigasi tetes nutrisi.",
+  ],
+  [
+    "ag-146", "p6", "Kelebihan Hidroponik",
+    "Salah satu keunggulan besar budidaya hidroponik di dalam rumah kaca adalah...",
+    ["Terhindar dari gangguan tanam berulang (penyakit tular tanah) dan pengendalian nutrisi lebih presisi", "Tidak pernah membutuhkan listrik maupun pemantauan", "Biaya pembangunan awalnya selalu Rp 0", "Tidak memerlukan cahaya matahari"],
+    "A", "Tanpa tanah, risiko patogen tular tanah menurun drastis dan EC/pH larutan nutrisi dapat dikontrol tepat.",
+  ],
+  [
+    "ag-147", "p6", "Pra-pendinginan (Pre-cooling / Yorei)",
+    "Mengapa hasil panen sayuran dan buah segera menjalani proses pra-pendinginan (yorei) setelah dipetik?",
+    ["Untuk membuang panas lapang, memperlambat respirasi, dan menjaga kesegaran hingga sampai ke konsumen", "Agar sayuran membeku keras seperti batu es", "Untuk mempercepat penguningan daun", "Untuk mengeringkan kadar air hingga 0%"],
+    "A", "Pra-pendinginan menekan laju respirasi dan penguapan air pasca panen sehingga kualitas dan daya simpan meningkat.",
+  ],
+  [
+    "ag-148", "p6", "Rantai Dingin (Cold Chain)",
+    "Menjaga suhu rendah secara konsisten mulai dari pra-pendinginan di kebun, pengangkutan truk berpendingin, hingga display toko disebut sistem...",
+    ["Cold chain (rantai dingin)", "Whole Crop Silage", "Rotasi tanaman", "Pelumpuran sawah"],
+    "A", "Cold chain memastikan kesegaran produk hortikultura tetap optimal sepanjang jalur distribusi.",
+  ],
+  [
+    "ag-149", "p6", "Pengelolaan Suhu Rumah Kaca",
+    "Pada musim dingin malam hari, untuk menjaga suhu di dalam rumah kaca tetap hangat sekaligus hemat bahan bakar pemanas, petani memasang...",
+    ["Tirai retensi panas berlapis (seperti kain nonwoven/film dalam) sebelum matahari terbenam", "Jendela terbuka lebar sepanjang malam", "Sprinkler air dingin ke atas atap", "Kipas pembuang udara berkecepatan penuh"],
+    "A", "Menutup tirai termal bagian dalam sebelum suhu luar anjlok menghemat energi pemanas secara signifikan.",
+  ],
+  [
+    "ag-150", "p6", "Kebersihan Fasilitas Pasca Panen",
+    "Ruang penyortiran dan pengemasan hasil panen harus selalu dijaga kebersihannya terutama untuk mencegah...",
+    ["Kontaminasi kotoran, benda asing, dan pembusukan mikroba pada produk segar", "Masuknya sinar lampu ruangan", "Terlalu cepatnya proses penimbangan", "Hilangnya warna cat dinding"],
+    "A", "Higiene ruang kemas (GAP) melindungi keamanan pangan dan mempertahankan mutu produk pertanian.",
+  ],
+];
+
+export const AGRI_BANK_2: AgriQuestion[] = mapRawAgriQuestions(RAW_BANK_2);

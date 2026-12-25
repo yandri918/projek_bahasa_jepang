@@ -59,7 +59,8 @@ export function SswAgricultureWorkspace() {
   const [vocabQuery, setVocabQuery] = useState("");
 
   // CBT state
-  const [cbtPack, setCbtPack] = useState<AgriPackId | "all">("dasar");
+  const [cbtPack, setCbtPack] = useState<AgriPackId | "all">("p1");
+  const [maratonVisible, setMaratonVisible] = useState(25);
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
@@ -145,7 +146,7 @@ export function SswAgricultureWorkspace() {
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
               : `${AGRI_CBT_QUESTIONS.length} Soal Siap`}
           </div>
-          <div className="text-[11px] text-[#192741]/60">4 Paket + Mode Maraton ASAT</div>
+          <div className="text-[11px] text-[#192741]/60">12 Paket (×25) + Maraton 300 Soal</div>
         </div>
       </div>
 
@@ -211,7 +212,7 @@ export function SswAgricultureWorkspace() {
           [
             { id: "materi", label: "1. Materi & Rumus ASAT (4 Bab)", icon: BookOpen },
             { id: "kosakata", label: "2. Kotoba Pertanian (36 Kata)", icon: Sprout },
-            { id: "cbt", label: "3. Bank CBT ASAT (75 Soal · 4 Paket)", icon: ClipboardCheck },
+            { id: "cbt", label: "3. Bank CBT ASAT (300 Soal · 12 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -412,7 +413,7 @@ export function SswAgricultureWorkspace() {
               </button>
             </div>
 
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {AGRI_EXAM_PACKS.map((pk) => {
                 const count = AGRI_CBT_QUESTIONS.filter((q) => q.packId === pk.id).length;
                 const active = cbtPack === pk.id;
@@ -427,27 +428,36 @@ export function SswAgricultureWorkspace() {
                         : "border-[#E6DFD8] bg-[#FAF9F5]/60 text-[#141413] hover:border-[#08665B]/40"
                     }`}
                   >
-                    <div className="text-[10px] font-bold opacity-80">
-                      {pk.code} · {count} Soal
+                    <div className="flex items-center justify-between gap-1 text-[10px] font-bold opacity-80">
+                      <span>
+                        {pk.code} · {count} Soal
+                      </span>
+                      <span className="truncate opacity-80">{pk.group}</span>
                     </div>
                     <div className="mt-0.5 text-xs font-extrabold">{pk.label}</div>
                   </button>
                 );
               })}
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
-                onClick={() => setCbtPack("all")}
-                className={`rounded-2xl border p-3 text-left transition ${
+                onClick={() => {
+                  setCbtPack("all");
+                  setMaratonVisible(25);
+                }}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-extrabold transition ${
                   cbtPack === "all"
                     ? "border-[#08665B] bg-[#08665B] text-white"
-                    : "border-[#E6DFD8] bg-[#FAF9F5]/60 text-[#141413] hover:border-[#08665B]/40"
+                    : "border-[#08665B]/30 bg-[#08665B]/5 text-[#08665B] hover:bg-[#08665B]/10"
                 }`}
               >
-                <div className="text-[10px] font-bold opacity-80">
-                  Maraton · {AGRI_CBT_QUESTIONS.length} Soal
-                </div>
-                <div className="mt-0.5 text-xs font-extrabold">Semua Paket ASAT</div>
+                <Sparkles className="h-3.5 w-3.5" /> Mode Maraton: Semua {AGRI_CBT_QUESTIONS.length} Soal (12 Paket)
               </button>
+              <span className="text-[11px] font-semibold text-[#192741]/60">
+                Menampilkan {cbtPack === "all" ? Math.min(maratonVisible, filteredQuestions.length) : filteredQuestions.length} dari {filteredQuestions.length} soal
+              </span>
             </div>
 
             {/* Live Score Bar */}
@@ -466,7 +476,10 @@ export function SswAgricultureWorkspace() {
 
           {/* Question List */}
           <div className="space-y-3.5">
-            {filteredQuestions.map((q, idx) => {
+            {(cbtPack === "all"
+              ? filteredQuestions.slice(0, maratonVisible)
+              : filteredQuestions
+            ).map((q, idx) => {
               const selected = answers[q.id];
               const isRevealed = Boolean(revealed[q.id]);
               const isCorrect = selected === q.correctKey;
@@ -573,6 +586,18 @@ export function SswAgricultureWorkspace() {
               );
             })}
           </div>
+
+          {cbtPack === "all" && maratonVisible < filteredQuestions.length && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setMaratonVisible((prev) => prev + 25)}
+                className="rounded-xl border border-[#08665B] bg-white px-5 py-2.5 text-xs font-extrabold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
+              >
+                Tampilkan 25 Soal Berikutnya ({maratonVisible} / {filteredQuestions.length})
+              </button>
+            </div>
+          )}
         </section>
       )}
     </div>

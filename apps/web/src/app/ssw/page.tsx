@@ -282,7 +282,7 @@ export default function SswModulePage() {
               onClick={() => setSelectedSector("agriculture")}
               className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
             >
-              Buka SSW Pertanian ASAT (75 Soal)
+              Buka SSW Pertanian ASAT (300 Soal)
             </button>
           </div>
         </section>

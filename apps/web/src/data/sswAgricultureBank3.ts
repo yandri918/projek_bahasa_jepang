@@ -1,0 +1,477 @@
+import type { AgriPackId, AgriQuestion } from "./sswAgricultureData";
+import { mapRawAgriQuestions } from "./sswAgricultureBank1";
+
+type ChoiceKey = "A" | "B" | "C" | "D";
+type RawAgriQ = [
+  id: string,
+  packId: AgriPackId,
+  subTopic: string,
+  questionId: string,
+  options: [string, string, string, string],
+  correctKey: ChoiceKey,
+  explanationId: string,
+  questionJa?: string,
+];
+
+// PAKET 7 (25 soal): Budidaya Padi Sawah (Benih, Perendaman, Pembibitan, Panen & Penyakit)
+// PAKET 8 (25 soal): Mesin Pertanian, Bahan Bakar, Listrik 200V & K3 Mesin
+// PAKET 9 (25 soal): Pestisida, Hitung Pengenceran 1000×, APD & Pengendalian Hama
+const RAW_BANK_3: RawAgriQ[] = [
+  // ==================== PAKET 7 (25 SOAL) ====================
+  [
+    "ag-151", "p7", "Struktur Benih Padi",
+    "Di dalam kulit sekam padi terdapat beras cokelat yang tersusun atas dua bagian utama, yaitu...",
+    ["Endosperma (cadangan pati) dan embrio (calon tunas)", "Stomata dan klorofil", "Akar tunggang dan daun sejati", "Kelopak bunga dan putik"],
+    "A", "Beras cokelat terdiri dari endosperma sebagai cadangan nutrisi kecambah dan embrio sebagai bakal tanaman.",
+  ],
+  [
+    "ag-152", "p7", "Seleksi Benih Padi (Air Garam)",
+    "Untuk memilih benih padi yang bernas/penuh dan membuang benih hampa sebelum direndam, petani melakukan...",
+    ["Seleksi benih dengan larutan air garam (ensuisen) sehingga benih bernas tenggelam", "Pembakaran benih di atas api terbuka", "Pembekuan benih pada suhu -20°C", "Pencampuran benih dengan minyak ringan"],
+    "A", "Pada seleksi larutan garam, benih berisi padat tenggelam sedangkan benih kosong/ringan mengapung dan dibuang.",
+  ],
+  [
+    "ag-153", "p7", "Disinfeksi Benih Padi",
+    "Sebelum perendaman, benih padi biasanya didisinfeksi (misalnya dengan air hangat/obat benih) untuk mencegah...",
+    ["Penyakit terbawa benih seperti penyakit bakanae dan blas", "Beras berubah menjadi gandum", "Akar tumbuh terlalu putih", "Gabah menjadi terlalu manis"],
+    "A", "Disinfeksi benih memutus patogen jamur/bakteri yang menempel pada kulit sekam sejak awal.",
+  ],
+  [
+    "ag-154", "p7", "Lama Perendaman Benih Padi",
+    "Berapakah durasi dan kisaran suhu air yang tepat untuk tahap perendaman benih padi (shinsu)?",
+    ["7–10 hari pada suhu air 10–15°C", "1 hari pada suhu 60°C", "30 hari pada suhu 0°C", "3 jam pada suhu 45°C"],
+    "A", "Perendaman selama 7–10 hari di suhu 10–15°C memastikan benih menyerap air cukup secara seragam.",
+  ],
+  [
+    "ag-155", "p7", "Suhu Penghangatan Pertunasan",
+    "Tahap penghangatan pertunasan (saiga) benih padi setelah perendaman dilakukan pada suhu...",
+    ["30–32°C", "5–8°C", "15–18°C", "55–60°C"],
+    "A", "Suhu 30–32°C mendorong keluarnya tunas kecil (hatomune) seragam sepanjang ~1 mm sebelum disemai di baki.",
+  ],
+  [
+    "ag-156", "p7", "Umur Bibit Muda Padi",
+    "Dalam budidaya padi sawah Jepang, berapa hari masa pembibitan untuk 'bibit muda' (chibyou)?",
+    ["20–25 hari", "3–5 hari", "45–50 hari", "80–90 hari"],
+    "A", "Bibit muda padi dibesarkan selama 20–25 hari sebelum dipindah tanam memakai transplanter.",
+  ],
+  [
+    "ag-157", "p7", "Umur Bibit Sedang Padi",
+    "Berapakah lama masa pembibitan untuk 'bibit sedang' (chuubyou) pada budidaya padi sawah?",
+    ["30–35 hari", "7–10 hari", "12–15 hari", "60–75 hari"],
+    "A", "Bibit sedang membutuhkan masa semai sekitar 30–35 hari dan biasanya lebih tahan terhadap suhu dingin awal musim.",
+  ],
+  [
+    "ag-158", "p7", "Pelumpuran Sawah (Shirokaki)",
+    "Pekerjaan melumpurkan dan meratakan permukaan tanah sawah yang tergenang air sebelum tanam padi disebut...",
+    ["Shirokaki (pelumpuran sawah)", "Yorei (pra-pendinginan)", "Tensiometer", "Solarisasi"],
+    "A", "Shirokaki meratakan tanah, menghancurkan bongkahan, mempermudah kerja mesin tanam, dan mengurangi rembesan air.",
+  ],
+  [
+    "ag-159", "p7", "Fungsi Pembajakan Sawah Sebelum Shirokaki",
+    "Sebelum mengairi dan melumpurkan sawah, petani membajak sawah (koki) untuk...",
+    ["Menggemburkan tanah dan mencampurkan jerami serta pupuk dasar secara merata", "Mengeringkan seluruh air sungai terdekat", "Membuat permukaan sawah miring curam", "Menutup saluran irigasi permanen"],
+    "A", "Pembajakan awal menggemburkan lapisan olah dan mempercepat pelapukan jerami sisa panen sebelumnya.",
+  ],
+  [
+    "ag-160", "p7", "Pengairan Setelah Tanam Bibit",
+    "Segera setelah bibit padi ditanam di sawah, air sawah dijaga agak dalam sementara waktu (fukamizu) untuk...",
+    ["Melindungi bibit muda dari angin dingin dan membantu adaptasi akar", "Menenggelamkan seluruh daun agar membusuk", "Mengeringkan lumpur sawah secepatnya", "Membekukan permukaan air"],
+    "A", "Genangan air yang stabil melindungi bibit baru tanam dari stres suhu rendah dan angin kencang.",
+  ],
+  [
+    "ag-161", "p7", "Pengeringan Tengah (Nakaboshi)",
+    "Pada pertengahan masa tumbuh padi (saat jumlah anakan sudah cukup), petani mengeringkan sawah sementara (nakaboshi) dengan tujuan...",
+    ["Memasukkan oksigen ke akar, menghentikan anakan berlebih, dan mengeraskan tanah agar siap dilalui mesin panen", "Mematikan seluruh tanaman padi di sawah", "Membuat gulma tumbuh lebih cepat", "Menghilangkan seluruh bulir malai"],
+    "A", "Nakaboshi menyehatkan perakaran, mencegah anakan tidak produktif, dan memperkuat daya dukung tanah untuk combine.",
+  ],
+  [
+    "ag-162", "p7", "Waktu Pemupukan Malai (Hogoe)",
+    "Kapan waktu standar pemberian pemupukan malai (hogoe) pada budidaya padi sawah?",
+    ["15–25 hari sebelum malai keluar", "2 hari sebelum panen raya", "Saat benih masih di dalam baki semai", "1 bulan setelah gabah dikeringkan"],
+    "A", "Pemupukan malai diberikan 15–25 hari sebelum keluarnya malai untuk mendukung pembentukan dan pengisian bulir.",
+  ],
+  [
+    "ag-163", "p7", "Manajemen Air Saat Berbunga",
+    "Pada fase keluarnya malai hingga berbunga, tanaman padi sangat membutuhkan...",
+    ["Pasokan air yang cukup dan tidak boleh kekeringan", "Pengeringan tanah hingga retak lebar", "Penyemprotan herbisida dosis tinggi ke bunga", "Pemotongan seluruh daun bendera"],
+    "A", "Kekurangan air saat keluarnya malai dan pembungaan menurunkan penyerbukan dan meningkatkan gabah hampa.",
+  ],
+  [
+    "ag-164", "p7", "Pengeringan Menjelang Panen (Rakusui)",
+    "Pembuangan air sawah terakhir menjelang panen (rakusui) dilakukan agar...",
+    ["Pematangan bulir merata dan tanah sawah cukup keras untuk dilewati mesin combine", "Gabah menyerap air hingga 50%", "Bibit baru langsung tumbuh di atas jerami", "Pestisida tidak perlu disimpan di gudang"],
+    "A", "Rakusui tidak boleh terlalu cepat (mengganggu pengisian bulir) dan tidak boleh terlalu lambat (sawah becek saat panen).",
+  ],
+  [
+    "ag-165", "p7", "Kadar Air Gabah Saat Panen",
+    "Pada waktu panen yang tepat, kadar air gabah padi di sawah umumnya berada pada kisaran...",
+    ["20% – 27%", "5% – 8%", "45% – 55%", "70% – 80%"],
+    "A", "Gabah siap panen umumnya memiliki kadar air sekitar 20–27%.",
+  ],
+  [
+    "ag-166", "p7", "Kadar Air Gabah Setelah Pengeringan",
+    "Agar aman disimpan dan tidak berjamur, gabah hasil panen harus segera dikeringkan hingga kadar air...",
+    ["14% – 15%", "25% – 30%", "1% – 2%", "40% – 45%"],
+    "A", "Kadar air 14–15% adalah standar penyimpanan aman gabah/beras di Jepang.",
+  ],
+  [
+    "ag-167", "p7", "Penundaan Pengeringan Gabah",
+    "Mengapa gabah basah hasil panen harus segera dimasukkan ke mesin pengering (tidak dibiarkan menumpuk terlalu lama)?",
+    ["Karena respirasi gabah basah menghasilkan panas sehingga kualitas beras cepat rusak dan berjamur", "Karena gabah akan berubah menjadi pasir", "Karena kulit sekam akan menghilang sendiri", "Karena kadar airnya otomatis turun menjadi 0% dalam 10 menit"],
+    "A", "Gabah berkadar air >20% cepat mengalami pemanasan sendiri (fermentasi/jamur) jika dibiarkan lembap terlalu lama.",
+  ],
+  [
+    "ag-168", "p7", "Pengupasan Sekam (Momisuri)",
+    "Proses mengupas kulit sekam dari gabah kering untuk menghasilkan beras cokelat (genmai) disebut...",
+    ["Momisuri (pengupasan sekam)", "Shirokaki", "Nakaboshi", "Yorei"],
+    "A", "Setelah gabah kering (14–15%), kulit sekam dikupas (momisuri) menjadi beras cokelat; pemolesan berikutnya menghasilkan beras putih.",
+  ],
+  [
+    "ag-169", "p7", "Penyakit Blas Padi",
+    "Penyakit jamur utama pada daun dan leher malai padi yang ditandai bercak berbentuk mata/belah ketupat dan sangat diperhatikan dalam ASAT adalah...",
+    ["Penyakit blas (imochi-byou)", "Penyakit busuk ujung tomat", "Karat batang apel", "Layu mentimun"],
+    "A", "Penyakit blas (imochi-byou) berkembang cepat saat cuaca lembap/berkabut dan pupuk Nitrogen berlebihan.",
+  ],
+  [
+    "ag-170", "p7", "Faktor Pemicu Penyakit Blas",
+    "Kondisi budidaya yang mempermudah tanaman padi terserang penyakit blas adalah...",
+    ["Pemberian pupuk Nitrogen berlebihan disertai cuaca mendung/lembap berkepanjangan", "Pemupukan seimbang dan sinar matahari cerah", "Penggunaan varietas padi tahan blas", "Seleksi benih air garam yang benar"],
+    "A", "Kelebihan Nitrogen membuat jaringan daun lunak dan rentan infeksi jamur blas.",
+  ],
+  [
+    "ag-171", "p7", "Hama Kepik Padi (Kamemushi)",
+    "Serangan kepik padi (kamemushi) pada fase pengisian bulir gabah menyebabkan...",
+    ["Bercak hitam pada bulir beras (hantenmai) sehingga menurunkan mutu beras", "Batang padi tumbuh dua kali lebih tinggi", "Kadar air sawah meningkat drastis", "Beras menjadi lebih harum"],
+    "A", "Kepik menusuk bulir muda saat berisi susu sehingga meninggalkan bintik hitam yang menurunkan kelas mutu beras.",
+  ],
+  [
+    "ag-172", "p7", "Pencegahan Hama Kepik Padi",
+    "Salah satu cara penting menekan populasi kepik padi di sekitar sawah adalah...",
+    ["Rutin memotong rumput/gulma di pematang sawah sebelum padi berbunga", "Membiarkan pematang penuh gulma tinggi", "Menyiram minyak berat ke pematang", "Menghentikan pengeringan gabah"],
+    "A", "Kepik berkembang biak di gulma pematang; pemotongan rumput pematang secara berkala menekan serangannya.",
+  ],
+  [
+    "ag-173", "p7", "Penyiangan Gulma Sawah",
+    "Mengapa pengendalian gulma sawah pada fase awal setelah tanam bibit sangat krusial?",
+    ["Karena gulma bersaing langsung dengan bibit padi dalam memperebutkan cahaya, ruang, dan pupuk", "Karena gulma membantu melumpurkan tanah", "Karena gulma menghasilkan beras putih", "Karena gulma menaikkan pH air menjadi 10"],
+    "A", "Persaingan gulma pada fase awal menekan pembentukan anakan padi dan menurunkan hasil panen secara nyata.",
+  ],
+  [
+    "ag-174", "p7", "Kerusakan Suhu Dingin (Reigai)",
+    "Apabila suhu udara turun terlalu dingin pada masa pembentukan malai/pembungaan padi, risiko yang dapat terjadi adalah...",
+    ["Gabah banyak yang kosong/tidak terisi (kerusakan dingin / reigai)", "Padi matang dua minggu lebih cepat", "Kadar air gabah turun ke 5%", "Seluruh hama kepik berubah menjadi lebah"],
+    "A", "Suhu rendah saat fase reproduktif mengganggu perkembangan serbuk sari sehingga petani menjaga genangan air dalam untuk meredam dingin.",
+  ],
+  [
+    "ag-175", "p7", "Pemanfaatan Jerami Padi",
+    "Jerami sisa panen padi yang dicacah oleh mesin combine biasanya dimanfaatkan kembali dengan cara...",
+    ["Dibajak kembali ke sawah sebagai bahan organik atau dikumpulkan sebagai pakan/alas kandang ternak", "Dibuang ke selokan sungai desa", "Dicampur dengan bensin di tangki traktor", "Dipakai menggantikan membran vinil klorida"],
+    "A", "Mengembalikan jerami ke sawah membantu menjaga kandungan bahan organik dan kalium tanah.",
+  ],
+
+  // ==================== PAKET 8 (25 SOAL) ====================
+  [
+    "ag-176", "p8", "Fungsi Seeder",
+    "Mesin atau alat pertanian yang dirancang khusus untuk menabur/menanam benih secara teratur disebut...",
+    ["Seeder", "Combine", "Hammer knife", "Speed sprayer"],
+    "A", "Seeder (mesin penanam benih) mengatur jarak dan kedalaman penaburan benih agar seragam.",
+  ],
+  [
+    "ag-177", "p8", "Fungsi Transplanter",
+    "Mesin pertanian yang digunakan untuk menanam bibit padi atau bibit sayuran ke lahan disebut...",
+    ["Transplanter", "Rotary harrow", "Seeder", "Pengering biji-bijian"],
+    "A", "Transplanter memindahkan bibit dari baki semai ke sawah atau bedengan dengan jarak tanam teratur.",
+  ],
+  [
+    "ag-178", "p8", "Fungsi Rotary / Rotary Harrow",
+    "Alat tambahan (implement) yang dipasang di bagian belakang traktor untuk membajak dan menghancurkan bongkahan tanah adalah...",
+    ["Rotary / Rotary harrow", "Speed sprayer", "Combine", "Tensiometer"],
+    "A", "Rotary berputar menggemburkan tanah, sedangkan rotary harrow/drive harrow sering dipakai untuk meratakan lumpur saat shirokaki.",
+  ],
+  [
+    "ag-179", "p8", "Fungsi Combine",
+    "Mesin pertanian yang sekaligus memotong batang padi dan merontokkan bulir gabahnya di sawah adalah...",
+    ["Combine (mesin panen & perontok)", "Transplanter", "Seeder", "Hammer knife"],
+    "A", "Combine menggabungkan proses panen (memotong), merontokkan gabah, dan menampungnya di tangki.",
+  ],
+  [
+    "ag-180", "p8", "Fungsi Speed Sprayer",
+    "Mesin penyemprot pestisida bertekanan tinggi dengan kipas pengembus kabut yang banyak dipakai di kebun pohon buah disebut...",
+    ["Speed sprayer", "Rotary", "Combine", "Seeder"],
+    "A", "Speed sprayer menyemprotkan kabut pestisida hingga menjangkau tajuk pohon buah yang tinggi.",
+  ],
+  [
+    "ag-181", "p8", "Fungsi Hammer Knife",
+    "Mesin pemotong rumput/gulma dengan pisau berayun yang mencacah gulma tinggi di ladang atau kebun buah disebut...",
+    ["Hammer knife (hammer knife mower)", "Transplanter", "Tensiometer", "Sprinkler"],
+    "A", "Hammer knife memotong sekaligus mencacah gulma tebal menjadi potongan halus.",
+  ],
+  [
+    "ag-182", "p8", "Bahan Bakar Pemotong Rumput",
+    "Bahan bakar yang umum digunakan pada mesin pemotong rumput gendong bermesin 2-tak adalah...",
+    ["Bensin campuran (bensin + oli 2-tak)", "Minyak berat (juuyu)", "Minyak ringan (solar)", "Air suling"],
+    "A", "Mesin 2-tak seperti pemotong rumput memerlukan bensin campuran oli sesuai rasio pabrikan.",
+  ],
+  [
+    "ag-183", "p8", "Bahan Bakar Traktor & Combine",
+    "Traktor pertanian dan mesin combine umumnya bermesin diesel sehingga menggunakan bahan bakar...",
+    ["Minyak ringan (solar / keiyu)", "Bensin campuran oli", "Minyak tanah lampu", "Gas nitrogen"],
+    "A", "Mesin diesel bertenaga besar pada traktor dan combine menggunakan minyak ringan (solar).",
+  ],
+  [
+    "ag-184", "p8", "Bahan Bakar Pengering & Pemanas",
+    "Bahan bakar yang sering dipakai untuk mesin pengering biji-bijian skala besar dan pemanas rumah kaca adalah...",
+    ["Minyak berat (juuyu) atau minyak tanah pemanas", "Bensin campuran 2-tak", "Air hujan", "Oli rem"],
+    "A", "Minyak berat (heavy oil) digunakan pada burner pengering gabah dan boiler pemanas rumah kaca.",
+  ],
+  [
+    "ag-185", "p8", "Listrik 200V Tiga Fasa",
+    "Sumber listrik 200V tiga fasa di fasilitas pertanian digunakan untuk menjalankan peralatan berdaya besar, yaitu...",
+    ["Mesin pengering biji-bijian, motor penggerak, dan pemanas", "Jam dinding dan termometer saku", "Cangkul tangan dan gunting pangkas", "Senter baterai AA"],
+    "A", "Listrik 200V tiga fasa menyuplai daya stabil untuk motor besar, pengering gabah, dan pemanas fasilitas.",
+  ],
+  [
+    "ag-186", "p8", "K3 Mengisi Bahan Bakar",
+    "Aturan keselamatan kerja WAJIB sebelum mengisi bahan bakar ke tangki traktor atau pemotong rumput adalah...",
+    ["Matikan mesin terlebih dahulu dan jauhkan dari sumber api/rokok", "Biarkan mesin menyala pada putaran tinggi", "Isi tangki sambil merokok di dekat knalpot panas", "Campurkan air ke dalam tangki bensin"],
+    "A", "Uap bahan bakar sangat mudah terbakar oleh percikan listrik atau panas knalpot; mesin wajib dimatikan total.",
+  ],
+  [
+    "ag-187", "p8", "K3 Membuka Tutup Mesin",
+    "Ketika terjadi macet rumput/jerami pada rotary atau combine dan pekerja hendak membuka tutup pelindung mesin, tindakan pertama yang WAJIB dilakukan adalah...",
+    ["Mematikan mesin total dan memastikan seluruh bagian berputar benar-benar berhenti", "Memasukkan tangan cepat-cepat saat pisau masih berputar", "Menambah gas mesin agar jerami terdorong keluar", "Menyiram mesin yang menyala dengan solar"],
+    "A", "Kecelakaan terjepit/terpotong paling sering terjadi karena memeriksa mesin dalam kondisi masih menyala.",
+  ],
+  [
+    "ag-188", "p8", "K3 Pedal Rem Traktor di Jalan",
+    "Saat mengemudikan traktor di jalan umum atau jalur antar-lahan, pedal rem kiri dan kanan WAJIB...",
+    ["Disambungkan (dikunci menjadi satu) agar pengereman kedua roda seimbang dan tidak terbalik", "Dipisahkan agar bisa berbelok mendadak di kecepatan tinggi", "Dilepas dari tuasnya supaya ringan", "Diinjak salah satu saja saat mengerem mendadak"],
+    "A", "Menginjak satu pedal rem saat melaju kencang menyebabkan traktor membanting tajam dan terguling.",
+  ],
+  [
+    "ag-189", "p8", "K3 Penyimpanan Bensin",
+    "Mengapa bensin DILARANG keras disimpan di dalam jeriken/tangki polietilen yang khusus dibuat untuk minyak tanah?",
+    ["Karena uap bensin mudah menimbulkan listrik statis, merusak wadah plastik, dan berisiko meledak/terbakar", "Karena bensin akan membeku di dalam wadah plastik", "Karena jeriken polietilen hanya untuk pupuk cair", "Karena warna bensin akan berubah menjadi hijau"],
+    "A", "Bensin wajib disimpan dalam jeriken logam khusus bensin yang memenuhi standar keselamatan kebakaran.",
+  ],
+  [
+    "ag-190", "p8", "K3 Memuat Traktor ke Truk",
+    "Saat menaikkan atau menurunkan traktor menggunakan papan jembatan (bridge) ke bak truk, hal penting yang harus diperhatikan adalah...",
+    ["Gunakan gigi rendah, pasang kait papan pengaman kuat, dan jangan berbelok di atas papan", "Melaju sekencang mungkin dengan gigi tertinggi", "Menginjak rem sebelah saja di tengah papan", "Menyuruh rekan berdiri tepat di bawah papan jembatan"],
+    "A", "Kecelakaan traktor jatuh dari papan jembatan dicegah dengan kecepatan rendah, jalur lurus, dan pengait papan yang kokoh.",
+  ],
+  [
+    "ag-191", "p8", "K3 Mesin Pemotong Rumput",
+    "Saat mengoperasikan mesin pemotong rumput gendong (karibaraiki), jarak aman pekerja lain di sekitar operator adalah...",
+    ["Minimal sekitar 15 meter agar tidak terkena lontaran batu atau serpihan pisau", "Berdiri tepat 50 cm di depan pisau", "Berjalan berdampingan tanpa pelindung wajah", "Duduk di atas rumput yang sedang dipotong"],
+    "A", "Pisau berputar cepat dapat melontarkan kerikil keras; jaga radius aman ≥ 15 m dan gunakan pelindung wajah/kacamata.",
+  ],
+  [
+    "ag-192", "p8", "Pakaian Kerja K3 Mesin",
+    "Pakaian kerja yang aman saat mengoperasikan mesin pertanian berputar adalah...",
+    ["Baju kerja pas badan, ujung lengan/celana tidak longgar menjuntai, tanpa handuk terlilit longgar di leher", "Jaket sangat longgar dengan tali panjang menjuntai", "Sandal jepit terbuka dan celana pendek", "Syal panjang terurai dekat poros PTO"],
+    "A", "Kain longgar atau handuk menjuntai mudah terlilit poros PTO/pisau yang berputar dan berakibat fatal.",
+  ],
+  [
+    "ag-193", "p8", "Perawatan Harian Mesin",
+    "Pemeriksaan rutin yang sebaiknya dilakukan sebelum menyalakan traktor setiap hari meliputi...",
+    ["Cek oli mesin, air radiator, bahan bakar, tekanan ban, serta kekencangan baut/rem", "Mengecat ulang bodi traktor setiap pagi", "Menguras habis oli mesin sebelum dipakai", "Melepas sabuk pengaman dan rangka pelindung ROPS"],
+    "A", "Inspeksi pra-operasi mencegah kerusakan mesin di tengah sawah dan mengurangi risiko kecelakaan.",
+  ],
+  [
+    "ag-194", "p8", "Fungsi Rangka Pelindung (ROPS) Traktor",
+    "Fungsi rangka pengaman (safety frame / ROPS) dan sabuk pengaman pada traktor adalah...",
+    ["Melindungi operator dari tertindih jika traktor terguling di pematang atau lereng", "Menjadi tempat menggantung karung pupuk 100 kg", "Menambah kecepatan maksimum traktor di jalan tol", "Menggantikan fungsi mesin combine"],
+    "A", "Traktor terguling adalah penyebab kecelakaan fatal tertinggi; ROPS + sabuk pengaman menyelamatkan nyawa operator.",
+  ],
+  [
+    "ag-195", "p8", "Penyimpanan Mesin Jangka Panjang",
+    "Setelah musim tanam/panen berakhir dan mesin pertanian akan disimpan lama di gudang, perawatan penting yang dilakukan adalah...",
+    ["Bersihkan lumpur/kotoran, lumasi bagian bergerak, dan simpan di tempat kering beratap", "Biarkan penuh lumpur basah di luar ruangan kehujanan", "Isi tangki oli dengan air", "Biarkan baterai dan kunci kontak terus menyala"],
+    "A", "Pembersihan, pelumasan anti-karat, dan penyimpanan kering memperpanjang umur mesin.",
+  ],
+  [
+    "ag-196", "p8", "Keselamatan Listrik di Fasilitas Pertanian",
+    "Saat mengoperasikan panel listrik 200V mesin pengering atau pompa air di gudang, pekerja dilarang...",
+    ["Menyentuh sakelar atau kabel dengan tangan basah", "Memastikan kondisi kabel kering dan utuh", "Mematikan pemutus arus saat perbaikan", "Melaporkan kabel terkelupas ke atasan"],
+    "A", "Tangan basah menurunkan hambatan kulit dan meningkatkan risiko sengatan listrik fatal.",
+  ],
+  [
+    "ag-197", "p8", "Poros PTO (Power Take-Off)",
+    "Poros PTO di bagian belakang traktor menyalurkan tenaga putar ke rotary. Saat mesin menyala, pekerja harus...",
+    ["Memastikan penutup pelindung PTO terpasang dan tidak pernah melangkahi poros yang berputar", "Memegang poros PTO untuk mengecek kecepatannya", "Melepas penutup pelindung agar lebih dingin", "Mengikat tali baju ke dekat poros PTO"],
+    "A", "Poros PTO berputar sangat kuat; melangkahi atau menyentuhnya dapat melilit pakaian dalam sekejap.",
+  ],
+  [
+    "ag-198", "p8", "Kerja di Dalam Rumah Kaca Saat Panas",
+    "Tindakan K3 penting untuk mencegah heatstroke (sengatan panas) saat bekerja di dalam rumah kaca di musim panas adalah...",
+    ["Istirahat berkala di tempat teduh serta rutin minum air dan asupan garam/elektrolit", "Menutup semua jendela ventilasi dan tidak minum air", "Bekerja nonstop 6 jam di puncak siang tanpa istirahat", "Memakai jaket musim dingin tebal"],
+    "A", "Suhu dalam rumah kaca bisa melampaui 40°C; hidrasi, elektrolit, ventilasi, dan jeda istirahat wajib diterapkan.",
+  ],
+  [
+    "ag-199", "p8", "Bekerja Sendirian vs Komunikasi Tim",
+    "Apabila terjadi suara tidak normal atau kerusakan kecil pada mesin pertanian saat bekerja, langkah yang benar bagi pekerja SSW adalah...",
+    ["Segera hentikan mesin dan laporkan kepada atasan/penanggung jawab (houkoku-renraku-soudan)", "Paksakan terus dipakai sampai mesin berasap", "Bongkar paksa tanpa izin saat mesin masih menyala", "Sembunyikan kerusakan dan pulang lebih awal"],
+    "A", "Prinsip Ho-Ren-So dan menghentikan mesin segera mencegah kecelakaan serta kerusakan lebih parah.",
+  ],
+  [
+    "ag-200", "p8", "Kesesuaian Jenis BBM",
+    "Apa akibatnya jika bensin murni tanpa oli dicampurkan/dimasukkan ke mesin pemotong rumput 2-tak, atau solar salah masuk ke mesin bensin?",
+    ["Mesin mengalami kerusakan parah/macet (seizure) dan tidak dapat beroperasi normal", "Tenaga mesin naik dua kali lipat", "Konsumsi bahan bakar menjadi nol", "Mesin otomatis menyesuaikan sendiri tanpa dampak"],
+    "A", "Selalu periksa label tangki bahan bakar (bensin campuran, bensin biasa, solar, atau minyak berat) sebelum mengisi.",
+  ],
+
+  // ==================== PAKET 9 (25 SOAL) ====================
+  [
+    "ag-201", "p9", "Jenis Pestisida: Insektisida",
+    "Pestisida yang digunakan khusus untuk mengendalikan dan membasmi serangga hama tanaman disebut...",
+    ["Insektisida (sacchuuzai)", "Herbisida (josouzai)", "Fungisida (sakkinzai)", "Pupuk dasar"],
+    "A", "Insektisida menyasar serangga hama; fungisida menyasar jamur penyakit; herbisida menyasar gulma.",
+  ],
+  [
+    "ag-202", "p9", "Jenis Pestisida: Herbisida",
+    "Pestisida yang diformulasikan untuk membasmi rumput liar/gulma pengganggu di lahan disebut...",
+    ["Herbisida (josouzai)", "Insektisida", "Feromon seks", "Pupuk lepas lambat"],
+    "A", "Herbisida dipakai untuk pengendalian gulma di sawah, pematang, maupun ladang sesuai aturan label.",
+  ],
+  [
+    "ag-203", "p9", "Jenis Pestisida: Fungisida",
+    "Pestisida yang digunakan untuk mencegah atau mengatasi penyakit tanaman yang disebabkan oleh jamur/bakteri (seperti blas padi) adalah...",
+    ["Fungisida / bakterisida (sakkinzai)", "Herbisida", "Pupuk NPK", "Kain kanreisha"],
+    "A", "Sakkinzai (fungisida) digunakan untuk mengendalikan patogen penyakit tanaman.",
+  ],
+  [
+    "ag-204", "p9", "Pengendalian Non-Kimia (Feromon Seks)",
+    "Contoh pengendalian hama serangga ramah lingkungan tanpa pestisida kimia yang sering keluar di ujian ASAT adalah...",
+    ["Penggunaan feromon seks (pengganggu perkawinan / perangkap feromon)", "Penyiraman minyak berat ke daun", "Pembakaran plastik mulsa di kebun", "Penyemprotan bensin campuran"],
+    "A", "Feromon seks menarik serangga jantan atau mengacaukan penciuman kawinnya sehingga populasi hama turun tanpa residu kimia.",
+  ],
+  [
+    "ag-205", "p9", "Pengendalian Hayati (Musuh Alami)",
+    "Melepaskan serangga predator alami (seperti kepik pemakan kutu daun atau tungau predator) di rumah kaca termasuk pengendalian...",
+    ["Pengendalian hayati / biologis", "Pengendalian kimia dosis tinggi", "Pengendalian listrik 200V", "Pengendalian termal beku"],
+    "A", "Pemanfaatan musuh alami (tenteki) menekan populasi hama secara alami dalam sistem PHT (IPM).",
+  ],
+  [
+    "ag-206", "p9", "Pengendalian Fisik Hama",
+    "Memasang jaring serangga (bouchuu net) di bukaan ventilasi rumah kaca dan perangkap lem kuning termasuk metode pengendalian...",
+    ["Pengendalian fisik", "Pengendalian herbisida", "Pemupukan tambahan", "Shirokaki"],
+    "A", "Jaring anti-serangga dan perangkap warna menghalangi atau menangkap hama secara fisik sebelum merusak tanaman.",
+  ],
+  [
+    "ag-207", "p9", "Hitung Pengenceran 1000× (25 L)",
+    "Untuk menyiapkan 25 Liter larutan pestisida dengan pengenceran 1000 kali, berapa mL pestisida pekat yang dibutuhkan?",
+    ["25 mL", "2,5 mL", "250 mL", "2.500 mL"],
+    "A", "25 L = 25.000 mL ÷ 1000 = 25 mL.",
+  ],
+  [
+    "ag-208", "p9", "Hitung Pengenceran 1000× (14 L)",
+    "Jika tangki semprot berisi 14 Liter air dan aturan pengenceran adalah 1000 kali, berapa mL pestisida yang dicampurkan?",
+    ["14 mL", "1,4 mL", "140 mL", "1.400 mL"],
+    "A", "14 L = 14.000 mL ÷ 1000 = 14 mL.",
+  ],
+  [
+    "ag-209", "p9", "Hitung Pengenceran 1000× (40 L)",
+    "Untuk membuat 40 Liter larutan pestisida dengan pengenceran 1000 kali, berapa mL obat pestisida yang diperlukan?",
+    ["40 mL", "4 mL", "400 mL", "4.000 mL"],
+    "A", "40 L = 40.000 mL ÷ 1000 = 40 mL.",
+  ],
+  [
+    "ag-210", "p9", "Hitung Air Pengenceran 1000× (0,5 mL)",
+    "Jika tersedia 0,5 mL pestisida cair untuk diencerkan 1000 kali, berapa mL air yang harus digunakan?",
+    ["500 mL", "50 mL", "5.000 mL", "5 mL"],
+    "A", "0,5 mL × 1000 = 500 mL air.",
+  ],
+  [
+    "ag-211", "p9", "Hitung Pengenceran 1000× (100 L)",
+    "Untuk membuat 100 Liter larutan pestisida dengan rasio pengenceran 1000 kali, berapa mL pestisida yang harus diukur?",
+    ["100 mL", "10 mL", "1.000 mL", "1 mL"],
+    "A", "100 L = 100.000 mL ÷ 1000 = 100 mL.",
+  ],
+  [
+    "ag-212", "p9", "Hitung Pengenceran 500× (20 L)",
+    "Jika label pestisida mencantumkan pengenceran 500 kali dan dibutuhkan 20 Liter larutan, berapa mL pestisida yang diperlukan?",
+    ["40 mL", "20 mL", "10 mL", "200 mL"],
+    "A", "20 L = 20.000 mL ÷ 500 = 40 mL.",
+  ],
+  [
+    "ag-213", "p9", "Hitung Pengenceran 2000× (30 L)",
+    "Untuk 30 Liter larutan pestisida dengan tingkat pengenceran 2000 kali, berapa mL pestisida pekat yang dicampurkan?",
+    ["15 mL", "30 mL", "60 mL", "150 mL"],
+    "A", "30 L = 30.000 mL ÷ 2000 = 15 mL.",
+  ],
+  [
+    "ag-214", "p9", "Hitung Air Pengenceran 1000× (15 mL)",
+    "Tersedia 15 mL pestisida pekat yang akan diencerkan 1000 kali. Berapa Liter air yang dibutuhkan?",
+    ["15 Liter", "1,5 Liter", "150 Liter", "0,15 Liter"],
+    "A", "15 mL × 1000 = 15.000 mL = 15 Liter air.",
+  ],
+  [
+    "ag-215", "p9", "Waktu Terbaik Menyemprot Pestisida",
+    "Waktu yang paling tepat untuk melakukan penyemprotan pestisida di lahan terbuka adalah...",
+    ["Pagi hari saat udara sejuk dan angin tenang", "Siang terik saat angin bertiup kencang", "Saat hujan lebat turun", "Tengah malam tanpa penerangan"],
+    "A", "Pagi hari tidak berangin mencegah drift (terbangnya kabut pestisida ke lahan lain) dan mengurangi risiko kelelahan panas pekerja.",
+  ],
+  [
+    "ag-216", "p9", "Posisi Tubuh Terhadap Arah Angin",
+    "Saat menyemprotkan pestisida, posisi tubuh pekerja terhadap arah angin WAJIB...",
+    ["Membelakangi arah angin (angin bertiup dari belakang tubuh ke arah tanaman)", "Menghadap langsung ke arah datangnya angin", "Berputar-putar tanpa memperhatikan angin", "Berbaring di bawah nosel semprot"],
+    "A", "Membelakangi arah angin mencegah kabut pestisida berbalik mengenai wajah, mata, dan saluran napas pekerja.",
+  ],
+  [
+    "ag-217", "p9", "APD Wajib Penyemprotan Pestisida",
+    "Perlengkapan pelindung diri (APD) lengkap yang wajib dikenakan saat mencampur dan menyemprot pestisida adalah...",
+    ["Topi, kacamata pelindung, masker pestisida, baju lengan panjang/celana panjang, dan sarung tangan karet", "Kaos kutang, celana pendek, dan sandal terbuka", "Hanya kacamata hitam biasa tanpa masker", "Topi saja tanpa sarung tangan"],
+    "A", "APD lengkap melindungi kulit, mata, dan saluran pernapasan dari paparan pestisida.",
+  ],
+  [
+    "ag-218", "p9", "Urutan Kebersihan Pasca Semprot",
+    "Urutan tindakan kebersihan yang BENAR setelah selesai menyemprot pestisida adalah...",
+    ["Cuci peralatan semprot → cuci tangan/bagian kulit terbuka dengan sabun → berkumur", "Langsung makan siang lalu mencuci alat keesokan harinya", "Berkumur dulu lalu langsung tidur dengan baju semprot", "Simpan tangki semprot kotor di dalam dapur"],
+    "A", "Bersihkan alat, cuci tangan/wajah dengan sabun, dan berkumur mencegah keracunan residu pestisida.",
+  ],
+  [
+    "ag-219", "p9", "Aturan Membaca Label Pestisida",
+    "Sebelum menggunakan pestisida di Jepang, empat hal wajib yang harus dipatuhi sesuai label kemasan adalah...",
+    ["Jenis tanaman sasaran, rasio pengenceran, batas jumlah pemakaian, dan masa tunggu sebelum panen", "Hanya warna botol dan harganya saja", "Nama sopir pengantar barang", "Boleh dicampur dua kali lipat lebih pekat agar cepat mati"],
+    "A", "Undang-undang pengendalian pestisida Jepang mewajibkan kepatuhan ketat pada tanaman sasaran, dosis, frekuensi, dan masa pra-panen (PHI).",
+  ],
+  [
+    "ag-220", "p9", "Bahaya Drift Pestisida",
+    "Terbangnya butiran semprotan pestisida tertiup angin hingga mengenai tanaman tetangga atau pemukiman disebut...",
+    ["Drift (hanyutnya pestisida)", "Transpirasi", "Vernalisasi", "Heterosis"],
+    "A", "Drift dapat menyebabkan residu pestisida ilegal pada tanaman lain; cegah dengan menyemprot saat tidak berangin dan tekanan tepat.",
+  ],
+  [
+    "ag-221", "p9", "Penyimpanan Pestisida yang Aman",
+    "Bagaimana standar penyimpanan pestisida yang aman di lingkungan pertanian?",
+    ["Di dalam lemari terkunci khusus pestisida, terpisah dari makanan/minuman, dan tetap di kemasan aslinya", "Dipindahkan ke botol minuman bekas agar hemat tempat", "Diletakkan terbuka di ruang istirahat makan pekerja", "Dijemur di bawah terik matahari"],
+    "A", "Memindahkan pestisida ke botol minuman sangat berbahaya (risiko terminum); wajib simpan di kemasan asli dalam lemari terkunci.",
+  ],
+  [
+    "ag-222", "p9", "Pencucian Baju Kerja Pestisida",
+    "Pakaian kerja yang telah dipakai menyemprot pestisida sebaiknya dicuci dengan cara...",
+    ["Dicucu terpisah dari pakaian keluarga/pakaian sehari-hari", "Dicampur bersama pakaian bayi agar cepat selesai", "Tidak pernah dicuci selama satu musim", "Dicuci langsung di sumur air minum"],
+    "A", "Memisahkan cucian baju semprot mencegah kontaminasi residu bahan kimia ke pakaian lain.",
+  ],
+  [
+    "ag-223", "p9", "Tindakan Bila Pestisida Mengenai Mata",
+    "Jika saat mencampur pestisida cairan tidak sengaja terciprat ke mata, pertolongan pertama yang paling tepat adalah...",
+    ["Segera bilas mata dengan air bersih mengalir selama minimal 15 menit lalu periksa ke dokter dengan membawa label pestisida", "Gosok mata kuat-kuat dengan sarung tangan kotor", "Tutup mata dan tunggu sampai besok", "Teteskan minyak ringan ke mata"],
+    "A", "Pembilasan air mengalir segera dan membawa label produk ke dokter mempercepat penanganan medis yang akurat.",
+  ],
+  [
+    "ag-224", "p9", "Larangan Makan/Merokok Saat Semprot",
+    "Selama proses pencampuran dan penyemprotan pestisida berlangsung, pekerja dilarang keras...",
+    ["Makan, minum, atau merokok sebelum selesai bekerja dan mencuci tangan bersih", "Memakai masker dan sarung tangan karet", "Mengukur dosis dengan gelas ukur khusus", "Melihat arah angin sebelum menyemprot"],
+    "A", "Makan/minum/merokok di tengah pekerjaan semprot berisiko tinggi menelan residu pestisida.",
+  ],
+  [
+    "ag-225", "p9", "Pencatatan Penggunaan Pestisida",
+    "Mengapa petani di Jepang selalu mencatat tanggal, jenis, dosis, dan lokasi penyemprotan pestisida pada buku catatan budidaya?",
+    ["Untuk memastikan kepatuhan aturan masa pra-panen dan ketertelusuran keamanan pangan (traceability)", "Hanya untuk menghias dinding gudang", "Agar bisa menyemprot dua kali lipat keesokan harinya", "Untuk menggantikan fungsi tensiometer"],
+    "A", "Catatan pestisida (boujo kiroku) adalah bukti keamanan pangan yang diwajibkan oleh koperasi pertanian (JA) dan pasar.",
+  ],
+];
+
+export const AGRI_BANK_3: AgriQuestion[] = mapRawAgriQuestions(RAW_BANK_3);
