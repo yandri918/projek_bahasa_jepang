@@ -30,11 +30,14 @@ import {
   type SswSectorId,
 } from "@/data/sswKaigoData";
 import {
+  KAIGO_CHAPTER_2_4_MODULES,
   KAIGO_CHAPTER_2_QUESTIONS,
   KAIGO_CHAPTER_3_QUESTIONS,
   KAIGO_CHAPTER_4_QUESTIONS,
+  KAIGO_DEMENTIA_TABLE,
   KAIGO_EXAM_CHEATSHEET,
   KAIGO_EXAM_PACKS,
+  KAIGO_SYMPATHETIC_TABLE,
   type KaigoPackId,
 } from "@/data/sswKaigoExtraBank";
 import {
@@ -325,23 +328,31 @@ export default function SswModulePage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#065249]"
                 >
-                  <Download className="h-3.5 w-3.5" /> PDF 介護の日本語 (N4 · ID)
+                  <Download className="h-3.5 w-3.5" /> Buku 1: Keterampilan SSW Kaigo (ID · 22MB)
+                </a>
+                <a
+                  href="https://www.mhlw.go.jp/content/12000000/001118246.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#192741] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#253759]"
+                >
+                  <Download className="h-3.5 w-3.5" /> Buku 2: Panduan &amp; Bahasa Kaigo (ID · 4.3MB)
+                </a>
+                <a
+                  href="https://www.mhlw.go.jp/content/12000000/001471473.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B]/30 bg-[#FAF9F5] px-3 py-2 text-xs font-bold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
+                >
+                  <Download className="h-3.5 w-3.5" /> Buku 1 Edisi Jepang (JP)
                 </a>
                 <a
                   href="https://www.mhlw.go.jp/stf/newpage_28131.html"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B]/30 bg-[#FAF9F5] px-3.5 py-2 text-xs font-bold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" /> Portal Buku SSW Kaigo (MHLW)
-                </a>
-                <a
-                  href="https://www.mhlw.go.jp/stf/newpage_000117702.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white px-3 py-2 text-xs font-semibold text-[#192741]/80 transition hover:border-[#08665B]/40 hover:text-[#08665B]"
                 >
-                  <ExternalLink className="h-3.5 w-3.5" /> Info Ujian Resmi
+                  <ExternalLink className="h-3.5 w-3.5" /> Portal Resmi MHLW
                 </a>
               </div>
             </div>
@@ -351,7 +362,7 @@ export default function SswModulePage() {
           <div className="flex flex-wrap gap-2 rounded-2xl border border-[#192741]/10 bg-white p-2.5 shadow-sm">
             {(
               [
-                { id: "materi", label: "1. Materi Bab 1 (4 Sub-bab)", icon: BookOpen },
+                { id: "materi", label: "1. Materi Lengkap Bab 1–4", icon: BookOpen },
                 { id: "kosakata", label: "2. Glosarium Kaigo (24)", icon: Sparkles },
                 { id: "kaiwa", label: "3. Kaiwa Panti Lansia", icon: MessageSquare },
                 { id: "cbt", label: `4. Bank CBT Kaigo (${allKaigoQuestions.length} Soal)`, icon: ClipboardCheck },
@@ -456,6 +467,96 @@ export default function SswModulePage() {
                   </article>
                 );
               })}
+
+              {/* Bab 2, Bab 3, Bab 4 Structured Modules */}
+              {KAIGO_CHAPTER_2_4_MODULES.map((mod) => (
+                <article
+                  key={mod.id}
+                  className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm sm:p-6"
+                >
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-[#08665B]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
+                      {mod.chapterCode}
+                    </span>
+                    <span className="text-xs font-semibold text-[#192741]/60">{mod.titleJa}</span>
+                  </div>
+                  <h2 className="mt-1.5 text-lg font-bold text-[#192741]">{mod.titleId}</h2>
+
+                  <div className="mt-4 space-y-3">
+                    {mod.sections.map((sec) => (
+                      <div
+                        key={sec.heading}
+                        className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4"
+                      >
+                        <h3 className="text-xs font-bold text-[#08665B] sm:text-sm">
+                          {sec.heading}
+                        </h3>
+                        <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#192741]/85">
+                          {sec.points.map((pt, i) => (
+                            <li key={i}>{pt}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Extra Visual Tables for Bab 2 */}
+                  {mod.id === "kaigo-ch2" && (
+                    <div className="mt-4 grid gap-4 lg:grid-cols-2">
+                      <div className="overflow-x-auto rounded-2xl border border-[#192741]/12">
+                        <div className="bg-[#192741] px-4 py-2 text-xs font-bold text-white">
+                          Perbandingan Saraf Simpatik (Aktif) vs Parasimpatik (Istirahat)
+                        </div>
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-[#FAF8F3] text-[#192741]/75">
+                            <tr>
+                              <th className="px-3 py-2 font-bold">Organ</th>
+                              <th className="px-3 py-2 font-bold text-rose-700">Simpatik (Aktif)</th>
+                              <th className="px-3 py-2 font-bold text-[#08665B]">Parasimpatik (Istirahat)</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#192741]/10 bg-white">
+                            {KAIGO_SYMPATHETIC_TABLE.map((row) => (
+                              <tr key={row.organ}>
+                                <td className="px-3 py-2 font-semibold text-[#192741]">{row.organ}</td>
+                                <td className="px-3 py-2 text-[#192741]/80">{row.sympathetic}</td>
+                                <td className="px-3 py-2 text-[#192741]/80">{row.parasympathetic}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+
+                      <div className="overflow-x-auto rounded-2xl border border-[#192741]/12">
+                        <div className="bg-[#08665B] px-4 py-2 text-xs font-bold text-white">
+                          4 Jenis Utama Demensia &amp; Gejala Khasnya
+                        </div>
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-[#FAF8F3] text-[#192741]/75">
+                            <tr>
+                              <th className="px-3 py-2 font-bold">Jenis</th>
+                              <th className="px-3 py-2 font-bold">Kondisi Otak &amp; Gejala Utama</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#192741]/10 bg-white">
+                            {KAIGO_DEMENTIA_TABLE.map((row) => (
+                              <tr key={row.type}>
+                                <td className="px-3 py-2 align-top font-bold text-[#192741]">
+                                  {row.type}
+                                </td>
+                                <td className="px-3 py-2 text-[#192741]/80">
+                                  <div className="font-semibold text-[#08665B]">{row.brainCondition}</div>
+                                  <div className="mt-0.5">{row.symptoms}</div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              ))}
 
               {/* 24-Point High-Yield Exam Cheat Sheet */}
               <section className="rounded-3xl border border-[#08665B]/25 bg-[#FAF9F5] p-5 shadow-xs sm:p-6">

@@ -978,3 +978,136 @@ export const KAIGO_EXAM_CHEATSHEET: KaigoCheatSheetItem[] = [
   { topic: "Prinsip Body Mechanics", keywordJa: "ボディメカニクス", summaryId: "Lebarkan kaki, rendahkan gravitasi, dekatkan ke pengguna, gunakan prinsip tuas & otot besar" },
 ];
 
+export interface KaigoChapterSummaryBlock {
+  id: string;
+  chapterCode: string;
+  titleId: string;
+  titleJa: string;
+  sections: Array<{
+    heading: string;
+    points: string[];
+  }>;
+}
+
+export const KAIGO_SYMPATHETIC_TABLE = [
+  { organ: "Jantung (Denyut Nadi)", sympathetic: "Lebih cepat", parasympathetic: "Lebih lambat" },
+  { organ: "Pembuluh Darah Tepi", sympathetic: "Menyempit", parasympathetic: "Melebar" },
+  { organ: "Tekanan Darah", sympathetic: "Naik", parasympathetic: "Turun" },
+  { organ: "Pupil Mata", sympathetic: "Melebar", parasympathetic: "Menyempit" },
+  { organ: "Saluran Usus", sympathetic: "Gerakan berkurang", parasympathetic: "Gerakan bertambah (pencernaan aktif)" },
+  { organ: "Saluran Pernapasan (Bronkus)", sympathetic: "Berelaksasi / melebar", parasympathetic: "Berkontraksi / menyempit" },
+  { organ: "Keringat", sympathetic: "Bertambah", parasympathetic: "Turun / berkurang" },
+] as const;
+
+export const KAIGO_DEMENTIA_TABLE = [
+  {
+    type: "1. Demensia Alzheimer",
+    brainCondition: "Otak menyusut & muncul plak senilis",
+    symptoms: "Berkembang lambat, berawal dari gangguan memori, sering tampak ceria; ada obat untuk memperlambat progres.",
+  },
+  {
+    type: "2. Demensia Vaskular",
+    brainCondition: "Pembuluh darah otak tersumbat/pecah sehingga sebagian sel otak mati",
+    symptoms: "Berkembang bertahap (naik-turun), sering disertai hemiplegia & gangguan bicara; kemampuan bisa-tidak bisa bervariasi.",
+  },
+  {
+    type: "3. Demensia Badan Lewy",
+    brainCondition: "Muncul badan Lewy di sel otak",
+    symptoms: "Halusinasi visual nyata, berjalan langkah kecil (gejala Parkinson), & gangguan perilaku tidur (bersuara sesuai mimpi).",
+  },
+  {
+    type: "4. Demensia Frontotemporal",
+    brainCondition: "Lobus frontal & lobus temporal menyusut",
+    symptoms: "Nalar & kendali diri menurun, kepribadian berubah, perilaku berpola tetap, mudah emosional/agresif.",
+  },
+] as const;
+
+export const KAIGO_CHAPTER_2_4_MODULES: KaigoChapterSummaryBlock[] = [
+  {
+    id: "kaigo-ch2",
+    chapterCode: "Bab 2",
+    titleId: "Mekanisme Pikiran & Tubuh Lansia",
+    titleJa: "こころとからだのしくみ",
+    sections: [
+      {
+        heading: "4 Jenis Memori Jangka Panjang & Hierarki Maslow",
+        points: [
+          "Memori Episodik (pengalaman/kenangan), Semantik (pengetahuan umum), Priming (diingat tanpa sadar), Prosedural (diingat oleh tubuh, mis. naik sepeda).",
+          "Hierarki 5 Kebutuhan Maslow: Kebutuhan Dasar (1. Fisiologi, 2. Rasa Aman) → Kebutuhan Sosial (3. Rasa Memiliki & Kasih Sayang, 4. Penghargaan, 5. Aktualisasi Diri).",
+        ],
+      },
+      {
+        heading: "Sistem Saraf, Otak, Pernapasan, Darah, Pencernaan & Urinaria",
+        points: [
+          "Saraf Pusat: Otak (Otak Besar, Diensefalon [talamus & hipotalamus: suhu/tidur], Batang Otak [otak tengah, pons, medulla oblongata: napas/jantung/menelan], Otak Kecil [keseimbangan]) + Medula Spinalis.",
+          "Saraf Tepi: 12 pasang saraf kranial & 31 pasang saraf spinal.",
+          "4 Lobus Otak Besar: Frontal (gerak, emosi, kemauan, penciuman), Parietal (peraba, penilaian, pemahaman), Temporal (pendengaran, bahasa, memori), Oksipital (penglihatan).",
+          "Pembuluh Darah: Arteri (darah beroksigen dari jantung ke tubuh), Vena (darah CO₂ kembali ke jantung), Kapiler (peralihan arteri–vena).",
+          "6 Tahap Pencernaan: (1) Esofagus → (2) Lambung (peristaltik & asam lambung) → (3) Usus Halus (penyerapan gizi) → (4) Usus Besar (penyerapan air & bentuk feses 24–74 jam) → (5) Rektum → (6) Anus.",
+          "Sistem Urinaria: Ginjal → Pelvis renalis → Ureter → Kandung kemih → Uretra.",
+        ],
+      },
+      {
+        heading: "Penyakit Umum Lansia, ICF & Gangguan Indera",
+        points: [
+          "Hipertensi memicu: Infark serebral, Hemorrhagia intrakranial/subaraknoid, Retinopati hipertensi, Angina pektoris, Infark miokard, & Arteriosklerosis.",
+          "Diabetes: Tipe 1 (tidak mampu produksi insulin) & Tipe 2 (resistensi insulin — lazim pada lansia).",
+          "ICF (Klasifikasi Internasional Fungsi, Disabilitas & Kesehatan): memandang disabilitas bukan dari kekurangannya, melainkan interaksi kondisi kesehatan, aktivitas (ADL/IADL), partisipasi, lingkungan, & individu.",
+          "Gangguan Penglihatan: Skotoma sentral (gelap di tengah), Penyempitan bidang pandang (gelap di tepi), Hemianopia (gelap separuh sisi).",
+        ],
+      },
+    ],
+  },
+  {
+    id: "kaigo-ch3",
+    chapterCode: "Bab 3",
+    titleId: "Teknik Komunikasi, Perawatan Demensia & Kerja Tim",
+    titleJa: "コミュニケーション技術",
+    sections: [
+      {
+        heading: "3 Sikap Inti Komunikasi & 6 Prinsip Merawat Demensia",
+        points: [
+          "Menyimak (傾聴 — antusias & penuh perhatian), Berempati (共感 — menempatkan diri di posisi pengguna), Menerima (受容 — tanpa menyangkal/menghakimi).",
+          "6 Prinsip Demensia: (1) Jangan membantah, (2) Dengarkan baik-baik, (3) Kata singkat & jelas, (4) Tata ritme hidup, (5) Hilangkan kekhawatiran, (6) Jangan sering ubah lingkungan kamar.",
+          "Khusus Afasia: Bicara perlahan & jelas, manfaatkan komunikasi non-verbal (gambar/gestur), ajukan pertanyaan sederhana berjawaban YA / TIDAK.",
+        ],
+      },
+      {
+        heading: "3 Dasar Penulisan Catatan & 3 Jenis Layanan Lansia",
+        points: [
+          "3 Dasar Catatan: (1) Catat segera sebelum lupa, (2) Catat tanggal & waktu akurat, (3) Bedakan Fakta Objektif (terlihat/terukur, mis. merah 1 cm) & Fakta Subjektif (ucapan pengguna, mis. 'Tidak sakit').",
+          "Alur Proses Perawatan: 1. Penilaian (Assessment) → 2. Penyusunan Rencana → 3. Pelaksanaan → 4. Evaluasi.",
+          "3 Jenis Layanan Perawatan: (1) Layanan Kunjungan ke Rumah (Home Help), (2) Layanan Ambulatori (Day Service), (3) Layanan Inap (Panti).",
+        ],
+      },
+    ],
+  },
+  {
+    id: "kaigo-ch4",
+    chapterCode: "Bab 4",
+    titleId: "Teknik Dukungan Hidup (Mobilisasi, Makan, Ekskresi & Mandi)",
+    titleJa: "生活支援技術",
+    sections: [
+      {
+        heading: "Posisi Tubuh, Dekubitus, Tangga & Kursi Roda",
+        points: [
+          "Macam Posisi: Berdiri, Duduk tegak lurus (Tanza-i), Duduk kursi, Duduk selonjor, Setengah duduk (Fowler), Supinasi (telentang), Lateral (miring), Pronasi (tengkurap).",
+          "Titik Rawan Dekubitus: Kepala belakang (kranium), belikat, sendi siku, tulang ekor (sakral), pantat, & tumit. Cegah dengan beranjak dari kasur, ubah posisi periodik, & gizi cukup.",
+          "Naik/Turun Tangga (Tongkat): NAIK = staf di bawah belakang (Tongkat → Sehat → Sakit); TURUN = staf di bawah depan (Tongkat → Sakit → Sehat).",
+          "Kursi Roda: Tangan sakit masuk ke dalam, tangan sehat pegang sandaran lengan, kaki di pijakan. Naik undakan: injak tuas angkat (tipping lever) kuat-kuat & tekan pegangan miring ke bawah.",
+        ],
+      },
+      {
+        heading: "Prosedur Makan, Mandi & Arah Seka Tubuh",
+        points: [
+          "Makan Tunanetra: Jelaskan letak makanan dengan Clock Position (pukul 6 sumpit, pukul 7 nasi, pukul 5 sup, dll.).",
+          "Sebelum Mandi: Cek kondisi fisik, minta izin, atur suhu ruangan, siapkan baju, selesaikan ekskresi, beri minum (hindari mandi 1 jam sebelum/sesudah makan).",
+          "Selama Mandi (Hemiplegia): Staf berdiri di sisi SAKIT, siram air mulai dari sisi SEHAT, masuk bak mandi mulai dari sisi SEHAT, letakkan handuk di area genital untuk privasi.",
+          "Arah Seka Tubuh: Tangan & kaki diseka dari ujung jari/kaki ke arah jantung (melancarkan darah); dada melingkar lembut; perut searah gerakan usus besar.",
+        ],
+      },
+    ],
+  },
+];
+
+
