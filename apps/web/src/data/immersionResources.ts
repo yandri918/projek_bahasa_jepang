@@ -29,6 +29,7 @@ export type VideoTopic =
   | "ssw-pertanian"
   | "ssw-peternakan"
   | "ssw-makanan"
+  | "ssw-restoran"
   | "irodori"
   | "minna"
   | "choukai-n4"
@@ -56,6 +57,7 @@ export const VIDEO_TOPIC_LABELS: Record<VideoTopic, string> = {
   "ssw-pertanian": "SSW Pertanian (耕種農業)",
   "ssw-peternakan": "SSW Peternakan (畜産農業)",
   "ssw-makanan": "SSW Pengolahan Makanan (OTAFF)",
+  "ssw-restoran": "SSW Restoran (外食業)",
   irodori: "Irodori A2",
   minna: "Minna no Nihongo",
   "choukai-n4": "Choukai JLPT N4",
@@ -991,5 +993,71 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
     viewsLabel: "2.3K views",
     topic: "ssw-makanan",
     levelTag: "SSW Makanan · Pembahasan",
+  },
+  // SSW Restoran / Food Service (外食業 · OTAFF)
+  {
+    id: "vid-rest-part1",
+    videoId: "clcskriNPug",
+    title: "【PART 1】Pembahasan Soal Ujian Bidang Restoran Visa Tokutei Ginou Untuk Kerja Di Restoran Jepang",
+    channelName: "Ananda Kurnia PauLin",
+    channelHandle: "@AnandaKurniaPauLin",
+    url: "https://www.youtube.com/watch?v=clcskriNPug",
+    thumbnailUrl: "https://i.ytimg.com/vi/clcskriNPug/hqdefault.jpg",
+    duration: "23:31",
+    viewsLabel: "18K views",
+    topic: "ssw-restoran",
+    levelTag: "SSW Restoran · Part 1",
+  },
+  {
+    id: "vid-rest-kisikisi",
+    videoId: "Aa65vRH-xIs",
+    title: "【SSW Restoran #1】Contoh Soal dan Kisi-Kisi Ujian Tokutei Ginou / SSW Restoran / Food Service【1-10】",
+    channelName: "Ananda Kurnia PauLin",
+    channelHandle: "@AnandaKurniaPauLin",
+    url: "https://www.youtube.com/watch?v=Aa65vRH-xIs",
+    thumbnailUrl: "https://i.ytimg.com/vi/Aa65vRH-xIs/hqdefault.jpg",
+    duration: "13:54",
+    viewsLabel: "12K views",
+    topic: "ssw-restoran",
+    levelTag: "SSW Restoran · Kisi-Kisi",
+  },
+  {
+    id: "vid-rest-tg2",
+    videoId: "FFA1Pvln3zc",
+    title: "【PERTAMA】Review Ujian Tokutei Ginou 2号 Restoran / TG2 Restoran",
+    channelName: "Ananda Kurnia PauLin",
+    channelHandle: "@AnandaKurniaPauLin",
+    url: "https://www.youtube.com/watch?v=FFA1Pvln3zc",
+    thumbnailUrl: "https://i.ytimg.com/vi/FFA1Pvln3zc/hqdefault.jpg",
+    duration: "12:21",
+    viewsLabel: "9.1K views",
+    topic: "ssw-restoran",
+    levelTag: "SSW Restoran · Review",
+  },
+  {
+    id: "vid-rest-part2",
+    videoId: "MNU2N8K7GSs",
+    title: "【PART 2】Pembahasan Soal Ujian Bidang Restoran Visa Tokutei Ginou Untuk Kerja Di Restoran Jepang",
+    channelName: "Ananda Kurnia PauLin",
+    channelHandle: "@AnandaKurniaPauLin",
+    url: "https://www.youtube.com/watch?v=MNU2N8K7GSs",
+    thumbnailUrl: "https://i.ytimg.com/vi/MNU2N8K7GSs/hqdefault.jpg",
+    duration: "22:57",
+    viewsLabel: "4.5K views",
+    topic: "ssw-restoran",
+    levelTag: "SSW Restoran · Part 2",
+  },
+  {
+    id: "vid-rest-kibo",
+    videoId: "9zwv3zxVMSw",
+    title: "SSW FOOD SERVICE - Latihan Soal dan Pembahasan Lengkap (Part 1)",
+    channelName: "Japan Kibo",
+    channelHandle: "@japankibo",
+    url: "https://www.youtube.com/watch?v=9zwv3zxVMSw",
+    thumbnailUrl: "https://i.ytimg.com/vi/9zwv3zxVMSw/hqdefault.jpg",
+    duration: "45:09",
+    viewsLabel: "3.8K views",
+    topic: "ssw-restoran",
+    levelTag: "SSW Restoran · Pembahasan",
   },
 ];
