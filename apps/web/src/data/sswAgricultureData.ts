@@ -113,7 +113,7 @@ export const AGRI_EXAM_PACKS: Array<{
   { id: "p8", code: "Paket 8", group: "Padi, Mesin & K3", label: "Mesin, BBM, Listrik & K3", desc: "Seeder, transplanter, combine, solar/bensin, 200V & K3 traktor/PTO" },
   { id: "p9", code: "Paket 9", group: "Padi, Mesin & K3", label: "Pestisida, Hitung 1000× & APD", desc: "Insektisida/herbisida, feromon, hitung 500–2000×, arah angin & APD" },
   { id: "p10", code: "Paket 10", group: "Bahasa Jepang", label: "Kata Kerja Lapangan & APD", desc: "25 kata kerja wajib ASAT JP: さわる, けす, のせる, かぶる, はく, はずす" },
-  { id: "p11", code: "Paket 11", group: "Bahasa Jepang", label: "Kata Sifat Warna & Kondisi", desc: "Warna panen, ukuran, berat, suhu, bahaya, kering/basah & sortir" },
+  { id: "p11", code: "Paket 11", group: "Teknis Lanjutan", label: "Grafting, Terowongan & Pangkas", desc: "Budidaya terowongan, sambung pucuk, stroberi, pemangkasan, & alat ukur" },
   { id: "p12", code: "Paket 12", group: "Bahasa Jepang", label: "Alat, Tanaman & Situasi Kerja", desc: "Bagian tanaman, alat kebun, APD, istilah BBM & etika komunikasi kerja" },
 ];
 
