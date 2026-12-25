@@ -2,6 +2,7 @@ import { AGRI_BANK_1 } from "./sswAgricultureBank1";
 import { AGRI_BANK_2 } from "./sswAgricultureBank2";
 import { AGRI_BANK_3 } from "./sswAgricultureBank3";
 import { AGRI_BANK_4 } from "./sswAgricultureBank4";
+import { AGRI_VOCAB_100_KANJI } from "./sswAgricultureVocab100";
 
 export type AgriPackId =
   | "p1"
@@ -45,7 +46,7 @@ export interface AgriVocabItem {
   reading: string;
   romaji: string;
   meaningId: string;
-  category: "kerja" | "sifat" | "istilah";
+  category: "kerja" | "sifat" | "istilah" | "kanji";
   usageId: string;
 }
 
@@ -301,7 +302,7 @@ export const AGRI_FORMULAS: AgriFormulaCard[] = [
   },
 ];
 
-export const AGRI_VOCAB_LIST: AgriVocabItem[] = [
+const AGRI_VOCAB_CORE: AgriVocabItem[] = [
   { id: "av-01", ja: "さわる", reading: "さわる", romaji: "sawaru", meaningId: "Menyentuh", category: "kerja", usageId: "Jangan sentuh mesin saat menyala" },
   { id: "av-02", ja: "つくる", reading: "つくる", romaji: "tsukuru", meaningId: "Membuat / menanam", category: "kerja", usageId: "Membuat bedengan / menanam sayur" },
   { id: "av-03", ja: "つかう", reading: "つかう", romaji: "tsukau", meaningId: "Menggunakan", category: "kerja", usageId: "Menggunakan cangkul atau mesin" },
@@ -338,6 +339,11 @@ export const AGRI_VOCAB_LIST: AgriVocabItem[] = [
   { id: "av-34", ja: "しろかき", reading: "しろかき", romaji: "shirokaki", meaningId: "Pelumpuran sawah sebelum tanam padi", category: "istilah", usageId: "Meratakan lumpur & mencegah air meresap" },
   { id: "av-35", ja: "のうやく", reading: "のうやく", romaji: "nouyaku", meaningId: "Pestisida pertanian", category: "istilah", usageId: "Wajib pakai APD & perhatikan arah angin" },
   { id: "av-36", ja: "ひりょう", reading: "ひりょう", romaji: "hiryou", meaningId: "Pupuk", category: "istilah", usageId: "Pupuk dasar (motogoe) & tambahan (tsuigi)" },
+];
+
+export const AGRI_VOCAB_LIST: AgriVocabItem[] = [
+  ...AGRI_VOCAB_100_KANJI,
+  ...AGRI_VOCAB_CORE,
 ];
 
 export const AGRI_CBT_QUESTIONS: AgriQuestion[] = [

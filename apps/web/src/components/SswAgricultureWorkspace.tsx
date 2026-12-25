@@ -44,10 +44,11 @@ function speakJa(text: string) {
 }
 
 const VOCAB_CAT_LABELS: Record<AgriVocabCat, string> = {
-  all: "Semua (36)",
-  kerja: "Kata Kerja Lapangan",
-  sifat: "Warna, Ukuran & Kondisi",
-  istilah: "Istilah Teknis",
+  all: "Semua (136)",
+  kanji: "100 Kanji Pertanian (100)",
+  kerja: "Kata Kerja Lapangan (23)",
+  sifat: "Warna & Kondisi (10)",
+  istilah: "Istilah Dasar (3)",
 };
 
 export function SswAgricultureWorkspace() {
@@ -211,7 +212,7 @@ export function SswAgricultureWorkspace() {
         {(
           [
             { id: "materi", label: "1. Materi & Rumus ASAT (4 Bab)", icon: BookOpen },
-            { id: "kosakata", label: "2. Kotoba Pertanian (36 Kata)", icon: Sprout },
+            { id: "kosakata", label: "2. Kotoba Pertanian (136 Kata · 100 Kanji)", icon: Sprout },
             { id: "cbt", label: "3. Bank CBT ASAT (300 Soal · 12 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
@@ -368,6 +369,9 @@ export function SswAgricultureWorkspace() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <div className="text-base font-extrabold text-[#141413]">{v.ja}</div>
+                    {v.reading !== v.ja && (
+                      <div className="text-[11px] font-medium text-[#192741]/60">{v.reading}</div>
+                    )}
                     <div className="text-[11px] font-semibold text-[#08665B]">{v.romaji}</div>
                   </div>
                   <button

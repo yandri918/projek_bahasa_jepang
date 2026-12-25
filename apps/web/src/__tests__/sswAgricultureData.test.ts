@@ -25,12 +25,14 @@ describe("sswAgricultureData (ASAT Crop Farming — 300 Questions)", () => {
     }
   });
 
-  it("provides 4 study chapters, 4 calculation formulas, and 36 vocab items", () => {
+  it("provides 4 study chapters, 4 calculation formulas, and 136 vocab items (100 Kanji + 36 core)", () => {
     expect(AGRI_CHAPTERS.length).toBe(4);
     expect(AGRI_FORMULAS.length).toBe(4);
-    expect(AGRI_VOCAB_LIST.length).toBe(36);
+    expect(AGRI_VOCAB_LIST.length).toBe(136);
+    const kanjiCount = AGRI_VOCAB_LIST.filter((v) => v.category === "kanji").length;
+    expect(kanjiCount).toBe(100);
     const vocabIds = new Set(AGRI_VOCAB_LIST.map((v) => v.id));
-    expect(vocabIds.size).toBe(36);
+    expect(vocabIds.size).toBe(136);
   });
 
   it("provides 300 unique CBT questions across 12 packs (25 each) with balanced A/B/C/D keys", () => {
