@@ -706,13 +706,13 @@ export default function LpkClassPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 shadow-xs print:hidden">
+      <div className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 shadow-xs sm:p-6 print:hidden">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3 py-1 text-xs font-bold text-[#A9583E]">
-              <Building2 className="h-3.5 w-3.5" /> {orgName} · Alur Minna I–II → Fokus JFT-Basic A2
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3 py-1 text-[11px] font-bold text-[#A9583E] sm:text-xs">
+              <Building2 className="h-3.5 w-3.5 shrink-0" /> {orgName} · Alur Minna I–II → Fokus JFT-Basic A2
             </span>
-            <h1 className="mt-2.5 text-2xl font-bold text-[#141413]">
+            <h1 className="mt-2.5 text-xl font-bold text-[#141413] sm:text-2xl">
               Kelas LPK — Alur Minna no Nihongo, PR, Ulangan &amp; Sertifikat JFT
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/75 sm:text-sm">
@@ -723,7 +723,7 @@ export default function LpkClassPage() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#08665B]/20 bg-white px-5 py-3.5 text-center shadow-xs">
+          <div className="w-full rounded-2xl border border-[#08665B]/20 bg-white px-5 py-3 text-center shadow-xs sm:w-auto sm:py-3.5">
             <p className="text-[11px] font-bold text-[#192741]/55 uppercase">Nilai Akhir Rapor</p>
             <p className="mt-0.5 text-2xl font-black text-[#08665B]">
               {report.weightedFinalScore} <span className="text-sm text-[#192741]/45">/ 100</span>
@@ -735,7 +735,7 @@ export default function LpkClassPage() {
         </div>
 
         {/* 4 Tabs */}
-        <div className="mt-5 flex flex-wrap gap-1.5 rounded-xl bg-white p-1.5 text-xs font-bold">
+        <div className="no-scrollbar mt-4 flex flex-nowrap gap-1.5 overflow-x-auto rounded-xl bg-white p-1.5 text-xs font-bold sm:mt-5 sm:flex-wrap">
           {(
             [
               { id: "alur", label: "1. Alur Belajar & PR", icon: BookOpen },
@@ -750,7 +750,7 @@ export default function LpkClassPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setTab(t.id)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-2 transition ${
                   tab === t.id
                     ? "bg-[#08665B] text-white shadow-xs"
                     : "text-[#192741]/75 hover:bg-[#FAF9F5]"

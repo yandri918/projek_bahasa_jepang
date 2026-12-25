@@ -25,6 +25,7 @@ import {
   Newspaper,
   PenTool,
   Plane,
+  Search,
   ShieldCheck,
   Sun,
   UserCircle2,
@@ -78,17 +79,32 @@ const NAV_GROUPS = [
 const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
 const MOBILE_PRIMARY_TABS = [
-  { href: "/", label: "Hari Ini", icon: CalendarCheck },
+  { href: "/", label: "Beranda", icon: CalendarCheck },
   { href: "/belajar", label: "Belajar", icon: BookOpen },
-  { href: "/kanji", label: "Kanji", icon: PenTool },
-  { href: "/sensei", label: "Sensei", icon: MessageCircle },
+  { href: "/jft-basic", label: "JFT", icon: Compass },
+  { href: "/ssw", label: "SSW", icon: HeartHandshake },
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { isSignedIn } = useAuth();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [drawerQuery, setDrawerQuery] = useState("");
   const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setDrawerOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [drawerOpen]);
 
   useEffect(() => {
     try {
@@ -144,22 +160,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#FAF8F3] text-[#192741]">
       {/* Mobile Sticky Top Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#192741]/10 bg-white/95 px-4 py-2.5 backdrop-blur md:hidden print:hidden">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#08665B] text-base font-bold text-white">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#192741]/10 bg-white/95 px-3 py-2 backdrop-blur md:hidden print:hidden">
+        <Link href="/" className="flex min-w-0 items-center gap-2">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#08665B] text-base font-bold text-white">
             先
           </div>
-          <div>
-            <div className="text-sm font-bold leading-tight text-[#192741]">AI Sensei</div>
-            <div className="text-[10px] font-medium text-[#08665B]">{activeItem.label}</div>
+          <div className="min-w-0">
+            <div className="truncate text-sm font-bold leading-tight text-[#192741]">AI Sensei</div>
+            <div className="truncate text-[10px] font-medium text-[#08665B]">{activeItem.label}</div>
           </div>
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5">
           <Show when="signed-out">
             <SignInButton mode="modal">
               <button
                 type="button"
-                className="rounded-xl bg-[#08665B] px-3 py-1.5 text-xs font-bold text-white"
+                className="min-h-[36px] rounded-xl bg-[#08665B] px-3 py-1.5 text-xs font-bold text-white"
               >
                 Masuk
               </button>
@@ -172,7 +188,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={toggleDarkMode}
             aria-label="Ubah tema siang atau malam"
-            className="rounded-xl border border-[#192741]/12 bg-[#FAF8F3] p-2 text-[#192741]"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#192741]/12 bg-[#FAF8F3] text-[#192741]"
           >
             {darkMode ? (
               <Sun className="h-4 w-4 text-amber-400" />
@@ -184,7 +200,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             type="button"
             onClick={() => setDrawerOpen(true)}
             aria-label="Buka semua menu"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/12 bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#192741]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[#192741]/12 bg-[#FAF8F3] px-3 py-1.5 text-xs font-bold text-[#192741]"
           >
             <Menu className="h-4 w-4 text-[#08665B]" /> Menu
           </button>
@@ -198,54 +214,76 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="absolute inset-0 bg-[#192741]/45 backdrop-blur-[1px]"
             onClick={() => setDrawerOpen(false)}
           />
-          <div className="absolute inset-y-0 right-0 flex w-72 max-w-[85vw] flex-col bg-white p-5 shadow-2xl">
+          <div className="absolute inset-y-0 right-0 flex w-80 max-w-[88vw] flex-col bg-white p-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#192741]/10 pb-3">
               <div className="flex items-center gap-2">
                 <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#08665B] text-base font-bold text-white">
                   先
                 </div>
                 <div>
-                  <div className="text-sm font-bold text-[#192741]">Semua Menu</div>
-                  <div className="text-[10px] text-[#192741]/60">JLPT N5–N1 · JFT · Karier</div>
+                  <div className="text-sm font-bold text-[#192741]">Semua Fitur</div>
+                  <div className="text-[10px] text-[#192741]/60">JLPT N5–N1 · JFT · SSW · LPK</div>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Tutup menu"
-                className="rounded-xl p-1.5 text-[#192741]/70 hover:bg-[#FAF8F3]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl text-[#192741]/70 hover:bg-[#FAF8F3]"
               >
                 <X className="h-5 w-5" />
               </button>
             </div>
 
-            <nav className="mt-3 flex flex-1 flex-col gap-4 overflow-y-auto pr-1">
-              {NAV_GROUPS.map((group) => (
-                <div key={group.title} className="space-y-1">
-                  <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#192741]/45">
-                    {group.title}
+            {/* Quick Search inside Mobile Drawer */}
+            <div className="relative mt-3">
+              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#192741]/45" />
+              <input
+                type="search"
+                value={drawerQuery}
+                onChange={(e) => setDrawerQuery(e.target.value)}
+                placeholder="Cari menu (Kanji, LPK, Berita...)"
+                className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] py-2 pr-3 pl-9 text-xs text-[#192741] outline-none focus:border-[#08665B]"
+              />
+            </div>
+
+            <nav className="mt-3 flex flex-1 flex-col gap-4 overflow-y-auto pr-1 pb-6">
+              {NAV_GROUPS.map((group) => {
+                const q = drawerQuery.trim().toLowerCase();
+                const items = q
+                  ? group.items.filter((i) => i.label.toLowerCase().includes(q))
+                  : group.items;
+                if (items.length === 0) return null;
+                return (
+                  <div key={group.title} className="space-y-1">
+                    <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#192741]/45">
+                      {group.title}
+                    </div>
+                    {items.map((item) => {
+                      const Icon = item.icon;
+                      const active = pathname === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => {
+                            setDrawerOpen(false);
+                            setDrawerQuery("");
+                          }}
+                          className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                            active
+                              ? "bg-[#08665B] text-white"
+                              : "text-[#192741]/80 hover:bg-[#FAF8F3]"
+                          }`}
+                        >
+                          <Icon className="h-4 w-4 shrink-0" />
+                          {item.label}
+                        </Link>
+                      );
+                    })}
                   </div>
-                  {group.items.map((item) => {
-                    const Icon = item.icon;
-                    const active = pathname === item.href;
-                    return (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setDrawerOpen(false)}
-                        className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${
-                          active
-                            ? "bg-[#08665B] text-white"
-                            : "text-[#192741]/80 hover:bg-[#FAF8F3]"
-                        }`}
-                      >
-                        <Icon className="h-4 w-4 shrink-0" />
-                        {item.label}
-                      </Link>
-                    );
-                  })}
-                </div>
-              ))}
+                );
+              })}
 
               <div className="mt-2 border-t border-[#192741]/10 pt-2">
                 <Link
@@ -385,14 +423,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Main Content */}
-      <main className="min-w-0 pb-24 md:pb-10 md:pl-60 print:pb-0 print:pl-0">
-        <div className="mx-auto max-w-5xl px-3.5 py-4 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0">
+      <main className="min-w-0 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10 md:pl-60 print:pb-0 print:pl-0">
+        <div className="mx-auto max-w-5xl px-3 py-3.5 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0">
           {children}
         </div>
       </main>
 
       {/* Mobile Clean 5-Tab Bottom Navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#192741]/10 bg-white/95 px-1 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden print:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 gap-0.5 border-t border-[#192741]/10 bg-white/95 px-1.5 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden print:hidden">
         {MOBILE_PRIMARY_TABS.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
@@ -400,8 +438,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               key={item.href}
               href={item.href}
-              className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10.5px] font-semibold ${
-                active ? "text-[#08665B]" : "text-[#192741]/60"
+              className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10.5px] font-semibold transition ${
+                active
+                  ? "bg-[#08665B]/10 text-[#08665B]"
+                  : "text-[#192741]/60 active:bg-[#FAF8F3]"
               }`}
             >
               <Icon className="h-5 w-5" />
@@ -412,8 +452,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className={`flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10.5px] font-semibold ${
-            isDrawerRouteActive ? "text-[#08665B]" : "text-[#192741]/60"
+          className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10.5px] font-semibold transition ${
+            isDrawerRouteActive
+              ? "bg-[#08665B]/10 text-[#08665B]"
+              : "text-[#192741]/60 active:bg-[#FAF8F3]"
           }`}
         >
           <Menu className="h-5 w-5" />

@@ -182,13 +182,13 @@ export default function SswModulePage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 shadow-xs">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 shadow-xs sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4">
           <div className="max-w-2xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-[11px] font-bold text-[#08665B]">
               <HeartHandshake className="h-3.5 w-3.5" /> Modul Tokutei Ginou (特定技能 · SSW)
             </span>
-            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#141413]">
+            <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#141413] sm:text-2xl">
               Persiapan Ujian Keterampilan SSW — 5 Bidang Aktif (850 Soal CBT)
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
@@ -206,7 +206,7 @@ export default function SswModulePage() {
         </div>
 
         {/* SSW Sector Selector */}
-        <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-4 grid grid-cols-2 gap-2 sm:mt-5 sm:gap-2.5 lg:grid-cols-3">
           {SSW_SECTORS.map((sec) => {
             const isSelected = sec.id === selectedSector;
             const isActive = sec.status === "active";
@@ -320,7 +320,7 @@ export default function SswModulePage() {
       ) : (
         <>
           {/* Kaigo Bab 1 KPI Strip */}
-          <div className="grid gap-3 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
             <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
               <div className="text-[11px] font-semibold text-[#192741]/60">Bab Aktif</div>
               <div className="mt-1 text-base font-extrabold text-[#192741]">
@@ -406,7 +406,7 @@ export default function SswModulePage() {
           </div>
 
           {/* 4-Tab Bar */}
-          <div className="flex flex-wrap gap-2 rounded-2xl border border-[#192741]/10 bg-white p-2.5 shadow-sm">
+          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto rounded-2xl border border-[#192741]/10 bg-white p-2 shadow-sm sm:flex-wrap sm:p-2.5">
             {(
               [
                 { id: "materi", label: "1. Materi Lengkap Bab 1–4", icon: BookOpen },
@@ -426,7 +426,7 @@ export default function SswModulePage() {
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                     tab === item.id
                       ? "bg-[#08665B] text-white shadow-xs"
                       : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"

@@ -120,7 +120,7 @@ export function SswRestaurantWorkspace() {
   return (
     <div className="space-y-5">
       {/* KPI Strip */}
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-semibold text-[#192741]/60">Bidang SSW Aktif</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
@@ -170,7 +170,7 @@ export function SswRestaurantWorkspace() {
               </p>
             </div>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
             {RESTAURANT_OFFICIAL_PDFS.map((pdf) => (
               <a
                 key={pdf.id}
@@ -178,29 +178,29 @@ export function SswRestaurantWorkspace() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title={pdf.subtitle}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
+                className={`inline-flex w-full items-center gap-1.5 rounded-xl px-3 py-2 text-left text-xs font-bold transition sm:w-auto ${
                   pdf.highlight
                     ? "bg-[#08665B] text-white hover:bg-[#065249]"
                     : "border border-[#08665B]/30 bg-[#FAF9F5] text-[#08665B] hover:bg-[#08665B] hover:text-white"
                 }`}
               >
-                <Download className="h-3.5 w-3.5" /> {pdf.title} ({pdf.sizeLabel})
+                <Download className="h-3.5 w-3.5 shrink-0" /> <span>{pdf.title} ({pdf.sizeLabel})</span>
               </a>
             ))}
             <a
               href="https://otaff.or.jp/tokutei/gaisyoku-1/materials/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white px-3 py-2 text-xs font-semibold text-[#192741]/80 transition hover:border-[#08665B]/40 hover:text-[#08665B]"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white px-3 py-2 text-xs font-semibold text-[#192741]/80 transition hover:border-[#08665B]/40 hover:text-[#08665B] sm:w-auto"
             >
-              <ExternalLink className="h-3.5 w-3.5" /> Portal Resmi OTAFF
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" /> Portal Resmi OTAFF
             </a>
           </div>
         </div>
       </div>
 
       {/* 3-Tab Bar */}
-      <div className="flex flex-wrap gap-2 rounded-2xl border border-[#192741]/10 bg-white p-2.5 shadow-sm">
+      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto rounded-2xl border border-[#192741]/10 bg-white p-2 shadow-sm sm:flex-wrap sm:p-2.5">
         {(
           [
             { id: "materi", label: "1. Materi 3 Pilar & Tabel Cepat (Bab 1–4)", icon: BookOpen },
@@ -222,7 +222,7 @@ export function SswRestaurantWorkspace() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-bold transition ${
                 tab === item.id
                   ? "bg-[#08665B] text-white shadow-xs"
                   : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
@@ -410,7 +410,7 @@ export function SswRestaurantWorkspace() {
                 saat menghafal materi.
               </div>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white p-1">
+            <div className="grid w-full shrink-0 grid-cols-2 gap-1.5 rounded-xl border border-[#192741]/15 bg-white p-1 sm:flex sm:w-auto sm:items-center">
               <button
                 type="button"
                 onClick={() => setExamLangMode("jp_only")}
@@ -436,7 +436,7 @@ export function SswRestaurantWorkspace() {
             </div>
           </div>
 
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-3">
             {RESTAURANT_EXAM_PACKS.map((pk) => {
               const isSel = cbtPack === pk.id;
               return (

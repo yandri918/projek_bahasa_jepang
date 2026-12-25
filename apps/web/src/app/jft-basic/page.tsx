@@ -200,13 +200,13 @@ export default function JftBasicPage() {
     <div className="space-y-6">
       {/* Modern Editorial Hero Header */}
       <section className="overflow-hidden rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] shadow-xs">
-        <div className="bg-white p-6 sm:p-7">
-          <div className="flex flex-wrap items-start justify-between gap-5">
+        <div className="bg-white p-4 sm:p-7">
+          <div className="flex flex-wrap items-start justify-between gap-4 sm:gap-5">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/10 px-3 py-1 text-[11px] font-bold tracking-wide text-[#08665B]">
-                <Compass className="h-3.5 w-3.5" /> PROGRAM PERSIAPAN JFT-BASIC A2 &amp; SSW TOKUTEI GINOU
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/10 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#08665B] sm:text-[11px]">
+                <Compass className="h-3.5 w-3.5 shrink-0" /> PROGRAM PERSIAPAN JFT-BASIC A2 &amp; SSW
               </span>
-              <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#141413] sm:text-3xl">
+              <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#141413] sm:text-3xl">
                 Pusat Materi, Latihan &amp; Simulasi JFT-Basic A2
               </h1>
               <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
@@ -238,7 +238,7 @@ export default function JftBasicPage() {
         </div>
 
         {/* Clean 3-Group Navigation Bar */}
-        <div className="border-t border-[#E6DFD8] bg-[#FAF9F5] px-5 py-4 sm:px-7">
+        <div className="border-t border-[#E6DFD8] bg-[#FAF9F5] px-3.5 py-3.5 sm:px-7 sm:py-4">
           <div className="grid gap-3 lg:grid-cols-[1.55fr_0.75fr_1fr]">
             {/* Group A: Materi Belajar */}
             <div className="rounded-2xl border border-[#E6DFD8] bg-white p-2.5">

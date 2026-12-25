@@ -12,13 +12,45 @@ body {
   background-color: var(--bg-ivory);
   color: var(--text-indigo);
   font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
-/* Smooth horizontal scrolling for wide Japanese document previews on mobile */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+/* Smooth horizontal scrolling for wide Japanese document previews & swipeable mobile tabs */
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Mobile-specific ergonomics (prevent iOS input zoom & tighten horizontal overflow) */
+@media (max-width: 640px) {
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  table {
+    font-size: 12px;
+  }
 }
 
 /* ============================================================================
@@ -31,7 +63,8 @@ body {
     color: #e2e8f0;
   }
 
-  html.dark .bg-\[\#FAF8F3\] {
+  html.dark .bg-\[\#FAF8F3\],
+  html.dark .bg-\[\#FAF9F5\] {
     background-color: #111a2e !important;
   }
 
@@ -42,6 +75,7 @@ body {
   }
 
   html.dark .text-\[\#192741\],
+  html.dark .text-\[\#141413\],
   html.dark .text-\[\#192741\]\/90,
   html.dark .text-\[\#192741\]\/85,
   html.dark .text-\[\#192741\]\/80 {
@@ -59,7 +93,8 @@ body {
   html.dark .border-\[\#192741\]\/10,
   html.dark .border-\[\#192741\]\/12,
   html.dark .border-\[\#192741\]\/15,
-  html.dark .border-\[\#192741\]\/20 {
+  html.dark .border-\[\#192741\]\/20,
+  html.dark .border-\[\#E6DFD8\] {
     border-color: rgba(148, 163, 184, 0.22) !important;
   }
 

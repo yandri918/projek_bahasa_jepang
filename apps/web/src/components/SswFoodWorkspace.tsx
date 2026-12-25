@@ -121,7 +121,7 @@ export function SswFoodWorkspace() {
   return (
     <div className="space-y-6">
       {/* KPI Strip */}
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-semibold text-[#192741]/60">Bidang Aktif</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
@@ -210,7 +210,7 @@ export function SswFoodWorkspace() {
       </div>
 
       {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
         {(
           [
             { id: "materi", label: "1. Materi & Standar Suhu OTAFF (4 Bab)", icon: BookOpen },
@@ -225,7 +225,7 @@ export function SswFoodWorkspace() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
                 active
                   ? "bg-[#08665B] text-white shadow-xs"
                   : "border border-[#E6DFD8] bg-white text-[#192741] hover:border-[#08665B]/40"
@@ -411,8 +411,8 @@ export function SswFoodWorkspace() {
                   terjemahan Indonesia kapan saja lewat tombol mode di bawah.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <div className="inline-flex rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] p-0.5 text-[11px] font-bold">
+              <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+                <div className="grid w-full grid-cols-2 rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] p-0.5 text-[11px] font-bold sm:inline-flex sm:w-auto">
                   <button
                     type="button"
                     onClick={() => setExamLangMode("jp_only")}
@@ -449,7 +449,7 @@ export function SswFoodWorkspace() {
               </div>
             </div>
 
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-3">
               {FOOD_EXAM_PACKS.map((pk) => {
                 const count = FOOD_CBT_QUESTIONS.filter((q) => q.packId === pk.id).length;
                 const active = cbtPack === pk.id;

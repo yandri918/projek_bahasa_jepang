@@ -107,11 +107,11 @@ export default function SumberBelajarPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-sm sm:p-6">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E77960]/12 px-3 py-1 text-xs font-bold text-[#b8462c]">
           <Youtube className="h-3.5 w-3.5" /> Immersion Hub · YouTube &amp; Sumber Resmi
         </span>
-        <h1 className="mt-2.5 text-2xl font-bold text-[#192741]">
+        <h1 className="mt-2.5 text-xl font-bold text-[#192741] sm:text-2xl">
           Channel YouTube &amp; Sumber Belajar Bahasa Jepang
         </h1>
         <p className="mt-1 max-w-3xl text-sm text-[#192741]/70">
@@ -295,11 +295,11 @@ export default function SumberBelajarPage() {
         </div>
 
         {/* Topic Filter */}
-        <div className="flex flex-wrap gap-1.5">
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
           <button
             type="button"
             onClick={() => setVideoTopic("all")}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
               videoTopic === "all"
                 ? "bg-[#E77960] text-white"
                 : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
@@ -312,7 +312,7 @@ export default function SumberBelajarPage() {
               key={t}
               type="button"
               onClick={() => setVideoTopic(t)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                 videoTopic === t
                   ? "bg-[#E77960] text-white"
                   : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"

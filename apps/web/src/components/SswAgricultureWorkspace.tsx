@@ -118,7 +118,7 @@ export function SswAgricultureWorkspace() {
   return (
     <div className="space-y-6">
       {/* KPI Strip */}
-      <div className="grid gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-semibold text-[#192741]/60">Bidang Aktif</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
@@ -208,7 +208,7 @@ export function SswAgricultureWorkspace() {
       </div>
 
       {/* Sub-navigation Tabs */}
-      <div className="flex flex-wrap gap-2">
+      <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
         {(
           [
             { id: "materi", label: "1. Materi & Rumus ASAT (4 Bab)", icon: BookOpen },
@@ -223,7 +223,7 @@ export function SswAgricultureWorkspace() {
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
+              className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-4 py-2 text-xs font-bold transition ${
                 active
                   ? "bg-[#08665B] text-white shadow-xs"
                   : "border border-[#E6DFD8] bg-white text-[#192741] hover:border-[#08665B]/40"
