@@ -10,11 +10,12 @@ type RawAgriQ = [
   correctKey: ChoiceKey,
   explanationId: string,
   questionJa?: string,
+  colorSwatch?: { hex: string; borderHex?: string },
 ];
 
 export function mapRawAgriQuestions(rows: RawAgriQ[]): AgriQuestion[] {
   const keys: ChoiceKey[] = ["A", "B", "C", "D"];
-  return rows.map(([id, packId, subTopic, questionId, opts, correctKey, explanationId, questionJa]) => {
+  return rows.map(([id, packId, subTopic, questionId, opts, correctKey, explanationId, questionJa, colorSwatch]) => {
     // Deterministic permutation by id hash so correct answers distribute evenly across A/B/C/D
     let hash = 0;
     for (let i = 0; i < id.length; i += 1) {
@@ -31,6 +32,7 @@ export function mapRawAgriQuestions(rows: RawAgriQ[]): AgriQuestion[] {
       subTopic,
       questionId,
       ...(questionJa ? { questionJa } : {}),
+      ...(colorSwatch ? { colorSwatch } : {}),
       options: keys.map((k, idx) => ({ key: k, text: rotated[idx] })),
       correctKey: keys[newCorrectIdx],
       explanationId,

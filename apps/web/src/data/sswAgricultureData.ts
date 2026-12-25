@@ -56,6 +56,7 @@ export interface AgriQuestion {
   subTopic: string;
   questionId: string;
   questionJa?: string;
+  colorSwatch?: { hex: string; borderHex?: string };
   options: Array<{ key: "A" | "B" | "C" | "D"; text: string }>;
   correctKey: "A" | "B" | "C" | "D";
   explanationId: string;

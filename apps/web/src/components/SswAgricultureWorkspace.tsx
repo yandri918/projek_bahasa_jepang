@@ -508,6 +508,21 @@ export function SswAgricultureWorkspace() {
                     )}
                   </div>
 
+                  {q.colorSwatch && (
+                    <div className="mt-2.5 flex items-center gap-3">
+                      <div
+                        className="h-12 w-24 rounded-xl shadow-xs"
+                        style={{
+                          backgroundColor: q.colorSwatch.hex,
+                          border: `2px solid ${q.colorSwatch.borderHex ?? "rgba(20,20,19,0.12)"}`,
+                        }}
+                        aria-label={q.subTopic}
+                      />
+                      <span className="text-[11px] font-semibold text-[#192741]/60">
+                        Perhatikan warna pada kotak visual di samping
+                      </span>
+                    </div>
+                  )}
                   {q.questionJa && (
                     <div className="mt-2 rounded-xl bg-[#FAF9F5] px-3.5 py-2 text-sm font-bold text-[#141413]">
                       {q.questionJa}
