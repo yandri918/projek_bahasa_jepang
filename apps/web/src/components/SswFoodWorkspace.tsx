@@ -37,7 +37,9 @@ const STORAGE_FOOD_DONE_KEY = "ai_sensei_ssw_food_done_v1";
 function speakJa(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
+  // Remove furigana inside full-width parentheses so TTS doesn't read kanji twice
+  const clean = text.replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "");
+  const utter = new SpeechSynthesisUtterance(clean);
   utter.lang = "ja-JP";
   utter.rate = 0.9;
   window.speechSynthesis.speak(utter);
@@ -61,6 +63,7 @@ export function SswFoodWorkspace() {
 
   // CBT state
   const [cbtPack, setCbtPack] = useState<FoodPackId | "all">("fp1");
+  const [examLangMode, setExamLangMode] = useState<"jp_only" | "bilingual">("jp_only");
   const [maratonVisible, setMaratonVisible] = useState(25);
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -401,22 +404,49 @@ export function SswFoodWorkspace() {
               <div>
                 <div className="text-xs font-extrabold text-[#141413]">
                   Pilih Paket Latihan CBT OTAFF Pengolahan Makanan (Total {FOOD_CBT_QUESTIONS.length}{" "}
-                  Soal)
+                  Soal · Bahasa Jepang + Furigana)
                 </div>
                 <p className="text-[11px] text-[#192741]/65">
-                  Pilih jawaban lalu klik &quot;Cek Jawaban&quot; untuk melihat pembahasan lengkap.
+                  Sesuai ujian resmi OTAFF yang berbahasa Jepang berfurigana. Kamu bisa aktifkan
+                  terjemahan Indonesia kapan saja lewat tombol mode di bawah.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setAnswers({});
-                  setRevealed({});
-                }}
-                className="inline-flex items-center gap-1 rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-1.5 text-[11px] font-bold text-[#192741] hover:border-[#08665B]"
-              >
-                <RotateCcw className="h-3.5 w-3.5" /> Reset Jawaban
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] p-0.5 text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => setExamLangMode("jp_only")}
+                    className={`rounded-lg px-2.5 py-1 transition ${
+                      examLangMode === "jp_only"
+                        ? "bg-[#08665B] text-white shadow-2xs"
+                        : "text-[#192741]/70 hover:text-[#141413]"
+                    }`}
+                  >
+                    🇯🇵 Ujian Asli OTAFF (Full JP)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setExamLangMode("bilingual")}
+                    className={`rounded-lg px-2.5 py-1 transition ${
+                      examLangMode === "bilingual"
+                        ? "bg-[#08665B] text-white shadow-2xs"
+                        : "text-[#192741]/70 hover:text-[#141413]"
+                    }`}
+                  >
+                    🇯🇵+🇮🇩 Mode Belajar (JP + ID)
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAnswers({});
+                    setRevealed({});
+                  }}
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3 py-1.5 text-[11px] font-bold text-[#192741] hover:border-[#08665B]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" /> Reset
+                </button>
+              </div>
             </div>
 
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
@@ -513,14 +543,14 @@ export function SswFoodWorkspace() {
                     )}
                   </div>
 
-                  {q.questionJa && (
-                    <div className="mt-2 rounded-xl bg-[#FAF9F5] px-3.5 py-2 text-sm font-bold text-[#141413]">
-                      {q.questionJa}
-                    </div>
+                  <div className="mt-2.5 rounded-2xl bg-[#FAF9F5] px-4 py-3 text-sm font-bold leading-relaxed whitespace-pre-line text-[#141413]">
+                    {q.questionJa}
+                  </div>
+                  {(examLangMode === "bilingual" || isRevealed) && (
+                    <p className="mt-2 text-xs font-semibold leading-relaxed text-[#192741]/75">
+                      🇮🇩 {q.questionId}
+                    </p>
                   )}
-                  <p className="mt-2 text-sm font-bold leading-relaxed text-[#141413]">
-                    {q.questionId}
-                  </p>
 
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     {q.options.map((opt) => {
@@ -537,6 +567,8 @@ export function SswFoodWorkspace() {
                       } else if (isPicked) {
                         cls = "border-[#08665B] bg-[#08665B]/10 text-[#08665B] font-bold";
                       }
+                      const showIdOpt =
+                        (examLangMode === "bilingual" || isRevealed) && opt.textId !== opt.textJa;
                       return (
                         <button
                           key={opt.key}
@@ -548,7 +580,14 @@ export function SswFoodWorkspace() {
                           <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-[10px] font-extrabold">
                             {opt.key}
                           </span>
-                          <span className="leading-relaxed">{opt.text}</span>
+                          <span className="leading-relaxed">
+                            <span className="block font-semibold">{opt.textJa}</span>
+                            {showIdOpt && (
+                              <span className="mt-0.5 block text-[11px] font-normal opacity-75">
+                                {opt.textId}
+                              </span>
+                            )}
+                          </span>
                         </button>
                       );
                     })}

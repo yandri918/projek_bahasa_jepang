@@ -36,9 +36,9 @@ export interface FoodQuestion {
   id: string;
   packId: FoodPackId;
   subTopic: string;
+  questionJa: string;
   questionId: string;
-  questionJa?: string;
-  options: Array<{ key: "A" | "B" | "C" | "D"; text: string }>;
+  options: Array<{ key: "A" | "B" | "C" | "D"; textJa: string; textId: string }>;
   correctKey: "A" | "B" | "C" | "D";
   explanationId: string;
 }

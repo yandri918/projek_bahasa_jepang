@@ -47,10 +47,16 @@ describe("sswFoodData (OTAFF Pengolahan Makanan — 150 Questions)", () => {
       packCounts[q.packId] = (packCounts[q.packId] ?? 0) + 1;
       keyCounts[q.correctKey] += 1;
 
+      expect(q.questionJa.length).toBeGreaterThan(5);
+      expect(q.questionId.length).toBeGreaterThan(5);
       expect(q.options.length).toBe(4);
       const keys = q.options.map((o) => o.key);
       expect(keys).toEqual(["A", "B", "C", "D"]);
       expect(keys).toContain(q.correctKey);
+      for (const opt of q.options) {
+        expect(opt.textJa.length).toBeGreaterThan(0);
+        expect(opt.textId.length).toBeGreaterThan(0);
+      }
       expect(q.explanationId.length).toBeGreaterThan(10);
     }
 
