@@ -25,6 +25,7 @@ export const CATEGORY_LABELS: Record<ResourceCategory, string> = {
 
 export type VideoTopic =
   | "jft-basic"
+  | "ssw-kaigo"
   | "irodori"
   | "minna"
   | "choukai-n4"
@@ -48,6 +49,7 @@ export interface CuratedYoutubeVideo {
 
 export const VIDEO_TOPIC_LABELS: Record<VideoTopic, string> = {
   "jft-basic": "JFT-Basic A2",
+  "ssw-kaigo": "SSW Kaigo (介護)",
   irodori: "Irodori A2",
   minna: "Minna no Nihongo",
   "choukai-n4": "Choukai JLPT N4",
@@ -165,6 +167,18 @@ export const IMMERSION_RESOURCES: ImmersionResource[] = [
     descriptionId:
       "Percakapan dunia kerja Jepang, istilah 5S pabrik (整理・整頓・清掃・清潔・躾), serta simulasi wawancara kerja perusahaan Jepang.",
     bestFor: "Persiapan wawancara kerja, IM Japan, & budaya pabrik",
+  },
+  {
+    id: "yt-weihome",
+    name: "Weihome Gakuen",
+    handleOrDomain: "youtube.com/@WeihomeGakuenJapan",
+    url: "https://www.youtube.com/@WeihomeGakuenJapan",
+    category: "youtube-id",
+    levelTag: "SSW Kaigo · Tokutei Ginou",
+    language: "Bahasa Indonesia",
+    descriptionId:
+      "Channel khusus pembahasan materi resmi, kisi-kisi, dan latihan soal ujian Tokutei Ginou (SSW) Kaigo dalam bahasa Indonesia.",
+    bestFor: "Persiapan lulus ujian keterampilan SSW Kaigo",
   },
   {
     id: "yt-nihongonook",
@@ -693,5 +707,85 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
     viewsLabel: "20K views",
     topic: "podcast-jp",
     levelTag: "Podcast N3–N1",
+  },
+
+  // SSW Kaigo (介護)
+  {
+    id: "vid-kaigo-weihome-1",
+    videoId: "WM-e-JqHTm0",
+    title: "Pembahasan & Prediksi Soal SSW Kaigo Bahasa Indonesia",
+    channelName: "Weihome Gakuen",
+    channelHandle: "@WeihomeGakuenJapan",
+    url: "https://www.youtube.com/watch?v=WM-e-JqHTm0",
+    thumbnailUrl: "https://i.ytimg.com/vi/WM-e-JqHTm0/hqdefault.jpg",
+    duration: "23:39",
+    viewsLabel: "151K views",
+    topic: "ssw-kaigo",
+    levelTag: "SSW Kaigo · Soal",
+  },
+  {
+    id: "vid-kaigo-weihome-2",
+    videoId: "V4eso4zG5zo",
+    title: "Kisi-Kisi dan Contoh Soal Tokutei Ginou Kaigo (Bahasa Indonesia) Part 1",
+    channelName: "Weihome Gakuen",
+    channelHandle: "@WeihomeGakuenJapan",
+    url: "https://www.youtube.com/watch?v=V4eso4zG5zo",
+    thumbnailUrl: "https://i.ytimg.com/vi/V4eso4zG5zo/hqdefault.jpg",
+    duration: "09:02",
+    viewsLabel: "73K views",
+    topic: "ssw-kaigo",
+    levelTag: "SSW Kaigo · Kisi-Kisi",
+  },
+  {
+    id: "vid-kaigo-goukaku",
+    videoId: "94t6Glk0jjM",
+    title: "Materi SSW Kaigo Bahasa Indonesia — Bagian 1 (Bab 1 Lengkap)",
+    channelName: "GOUKAKU DEKIRU PROJECT",
+    channelHandle: "@GOUKAKUDEKIRU80",
+    url: "https://www.youtube.com/watch?v=94t6Glk0jjM",
+    thumbnailUrl: "https://i.ytimg.com/vi/94t6Glk0jjM/hqdefault.jpg",
+    duration: "32:14",
+    viewsLabel: "15K views",
+    topic: "ssw-kaigo",
+    levelTag: "SSW Kaigo · Bab 1",
+  },
+  {
+    id: "vid-kaigo-ngobrolin",
+    videoId: "EMCZvbdINAQ",
+    title: "Latihan Soal SSW Kaigo Bahasa Indonesia Bagian 1",
+    channelName: "ngobrolin kaigo",
+    channelHandle: "@ngobrolinkaigo",
+    url: "https://www.youtube.com/watch?v=EMCZvbdINAQ",
+    thumbnailUrl: "https://i.ytimg.com/vi/EMCZvbdINAQ/hqdefault.jpg",
+    duration: "13:11",
+    viewsLabel: "21K views",
+    topic: "ssw-kaigo",
+    levelTag: "SSW Kaigo · Latihan",
+  },
+  {
+    id: "vid-kaigo-ngapak",
+    videoId: "dW44FBCE4pM",
+    title: "Materi Kaigo Part 1 — Penjelasan Dasar Perawatan Lansia",
+    channelName: "Sensei Ngapak",
+    channelHandle: "@sensei_ngapak",
+    url: "https://www.youtube.com/watch?v=dW44FBCE4pM",
+    thumbnailUrl: "https://i.ytimg.com/vi/dW44FBCE4pM/hqdefault.jpg",
+    duration: "31:29",
+    viewsLabel: "11K views",
+    topic: "ssw-kaigo",
+    levelTag: "SSW Kaigo · Materi",
+  },
+  {
+    id: "vid-kaigo-1hour-words",
+    videoId: "k016k6kPcXE",
+    title: "1 Hour of Nursing Care Words (介護 Kaigo) in Japanese — Beginners",
+    channelName: "Japanese smiles",
+    channelHandle: "@japanesesmiles",
+    url: "https://www.youtube.com/watch?v=k016k6kPcXE",
+    thumbnailUrl: "https://i.ytimg.com/vi/k016k6kPcXE/hqdefault.jpg",
+    duration: "1:03:08",
+    viewsLabel: "17K views",
+    topic: "ssw-kaigo",
+    levelTag: "Bahasa Kaigo · 1 Jam",
   },
 ];
