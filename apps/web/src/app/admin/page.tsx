@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 import {
@@ -8,6 +8,7 @@ import {
   BookMarked,
   CheckCircle2,
   Database,
+  Download,
   Eye,
   EyeOff,
   FileSpreadsheet,
@@ -17,6 +18,7 @@ import {
   Save,
   ShieldCheck,
   Trash2,
+  Upload,
 } from "lucide-react";
 
 type AdminTab = "bunpou" | "kotoba" | "kanji" | "katalog";
@@ -74,6 +76,8 @@ export default function AdminCmsPage() {
   const [bpPublished, setBpPublished] = useState(true);
 
   // Kotoba Bulk CSV State
+  const csvFileInputRef = useRef<HTMLInputElement | null>(null);
+  const [uploadedFileName, setUploadedFileName] = useState<string | null>(null);
   const [csvText, setCsvText] = useState(
     "external_id,jlpt_level,word,reading,meanings_id,example_ja,example_id\n" +
       "cms-n5-eki,5,駅,えき,stasiun,駅で友達を待ちます。,Saya menunggu teman di stasiun.\n" +
@@ -185,8 +189,33 @@ export default function AdminCmsPage() {
     }
   };
 
-  const handleValidateCsv = () => {
-    const lines = csvText
+  const parseCsvLine = (line: string): string[] => {
+    const out: string[] = [];
+    let current = "";
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i += 1) {
+      const ch = line[i];
+      if (ch === '"') {
+        if (inQuotes && line[i + 1] === '"') {
+          current += '"';
+          i += 1;
+        } else {
+          inQuotes = !inQuotes;
+        }
+      } else if (ch === "," && !inQuotes) {
+        out.push(current.trim());
+        current = "";
+      } else {
+        current += ch;
+      }
+    }
+    out.push(current.trim());
+    return out;
+  };
+
+  const validateCsvContent = (rawCsv: string, sourceLabel?: string) => {
+    const clean = rawCsv.replace(/^\uFEFF/, "");
+    const lines = clean
       .split(/\r?\n/)
       .map((l) => l.trim())
       .filter(Boolean);
@@ -199,7 +228,7 @@ export default function AdminCmsPage() {
     const seenIds = new Set<string>();
     const parsed: CsvValidationRow[] = [];
     for (let i = 1; i < lines.length; i += 1) {
-      const cols = lines[i].split(",").map((c) => c.trim());
+      const cols = parseCsvLine(lines[i]);
       const [external_id = "", lvlStr = "", word = "", reading = "", meaningStr = "", example_ja = "", example_id = ""] =
         cols;
       const jlpt_level = Number.parseInt(lvlStr, 10);
@@ -235,8 +264,47 @@ export default function AdminCmsPage() {
     const errCount = parsed.length - validCount;
     setStatusMsg({
       type: errCount === 0 ? "ok" : "warn",
-      text: `Validasi selesai: ${validCount} baris valid, ${errCount} baris perlu perbaikan.`,
+      text: `${sourceLabel ? `File "${sourceLabel}" dimuat — ` : ""}Validasi selesai: ${validCount} baris valid, ${errCount} baris perlu perbaikan.`,
     });
+  };
+
+  const handleValidateCsv = () => {
+    validateCsvContent(csvText);
+  };
+
+  const handleDownloadCsvTemplate = () => {
+    const template =
+      "\uFEFFexternal_id,jlpt_level,word,reading,meanings_id,example_ja,example_id\n" +
+      "cms-n5-eki,5,駅,えき,stasiun,駅で友達を待ちます。,Saya menunggu teman di stasiun.\n" +
+      "cms-n4-shimekiru,4,締め切り,しめきり,tenggat waktu;batas akhir,レポートの締め切りは金曜日です。,Tenggat laporan adalah hari Jumat.\n" +
+      "cms-n4-yoyaku,4,予約,よやく,reservasi;pemesanan,病院の予約をしました。,Saya sudah membuat reservasi rumah sakit.\n";
+    const blob = new Blob([template], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "template-kotoba-ai-sensei.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleUploadCsvFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!file.name.toLowerCase().endsWith(".csv") && !file.name.toLowerCase().endsWith(".txt")) {
+      setStatusMsg({ type: "err", text: "Format file harus .csv (simpan dari Excel/Google Sheets sebagai CSV UTF-8)." });
+      e.target.value = "";
+      return;
+    }
+    try {
+      const content = (await file.text()).replace(/^\uFEFF/, "");
+      setUploadedFileName(file.name);
+      setCsvText(content);
+      validateCsvContent(content, file.name);
+    } catch {
+      setStatusMsg({ type: "err", text: "Gagal membaca file CSV yang dipilih." });
+    } finally {
+      e.target.value = "";
+    }
   };
 
   const handleImportValidCsv = async () => {
@@ -609,20 +677,42 @@ export default function AdminCmsPage() {
       {/* TAB 2: KOTOBA CSV IMPORT */}
       {tab === "kotoba" && (
         <div className="space-y-4 rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base font-bold text-[#141413]">Impor Kosakata Massal (CSV)</h2>
               <p className="text-xs text-[#192741]/70">
-                Format kolom: <code>external_id,jlpt_level,word,reading,meanings_id,example_ja,example_id</code>
+                Upload langsung file <code>.csv</code> dari Excel/Google Sheets atau tempel teks CSV di bawah.
+                Format: <code>external_id,jlpt_level,word,reading,meanings_id,example_ja,example_id</code>
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
+              <input
+                ref={csvFileInputRef}
+                type="file"
+                accept=".csv,text/csv"
+                onChange={(e) => void handleUploadCsvFile(e)}
+                className="hidden"
+              />
+              <button
+                type="button"
+                onClick={handleDownloadCsvTemplate}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6DFD8] bg-[#FAF9F5] px-3.5 py-2 text-xs font-bold text-[#141413] hover:border-[#08665B]"
+              >
+                <Download className="h-3.5 w-3.5 text-[#08665B]" /> Download Template .csv
+              </button>
+              <button
+                type="button"
+                onClick={() => csvFileInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#CC785C] px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-[#A9583E]"
+              >
+                <Upload className="h-3.5 w-3.5" /> Upload File .csv
+              </button>
               <button
                 type="button"
                 onClick={handleValidateCsv}
-                className="rounded-xl border border-[#08665B] px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
+                className="rounded-xl border border-[#08665B] px-3.5 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
               >
-                1. Validasi CSV
+                Validasi Ulang
               </button>
               <button
                 type="button"
@@ -630,10 +720,17 @@ export default function AdminCmsPage() {
                 onClick={() => void handleImportValidCsv()}
                 className="rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249] disabled:opacity-45"
               >
-                2. Simpan ke PostgreSQL ({csvRows.filter((r) => !r.error).length})
+                Simpan ke PostgreSQL ({csvRows.filter((r) => !r.error).length})
               </button>
             </div>
           </div>
+
+          {uploadedFileName && (
+            <div className="inline-flex items-center gap-2 rounded-xl bg-[#08665B]/8 px-3 py-1.5 text-xs font-semibold text-[#08665B]">
+              <FileSpreadsheet className="h-3.5 w-3.5" />
+              File dimuat: <strong>{uploadedFileName}</strong> (otomatis tervalidasi)
+            </div>
+          )}
 
           <textarea
             rows={6}
