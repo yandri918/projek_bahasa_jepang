@@ -32,6 +32,7 @@ import { IRODORI_A2_LESSONS } from "@/data/irodoriA2Data";
 import {
   JFT_PRACTICE_QUESTIONS,
   JFT_SECTION_GUIDES,
+  type JftQuestion,
   type JftSectionId,
 } from "@/data/jftBasicData";
 import { JFT_COUPON_TABLE_ITEMS } from "@/data/jftPdfPackKaiwaDokkai";
@@ -75,9 +76,37 @@ export default function JftBasicPage() {
   const [section, setSection] = useState<JftSectionId>("moji_goi");
   const [practiceSectionFilter, setPracticeSectionFilter] = useState<"all" | JftSectionId>("all");
   const [selectedPackId, setSelectedPackId] = useState<string>("jft-pack-01");
+  const [packQuestionsCache, setPackQuestionsCache] = useState<Record<string, JftQuestion[]>>({});
+  const [jftDataSource, setJftDataSource] = useState<"postgres" | "fallback" | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [showScripts, setShowScripts] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    if (mode !== "latihan") return;
+    if (packQuestionsCache[selectedPackId]) return;
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch(
+          `/api/questions/jft?packId=${encodeURIComponent(selectedPackId)}`
+        );
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          source?: "postgres" | "fallback";
+          questions?: JftQuestion[];
+        };
+        if (!active || !Array.isArray(data.questions) || data.questions.length === 0) return;
+        setPackQuestionsCache((prev) => ({ ...prev, [selectedPackId]: data.questions! }));
+        if (data.source) setJftDataSource(data.source);
+      } catch {
+        // Fallback to local pack transparently
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, [mode, selectedPackId, packQuestionsCache]);
 
   useEffect(() => {
     try {
@@ -752,26 +781,33 @@ export default function JftBasicPage() {
           {/* Active Pack Header */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#08665B]/25 bg-[#FAF9F5] px-5 py-3.5 text-xs">
             <div>
-              <p className="text-sm font-bold text-[#141413]">{activePracticePack.title}</p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-bold text-[#141413]">{activePracticePack.title}</p>
+                {jftDataSource && (
+                  <span className="rounded-full bg-[#08665B]/12 px-2 py-0.5 text-[10px] font-bold text-[#08665B]">
+                    {jftDataSource === "postgres" ? "PostgreSQL + Cache" : "Server Cache"}
+                  </span>
+                )}
+              </div>
               <p className="text-[#192741]/70">
                 Bagian: <strong>{activePracticePack.sectionLabel}</strong> · Soal No.{" "}
                 {activePracticePack.globalStart}–{activePracticePack.globalEnd} (
-                {activePracticePack.questions.length} soal)
+                {(packQuestionsCache[activePracticePack.id] ?? activePracticePack.questions).length} soal)
               </p>
             </div>
             <div className="font-bold text-[#08665B]">
               Diperiksa:{" "}
-              {activePracticePack.questions.filter((q) => revealed[q.id]).length} /{" "}
-              {activePracticePack.questions.length} · Benar:{" "}
+              {(packQuestionsCache[activePracticePack.id] ?? activePracticePack.questions).filter((q) => revealed[q.id]).length} /{" "}
+              {(packQuestionsCache[activePracticePack.id] ?? activePracticePack.questions).length} · Benar:{" "}
               {
-                activePracticePack.questions.filter(
+                (packQuestionsCache[activePracticePack.id] ?? activePracticePack.questions).filter(
                   (q) => revealed[q.id] && answers[q.id] === q.correctAnswer
                 ).length
               }
             </div>
           </div>
 
-          {activePracticePack.questions.map((q, idx) => {
+          {(packQuestionsCache[activePracticePack.id] ?? activePracticePack.questions).map((q, idx) => {
             const picked = answers[q.id];
             const isRevealed = Boolean(revealed[q.id]);
             const isCorrect = isRevealed && picked === q.correctAnswer;

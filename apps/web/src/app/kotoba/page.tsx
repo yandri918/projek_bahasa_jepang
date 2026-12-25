@@ -26,26 +26,10 @@ import {
   KOTOBA_POS_META,
   type KotobaPosFilter,
 } from "@/lib/kotobaClassifier";
-import { getSupabaseClient } from "@/lib/supabase";
 import type { FsrsCardState, FsrsRating, VocabEntry } from "@/types/learning";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
 type ActiveTab = "review" | "bank";
-
-interface SupabaseVocabRow {
-  id: number;
-  external_id: string;
-  jlpt_level: number;
-  word: string;
-  reading: string;
-  romaji: string | null;
-  part_of_speech: string[] | null;
-  meanings_id: string[] | null;
-  meanings_en: string[] | null;
-  example_ja: string | null;
-  example_reading: string | null;
-  example_id: string | null;
-}
 
 const LEVEL_TOTALS: Record<JlptLevel, number> = KOTOBA_LEVEL_TOTALS;
 
@@ -66,7 +50,13 @@ export default function KotobaPage() {
   const [level, setLevel] = useState<JlptLevel>(5);
   const [posFilter, setPosFilter] = useState<KotobaPosFilter>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(40);
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [serverTotal, setServerTotal] = useState<number | null>(null);
+  const [serverPosCounts, setServerPosCounts] = useState<Record<KotobaPosFilter, number> | null>(
+    null
+  );
   const [showFurigana, setShowFurigana] = useState(true);
   const [flipped, setFlipped] = useState(false);
 
@@ -98,160 +88,101 @@ export default function KotobaPage() {
   }, []);
 
   useEffect(() => {
-    let active = true;
-    setVisibleCount(40);
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+      setPage(1);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
+
+  useEffect(() => {
+    setPage(1);
     setFlipped(false);
+  }, [level, posFilter]);
 
-    async function loadLevel(targetLevel: JlptLevel) {
-      if (vocabCache.has(targetLevel)) {
-        const cached = vocabCache.get(targetLevel)!;
-        setVocabList(cached);
-        setDataSourceLabel(`JLPT N${targetLevel} · ${cached.length} kosakata`);
-        return;
-      }
+  useEffect(() => {
+    let active = true;
 
+    async function loadPage() {
       setLoadingLevel(true);
       try {
-        const res = await fetch(`/data/vocab-n${targetLevel}.json`);
-        const bundleRows: VocabEntry[] = res.ok ? ((await res.json()) as VocabEntry[]) : [];
-
-        // Also fetch curated Indonesian vocab from Supabase for this level
-        const sbRows: VocabEntry[] = [];
-        const sb = getSupabaseClient();
-        if (sb) {
-          const { data } = await sb
-            .from("vocab")
-            .select(
-              "id, external_id, jlpt_level, word, reading, romaji, part_of_speech, meanings_id, meanings_en, example_ja, example_reading, example_id"
-            )
-            .eq("jlpt_level", targetLevel)
-            .eq("is_published", true)
-            .limit(200);
-
-          if (data) {
-            for (const row of data as SupabaseVocabRow[]) {
-              sbRows.push({
-                id: row.id,
-                external_id: row.external_id,
-                jlpt_level: targetLevel,
-                word: row.word,
-                reading: row.reading,
-                romaji: row.romaji ?? "",
-                part_of_speech: row.part_of_speech ?? [],
-                meanings_id:
-                  row.meanings_id && row.meanings_id.length > 0
-                    ? row.meanings_id
-                    : row.meanings_en ?? [],
-                meanings_en: row.meanings_en ?? [],
-                example_ja: row.example_ja ?? "",
-                example_reading: row.example_reading ?? "",
-                example_id: row.example_id ?? "",
-              });
-            }
-          }
-        }
-
-        // Fetch published custom Kotoba from Admin CMS (Railway PostgreSQL)
-        const cmsRows: VocabEntry[] = [];
-        try {
-          const cmsRes = await fetch(
-            `/api/catalog/published?kind=kotoba&level=${targetLevel}`,
-            { cache: "no-store" }
+        const params = new URLSearchParams({
+          level: String(level),
+          pos: posFilter,
+          q: debouncedQuery,
+          page: String(page),
+          limit: "40",
+        });
+        const apiRes = await fetch(`/api/catalog/kotoba?${params.toString()}`);
+        if (apiRes.ok) {
+          const data = (await apiRes.json()) as {
+            source: "postgres" | "fallback";
+            total: number;
+            cmsCount: number;
+            hasMore: boolean;
+            posCounts: Record<KotobaPosFilter, number>;
+            items: VocabEntry[];
+          };
+          if (!active) return;
+          setVocabList((prev) => {
+            if (page === 1) return data.items;
+            const seen = new Set(prev.map((v) => v.external_id));
+            return [...prev, ...data.items.filter((v) => !seen.has(v.external_id))];
+          });
+          setServerTotal(data.total);
+          setHasMore(data.hasMore);
+          setServerPosCounts(data.posCounts);
+          setDataSourceLabel(
+            `JLPT N${level} · ${data.total.toLocaleString("id-ID")} kosakata (${
+              data.source === "postgres" ? "PostgreSQL + Cache" : "Server Cache"
+            }${data.cmsCount > 0 ? ` · +${data.cmsCount} CMS` : ""})`
           );
-          if (cmsRes.ok) {
-            const cmsJson = (await cmsRes.json()) as {
-              items?: Array<{
-                external_id: string;
-                jlpt_level: number;
-                payload?: Record<string, unknown>;
-              }>;
-            };
-            for (const [idx, row] of (cmsJson.items ?? []).entries()) {
-              const p = row.payload ?? {};
-              const word = String(p.word ?? "").trim();
-              if (!word) continue;
-              const reading = String(p.reading ?? word).trim();
-              const meaningsId = Array.isArray(p.meanings_id)
-                ? p.meanings_id.map((m) => String(m).trim()).filter(Boolean)
-                : String(p.meanings_id ?? "")
-                    .split(/[;,]/)
-                    .map((m) => m.trim())
-                    .filter(Boolean);
-              if (meaningsId.length === 0) continue;
-              cmsRows.push({
-                id: 900000 + idx,
-                external_id: row.external_id,
-                jlpt_level: targetLevel,
-                word,
-                reading,
-                romaji: String(p.romaji ?? "").trim(),
-                part_of_speech: Array.isArray(p.part_of_speech)
-                  ? p.part_of_speech.map(String)
-                  : [],
-                meanings_id: meaningsId,
-                meanings_en: [],
-                example_ja: String(p.example_ja ?? "").trim(),
-                example_reading: String(p.example_reading ?? "").trim(),
-                example_id: String(p.example_id ?? "").trim(),
-              });
-            }
-          }
-        } catch {
-          // ignore CMS fetch fallback
+          return;
         }
 
-        const seenWords = new Set<string>();
-        const combined: VocabEntry[] = [];
-
-        // Put published Admin CMS entries first, then curated Supabase, then full JLPT bank
-        for (const r of [...cmsRows, ...sbRows]) {
-          const key = `${r.word}|${r.reading}`;
-          if (!seenWords.has(key)) {
-            seenWords.add(key);
-            combined.push(r);
-          }
-        }
-        // Then full JLPT N5-N1 dataset
-        for (const r of bundleRows) {
-          const key = `${r.word}|${r.reading}`;
-          if (!seenWords.has(key)) {
-            seenWords.add(key);
-            combined.push(r);
-          }
+        // Offline / fallback path: static JSON
+        if (vocabCache.has(level)) {
+          const cached = vocabCache.get(level)!;
+          if (!active) return;
+          setVocabList(cached);
+          setServerTotal(cached.length);
+          setHasMore(false);
+          setServerPosCounts(null);
+          setDataSourceLabel(`JLPT N${level} · ${cached.length} kosakata (Lokal)`);
+          return;
         }
 
-        if (!active) return;
+        const res = await fetch(`/data/vocab-n${level}.json`);
+        const bundleRows: VocabEntry[] = res.ok ? ((await res.json()) as VocabEntry[]) : [];
         const finalRows =
-          combined.length > 0
-            ? combined
-            : KOTOBA_STARTER_DATA.filter((v) => v.jlpt_level === targetLevel);
-
-        vocabCache.set(targetLevel, finalRows);
+          bundleRows.length > 0
+            ? bundleRows
+            : KOTOBA_STARTER_DATA.filter((v) => v.jlpt_level === level);
+        if (!active) return;
+        vocabCache.set(level, finalRows);
         setVocabList(finalRows);
-        setDataSourceLabel(
-          `JLPT N${targetLevel} · ${finalRows.length} kosakata (${
-            cmsRows.length > 0
-              ? `+${cmsRows.length} Admin CMS · Full Bank`
-              : sbRows.length > 0
-                ? "Supabase + Full Bank"
-                : "Full Bank"
-          })`
-        );
+        setServerTotal(finalRows.length);
+        setHasMore(false);
+        setServerPosCounts(null);
+        setDataSourceLabel(`JLPT N${level} · ${finalRows.length} kosakata (Lokal)`);
       } catch {
         if (!active) return;
-        const fallback = KOTOBA_STARTER_DATA.filter((v) => v.jlpt_level === targetLevel);
+        const fallback = KOTOBA_STARTER_DATA.filter((v) => v.jlpt_level === level);
         setVocabList(fallback);
-        setDataSourceLabel(`Starter N${targetLevel} (${fallback.length} kosakata)`);
+        setServerTotal(fallback.length);
+        setHasMore(false);
+        setServerPosCounts(null);
+        setDataSourceLabel(`Starter N${level} (${fallback.length} kosakata)`);
       } finally {
         if (active) setLoadingLevel(false);
       }
     }
 
-    loadLevel(level);
+    void loadPage();
     return () => {
       active = false;
     };
-  }, [level]);
+  }, [level, posFilter, debouncedQuery, page]);
 
   const getCardState = useCallback(
     (externalId: string): FsrsCardState => {
@@ -261,30 +192,15 @@ export default function KotobaPage() {
   );
 
   const posCounts = useMemo(() => {
+    if (serverPosCounts) return serverPosCounts;
     const counts = { all: vocabList.length, noun: 0, verb: 0, adjective: 0, other: 0 };
     for (const v of vocabList) {
       counts[classifyKotobaPos(v)] += 1;
     }
     return counts;
-  }, [vocabList]);
+  }, [vocabList, serverPosCounts]);
 
-  const filteredVocab = useMemo(() => {
-    const byPos =
-      posFilter === "all"
-        ? vocabList
-        : vocabList.filter((v) => classifyKotobaPos(v) === posFilter);
-
-    if (!searchQuery.trim()) return byPos;
-    const q = searchQuery.toLowerCase();
-    return byPos.filter(
-      (v) =>
-        v.word.includes(q) ||
-        v.reading.includes(q) ||
-        v.romaji.toLowerCase().includes(q) ||
-        v.meanings_id.some((m) => m.toLowerCase().includes(q)) ||
-        v.meanings_en.some((m) => m.toLowerCase().includes(q))
-    );
-  }, [vocabList, posFilter, searchQuery]);
+  const filteredVocab = vocabList;
 
   const dueQueue = useMemo(() => {
     const now = new Date();
@@ -293,7 +209,8 @@ export default function KotobaPage() {
 
   const currentVocab = dueQueue[0] ?? null;
   const currentCard = currentVocab ? getCardState(currentVocab.external_id) : null;
-  const visibleBank = filteredVocab.slice(0, visibleCount);
+  const visibleBank = filteredVocab;
+  const totalFilteredCount = serverTotal ?? filteredVocab.length;
 
   const handleRate = (rating: FsrsRating) => {
     if (!currentVocab || !currentCard) return;
@@ -426,7 +343,7 @@ export default function KotobaPage() {
                 type="button"
                 onClick={() => {
                   setPosFilter(item.key);
-                  setVisibleCount(40);
+                  setPage(1);
                   setFlipped(false);
                 }}
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
@@ -609,16 +526,13 @@ export default function KotobaPage() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setVisibleCount(40);
-                }}
-                placeholder={`Cari di ${vocabList.length} kosakata N${level}...`}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={`Cari di ${LEVEL_TOTALS[level].toLocaleString("id-ID")} kosakata N${level}...`}
                 className="w-full rounded-xl border border-[#192741]/15 bg-white py-2 pr-3 pl-9 text-sm text-[#192741] outline-none focus:border-[#08665B]"
               />
             </div>
             <div className="text-xs text-[#192741]/60">
-              Menampilkan {visibleBank.length} dari {filteredVocab.length} kosakata
+              Menampilkan {visibleBank.length} dari {totalFilteredCount.toLocaleString("id-ID")} kosakata
             </div>
           </div>
 
@@ -705,14 +619,17 @@ export default function KotobaPage() {
             })}
           </div>
 
-          {visibleCount < filteredVocab.length && (
+          {hasMore && (
             <div className="text-center">
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + 60)}
-                className="rounded-xl border border-[#08665B] px-5 py-2.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
+                disabled={loadingLevel}
+                onClick={() => setPage((prev) => prev + 1)}
+                className="rounded-xl border border-[#08665B] px-5 py-2.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10 disabled:opacity-50"
               >
-                Muat 60 Kosakata Lagi ({filteredVocab.length - visibleCount} tersisa)
+                {loadingLevel
+                  ? "Memuat halaman berikutnya..."
+                  : `Muat 40 Kosakata Lagi (${Math.max(0, totalFilteredCount - visibleBank.length).toLocaleString("id-ID")} tersisa)`}
               </button>
             </div>
           )}

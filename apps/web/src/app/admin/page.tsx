@@ -57,6 +57,14 @@ export default function AdminCmsPage() {
     null
   );
   const [saving, setSaving] = useState(false);
+  const [seeding, setSeeding] = useState(false);
+  const [dbCounts, setDbCounts] = useState<{
+    jftPractice: number;
+    jftIrodori: number;
+    kotoba: number;
+    kanji: number;
+    cmsItems: number;
+  } | null>(null);
 
   // Bunpou Form State
   const [bpLevel, setBpLevel] = useState(5);
@@ -402,6 +410,72 @@ export default function AdminCmsPage() {
     await refreshAdminStatus();
   };
 
+  const refreshDbCounts = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/seed-content", {
+        headers: buildHeaders(false),
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const data = (await res.json()) as {
+        configured?: boolean;
+        counts?: {
+          jftPractice: number;
+          jftIrodori: number;
+          kotoba: number;
+          kanji: number;
+          cmsItems: number;
+        };
+      };
+      if (data.counts) setDbCounts(data.counts);
+    } catch {
+      // ignore
+    }
+  }, [buildHeaders]);
+
+  useEffect(() => {
+    if (adminAuthorized) {
+      void refreshDbCounts();
+    }
+  }, [adminAuthorized, refreshDbCounts]);
+
+  const handleSeedDatabase = async (scope: "all" | "jft" | "kotoba" | "kanji" = "all") => {
+    setSeeding(true);
+    setStatusMsg(null);
+    try {
+      const res = await fetch("/api/admin/seed-content", {
+        method: "POST",
+        headers: buildHeaders(true),
+        body: JSON.stringify({ scope }),
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+        counts?: {
+          jftPractice: number;
+          jftIrodori: number;
+          kotoba: number;
+          kanji: number;
+          cmsItems: number;
+        };
+      };
+      if (!res.ok) {
+        setStatusMsg({ type: "err", text: data.error || "Gagal sinkronisasi ke PostgreSQL." });
+      } else {
+        if (data.counts) setDbCounts(data.counts);
+        setStatusMsg({
+          type: "ok",
+          text: data.message || "Sinkronisasi PostgreSQL & refresh cache berhasil!",
+        });
+      }
+    } catch {
+      setStatusMsg({ type: "err", text: "Gagal menghubungi server sinkronisasi." });
+    } finally {
+      setSeeding(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Modern Editorial Header */}
@@ -445,6 +519,33 @@ export default function AdminCmsPage() {
             </span>
           </div>
         </div>
+
+        {/* PostgreSQL Master Catalog & Cache Sync Bar */}
+        {adminAuthorized && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#08665B]/20 bg-white p-3.5 text-xs">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-bold text-[#141413]">PostgreSQL + Cache:</span>
+              <span className="rounded-lg bg-[#FAF9F5] px-2.5 py-1 font-semibold text-[#192741]">
+                JFT: {dbCounts ? (dbCounts.jftPractice + dbCounts.jftIrodori).toLocaleString("id-ID") : "—"} soal
+              </span>
+              <span className="rounded-lg bg-[#FAF9F5] px-2.5 py-1 font-semibold text-[#192741]">
+                Kotoba: {dbCounts ? dbCounts.kotoba.toLocaleString("id-ID") : "—"}
+              </span>
+              <span className="rounded-lg bg-[#FAF9F5] px-2.5 py-1 font-semibold text-[#192741]">
+                Kanji: {dbCounts ? dbCounts.kanji.toLocaleString("id-ID") : "—"}
+              </span>
+            </div>
+            <button
+              type="button"
+              disabled={seeding}
+              onClick={() => handleSeedDatabase("all")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#065249] disabled:opacity-60"
+            >
+              <Database className="h-3.5 w-3.5" />
+              {seeding ? "Menyinkronkan..." : "Sinkronkan Semua ke PostgreSQL"}
+            </button>
+          </div>
+        )}
 
         {/* Optional Admin Secret Bar (only if not yet authorized via Clerk) */}
         {!adminAuthorized && (

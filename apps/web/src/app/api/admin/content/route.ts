@@ -2,6 +2,7 @@ import { timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import { auth as clerkAuth, currentUser } from "@clerk/nextjs/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { CACHE_TAGS, invalidateContentCaches } from "@/lib/contentCache";
 import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { checkRateLimit } from "@/lib/rateLimit";
 
@@ -287,6 +288,7 @@ export async function POST(request: Request) {
           `UPDATE cms_catalog_items SET is_published = $1, updated_by = $2, updated_at = NOW() WHERE external_id = $3`,
           [nextPub, auditActor, externalId]
         );
+        invalidateContentCaches([CACHE_TAGS.kotoba, CACHE_TAGS.kanji, CACHE_TAGS.bunpou]);
         return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, id: externalId });
       }
 
@@ -296,6 +298,7 @@ export async function POST(request: Request) {
           return NextResponse.json({ error: "external_id wajib diisi." }, { status: 422 });
         }
         await pool.query(`DELETE FROM cms_catalog_items WHERE external_id = $1`, [externalId]);
+        invalidateContentCaches([CACHE_TAGS.kotoba, CACHE_TAGS.kanji, CACHE_TAGS.bunpou]);
         return NextResponse.json({ savedToPostgres: true, deleted: true, id: externalId });
       }
 
@@ -322,6 +325,7 @@ export async function POST(request: Request) {
            DO UPDATE SET jlpt_level = EXCLUDED.jlpt_level, title = EXCLUDED.title, payload = EXCLUDED.payload, is_published = EXCLUDED.is_published, updated_by = EXCLUDED.updated_by, updated_at = NOW()`,
           [externalId, jlptLevel, `${pattern} — ${meaningId}`, JSON.stringify(d), isPublished, auditActor]
         );
+        invalidateContentCaches([CACHE_TAGS.bunpou]);
         return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, id: externalId });
       }
 
@@ -376,6 +380,7 @@ export async function POST(request: Request) {
             { status: 422 }
           );
         }
+        invalidateContentCaches([CACHE_TAGS.kotoba]);
         return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, count });
       }
 
@@ -408,6 +413,7 @@ export async function POST(request: Request) {
             auditActor,
           ]
         );
+        invalidateContentCaches([CACHE_TAGS.kanji]);
         return NextResponse.json({ savedToPostgres: true, savedToSupabase: true, id: externalId });
       }
 

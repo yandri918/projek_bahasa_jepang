@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Database, Search } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
@@ -9,26 +9,9 @@ import { QwenSvgKakijunPlayer } from "@/components/QwenSvgKakijunPlayer";
 import { KANJI_LEVEL_TOTALS, KANJI_TOTAL } from "@/data/jlptCounts";
 import { KANJI_STARTER_DATA } from "@/data/kanjiStarter";
 import { recordKanjiAttemptCloud } from "@/lib/accountSync";
-import { getSupabaseClient } from "@/lib/supabase";
-import type { KanjiEntry, KanjiEvalResult, KanjiPracticeMode, SvgStrokePath } from "@/types/learning";
+import type { KanjiEntry, KanjiEvalResult, KanjiPracticeMode } from "@/types/learning";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
-
-interface SupabaseKanjiRow {
-  id: number;
-  character: string;
-  jlpt_level: number;
-  stroke_count: number;
-  radical: string | null;
-  components: string[] | null;
-  onyomi: string[] | null;
-  kunyomi: string[] | null;
-  meanings_id: string[] | null;
-  meanings_en: string[] | null;
-  mnemonic_id: string | null;
-  similar_kanji: string[] | null;
-  svg_paths: SvgStrokePath[] | null;
-}
 
 const LEVEL_TOTALS: Record<JlptLevel, number> = KANJI_LEVEL_TOTALS;
 
@@ -37,7 +20,10 @@ const levelCache = new Map<JlptLevel, KanjiEntry[]>();
 export default function KanjiPage() {
   const [level, setLevel] = useState<JlptLevel>(5);
   const [searchQuery, setSearchQuery] = useState("");
-  const [visibleCount, setVisibleCount] = useState(40);
+  const [debouncedQuery, setDebouncedQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [serverTotal, setServerTotal] = useState<number | null>(null);
   const [kanjiList, setKanjiList] = useState<KanjiEntry[]>(
     KANJI_STARTER_DATA.filter((k) => k.jlpt_level === 5)
   );
@@ -57,174 +43,104 @@ export default function KanjiPage() {
   }, []);
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setDebouncedQuery(searchQuery);
+      setPage(1);
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [searchQuery]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [level]);
+
+  useEffect(() => {
     let active = true;
-    setVisibleCount(40);
 
-    async function loadLevel(targetLevel: JlptLevel) {
-      if (levelCache.has(targetLevel)) {
-        const cached = levelCache.get(targetLevel)!;
-        setKanjiList(cached);
-        setSelectedChar((prev) =>
-          cached.some((k) => k.character === prev) ? prev : cached[0]?.character ?? "日"
-        );
-        setDataSourceLabel(`JLPT N${targetLevel} · ${cached.length} kanji (KanjiVG)`);
-        return;
-      }
-
+    async function loadPage() {
       setLoadingLevel(true);
       try {
-        // 1. Load complete offline-ready JLPT N5-N1 KanjiVG bundle
-        const res = await fetch(`/data/kanji-n${targetLevel}.json`);
-        const bundleRows: KanjiEntry[] = res.ok ? ((await res.json()) as KanjiEntry[]) : [];
-
-        // 2. Overlay curated Indonesian starter entries & live Supabase curations
-        const starterMap = new Map(
-          KANJI_STARTER_DATA.filter((k) => k.jlpt_level === targetLevel).map((k) => [
-            k.character,
-            k,
-          ])
-        );
-
-        const sbMap = new Map<string, SupabaseKanjiRow>();
-        const sb = getSupabaseClient();
-        if (sb) {
-          const { data } = await sb
-            .from("kanji")
-            .select(
-              "id, character, jlpt_level, stroke_count, radical, components, onyomi, kunyomi, meanings_id, meanings_en, mnemonic_id, similar_kanji, svg_paths"
-            )
-            .eq("jlpt_level", targetLevel)
-            .eq("is_published", true)
-            .limit(1500);
-          if (data) {
-            for (const row of data as SupabaseKanjiRow[]) {
-              sbMap.set(row.character, row);
-            }
-          }
-        }
-
-        // 2b. Overlay published Admin CMS Kanji curations from Railway PostgreSQL
-        const cmsKanjiMap = new Map<
-          string,
-          { meanings_id: string[]; mnemonic_id: string; similar_kanji: string[] }
-        >();
-        try {
-          const cmsRes = await fetch("/api/catalog/published?kind=kanji", { cache: "no-store" });
-          if (cmsRes.ok) {
-            const cmsJson = (await cmsRes.json()) as {
-              items?: Array<{ payload?: Record<string, unknown> }>;
-            };
-            for (const row of cmsJson.items ?? []) {
-              const p = row.payload ?? {};
-              const ch = String(p.character ?? "").trim();
-              if (!ch) continue;
-              const meaningsId = String(p.meanings_id ?? "")
-                .split(",")
-                .map((s) => s.trim())
-                .filter(Boolean);
-              const similarKanji = String(p.similar_kanji ?? "")
-                .split(",")
-                .map((s) => s.trim())
-                .filter(Boolean);
-              cmsKanjiMap.set(ch, {
-                meanings_id: meaningsId,
-                mnemonic_id: String(p.mnemonic_id ?? "").trim(),
-                similar_kanji: similarKanji,
-              });
-            }
-          }
-        } catch {
-          // ignore CMS fetch fallback
-        }
-
-        const merged: KanjiEntry[] = bundleRows.map((item) => {
-          const starter = starterMap.get(item.character);
-          const sbRow = sbMap.get(item.character);
-          const cmsRow = cmsKanjiMap.get(item.character);
-          return {
-            ...item,
-            meanings_id:
-              cmsRow?.meanings_id && cmsRow.meanings_id.length > 0
-                ? cmsRow.meanings_id
-                : sbRow?.meanings_id && sbRow.meanings_id.length > 0
-                  ? sbRow.meanings_id
-                  : starter?.meanings_id ??
-                    (item.meanings_id && item.meanings_id.length > 0
-                      ? item.meanings_id
-                      : item.meanings_en),
-            mnemonic_id:
-              cmsRow?.mnemonic_id ||
-              sbRow?.mnemonic_id ||
-              starter?.mnemonic_id ||
-              `Kanji JLPT N${targetLevel} (${item.stroke_count} goresan${
-                item.radical ? `, radikal ${item.radical}` : ""
-              }). Klik 'Tanya Sensei' untuk dibuatkan cerita mnemonik bahasa Indonesia.`,
-            similar_kanji:
-              cmsRow?.similar_kanji && cmsRow.similar_kanji.length > 0
-                ? cmsRow.similar_kanji
-                : sbRow?.similar_kanji && sbRow.similar_kanji.length > 0
-                  ? sbRow.similar_kanji
-                  : starter?.similar_kanji ?? [],
-            examples: starter?.examples ?? [],
+        const params = new URLSearchParams({
+          level: String(level),
+          q: debouncedQuery,
+          page: String(page),
+          limit: "40",
+        });
+        const apiRes = await fetch(`/api/catalog/kanji?${params.toString()}`);
+        if (apiRes.ok) {
+          const data = (await apiRes.json()) as {
+            source: "postgres" | "fallback";
+            total: number;
+            cmsCount: number;
+            hasMore: boolean;
+            items: KanjiEntry[];
           };
-        });
+          if (!active) return;
+          setKanjiList((prev) => {
+            if (page === 1) return data.items;
+            const seen = new Set(prev.map((k) => k.character));
+            return [...prev, ...data.items.filter((k) => !seen.has(k.character))];
+          });
+          if (page === 1 && data.items.length > 0) {
+            setSelectedChar((prev) =>
+              data.items.some((k) => k.character === prev) ? prev : data.items[0].character
+            );
+          }
+          setServerTotal(data.total);
+          setHasMore(data.hasMore);
+          setDataSourceLabel(
+            `JLPT N${level} · ${data.total.toLocaleString("id-ID")} kanji (${
+              data.source === "postgres" ? "PostgreSQL + Cache" : "Server Cache"
+            }${data.cmsCount > 0 ? " · +CMS" : ""})`
+          );
+          return;
+        }
 
-        // Ensure CMS & starter items appear first so curated Indonesian examples are immediately visible
-        merged.sort((a, b) => {
-          const aCurated = cmsKanjiMap.has(a.character) ? 0 : starterMap.has(a.character) ? 1 : 2;
-          const bCurated = cmsKanjiMap.has(b.character) ? 0 : starterMap.has(b.character) ? 1 : 2;
-          if (aCurated !== bCurated) return aCurated - bCurated;
-          return a.stroke_count - b.stroke_count;
-        });
+        // Offline fallback: static KanjiVG JSON
+        if (levelCache.has(level)) {
+          const cached = levelCache.get(level)!;
+          if (!active) return;
+          setKanjiList(cached);
+          setServerTotal(cached.length);
+          setHasMore(false);
+          setDataSourceLabel(`JLPT N${level} · ${cached.length} kanji (Lokal)`);
+          return;
+        }
 
-        if (!active) return;
+        const res = await fetch(`/data/kanji-n${level}.json`);
+        const bundleRows: KanjiEntry[] = res.ok ? ((await res.json()) as KanjiEntry[]) : [];
         const finalRows =
-          merged.length > 0
-            ? merged
-            : KANJI_STARTER_DATA.filter((k) => k.jlpt_level === targetLevel);
-
-        levelCache.set(targetLevel, finalRows);
+          bundleRows.length > 0
+            ? bundleRows
+            : KANJI_STARTER_DATA.filter((k) => k.jlpt_level === level);
+        if (!active) return;
+        levelCache.set(level, finalRows);
         setKanjiList(finalRows);
         setSelectedChar(finalRows[0]?.character ?? "日");
-        setDataSourceLabel(
-          `JLPT N${targetLevel} · ${finalRows.length} kanji (${
-            cmsKanjiMap.size > 0
-              ? `Admin CMS + KanjiVG`
-              : sbMap.size > 0
-                ? "Supabase + KanjiVG"
-                : "KanjiVG Lengkap"
-          })`
-        );
+        setServerTotal(finalRows.length);
+        setHasMore(false);
+        setDataSourceLabel(`JLPT N${level} · ${finalRows.length} kanji (Lokal)`);
       } catch {
         if (!active) return;
-        const fallback = KANJI_STARTER_DATA.filter((k) => k.jlpt_level === targetLevel);
+        const fallback = KANJI_STARTER_DATA.filter((k) => k.jlpt_level === level);
         setKanjiList(fallback);
-        setDataSourceLabel(`Starter N${targetLevel} (${fallback.length} kanji)`);
+        setServerTotal(fallback.length);
+        setHasMore(false);
+        setDataSourceLabel(`Starter N${level} (${fallback.length} kanji)`);
       } finally {
         if (active) setLoadingLevel(false);
       }
     }
 
-    loadLevel(level);
+    void loadPage();
     return () => {
       active = false;
     };
-  }, [level]);
+  }, [level, debouncedQuery, page]);
 
-  const filteredKanji = useMemo(() => {
-    if (!searchQuery.trim()) return kanjiList;
-    const q = searchQuery.toLowerCase();
-    return kanjiList.filter(
-      (k) =>
-        k.character.includes(q) ||
-        k.meanings_id.some((m) => m.toLowerCase().includes(q)) ||
-        k.meanings_en.some((m) => m.toLowerCase().includes(q)) ||
-        k.onyomi.some((r) => r.includes(q)) ||
-        k.kunyomi.some((r) => r.includes(q))
-    );
-  }, [kanjiList, searchQuery]);
-
-  const visibleKanji = filteredKanji.slice(0, visibleCount);
+  const filteredKanji = kanjiList;
+  const visibleKanji = filteredKanji;
+  const totalKanjiCount = serverTotal ?? filteredKanji.length;
   const activeKanji =
     filteredKanji.find((k) => k.character === selectedChar) ??
     filteredKanji[0] ??
@@ -313,11 +229,8 @@ export default function KanjiPage() {
           <input
             type="text"
             value={searchQuery}
-            onChange={(e) => {
-              setSearchQuery(e.target.value);
-              setVisibleCount(40);
-            }}
-            placeholder={`Cari di ${kanjiList.length} kanji N${level}...`}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder={`Cari di ${LEVEL_TOTALS[level].toLocaleString("id-ID")} kanji N${level}...`}
             className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] py-2 pr-3 pl-9 text-xs text-[#192741] outline-none focus:border-[#08665B]"
           />
         </div>
@@ -353,10 +266,10 @@ export default function KanjiPage() {
       <div className="rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-sm">
         <div className="mb-3 flex items-center justify-between">
           <div className="text-sm font-bold text-[#192741]">
-            Daftar Kanji JLPT N{level} ({filteredKanji.length} karakter)
+            Daftar Kanji JLPT N{level} ({totalKanjiCount.toLocaleString("id-ID")} karakter)
           </div>
           <div className="text-xs text-[#192741]/60">
-            Menampilkan {visibleKanji.length} dari {filteredKanji.length}
+            Menampilkan {visibleKanji.length} dari {totalKanjiCount.toLocaleString("id-ID")}
           </div>
         </div>
 
@@ -390,14 +303,17 @@ export default function KanjiPage() {
           })}
         </div>
 
-        {visibleCount < filteredKanji.length && (
+        {hasMore && (
           <div className="mt-4 text-center">
             <button
               type="button"
-              onClick={() => setVisibleCount((prev) => prev + 60)}
-              className="rounded-xl border border-[#08665B] px-5 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
+              disabled={loadingLevel}
+              onClick={() => setPage((prev) => prev + 1)}
+              className="rounded-xl border border-[#08665B] px-5 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10 disabled:opacity-50"
             >
-              Muat 60 Kanji Lagi ({filteredKanji.length - visibleCount} tersisa)
+              {loadingLevel
+                ? "Memuat halaman berikutnya..."
+                : `Muat 40 Kanji Lagi (${Math.max(0, totalKanjiCount - visibleKanji.length).toLocaleString("id-ID")} tersisa)`}
             </button>
           </div>
         )}

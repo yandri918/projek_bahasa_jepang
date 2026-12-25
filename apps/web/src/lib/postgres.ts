@@ -113,6 +113,73 @@ export async function ensureClerkProgressSchema(pool: Pool): Promise<void> {
         CREATE INDEX IF NOT EXISTS idx_cms_catalog_kind
         ON cms_catalog_items (kind, updated_at DESC);
       `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS question_bank (
+          id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          external_id TEXT NOT NULL UNIQUE,
+          exam_type TEXT NOT NULL,
+          section TEXT NOT NULL,
+          pack_number INTEGER NOT NULL DEFAULT 1,
+          sort_order INTEGER NOT NULL DEFAULT 0,
+          payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+          is_published BOOLEAN NOT NULL DEFAULT TRUE,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_question_bank_exam_pack
+        ON question_bank (exam_type, pack_number, sort_order)
+        WHERE is_published = TRUE;
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_question_bank_exam_section
+        ON question_bank (exam_type, section, sort_order)
+        WHERE is_published = TRUE;
+      `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS catalog_kotoba (
+          id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          external_id TEXT NOT NULL UNIQUE,
+          jlpt_level SMALLINT NOT NULL,
+          word TEXT NOT NULL,
+          reading TEXT NOT NULL DEFAULT '',
+          romaji TEXT NOT NULL DEFAULT '',
+          pos_group TEXT NOT NULL DEFAULT 'other',
+          search_text TEXT NOT NULL DEFAULT '',
+          sort_order INTEGER NOT NULL DEFAULT 0,
+          payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+          is_published BOOLEAN NOT NULL DEFAULT TRUE,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_catalog_kotoba_level_pos
+        ON catalog_kotoba (jlpt_level, pos_group, sort_order)
+        WHERE is_published = TRUE;
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_catalog_kotoba_level_sort
+        ON catalog_kotoba (jlpt_level, sort_order)
+        WHERE is_published = TRUE;
+      `);
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS catalog_kanji (
+          id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          character TEXT NOT NULL UNIQUE,
+          jlpt_level SMALLINT NOT NULL,
+          stroke_count SMALLINT NOT NULL DEFAULT 0,
+          search_text TEXT NOT NULL DEFAULT '',
+          sort_order INTEGER NOT NULL DEFAULT 0,
+          payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+          is_published BOOLEAN NOT NULL DEFAULT TRUE,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_catalog_kanji_level_sort
+        ON catalog_kanji (jlpt_level, sort_order)
+        WHERE is_published = TRUE;
+      `);
     })().catch((err) => {
       globalThis.__aiSenseiPgSchemaReady = undefined;
       throw err;
