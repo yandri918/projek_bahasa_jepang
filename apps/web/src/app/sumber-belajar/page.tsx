@@ -3,18 +3,25 @@
 import React, { useMemo, useState } from "react";
 import {
   BookOpen,
+  Clock,
   ExternalLink,
   Globe,
+  Play,
   Search,
   Send,
   Sparkles,
   Volume2,
+  X,
   Youtube,
 } from "lucide-react";
 import {
   CATEGORY_LABELS,
+  CURATED_YOUTUBE_VIDEOS,
   IMMERSION_RESOURCES,
+  VIDEO_TOPIC_LABELS,
+  type CuratedYoutubeVideo,
   type ResourceCategory,
+  type VideoTopic,
 } from "@/data/immersionResources";
 import type { SenseiStructuredResponse } from "@/types/learning";
 
@@ -29,6 +36,8 @@ function speakJa(text: string) {
 
 export default function SumberBelajarPage() {
   const [category, setCategory] = useState<ResourceCategory | "all">("all");
+  const [videoTopic, setVideoTopic] = useState<VideoTopic | "all">("all");
+  const [activeVideo, setActiveVideo] = useState<CuratedYoutubeVideo | null>(null);
   const [search, setSearch] = useState("");
 
   // Quick "Ask AI Sensei about a phrase heard on YouTube" helper
@@ -49,6 +58,19 @@ export default function SumberBelajarPage() {
       );
     });
   }, [category, search]);
+
+  const filteredVideos = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return CURATED_YOUTUBE_VIDEOS.filter((v) => {
+      if (videoTopic !== "all" && v.topic !== videoTopic) return false;
+      if (!q) return true;
+      return (
+        v.title.toLowerCase().includes(q) ||
+        v.channelName.toLowerCase().includes(q) ||
+        v.levelTag.toLowerCase().includes(q)
+      );
+    });
+  }, [videoTopic, search]);
 
   const handleAnalyzePhrase = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -243,6 +265,149 @@ export default function SumberBelajarPage() {
           );
         })}
       </div>
+
+      {/* Curated Playable YouTube Videos Section */}
+      <section className="space-y-4 rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E77960]/12 px-3 py-1 text-[11px] font-bold text-[#b8462c]">
+              <Play className="h-3 w-3" /> {CURATED_YOUTUBE_VIDEOS.length} Video Pilihan Siap Tonton
+            </span>
+            <h2 className="mt-2 text-lg font-bold text-[#192741]">
+              Playlist Video Terkurasi — JFT-Basic, Irodori, Minna, JLPT &amp; Kerja Jepang
+            </h2>
+            <p className="mt-0.5 text-xs text-[#192741]/65">
+              Klik <strong>Tonton di Sini</strong> untuk memutar langsung di halaman ini tanpa
+              pindah tab, atau buka di YouTube.
+            </p>
+          </div>
+        </div>
+
+        {/* Inline YouTube Player */}
+        {activeVideo && (
+          <div className="overflow-hidden rounded-2xl border border-[#08665B]/30 bg-[#141413] text-white shadow-md">
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5 text-xs">
+              <div className="min-w-0 truncate font-bold">
+                {activeVideo.title} ·{" "}
+                <span className="font-normal text-white/75">{activeVideo.channelName}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveVideo(null)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-white/20"
+              >
+                <X className="h-3.5 w-3.5" /> Tutup Player
+              </button>
+            </div>
+            <div className="aspect-video w-full">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${activeVideo.videoId}?autoplay=1`}
+                title={activeVideo.title}
+                className="h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
+        )}
+
+        {/* Topic Filter */}
+        <div className="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            onClick={() => setVideoTopic("all")}
+            className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              videoTopic === "all"
+                ? "bg-[#E77960] text-white"
+                : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
+            }`}
+          >
+            Semua Video ({CURATED_YOUTUBE_VIDEOS.length})
+          </button>
+          {(Object.keys(VIDEO_TOPIC_LABELS) as VideoTopic[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setVideoTopic(t)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                videoTopic === t
+                  ? "bg-[#E77960] text-white"
+                  : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
+              }`}
+            >
+              {VIDEO_TOPIC_LABELS[t]}
+            </button>
+          ))}
+        </div>
+
+        {/* Video Cards */}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredVideos.map((v) => (
+            <div
+              key={v.id}
+              className="flex flex-col overflow-hidden rounded-2xl border border-[#192741]/10 bg-[#FAF8F3]/60 transition hover:border-[#08665B]/40"
+            >
+              <button
+                type="button"
+                onClick={() => setActiveVideo(v)}
+                className="group relative aspect-video w-full overflow-hidden bg-[#192741]"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={v.thumbnailUrl}
+                  alt={v.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                />
+                <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-md bg-black/80 px-2 py-0.5 text-[10px] font-bold text-white">
+                  <Clock className="h-2.5 w-2.5" /> {v.duration}
+                </span>
+                <span className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition group-hover:opacity-100">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#E77960] text-white shadow-lg">
+                    <Play className="h-5 w-5 fill-current" />
+                  </span>
+                </span>
+              </button>
+
+              <div className="flex flex-1 flex-col justify-between p-3.5">
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-[10px] font-bold">
+                    <span className="rounded-full bg-[#08665B]/12 px-2 py-0.5 text-[#08665B]">
+                      {v.levelTag}
+                    </span>
+                    <span className="text-[#192741]/55">{v.viewsLabel}</span>
+                  </div>
+                  <h3 className="mt-2 line-clamp-2 text-xs font-bold leading-snug text-[#192741]">
+                    {v.title}
+                  </h3>
+                  <p className="mt-1 text-[11px] text-[#192741]/60">
+                    {v.channelName} ({v.channelHandle})
+                  </p>
+                </div>
+
+                <div className="mt-3 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(v)}
+                    className="inline-flex flex-1 items-center justify-center gap-1 rounded-xl bg-[#08665B] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#065249]"
+                  >
+                    <Play className="h-3 w-3 fill-current" /> Tonton di Sini
+                  </button>
+                  <a
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center rounded-xl border border-[#192741]/15 bg-white p-1.5 text-[#192741]/75 transition hover:border-[#E77960] hover:text-[#E77960]"
+                    title="Buka di YouTube"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
