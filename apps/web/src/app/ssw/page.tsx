@@ -26,9 +26,15 @@ import {
   type KaigoVocabItem,
   type SswSectorId,
 } from "@/data/sswKaigoData";
+import {
+  KAIGO_NIHONGO_PHRASE_SCENES,
+  KAIGO_NIHONGO_QUIZ,
+  KAIGO_NIHONGO_TOTAL_WORDS,
+  KAIGO_NIHONGO_UNITS,
+} from "@/data/sswKaigoNihongoData";
 import { addUserXpCloud } from "@/lib/accountSync";
 
-type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt";
+type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt" | "nihongo";
 type VocabCategory = "all" | KaigoVocabItem["category"];
 
 const STORAGE_DONE_KEY = "ai_sensei_ssw_kaigo_ch1_done_v1";
@@ -63,6 +69,11 @@ export default function SswModulePage() {
   const [cbtFilter, setCbtFilter] = useState<"all" | "skill" | "japanese">("all");
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+
+  // Kaigo no Nihongo (001472066.pdf N4 textbook) state
+  const [knPart, setKnPart] = useState<"all" | "I" | "II">("all");
+  const [knQuery, setKnQuery] = useState("");
+  const [knQuizAns, setKnQuizAns] = useState<Record<string, "A" | "B" | "C" | "D">>({});
 
   useEffect(() => {
     try {
@@ -105,6 +116,24 @@ export default function SswModulePage() {
     if (cbtFilter === "all") return KAIGO_CHAPTER_1_QUESTIONS;
     return KAIGO_CHAPTER_1_QUESTIONS.filter((q) => q.part === cbtFilter);
   }, [cbtFilter]);
+
+  const filteredKnUnits = useMemo(() => {
+    const q = knQuery.trim().toLowerCase();
+    return KAIGO_NIHONGO_UNITS.filter((u) => knPart === "all" || u.part === knPart)
+      .map((u) => ({
+        ...u,
+        words: q
+          ? u.words.filter(
+              (w) =>
+                w.ja.includes(q) ||
+                w.reading.includes(q) ||
+                w.id.toLowerCase().includes(q) ||
+                w.en.toLowerCase().includes(q)
+            )
+          : u.words,
+      }))
+      .filter((u) => u.words.length > 0);
+  }, [knPart, knQuery]);
 
   const checkedCount = filteredQuestions.filter((q) => revealed[q.id]).length;
   const correctCount = filteredQuestions.filter(
@@ -256,6 +285,11 @@ export default function SswModulePage() {
                 { id: "kosakata", label: "2. Glosarium Kaigo (24)", icon: Sparkles },
                 { id: "kaiwa", label: "3. Kaiwa Panti Lansia", icon: MessageSquare },
                 { id: "cbt", label: "4. Latihan CBT Bab 1 (20 Soal)", icon: ClipboardCheck },
+                {
+                  id: "nihongo",
+                  label: `5. Bahasa Jepang Kaigo N4 (${KAIGO_NIHONGO_TOTAL_WORDS} Kata)`,
+                  icon: Award,
+                },
               ] as const
             ).map((item) => {
               const Icon = item.icon;
@@ -643,6 +677,232 @@ export default function SswModulePage() {
                   </div>
                 );
               })}
+            </div>
+          )}
+
+          {/* TAB 5: BAHASA JEPANG KAIGO N4 (KURIKULUM 介護の日本語 BAGIAN I & II) */}
+          {tab === "nihongo" && (
+            <div className="space-y-5">
+              <div className="rounded-3xl border border-[#08665B]/20 bg-[#FAF9F5] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span className="inline-flex rounded-full bg-[#08665B]/12 px-2.5 py-0.5 text-[10.5px] font-bold text-[#08665B]">
+                      介護の日本語 · Level N4 · Bagian I &amp; II
+                    </span>
+                    <h2 className="mt-1.5 text-lg font-bold text-[#141413]">
+                      Kamus Bergambar &amp; Ungkapan Komunikasi Kerja Kaigo ({KAIGO_NIHONGO_TOTAL_WORDS} Istilah)
+                    </h2>
+                    <p className="mt-0.5 text-xs text-[#192741]/70">
+                      Mencakup Bagian I (Kursus Setelah Tiba di Jepang) &amp; Bagian II (Pelatihan di
+                      Fasilitas Panti): anatomi tubuh, alat bantu, makan, ekskresi, pakaian, mandi,
+                      cek kondisi tubuh, posisi tubuh, hingga shift kerja.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {(
+                      [
+                        { id: "all", label: `Semua (${KAIGO_NIHONGO_UNITS.length} Unit)` },
+                        { id: "I", label: "Bagian I · Dasar (9 Unit)" },
+                        { id: "II", label: "Bagian II · Panti & Shift (4 Unit)" },
+                      ] as const
+                    ).map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => setKnPart(p.id)}
+                        className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
+                          knPart === p.id
+                            ? "bg-[#08665B] text-white"
+                            : "border border-[#E6DFD8] bg-white text-[#192741]/75 hover:text-[#192741]"
+                        }`}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                  <div className="relative w-full sm:w-64">
+                    <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#192741]/45" />
+                    <input
+                      type="text"
+                      value={knQuery}
+                      onChange={(e) => setKnQuery(e.target.value)}
+                      placeholder="Cari kosakata tubuh, alat, shift..."
+                      className="w-full rounded-xl border border-[#192741]/15 bg-white py-2 pr-3 pl-9 text-xs outline-none focus:border-[#08665B]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Units Vocabulary Grid */}
+              <div className="space-y-4">
+                {filteredKnUnits.map((unit) => (
+                  <section
+                    key={unit.id}
+                    className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#192741]/10 pb-3">
+                      <div>
+                        <span className="rounded-full bg-[#FAF8F3] px-2.5 py-0.5 text-[10px] font-bold text-[#08665B]">
+                          {unit.chapterLabel}
+                        </span>
+                        <h3 className="mt-1 text-base font-bold text-[#192741]">
+                          {unit.titleId}{" "}
+                          <span className="text-xs font-medium text-[#192741]/55">
+                            ({unit.titleJa})
+                          </span>
+                        </h3>
+                      </div>
+                      <span className="text-xs font-bold text-[#192741]/55">
+                        {unit.words.length} kata
+                      </span>
+                    </div>
+
+                    <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                      {unit.words.map((w, idx) => (
+                        <div
+                          key={`${unit.id}-${idx}`}
+                          className="flex items-start justify-between gap-2 rounded-2xl border border-[#192741]/10 bg-[#FAF8F3]/75 p-3"
+                        >
+                          <div className="min-w-0">
+                            <div className="text-sm font-bold text-[#192741]">{w.ja}</div>
+                            <div className="text-[11px] text-[#192741]/60">{w.reading}</div>
+                            <div className="mt-1 text-xs font-bold text-[#08665B]">{w.id}</div>
+                            <div className="text-[10.5px] text-[#192741]/50">{w.en}</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => speakJa(w.ja)}
+                            className="shrink-0 rounded-lg bg-white p-1.5 text-[#08665B] shadow-2xs hover:bg-[#08665B] hover:text-white"
+                            title="Dengar pelafalan"
+                          >
+                            <Volume2 className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+              </div>
+
+              {/* Koekake Practical Scenes */}
+              <section className="space-y-3 rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm">
+                <h3 className="text-base font-bold text-[#192741]">
+                  Ungkapan Komunikasi Lapangan (声かけ表現 · Bagian I &amp; II)
+                </h3>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {KAIGO_NIHONGO_PHRASE_SCENES.map((scene) => (
+                    <div
+                      key={scene.id}
+                      className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="rounded-full bg-[#08665B]/12 px-2 py-0.5 text-[10px] font-bold text-[#08665B]">
+                          Bagian {scene.part} · {scene.sceneJa}
+                        </span>
+                      </div>
+                      <h4 className="mt-1.5 text-sm font-bold text-[#192741]">{scene.sceneId}</h4>
+                      <p className="mt-0.5 text-[11px] text-[#192741]/65">{scene.contextId}</p>
+                      <div className="mt-3 space-y-2">
+                        {scene.lines.map((line, i) => (
+                          <div
+                            key={i}
+                            className="flex items-start justify-between gap-2 rounded-xl bg-white p-2.5 text-xs"
+                          >
+                            <div>
+                              <span className="font-bold text-[#08665B]">{line.role}: </span>
+                              <span className="font-bold text-[#192741]">{line.ja}</span>
+                              <div className="text-[10.5px] text-[#192741]/55">{line.reading}</div>
+                              <div className="mt-0.5 text-[11px] text-[#192741]/80">{line.id}</div>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => speakJa(line.ja)}
+                              className="shrink-0 rounded-lg bg-[#FAF8F3] p-1.5 text-[#08665B] hover:bg-[#08665B] hover:text-white"
+                            >
+                              <Volume2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Mini Quiz Kaigo no Nihongo */}
+              <section className="space-y-3 rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-base font-bold text-[#192741]">
+                    Kuis Cepat Bahasa Jepang Kaigo N4 ({KAIGO_NIHONGO_QUIZ.length} Soal)
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setKnQuizAns({})}
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#192741]/15 px-2.5 py-1 text-xs font-bold text-[#192741] hover:bg-[#FAF8F3]"
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" /> Ulangi
+                  </button>
+                </div>
+                <div className="grid gap-3 md:grid-cols-2">
+                  {KAIGO_NIHONGO_QUIZ.map((q, idx) => {
+                    const picked = knQuizAns[q.id];
+                    const done = Boolean(picked);
+                    const right = picked === q.correctKey;
+                    return (
+                      <div
+                        key={q.id}
+                        className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3]/60 p-4 text-xs"
+                      >
+                        <div className="text-[10.5px] font-bold text-[#08665B]">
+                          No. {idx + 1} · {q.unitLabel}
+                        </div>
+                        <div className="mt-1 font-bold text-[#192741]">{q.questionJa}</div>
+                        <div className="text-[11px] text-[#192741]/70">{q.questionId}</div>
+                        <div className="mt-2.5 grid gap-1.5">
+                          {q.options.map((opt) => {
+                            let cls = "border-[#192741]/15 bg-white text-[#192741]";
+                            if (done) {
+                              if (opt.key === q.correctKey) {
+                                cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold";
+                              } else if (picked === opt.key) {
+                                cls = "border-rose-400 bg-rose-50 text-rose-900";
+                              }
+                            }
+                            return (
+                              <button
+                                key={opt.key}
+                                type="button"
+                                disabled={done}
+                                onClick={() => {
+                                  setKnQuizAns((prev) => ({ ...prev, [q.id]: opt.key }));
+                                  if (opt.key === q.correctKey) void addUserXpCloud(5);
+                                }}
+                                className={`rounded-xl border px-3 py-2 text-left text-xs transition ${cls}`}
+                              >
+                                <span className="mr-1.5 font-bold">{opt.key}.</span>
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {done && (
+                          <div
+                            className={`mt-2.5 rounded-xl p-2.5 text-[11px] ${
+                              right ? "bg-emerald-50 text-emerald-950" : "bg-rose-50 text-rose-950"
+                            }`}
+                          >
+                            <strong>{right ? "Benar!" : `Jawaban: ${q.correctKey}.`}</strong>{" "}
+                            {q.explanationId}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
             </div>
           )}
         </>
