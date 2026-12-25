@@ -48,6 +48,7 @@ import {
   KAIGO_NIHONGO_UNITS,
 } from "@/data/sswKaigoNihongoData";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { SswAgricultureWorkspace } from "@/components/SswAgricultureWorkspace";
 
 type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt" | "nihongo";
 type VocabCategory = "all" | KaigoVocabItem["category"];
@@ -185,7 +186,7 @@ export default function SswModulePage() {
               <HeartHandshake className="h-3.5 w-3.5" /> Modul Tokutei Ginou (特定技能 · SSW)
             </span>
             <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#141413]">
-              Persiapan Ujian Keterampilan SSW — Mulai dari Kaigo (介護)
+              Persiapan Ujian Keterampilan SSW — Kaigo (介護) &amp; Pertanian (農業)
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
               Ekosistem terpadu setelah lulus <strong>JFT-Basic A2</strong>: pelajari materi resmi
@@ -251,8 +252,10 @@ export default function SswModulePage() {
         </div>
       </section>
 
-      {/* Non-Kaigo Coming Soon Preview */}
-      {selectedSector !== "kaigo" ? (
+      {/* Agriculture Active Workspace */}
+      {selectedSector === "agriculture" ? (
+        <SswAgricultureWorkspace />
+      ) : selectedSector !== "kaigo" ? (
         <section className="rounded-3xl border border-[#192741]/12 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FAF8F3] text-[#08665B]">
             <Lock className="h-6 w-6" />
@@ -262,16 +265,26 @@ export default function SswModulePage() {
           </h2>
           <p className="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-[#192741]/70">
             Fokus ujian: {activeSectorObj.examSummary}. Target kelulusan:{" "}
-            <strong>{activeSectorObj.passingScore}</strong>. Saat ini fokus pengembangan pertama
-            tersedia di bidang <strong>Kaigo (Perawatan Lansia)</strong>.
+            <strong>{activeSectorObj.passingScore}</strong>. Saat ini bidang yang sudah aktif
+            tersedia adalah <strong>Kaigo (Perawatan Lansia)</strong> dan{" "}
+            <strong>Pertanian (ASAT Crop Farming)</strong>.
           </p>
-          <button
-            type="button"
-            onClick={() => setSelectedSector("kaigo")}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
-          >
-            <HeartHandshake className="h-3.5 w-3.5" /> Buka Materi SSW Kaigo Bab 1
-          </button>
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedSector("kaigo")}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
+            >
+              <HeartHandshake className="h-3.5 w-3.5" /> Buka SSW Kaigo (100 Soal)
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedSector("agriculture")}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
+            >
+              Buka SSW Pertanian ASAT (75 Soal)
+            </button>
+          </div>
         </section>
       ) : (
         <>
