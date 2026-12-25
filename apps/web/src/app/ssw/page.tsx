@@ -8,6 +8,9 @@ import {
   CheckCircle2,
   ClipboardCheck,
   Compass,
+  Download,
+  ExternalLink,
+  FileText,
   HeartHandshake,
   Lock,
   MessageSquare,
@@ -26,6 +29,14 @@ import {
   type KaigoVocabItem,
   type SswSectorId,
 } from "@/data/sswKaigoData";
+import {
+  KAIGO_CHAPTER_2_QUESTIONS,
+  KAIGO_CHAPTER_3_QUESTIONS,
+  KAIGO_CHAPTER_4_QUESTIONS,
+  KAIGO_EXAM_CHEATSHEET,
+  KAIGO_EXAM_PACKS,
+  type KaigoPackId,
+} from "@/data/sswKaigoExtraBank";
 import {
   KAIGO_NIHONGO_PHRASE_SCENES,
   KAIGO_NIHONGO_QUIZ,
@@ -66,7 +77,7 @@ export default function SswModulePage() {
   const [vocabQuery, setVocabQuery] = useState("");
 
   // CBT state
-  const [cbtFilter, setCbtFilter] = useState<"all" | "skill" | "japanese">("all");
+  const [cbtPack, setCbtPack] = useState<KaigoPackId | "all">("bab1");
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
@@ -112,10 +123,23 @@ export default function SswModulePage() {
     });
   }, [vocabCat, vocabQuery]);
 
+  const allKaigoQuestions = useMemo(
+    () => [
+      ...KAIGO_CHAPTER_1_QUESTIONS,
+      ...KAIGO_CHAPTER_2_QUESTIONS,
+      ...KAIGO_CHAPTER_3_QUESTIONS,
+      ...KAIGO_CHAPTER_4_QUESTIONS,
+    ],
+    []
+  );
+
   const filteredQuestions = useMemo(() => {
-    if (cbtFilter === "all") return KAIGO_CHAPTER_1_QUESTIONS;
-    return KAIGO_CHAPTER_1_QUESTIONS.filter((q) => q.part === cbtFilter);
-  }, [cbtFilter]);
+    if (cbtPack === "bab1") return KAIGO_CHAPTER_1_QUESTIONS;
+    if (cbtPack === "bab2") return KAIGO_CHAPTER_2_QUESTIONS;
+    if (cbtPack === "bab3") return KAIGO_CHAPTER_3_QUESTIONS;
+    if (cbtPack === "bab4") return KAIGO_CHAPTER_4_QUESTIONS;
+    return allKaigoQuestions;
+  }, [cbtPack, allKaigoQuestions]);
 
   const filteredKnUnits = useMemo(() => {
     const q = knQuery.trim().toLowerCase();
@@ -277,6 +301,52 @@ export default function SswModulePage() {
             </div>
           </div>
 
+          {/* Official MHLW Free PDF Download Bar */}
+          <div className="rounded-3xl border border-[#08665B]/20 bg-white p-4 shadow-xs sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#08665B]/12 text-[#08665B]">
+                  <FileText className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-[#141413] sm:text-sm">
+                    Unduh Buku Teks Resmi Kaigo PDF (Gratis · MHLW Jepang)
+                  </div>
+                  <p className="mt-0.5 text-[11px] text-[#192741]/65">
+                    Tautan langsung ke PDF resmi Kementerian Kesehatan, Tenaga Kerja &amp;
+                    Kesejahteraan Jepang (厚生労働省) untuk belajar offline.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <a
+                  href="https://www.mhlw.go.jp/content/12000000/001472066.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#065249]"
+                >
+                  <Download className="h-3.5 w-3.5" /> PDF 介護の日本語 (N4 · ID)
+                </a>
+                <a
+                  href="https://www.mhlw.go.jp/stf/newpage_28131.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B]/30 bg-[#FAF9F5] px-3.5 py-2 text-xs font-bold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> Portal Buku SSW Kaigo (MHLW)
+                </a>
+                <a
+                  href="https://www.mhlw.go.jp/stf/newpage_000117702.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-white px-3 py-2 text-xs font-semibold text-[#192741]/80 transition hover:border-[#08665B]/40 hover:text-[#08665B]"
+                >
+                  <ExternalLink className="h-3.5 w-3.5" /> Info Ujian Resmi
+                </a>
+              </div>
+            </div>
+          </div>
+
           {/* 4-Tab Bar */}
           <div className="flex flex-wrap gap-2 rounded-2xl border border-[#192741]/10 bg-white p-2.5 shadow-sm">
             {(
@@ -284,7 +354,7 @@ export default function SswModulePage() {
                 { id: "materi", label: "1. Materi Bab 1 (4 Sub-bab)", icon: BookOpen },
                 { id: "kosakata", label: "2. Glosarium Kaigo (24)", icon: Sparkles },
                 { id: "kaiwa", label: "3. Kaiwa Panti Lansia", icon: MessageSquare },
-                { id: "cbt", label: "4. Latihan CBT Bab 1 (20 Soal)", icon: ClipboardCheck },
+                { id: "cbt", label: `4. Bank CBT Kaigo (${allKaigoQuestions.length} Soal)`, icon: ClipboardCheck },
                 {
                   id: "nihongo",
                   label: `5. Bahasa Jepang Kaigo N4 (${KAIGO_NIHONGO_TOTAL_WORDS} Kata)`,
@@ -386,6 +456,38 @@ export default function SswModulePage() {
                   </article>
                 );
               })}
+
+              {/* 24-Point High-Yield Exam Cheat Sheet */}
+              <section className="rounded-3xl border border-[#08665B]/25 bg-[#FAF9F5] p-5 shadow-xs sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="inline-flex rounded-full bg-[#08665B]/12 px-2.5 py-0.5 text-[10.5px] font-bold text-[#08665B]">
+                      Ringkasan Cepat Ujian Prometric · Bab 1–4
+                    </span>
+                    <h2 className="mt-1.5 text-lg font-bold text-[#141413]">
+                      24 Poin Wajib Hafal Sebelum Ujian SSW Kaigo
+                    </h2>
+                  </div>
+                </div>
+                <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                  {KAIGO_EXAM_CHEATSHEET.map((item, idx) => (
+                    <div
+                      key={item.topic}
+                      className="rounded-2xl border border-[#E6DFD8] bg-white p-3.5 text-xs"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-bold text-[#192741]">
+                          {idx + 1}. {item.topic}
+                        </span>
+                        <span className="shrink-0 rounded-md bg-[#FAF8F3] px-2 py-0.5 text-[10px] font-bold text-[#08665B]">
+                          {item.keywordJa}
+                        </span>
+                      </div>
+                      <p className="mt-1 leading-relaxed text-[#192741]/80">{item.summaryId}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
             </div>
           )}
 
@@ -520,31 +622,78 @@ export default function SswModulePage() {
             </div>
           )}
 
-          {/* TAB 4: LATIHAN CBT BAB 1 */}
+          {/* TAB 4: LATIHAN CBT KAIGO (4 PAKET · 80 SOAL) */}
           {tab === "cbt" && (
             <div className="space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#08665B]/25 bg-[#FAF9F5] p-4 text-xs">
-                <div className="flex flex-wrap items-center gap-2">
-                  {(
-                    [
-                      { id: "all", label: "Semua (20 Soal)" },
-                      { id: "skill", label: "Keterampilan Kaigo (15)" },
-                      { id: "japanese", label: "Bahasa Jepang Kaigo (5)" },
-                    ] as const
-                  ).map((f) => (
+              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+                {KAIGO_EXAM_PACKS.map((pk) => {
+                  const isSel = cbtPack === pk.id;
+                  return (
                     <button
-                      key={f.id}
+                      key={pk.id}
                       type="button"
-                      onClick={() => setCbtFilter(f.id)}
-                      className={`rounded-lg px-3 py-1.5 font-bold transition ${
-                        cbtFilter === f.id
-                          ? "bg-[#08665B] text-white"
-                          : "bg-white text-[#192741]/75 border border-[#E6DFD8]"
+                      onClick={() => setCbtPack(pk.id)}
+                      className={`rounded-2xl border p-3.5 text-left transition ${
+                        isSel
+                          ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
+                          : "border-[#E6DFD8] bg-white text-[#141413] hover:border-[#08665B]/50"
                       }`}
                     >
-                      {f.label}
+                      <div className="text-xs font-bold">{pk.titleId}</div>
+                      <div
+                        className={`mt-0.5 text-[10.5px] font-semibold ${
+                          isSel ? "text-white/85" : "text-[#08665B]"
+                        }`}
+                      >
+                        {pk.titleJa}
+                      </div>
+                      <p
+                        className={`mt-1 line-clamp-2 text-[10.5px] ${
+                          isSel ? "text-white/80" : "text-[#192741]/60"
+                        }`}
+                      >
+                        {pk.descriptionId}
+                      </p>
                     </button>
-                  ))}
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => setCbtPack("all")}
+                  className={`rounded-2xl border p-3.5 text-left transition ${
+                    cbtPack === "all"
+                      ? "border-[#192741] bg-[#192741] text-white shadow-xs"
+                      : "border-[#E6DFD8] bg-[#FAF9F5] text-[#141413] hover:border-[#08665B]/50"
+                  }`}
+                >
+                  <div className="text-xs font-bold">Maraton Lengkap</div>
+                  <div
+                    className={`mt-0.5 text-[10.5px] font-semibold ${
+                      cbtPack === "all" ? "text-white/85" : "text-[#08665B]"
+                    }`}
+                  >
+                    全80問 · Bab 1–4
+                  </div>
+                  <p
+                    className={`mt-1 text-[10.5px] ${
+                      cbtPack === "all" ? "text-white/80" : "text-[#192741]/60"
+                    }`}
+                  >
+                    Gabungan seluruh 80 soal resmi bergaya Prometric.
+                  </p>
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#08665B]/25 bg-[#FAF9F5] p-4 text-xs">
+                <div>
+                  <span className="font-bold text-[#141413]">
+                    {cbtPack === "all"
+                      ? `Maraton Lengkap (${allKaigoQuestions.length} Soal)`
+                      : KAIGO_EXAM_PACKS.find((p) => p.id === cbtPack)?.titleId}
+                  </span>
+                  <span className="ml-2 text-[#192741]/65">
+                    Diperiksa: {checkedCount}/{filteredQuestions.length}
+                  </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="font-bold text-[#192741]">

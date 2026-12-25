@@ -69,7 +69,7 @@ export const SSW_SECTORS: SswSectorOverview[] = [
     nameJa: "介護",
     reading: "かいご",
     status: "active",
-    badge: "Bab 1 Aktif · 20 Soal CBT",
+    badge: "4 Paket · 80 Soal CBT",
     examSummary: "Ujian Keterampilan (45 soal · 60 mnt) + Ujian Bahasa Jepang Kaigo (15 soal · 30 mnt)",
     passingScore: "Minimal 60% di masing-masing ujian",
   },
