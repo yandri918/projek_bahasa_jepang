@@ -1,4 +1,4 @@
-export type SswSectorId = "kaigo" | "food" | "restaurant" | "agriculture" | "hotel";
+export type SswSectorId = "kaigo" | "agriculture" | "livestock" | "food" | "restaurant" | "hotel";
 
 export interface SswSectorOverview {
   id: SswSectorId;
@@ -95,12 +95,22 @@ export const SSW_SECTORS: SswSectorOverview[] = [
   },
   {
     id: "agriculture",
-    nameId: "Pertanian & Peternakan",
-    nameJa: "農業",
-    reading: "のうぎょう",
+    nameId: "Pertanian Tanaman (Crop)",
+    nameJa: "耕種農業",
+    reading: "こうしゅのうぎょう",
     status: "active",
     badge: "12 Paket · 300 Soal ASAT",
-    examSummary: "Budidaya tanaman (Crop Farming), tanah & pupuk, padi/mesin/K3, & kotoba pertanian",
+    examSummary: "Budidaya tanaman (Crop Farming), tanah & pupuk, padi/mesin/K3, & 100 Kanji pertanian",
+    passingScore: "Standar ASAT (≥ 60%)",
+  },
+  {
+    id: "livestock",
+    nameId: "Peternakan (Livestock)",
+    nameJa: "畜産農業",
+    reading: "ちくさんのうぎょう",
+    status: "active",
+    badge: "6 Paket · 150 Soal ASAT",
+    examSummary: "Sapi perah & pedaging, peternakan babi, ayam petelur & broiler, biosekuriti & flu burung",
     passingScore: "Standar ASAT (≥ 60%)",
   },
   {

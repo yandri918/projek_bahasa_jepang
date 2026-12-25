@@ -49,6 +49,7 @@ import {
 } from "@/data/sswKaigoNihongoData";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { SswAgricultureWorkspace } from "@/components/SswAgricultureWorkspace";
+import { SswLivestockWorkspace } from "@/components/SswLivestockWorkspace";
 
 type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt" | "nihongo";
 type VocabCategory = "all" | KaigoVocabItem["category"];
@@ -186,7 +187,7 @@ export default function SswModulePage() {
               <HeartHandshake className="h-3.5 w-3.5" /> Modul Tokutei Ginou (特定技能 · SSW)
             </span>
             <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#141413]">
-              Persiapan Ujian Keterampilan SSW — Kaigo (介護) &amp; Pertanian (農業)
+              Persiapan Ujian Keterampilan SSW — Kaigo, Pertanian &amp; Peternakan
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
               Ekosistem terpadu setelah lulus <strong>JFT-Basic A2</strong>: pelajari materi resmi
@@ -203,7 +204,7 @@ export default function SswModulePage() {
         </div>
 
         {/* SSW Sector Selector */}
-        <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
           {SSW_SECTORS.map((sec) => {
             const isSelected = sec.id === selectedSector;
             const isActive = sec.status === "active";
@@ -252,9 +253,11 @@ export default function SswModulePage() {
         </div>
       </section>
 
-      {/* Agriculture Active Workspace */}
+      {/* Agriculture & Livestock Active Workspaces */}
       {selectedSector === "agriculture" ? (
         <SswAgricultureWorkspace />
+      ) : selectedSector === "livestock" ? (
+        <SswLivestockWorkspace />
       ) : selectedSector !== "kaigo" ? (
         <section className="rounded-3xl border border-[#192741]/12 bg-white p-8 text-center shadow-sm">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FAF8F3] text-[#08665B]">
@@ -266,8 +269,8 @@ export default function SswModulePage() {
           <p className="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-[#192741]/70">
             Fokus ujian: {activeSectorObj.examSummary}. Target kelulusan:{" "}
             <strong>{activeSectorObj.passingScore}</strong>. Saat ini bidang yang sudah aktif
-            tersedia adalah <strong>Kaigo (Perawatan Lansia)</strong> dan{" "}
-            <strong>Pertanian (ASAT Crop Farming)</strong>.
+            tersedia adalah <strong>Kaigo</strong>, <strong>Pertanian Tanaman (ASAT)</strong>, dan{" "}
+            <strong>Peternakan (ASAT)</strong>.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             <button
@@ -282,7 +285,14 @@ export default function SswModulePage() {
               onClick={() => setSelectedSector("agriculture")}
               className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
             >
-              Buka SSW Pertanian ASAT (300 Soal)
+              Buka SSW Pertanian (300 Soal)
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedSector("livestock")}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
+            >
+              Buka SSW Peternakan (150 Soal)
             </button>
           </div>
         </section>
