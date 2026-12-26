@@ -1,0 +1,72 @@
+[
+  {
+    "title": "Resepsionis dan reservasi",
+    "ja": "フロント業務",
+    "terms": "予約（よやく）reservasi　•　連泊（れんぱく）menginap berturut-turut",
+    "steps": [
+      "Saat check-in, tanyakan nama pemesan. Cocokkan tanggal masuk, jumlah malam, jumlah tamu, dan tipe kamar dengan bukti reservasi.",
+      "Periksa apa yang termasuk dalam tarif. Jelaskan biaya tambahan sebelum meminta persetujuan tamu, lalu sampaikan waktu sarapan dan batas check-out.",
+      "Saat check-out, periksa rincian tagihan bersama tamu. 明細書 memuat rincian biaya, sedangkan 領収書 adalah bukti pembayaran."
+    ],
+    "phrase": "ご予約のお名前を伺ってもよろしいですか。",
+    "meaning": "Boleh saya tahu nama yang digunakan untuk reservasi?",
+    "ask": "Tamu memesan dua malam mulai 12 Mei. Sistem mencatat check-out 13 Mei. Apa yang perlu diperiksa?",
+    "answer": "Dua malam berarti malam tanggal 12 dan 13, sehingga check-out pada 14 Mei. Cocokkan bukti pemesanan dan ketersediaan kamar sebelum mengubah data."
+  },
+  {
+    "title": "Promosi dan perencanaan",
+    "ja": "広報・企画業務",
+    "terms": "素泊まり（すどまり）tanpa makan　•　早割（はやわり）diskon pesan awal",
+    "steps": [
+      "Tentukan siapa calon tamunya. Misalnya, wisatawan yang berangkat pagi mungkin lebih membutuhkan akses ke stasiun daripada sarapan prasmanan.",
+      "Saat membuat paket, cantumkan harga per orang atau per kamar, tanggal berlaku, fasilitas, dan ketentuan pembatalan. Bedakan 素泊まり dari 一泊二食, yaitu satu malam dengan dua kali makan.",
+      "Hitung tingkat hunian dengan membagi kamar terjual dengan kamar yang tersedia untuk dijual pada periode yang sama, lalu kalikan 100%."
+    ],
+    "phrase": "こちらは朝食付きのプランです。",
+    "meaning": "Paket ini sudah termasuk sarapan.",
+    "ask": "Hotel memiliki 50 kamar. Sepuluh kamar ditutup untuk renovasi dan 30 kamar terjual. Berapa tingkat hunian kamar yang bisa dijual?",
+    "answer": "Ada 40 kamar yang bisa dijual. Tingkat hunian adalah 30 ÷ 40 × 100% = 75%. Jangan gunakan jumlah tamu sebagai pembilang."
+  },
+  {
+    "title": "Pelayanan tamu",
+    "ja": "接客業務",
+    "terms": "荷物（にもつ）barang bawaan　•　忘れ物（わすれもの）barang tertinggal",
+    "steps": [
+      "Dengarkan permintaan sampai selesai. Ulangi rincian penting seperti waktu, lokasi dan jumlah barang agar tamu dapat mengoreksi kesalahpahaman.",
+      "Saat menerima titipan koper, cocokkan jumlah barang dan gunakan label serta tanda terima dengan nomor yang sama. Periksa nomor saat menyerahkan kembali.",
+      "Jika ada keluhan, akui ketidaknyamanan tamu. Jelaskan tindakan yang bisa dilakukan dan kapan Anda akan memberi kabar. Teruskan ke penanggung jawab bila perlu."
+    ],
+    "phrase": "お待たせして申し訳ございません。",
+    "meaning": "Mohon maaf telah membuat Anda menunggu.",
+    "ask": "Tamu mengeluh karena suara bising dan meminta pindah kamar. Bolehkah Anda langsung menjanjikan kamar baru?",
+    "answer": "Minta maaf dan konfirmasi masalahnya. Periksa ketersediaan kamar dan wewenang Anda terlebih dahulu. Sampaikan pilihan yang sudah dipastikan kepada tamu."
+  },
+  {
+    "title": "Layanan restoran hotel",
+    "ja": "レストランサービス業務",
+    "terms": "配膳（はいぜん）penyajian　•　下膳（げぜん）mengangkat alat makan",
+    "steps": [
+      "Sambut tamu, tanyakan jumlah orang, lalu periksa kupon atau daftar sarapan sesuai prosedur hotel. Konfirmasikan biaya bila ada tamu tambahan.",
+      "Catat pesanan per meja, termasuk jumlah porsi dan permintaan khusus. Bacakan ulang sebelum mengirim pesanan ke dapur.",
+      "Cocokkan hidangan dengan pesanan sebelum menyajikan. Saat hendak mengangkat piring yang mungkin masih digunakan, minta izin lebih dahulu."
+    ],
+    "phrase": "こちらのお皿をお下げしてもよろしいですか。",
+    "meaning": "Bolehkah saya mengangkat piring ini?",
+    "ask": "Pesanan meja 8 berisi dua kopi dan satu teh. Baki berisi satu kopi dan dua teh. Apa yang perlu dilakukan?",
+    "answer": "Periksa catatan pesanan dan konfirmasikan dengan petugas minuman. Tukar satu teh dengan satu kopi sebelum menyajikan. Jumlah cangkir saja tidak cukup untuk memastikan pesanan benar."
+  },
+  {
+    "title": "Keselamatan dan kebersihan",
+    "ja": "安全衛生その他基礎知識",
+    "terms": "非常口（ひじょうぐち）pintu darurat　•　清掃（せいそう）pembersihan",
+    "steps": [
+      "Kenali lokasi pintu darurat dan jalur evakuasi di setiap lantai tempat Anda bekerja. Pastikan troli dan perlengkapan tidak menghalangi jalur tersebut.",
+      "Pisahkan linen bersih dari linen bekas. Gunakan perlengkapan sesuai area kerja dan ikuti prosedur kebersihan hotel sebelum menangani barang bersih.",
+      "Saat menemukan bahaya, peringatkan orang di sekitar dan segera beri tahu petugas yang bertanggung jawab. Laporkan lokasi, waktu, kondisi, dan tindakan yang sudah dilakukan."
+    ],
+    "phrase": "足元にお気をつけください。",
+    "meaning": "Mohon perhatikan pijakan Anda.",
+    "ask": "Anda menemukan genangan di depan lift lantai tiga. Apa yang harus disampaikan saat meminta bantuan?",
+    "answer": "Sebutkan lokasi dan kondisi secara spesifik, misalnya lantai basah di depan lift lantai tiga. Peringatkan tamu, tandai area sesuai prosedur, dan minta petugas membersihkannya."
+  }
+]

@@ -53,6 +53,7 @@ import { SswLivestockWorkspace } from "@/components/SswLivestockWorkspace";
 import { SswFoodWorkspace } from "@/components/SswFoodWorkspace";
 import { SswRestaurantWorkspace } from "@/components/SswRestaurantWorkspace";
 import { SswPractice } from "@/components/SswPractice";
+import { SswHotelGuide } from "@/components/SswHotelGuide";
 
 type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt" | "nihongo";
 type VocabCategory = "all" | KaigoVocabItem["category"];
@@ -255,6 +256,7 @@ export default function SswModulePage() {
         </div>
       </section>
 
+      {selectedSector === "hotel" && <SswHotelGuide />}
       <SswPractice key={selectedSector} sector={selectedSector} />
       {selectedSector === "agriculture" ? (
         <SswAgricultureWorkspace />
