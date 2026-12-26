@@ -1,9 +1,23 @@
 import { expect, it } from "vitest";
 import { tgPacks } from "@/data/sswTg2";
 import cases from "@/data/sswTg2Cases.json";
+import { tgLessons } from "@/data/sswTg2Lessons";
 
 for (const sector of ["agriculture","livestock"] as const) {
   const packs=tgPacks(sector);
+  it(sector+" links every practice pack to its lesson",()=>{
+    const lessons=tgLessons(sector);
+    expect(lessons).toHaveLength(16);
+    expect(lessons.flatMap(l=>l.packs)).toEqual(packs.map((_,i)=>i));
+    lessons.forEach((lesson,i)=>{
+      expect(lesson.content.every(s=>s.length>10)).toBe(true);
+      if(i<12){
+        expect(lesson.title).toBe(packs[i].title);
+        expect(lesson.rows).toHaveLength(5);
+        expect(lesson.source?.url).toBe(packs[i].reference);
+      }
+    });
+  });
   it(sector+" TG2 has 20 bilingual packs and unambiguous option keys",()=>{
     expect(packs).toHaveLength(20);
     const all=packs.flatMap(p=>p.items);

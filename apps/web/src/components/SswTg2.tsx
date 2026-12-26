@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { manualUrl, tgPacks, type TgSector } from "@/data/sswTg2";
+import { SswTg2Lessons } from "./SswTg2Lessons";
 
 const btn="rounded-xl border border-[#08665B]/30 px-4 py-2 text-sm font-semibold disabled:opacity-50";
 const primary="rounded-xl bg-[#08665B] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50";
@@ -9,6 +10,7 @@ const primary="rounded-xl bg-[#08665B] px-4 py-2 text-sm font-semibold text-whit
 export function SswTg2({sector}:{sector:TgSector}) {
   const packs=useMemo(()=>tgPacks(sector),[sector]);
   const [pack,setPack]=useState(0);
+  const [material,setMaterial]=useState(true);
   const [translated,setTranslated]=useState(true);
   const [answers,answer]=useState<Record<string,number>>({});
   const [round,setRound]=useState<number[]>([]);
@@ -27,18 +29,29 @@ export function SswTg2({sector}:{sector:TgSector}) {
     answer({});
     go(0);
   }
-  return <section className="space-y-4 rounded-3xl border border-stone-200 bg-white p-5 text-[#192741]">
+  return <section id="tg2-content" className="scroll-mt-20 space-y-4 rounded-3xl border border-stone-200 bg-white p-5 text-[#192741]">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <h2 className="text-lg font-bold">TG2 · {sector==="agriculture"?"耕種農業 · Pertanian":"畜産農業 · Peternakan"}</h2>
       <span className="text-sm font-semibold text-[#08665B]">20 paket · 500 soal</span>
     </div>
-    {!round.length ? <>
-      <p className="text-sm">Latihan mandiri. Paket 1–12 memuat 60 skenario kerja, masing-masing diuji dari lima sudut. Paket 13–20 menggunakan 40 laporan simulasi dengan lima hitungan per laporan.</p>
+    {!round.length && <div className="grid grid-cols-2 gap-2 rounded-xl bg-stone-100 p-1">
+      {["Materi pembelajaran","Latihan soal"].map((name,i)=><button key={name} type="button" aria-pressed={material===(i===0)}
+        className={material===(i===0)?primary:"rounded-xl p-2 text-sm font-semibold"}
+        onClick={()=>setMaterial(i===0)}>{name}</button>)}
+    </div>}
+    {!round.length &&
       <div className="flex flex-wrap gap-4 rounded-xl bg-emerald-50 p-3 text-sm font-semibold text-[#08665B] underline">
         <a target="_blank" rel="noreferrer" href={manualUrl(sector==="agriculture"?"CF":"LF")}>Buku ASAT 2 (PDF Jepang) ↗</a>
         <a target="_blank" rel="noreferrer" href={manualUrl("CMN")}>Manajemen keselamatan (PDF) ↗</a>
         <a target="_blank" rel="noreferrer" href="https://navi.jpagriculture-el.jp/">E-learning TG2 ↗</a>
       </div>
+    }
+    {material ? <SswTg2Lessons sector={sector} titles={packs.map(p=>p.title)} onPractice={i=>{
+      setPack(i); setMaterial(false);
+      start(packs[i].items.map((_,n)=>n));
+      document.getElementById("tg2-content")?.scrollIntoView();
+    }}/> : !round.length ? <>
+      <p className="text-sm">Latihan mandiri. Paket 1–12 memuat 60 skenario kerja, masing-masing diuji dari lima sudut. Paket 13–20 menggunakan 40 laporan simulasi dengan lima hitungan per laporan.</p>
       <label className="block text-sm font-bold">Pilih paket
         <select className="mt-2 block w-full rounded-xl border bg-white p-3" value={pack} onChange={e=>setPack(Number(e.target.value))}>
           {packs.map((p,i)=><option key={p.title} value={i}>{i+1}. {p.title}</option>)}
