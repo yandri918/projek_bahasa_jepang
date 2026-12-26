@@ -30,6 +30,7 @@ export type VideoTopic =
   | "ssw-peternakan"
   | "ssw-makanan"
   | "ssw-restoran"
+  | "ssw-hotel"
   | "irodori"
   | "minna"
   | "choukai-n4"
@@ -58,6 +59,7 @@ export const VIDEO_TOPIC_LABELS: Record<VideoTopic, string> = {
   "ssw-peternakan": "SSW Peternakan (畜産農業)",
   "ssw-makanan": "SSW Pengolahan Makanan (OTAFF)",
   "ssw-restoran": "SSW Restoran (外食業)",
+  "ssw-hotel": "SSW Perhotelan (宿泊業)",
   irodori: "Irodori A2",
   minna: "Minna no Nihongo",
   "choukai-n4": "Choukai JLPT N4",
@@ -1059,5 +1061,71 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
     viewsLabel: "3.8K views",
     topic: "ssw-restoran",
     levelTag: "SSW Restoran · Pembahasan",
+  },
+  // SSW Perhotelan / Akomodasi (宿泊業 · CAIPT)
+  {
+    id: "vid-hotel-praktek",
+    videoId: "n1hMJie3y8s",
+    title: "Soal Ujian Praktek SSW / Tokutei Ginou Hotel Bikin Bingung?! Penjelasan Lengkap",
+    channelName: "Ananda Kurnia PauLin",
+    channelHandle: "@AnandaKurniaPauLin",
+    url: "https://www.youtube.com/watch?v=n1hMJie3y8s",
+    thumbnailUrl: "https://i.ytimg.com/vi/n1hMJie3y8s/hqdefault.jpg",
+    duration: "09:36",
+    viewsLabel: "14.5K views",
+    topic: "ssw-hotel",
+    levelTag: "SSW Hotel · Ujian Praktek",
+  },
+  {
+    id: "vid-hotel-tips",
+    videoId: "b-1x27K3GJk",
+    title: "Tips Cara Belajar Ujian SSW / Tokutei Ginou Bidang Perhotelan (宿泊業)",
+    channelName: "Ananda Kurnia PauLin",
+    channelHandle: "@AnandaKurniaPauLin",
+    url: "https://www.youtube.com/watch?v=b-1x27K3GJk",
+    thumbnailUrl: "https://i.ytimg.com/vi/b-1x27K3GJk/hqdefault.jpg",
+    duration: "09:03",
+    viewsLabel: "8.1K views",
+    topic: "ssw-hotel",
+    levelTag: "SSW Hotel · Strategi",
+  },
+  {
+    id: "vid-hotel-review",
+    videoId: "GF-mbNGoGIk",
+    title: "Review & Tips Ujian SSW / Tokutei Ginou Bidang Hotel (特定技能宿泊業試験レビュー)",
+    channelName: "Ananda Kurnia PauLin",
+    channelHandle: "@AnandaKurniaPauLin",
+    url: "https://www.youtube.com/watch?v=GF-mbNGoGIk",
+    thumbnailUrl: "https://i.ytimg.com/vi/GF-mbNGoGIk/hqdefault.jpg",
+    duration: "11:32",
+    viewsLabel: "6.1K views",
+    topic: "ssw-hotel",
+    levelTag: "SSW Hotel · Review Ujian",
+  },
+  {
+    id: "vid-hotel-bab1",
+    videoId: "paWdCabJlng",
+    title: "Pembahasan Modul SSW Perhotelan Bab 1 — Front Office & Dasar Akomodasi",
+    channelName: "kei-go-round",
+    channelHandle: "@kei-go-round",
+    url: "https://www.youtube.com/watch?v=paWdCabJlng",
+    thumbnailUrl: "https://i.ytimg.com/vi/paWdCabJlng/hqdefault.jpg",
+    duration: "12:43",
+    viewsLabel: "5.4K views",
+    topic: "ssw-hotel",
+    levelTag: "SSW Hotel · Bab 1",
+  },
+  {
+    id: "vid-hotel-bab2",
+    videoId: "IBJfuMwdyf8",
+    title: "Pembahasan Modul SSW Perhotelan Bab 2 — Pelayanan & Operasional Hotel",
+    channelName: "kei-go-round",
+    channelHandle: "@kei-go-round",
+    url: "https://www.youtube.com/watch?v=IBJfuMwdyf8",
+    thumbnailUrl: "https://i.ytimg.com/vi/IBJfuMwdyf8/hqdefault.jpg",
+    duration: "14:47",
+    viewsLabel: "2.1K views",
+    topic: "ssw-hotel",
+    levelTag: "SSW Hotel · Bab 2",
   },
 ];

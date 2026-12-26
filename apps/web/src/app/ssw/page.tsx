@@ -52,6 +52,7 @@ import { SswAgricultureWorkspace } from "@/components/SswAgricultureWorkspace";
 import { SswLivestockWorkspace } from "@/components/SswLivestockWorkspace";
 import { SswFoodWorkspace } from "@/components/SswFoodWorkspace";
 import { SswRestaurantWorkspace } from "@/components/SswRestaurantWorkspace";
+import { SswHotelWorkspace } from "@/components/SswHotelWorkspace";
 import { SswPractice } from "@/components/SswPractice";
 import { SswHotelGuide } from "@/components/SswHotelGuide";
 
@@ -190,7 +191,7 @@ export default function SswModulePage() {
               <HeartHandshake className="h-3.5 w-3.5" /> Modul Tokutei Ginou (特定技能 · SSW)
             </span>
             <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#141413] sm:text-2xl">
-              Persiapan Ujian Keterampilan SSW — 6 Bidang Aktif · 850 Soal CBT + Latihan Tambahan
+              Persiapan Ujian Keterampilan SSW — 6 Bidang Aktif · 1.000 Soal CBT + Latihan Tambahan
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
               Ekosistem terpadu setelah lulus <strong>JFT-Basic A2</strong>: pelajari materi resmi
@@ -266,7 +267,9 @@ export default function SswModulePage() {
         <SswFoodWorkspace />
       ) : selectedSector === "restaurant" ? (
         <SswRestaurantWorkspace />
-      ) : selectedSector === "hotel" ? null : (
+      ) : selectedSector === "hotel" ? (
+        <SswHotelWorkspace />
+      ) : (
         <>
           {/* Kaigo Bab 1 KPI Strip */}
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">

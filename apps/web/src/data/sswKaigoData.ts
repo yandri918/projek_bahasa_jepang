@@ -119,9 +119,9 @@ export const SSW_SECTORS: SswSectorOverview[] = [
     nameJa: "宿泊",
     reading: "しゅくはく",
     status: "active",
-    badge: "Latihan hotel",
-    examSummary: "Resepsionis, housekeeping, pelayanan restoran hotel, & keigo",
-    passingScore: "Standar Ujian Akomodasi",
+    badge: "6 Paket · 150 Soal CAIPT",
+    examSummary: "Front office, perencanaan & humas, hospitality/keigo, restoran hotel, & keselamatan CAIPT",
+    passingScore: "Minimal 65% (CAIPT)",
   },
 ];
 
