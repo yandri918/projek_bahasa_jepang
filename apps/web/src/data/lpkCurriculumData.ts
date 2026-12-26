@@ -311,9 +311,9 @@ export const LPK_LEARNING_STAGES: readonly LpkLearningStage[] = [
     weeksLabel: "Minggu 13–16",
     chapterRange: "Fokus JFT-Basic A2",
     summaryId:
-      "Pemantapan penuh JFT-Basic A2: bank 1.000 soal, Irodori A2, Marugoto 494 Kanji, Ujian Akhir LPK, dan Simulasi CBT 250 Poin.",
+      "Pemantapan penuh JFT-Basic A2: bank 1.400 soal, Irodori A2, Marugoto 494 Kanji, Ujian Akhir LPK, dan Simulasi CBT 250 Poin.",
     materialLinks: [
-      { label: "Bank 1.000 Soal & CBT JFT-Basic (250pt)", href: "/jft-basic" },
+      { label: "Bank 1.400 Soal & CBT JFT-Basic (250pt)", href: "/jft-basic" },
       { label: "Tryout Resmi JLPT N4 (180pt)", href: "/simulasi?tab=n4_tryout" },
     ],
     homeworkId: "lpk-pr-4",

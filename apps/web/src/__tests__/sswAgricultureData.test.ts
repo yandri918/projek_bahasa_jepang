@@ -9,12 +9,12 @@ import {
 } from "@/data/sswAgricultureData";
 import { SSW_SECTORS } from "@/data/sswKaigoData";
 
-describe("sswAgricultureData (ASAT Crop Farming — 300 Questions)", () => {
-  it("activates the agriculture sector in SSW_SECTORS with 300-question badge", () => {
+describe("sswAgricultureData (ASAT Crop Farming — 600 Questions)", () => {
+  it("activates the agriculture sector in SSW_SECTORS with 600-question badge", () => {
     const agri = SSW_SECTORS.find((s) => s.id === "agriculture");
     expect(agri).toBeDefined();
     expect(agri?.status).toBe("active");
-    expect(agri?.badge).toContain("300");
+    expect(agri?.badge).toContain("600");
   });
 
   it("provides 3 official verified asat-nca.jp PDF download links", () => {
@@ -35,9 +35,9 @@ describe("sswAgricultureData (ASAT Crop Farming — 300 Questions)", () => {
     expect(vocabIds.size).toBe(136);
   });
 
-  it("provides 300 unique CBT questions across 12 packs (25 each) with balanced A/B/C/D keys", () => {
-    expect(AGRI_EXAM_PACKS.length).toBe(12);
-    expect(AGRI_CBT_QUESTIONS.length).toBe(300);
+  it("provides 600 unique CBT questions across 24 packs (25 each) with balanced A/B/C/D keys", () => {
+    expect(AGRI_EXAM_PACKS.length).toBe(24);
+    expect(AGRI_CBT_QUESTIONS.length).toBe(600);
 
     const ids = new Set<string>();
     const packCounts: Record<string, number> = {};

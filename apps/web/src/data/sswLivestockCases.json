@@ -1,0 +1,142 @@
+[
+  {
+    "title": "Identitas sapi",
+    "rows": [
+      ["牛の個体を確かめる", "Memastikan identitas sapi", "耳標を読む", "Baca tanda telinga", "個体番号を知る", "Mengetahui nomor individu"],
+      ["牛の月齢を調べる", "Mencari umur sapi dalam bulan", "生年月日を見る", "Lihat tanggal lahir", "出生からの月数を求める", "Menghitung bulan sejak lahir"],
+      ["出産経験を区別する", "Membedakan pengalaman melahirkan", "分娩歴を見る", "Lihat riwayat beranak", "未経産と経産を分ける", "Membedakan belum dan sudah beranak"],
+      ["親牛を調べる", "Menelusuri induk sapi", "血統記録を見る", "Lihat catatan silsilah", "親子関係を確かめる", "Memastikan hubungan keturunan"],
+      ["牛の移動元を知りたい", "Ingin mengetahui asal pemindahan sapi", "導入台帳を調べる", "Periksa buku pemasukan ternak", "前の飼育場所を知る", "Mengetahui lokasi pemeliharaan sebelumnya"]
+    ]
+  },
+  {
+    "title": "Sistem kandang",
+    "rows": [
+      ["牛が一頭ずつつながれている", "Sapi ditambat satu per satu", "つなぎ飼いと判断する", "Kenali sistem tambat", "固定した牛の位置を把握する", "Mengetahui posisi tetap sapi"],
+      ["自由に歩けて個別の休息区画がある", "Sapi bebas berjalan dengan petak istirahat individu", "フリーストールを識別する", "Kenali free stall", "個別ベッドの方式を見分ける", "Membedakan sistem tempat tidur individu"],
+      ["仕切りのない広い休息面がある", "Ada tempat istirahat luas tanpa sekat", "フリーバーンを識別する", "Kenali free barn", "共同の休息面を見分ける", "Mengenali tempat istirahat bersama"],
+      ["草地で牛が草を食べる", "Sapi merumput di padang", "放牧と呼ぶ", "Sebut penggembalaan", "屋外での採草行動を表す", "Menjelaskan merumput di luar"],
+      ["搾乳専用の部屋に牛が入る", "Sapi masuk ruang khusus perah", "ミルキングパーラーを確認する", "Kenali ruang perah", "搾乳専用施設を見分ける", "Mengenali fasilitas khusus pemerahan"]
+    ]
+  },
+  {
+    "title": "Peralatan pemerahan",
+    "rows": [
+      ["前搾り乳を観察する", "Mengamati susu perahan awal", "ストリップカップを使う", "Gunakan strip cup", "乳の外観を調べる", "Memeriksa tampilan susu"],
+      ["乳頭を機械につなぐ", "Menghubungkan puting dengan mesin", "ティートカップを装着する", "Pasang teat cup", "乳頭と搾乳機を接続する", "Menyambungkan mesin perah ke puting"],
+      ["集乳車まで生乳を冷やしておく", "Menjaga susu dingin sebelum dijemput", "バルククーラーを使う", "Gunakan tangki pendingin", "生乳を低温で保管する", "Menyimpan susu pada suhu rendah"],
+      ["牛ごとの搾乳量を読みたい", "Membaca hasil susu per ekor", "ミルクメーターを見る", "Lihat meter susu", "個体の乳量を記録する", "Mencatat hasil susu individu"],
+      ["自動で乳を搾る設備を探す", "Mencari fasilitas pemerahan otomatis", "搾乳ロボットを選ぶ", "Pilih robot perah", "搾乳作業を自動化する", "Mengotomatiskan pemerahan"]
+    ]
+  },
+  {
+    "title": "Rutinitas sapi perah",
+    "rows": [
+      ["搾乳中に異常な乳を発見", "Menemukan susu tidak normal saat pemerahan", "正常乳と分けて報告する", "Pisahkan dari susu normal dan laporkan", "出荷乳への混入を防ぐ", "Mencegah tercampur susu kirim"],
+      ["投薬中の牛がいる", "Ada sapi dalam pengobatan", "出荷制限の指示を確認する", "Cek instruksi pembatasan pengiriman", "制限中の乳を出荷しない", "Mencegah pengiriman susu dalam masa pembatasan"],
+      ["一頭分の清拭が終わった", "Selesai membersihkan satu ekor", "次の牛には別の清潔な布を使う", "Gunakan kain bersih terpisah untuk sapi berikut", "布の使い回しを避ける", "Menghindari pemakaian kain bergantian"],
+      ["搾乳後に器具へ乳が残る", "Sisa susu pada alat setelah perah", "指定の洗浄手順を行う", "Ikuti prosedur pencucian alat", "器具の乳残りを除く", "Menghilangkan residu susu"],
+      ["乳が出なくなった", "Susu berhenti mengalir", "手順どおりに搾乳を終了する", "Akhiri pemerahan sesuai prosedur", "過搾乳を防ぐ", "Mencegah pemerahan berlebihan"]
+    ]
+  },
+  {
+    "title": "Pedet dan pertumbuhan",
+    "rows": [
+      ["生まれた子牛の記録を作る", "Membuat catatan pedet baru lahir", "母牛番号と出生日時を書く", "Catat identitas induk dan waktu lahir", "出生の情報を残す", "Menyimpan data kelahiran"],
+      ["初乳の給与記録を引き継ぐ", "Serah terima catatan pemberian kolostrum", "給与時刻と量を伝える", "Sampaikan waktu dan volume pemberian", "初乳の給与状況を共有する", "Menyampaikan status pemberian kolostrum"],
+      ["子牛の体がぬれている", "Tubuh pedet basah", "清潔なタオルで拭く", "Keringkan dengan handuk bersih", "体表の水分を除く", "Menghilangkan cairan permukaan tubuh"],
+      ["子牛の哺乳用具を片付ける", "Membereskan alat minum susu pedet", "哺乳瓶を洗い乾燥させる", "Cuci dan keringkan botol susu", "哺乳器具を清潔に保つ", "Menjaga kebersihan alat pemberian susu"],
+      ["固形飼料の食べ方を知りたい", "Ingin mengetahui konsumsi pakan padat pedet", "スターターの残量を確認する", "Cek sisa pakan starter", "固形飼料の摂取状況を知る", "Menilai asupan pakan padat"]
+    ]
+  },
+  {
+    "title": "Jenis pakan",
+    "rows": [
+      ["乾燥させた牧草を運ぶ", "Mengangkut rumput yang dikeringkan", "乾草を選ぶ", "Pilih hay", "乾いた粗飼料を用意する", "Menyiapkan hijauan kering"],
+      ["発酵保存した草が必要", "Perlu rumput awetan fermentasi", "サイレージを選ぶ", "Pilih silase", "発酵粗飼料を用意する", "Menyiapkan hijauan fermentasi"],
+      ["豆腐製造の副産物を探す", "Mencari produk sampingan tahu", "おからを選ぶ", "Pilih okara", "豆腐の搾りかすを識別する", "Mengenali ampas tahu"],
+      ["稲刈り後の茎葉を利用する", "Memanfaatkan batang dan daun setelah panen padi", "稲わらを使う", "Gunakan jerami padi", "稲の茎葉を活用する", "Memanfaatkan bagian vegetatif padi"],
+      ["粗飼料と濃厚飼料を一緒に混ぜた餌", "Ransum yang mencampur hijauan dan konsentrat", "TMRと呼ぶ", "Sebut TMR", "完全混合飼料を識別する", "Mengenali ransum campuran lengkap"]
+    ]
+  },
+  {
+    "title": "Penyimpanan pakan",
+    "rows": [
+      ["ロールの被覆に穴がある", "Pembungkus gulungan berlubang", "破損箇所を報告する", "Laporkan titik kerusakan", "密封状態の異常を知らせる", "Memberi tahu gangguan kekedapan"],
+      ["袋入り飼料が床に直置き", "Karung pakan langsung di lantai", "パレットに載せる", "Taruh di palet", "床からの湿気を避ける", "Mengurangi kelembapan dari lantai"],
+      ["飼料庫に古い袋が残る", "Karung lama tertinggal di gudang", "入荷日を照合する", "Cek tanggal masuk", "古い在庫を見つける", "Menemukan persediaan lama"],
+      ["飼料の袋が似ている", "Karung pakan mirip", "対象家畜の表示を見る", "Lihat label ternak tujuan", "別の家畜用の餌と区別する", "Membedakan pakan untuk ternak lain"],
+      ["餌の運搬後に粉が床に残る", "Bubuk pakan tertinggal setelah pengangkutan", "こぼれた餌を回収する", "Kumpulkan pakan tercecer", "害獣を引き寄せる餌を減らす", "Mengurangi sumber yang menarik hama"]
+    ]
+  },
+  {
+    "title": "Tahap pemeliharaan babi",
+    "rows": [
+      ["繁殖に使う雄豚を探す", "Mencari babi jantan untuk pembiakan", "種雄豚を識別する", "Kenali pejantan bibit", "繁殖用の雄を区別する", "Membedakan jantan pembiak"],
+      ["出産後に乳を与える豚を記録する", "Mencatat induk babi menyusui", "授乳母豚の欄に記入する", "Isi kolom induk laktasi", "授乳中の母豚を把握する", "Mengetahui induk menyusui"],
+      ["母乳から離れた子豚を数える", "Menghitung anak babi yang disapih", "離乳子豚を集計する", "Rekap anak babi sapihan", "離乳頭数を求める", "Menentukan jumlah sapihan"],
+      ["食肉生産用に育てる豚を選ぶ", "Memilih babi untuk produksi daging", "肥育豚の区画を確認する", "Cek zona babi penggemukan", "肉用の群を特定する", "Mengenali kelompok pedaging"],
+      ["分娩が近い母豚の場所を確認する", "Memastikan tempat induk menjelang melahirkan", "分娩房の番号を見る", "Lihat nomor petak melahirkan", "出産用区画を見分ける", "Mengenali zona persalinan"]
+    ]
+  },
+  {
+    "title": "Pekerjaan kandang babi",
+    "rows": [
+      ["子豚用の保温器が消えている", "Penghangat anak babi mati", "担当者に保温器の停止を伝える", "Laporkan pemanas berhenti", "保温設備の復旧を促す", "Meminta pemulihan pemanas"],
+      ["豚房の扉が開いたまま", "Pintu petak babi terbuka", "安全を確認し施錠する", "Pastikan aman lalu kunci", "豚の脱出を防ぐ", "Mencegah babi lepas"],
+      ["給餌器に古い餌が固まる", "Pakan lama menggumpal di alat pakan", "古い残餌を除く", "Singkirkan sisa lama", "新しい餌と混ぜない", "Mencegah tercampur pakan baru"],
+      ["床の排水が遅い", "Pembuangan air lantai lambat", "排水口の詰まりを点検する", "Periksa sumbatan saluran", "汚水の滞留を防ぐ", "Mencegah genangan air kotor"],
+      ["給水器に触れても水が出ない", "Air tidak mengalir saat alat minum ditekan", "予備の水を手配し報告する", "Siapkan air cadangan dan laporkan", "飲水を確保する", "Menjamin ketersediaan air minum"]
+    ]
+  },
+  {
+    "title": "Ayam petelur",
+    "rows": [
+      ["卵を集める時間になった", "Saatnya mengumpulkan telur", "集卵ベルトを確認する", "Periksa sabuk pengumpul telur", "産んだ卵を回収する", "Mengumpulkan telur yang dihasilkan"],
+      ["殻に細い割れがある", "Ada retak halus pada cangkang", "ひび卵を別にする", "Pisahkan telur retak", "正常卵への混入を防ぐ", "Mencegah bercampur dengan telur utuh"],
+      ["卵にふんが付いている", "Telur terkena kotoran", "汚卵の区分に入れる", "Masukkan kategori telur kotor", "汚れた卵を識別する", "Mengenali telur tercemar kotoran"],
+      ["卵を重さ別に分ける", "Memilah telur berdasarkan berat", "選卵機を使う", "Gunakan mesin sortir telur", "重量規格をそろえる", "Menyeragamkan kelas berat"],
+      ["出荷箱に採卵日がない", "Kotak kirim tanpa tanggal pengumpulan", "記録と照合し日付を表示する", "Cocokkan catatan lalu beri tanggal", "採卵日の追跡を可能にする", "Memungkinkan pelacakan tanggal pengumpulan"]
+    ]
+  },
+  {
+    "title": "Ayam pedaging",
+    "rows": [
+      ["ひなが到着する前", "Sebelum anak ayam tiba", "育すう場所の環境を確認する", "Cek lingkungan area brooding", "ひなの受入れ準備を整える", "Menyiapkan penerimaan anak ayam"],
+      ["床の敷料が固まった", "Alas lantai menggumpal", "湿った部分を交換する", "Ganti bagian lembap", "床面を乾いた状態に戻す", "Mengembalikan lantai kering"],
+      ["鶏の発育を記録する", "Mencatat pertumbuhan ayam", "体重を量る", "Timbang bobot badan", "増体を確認する", "Mengetahui pertambahan bobot"],
+      ["給餌皿が一つだけ空", "Satu wadah pakan kosong", "餌の供給経路を調べる", "Cek jalur penyediaan pakan", "給餌の途切れを見つける", "Menemukan gangguan aliran pakan"],
+      ["鶏を出荷した後", "Setelah ayam dikirim", "空の鶏舎を手順通りに清掃する", "Bersihkan kandang kosong sesuai prosedur", "次の群に備える", "Menyiapkan kelompok berikutnya"]
+    ]
+  },
+  {
+    "title": "Kebersihan akses",
+    "rows": [
+      ["靴に泥が付いている", "Sepatu penuh lumpur", "消毒前に泥を落とす", "Bersihkan lumpur sebelum disinfeksi", "靴底の汚れを除く", "Menghilangkan kotoran sol"],
+      ["畜舎専用服の指定", "Diwajibkan pakaian khusus kandang", "入場前に専用服に替える", "Ganti pakaian khusus sebelum masuk", "外の衣類を持ち込まない", "Mencegah pakaian luar masuk kandang"],
+      ["見学者が無断で入ろうとする", "Pengunjung hendak masuk tanpa izin", "入口で受付に案内する", "Arahkan ke penerimaan di pintu", "許可のない入場を防ぐ", "Mencegah akses tanpa izin"],
+      ["手洗い後に手を乾かしたい", "Mengeringkan tangan setelah dicuci", "清潔なペーパーを使う", "Gunakan tisu bersih", "共用タオルを避ける", "Menghindari handuk bersama"],
+      ["別棟の掃除道具が届いた", "Alat kebersihan kandang lain tiba", "棟名を確認して戻す", "Periksa nama bangunan dan kembalikan", "他棟との道具の共用を防ぐ", "Menghindari alat bersama lintas kandang"]
+    ]
+  },
+  {
+    "title": "Pengamatan harian",
+    "rows": [
+      ["いつもより餌を食べない", "Makan lebih sedikit dari biasanya", "食欲の変化を報告する", "Laporkan perubahan nafsu makan", "採食異常を共有する", "Menyampaikan perubahan konsumsi"],
+      ["歩く時に足を引きずる", "Kaki terseret saat berjalan", "歩き方の異常を伝える", "Laporkan cara berjalan tidak biasa", "移動時の異変を知らせる", "Memberi tahu gangguan saat bergerak"],
+      ["いつもと違うふんを見た", "Melihat kotoran berbeda dari biasa", "ふんの状態を記録する", "Catat kondisi kotoran", "排せつの変化を残す", "Mendokumentasikan perubahan ekskresi"],
+      ["飼育数と実際の数が違う", "Jumlah tercatat berbeda dari jumlah aktual", "区画ごとに数え直す", "Hitung ulang setiap petak", "頭数の差を確認する", "Memastikan selisih jumlah ternak"],
+      ["いつもより鳴き声が多い", "Suara ternak lebih sering dari biasa", "時間と場所を担当者に知らせる", "Laporkan waktu dan tempat ke petugas", "鳴き声の変化を調べてもらう", "Meminta peninjauan perubahan suara"]
+    ]
+  },
+  {
+    "title": "Bahasa kerja kandang",
+    "rows": [
+      ["牛舎の入口で待って", "Tunggu di pintu kandang sapi", "牛舎の入り口に行く", "Datangi pintu kandang sapi", "待合場所を守る", "Menunggu di lokasi yang ditentukan"],
+      ["この袋を二つ運んで", "Angkut dua karung ini", "二袋を台車に載せる", "Muat dua karung ke troli", "指定の袋数を運ぶ", "Mengangkut sesuai jumlah karung"],
+      ["作業の前に知らせて", "Kabari sebelum bekerja", "開始前に連絡する", "Hubungi sebelum mulai", "開始の合図を伝える", "Memberi tanda mulai"],
+      ["この柵には近づかないで", "Jangan mendekati pagar ini", "柵から離れる", "Jauhi pagar", "指定の距離を保つ", "Menjaga jarak yang diminta"],
+      ["使った道具を元に戻して", "Kembalikan alat ke tempat asal", "道具を定位置にしまう", "Simpan alat di tempat semula", "次の人が道具を探しやすくする", "Memudahkan petugas berikut menemukan alat"]
+    ]
+  }
+]

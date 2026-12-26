@@ -147,7 +147,7 @@ export function SswAgricultureWorkspace() {
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
               : `${AGRI_CBT_QUESTIONS.length} Soal Siap`}
           </div>
-          <div className="text-[11px] text-[#192741]/60">12 Paket (×25) + Maraton 300 Soal</div>
+          <div className="text-[11px] text-[#192741]/60">24 Paket (×25) + Maraton 600 Soal</div>
         </div>
       </div>
 
@@ -213,7 +213,7 @@ export function SswAgricultureWorkspace() {
           [
             { id: "materi", label: "1. Materi & Rumus ASAT (4 Bab)", icon: BookOpen },
             { id: "kosakata", label: "2. Kotoba Pertanian (136 Kata · 100 Kanji)", icon: Sprout },
-            { id: "cbt", label: "3. Bank CBT ASAT (300 Soal · 12 Paket)", icon: ClipboardCheck },
+            { id: "cbt", label: "3. Bank CBT ASAT (600 Soal · 24 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -417,6 +417,10 @@ export function SswAgricultureWorkspace() {
               </button>
             </div>
 
+            <p className="my-3 text-sm leading-relaxed text-[#192741]/80">
+              Paket 13–24 berisi latihan mandiri. Tiap paket menguji 5 situasi kerja dengan 5 pertanyaan per situasi tentang tindakan dan tujuannya.{" "}
+              <a className="font-semibold text-[#08665B] underline" href="https://asat-nca.jp/asat1/textbook" target="_blank" rel="noreferrer">Materi ASAT ↗</a>
+            </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {AGRI_EXAM_PACKS.map((pk) => {
                 const count = AGRI_CBT_QUESTIONS.filter((q) => q.packId === pk.id).length;
@@ -457,7 +461,7 @@ export function SswAgricultureWorkspace() {
                     : "border-[#08665B]/30 bg-[#08665B]/5 text-[#08665B] hover:bg-[#08665B]/10"
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5" /> Mode Maraton: Semua {AGRI_CBT_QUESTIONS.length} Soal (12 Paket)
+                <Sparkles className="h-3.5 w-3.5" /> Mode Maraton: Semua {AGRI_CBT_QUESTIONS.length} Soal (24 Paket)
               </button>
               <span className="text-[11px] font-semibold text-[#192741]/60">
                 Menampilkan {cbtPack === "all" ? Math.min(maratonVisible, filteredQuestions.length) : filteredQuestions.length} dari {filteredQuestions.length} soal

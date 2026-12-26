@@ -1,6 +1,10 @@
+import appliedCases from "./sswRestaurantCases.json";
+import { tg1Bank, type AdditionalPackId } from "./sswTg1Applied";
 import { RESTAURANT_BANK_ALL } from "./sswRestaurantBank";
 
-export type RestaurantPackId = "rp1" | "rp2" | "rp3" | "rp4" | "rp5" | "rp6";
+const applied = tg1Bank("rp", 6, appliedCases);
+
+export type RestaurantPackId = AdditionalPackId<"rp"> | "rp1" | "rp2" | "rp3" | "rp4" | "rp5" | "rp6";
 
 export interface RestaurantChapter {
   id: string;
@@ -104,6 +108,7 @@ export const RESTAURANT_EXAM_PACKS: Array<{
   { id: "rp4", code: "Paket 4", group: "衛生管理", label: "Higiene Dapur, Suhu & HACCP 3 Kelompok", desc: "Keracunan pangan, Norovirus, suhu simpan/masak, HACCP restoran & alergen" },
   { id: "rp5", code: "Paket 5", group: "接客全般", label: "Pelayanan (接客), Keigo, Meja & Komplain", desc: "7 ungkapan keigo, ojigi, tata meja Jepang, halal/alergi & penanganan komplain" },
   { id: "rp6", code: "Paket 6", group: "K3 & Kotoba", label: "K3 Dapur Restoran & Kotoba OTAFF JP", desc: "Api minyak goreng, keselamatan pisau/gas & istilah Kanji ujian restoran" },
+  ...applied.packs,
 ];
 
 export const RESTAURANT_KEY_METRICS: RestaurantMetricRow[] = [
@@ -343,4 +348,4 @@ export const RESTAURANT_VOCAB_LIST: RestaurantVocabItem[] = [
   { id: "rv40", ja: "身だしなみ", reading: "みだしなみ", romaji: "midashinami", meaningId: "Kerapian penampilan kerja (seragam, rambut, kuku)", category: "pelayanan", usageId: "Kuku pendek tanpa cat kuku, rambut rapi, seragam bersih" },
 ];
 
-export const RESTAURANT_CBT_QUESTIONS: RestaurantQuestion[] = RESTAURANT_BANK_ALL;
+export const RESTAURANT_CBT_QUESTIONS: RestaurantQuestion[] = [...RESTAURANT_BANK_ALL, ...applied.questions];

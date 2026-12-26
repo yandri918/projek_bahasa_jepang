@@ -78,7 +78,7 @@ export function SswHotelWorkspace() {
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {HOTEL_CBT_QUESTIONS.length} Soal CBT
           </div>
-          <div className="text-[11px] text-[#192741]/60">6 Paket × 25 Soal (Full JP + ID)</div>
+          <div className="text-[11px] text-[#192741]/60">{HOTEL_EXAM_PACKS.length} Paket × 25 Soal (JP + ID)</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Aktif</div>
@@ -97,7 +97,7 @@ export function SswHotelWorkspace() {
           [
             {
               id: "cbt",
-              label: `1. Bank CBT CAIPT (${HOTEL_CBT_QUESTIONS.length} Soal · 6 Paket)`,
+              label: `1. Latihan CBT Hotel (${HOTEL_CBT_QUESTIONS.length} Soal · ${HOTEL_EXAM_PACKS.length} Paket)`,
               icon: ClipboardCheck,
             },
             {
@@ -333,7 +333,7 @@ export function SswHotelWorkspace() {
         </div>
       )}
 
-      {/* TAB 1: BANK CBT CAIPT (6 PAKET · 150 SOAL) */}
+      {/* Latihan CBT Hotel */}
       {tab === "cbt" && (
         <div className="space-y-4">
           {/* Exam Language Mode Switcher */}
@@ -432,7 +432,7 @@ export function SswHotelWorkspace() {
                   cbtPack === "all" ? "text-white/85" : "text-[#08665B]"
                 }`}
               >
-                宿泊業 · 6 Paket Gabungan
+                宿泊業 · {HOTEL_EXAM_PACKS.length} Paket Gabungan
               </div>
               <p
                 className={`mt-1 text-[10.5px] ${
@@ -583,6 +583,10 @@ export function SswHotelWorkspace() {
                               : `Kurang tepat. Jawaban benar: ${q.correctKey}`}
                           </div>
                           <p className="mt-0.5">{q.explanationId}</p>
+                          {q.sourcePage && <a className="mt-2 inline-block underline" target="_blank" rel="noreferrer"
+                            href={`https://www.zenryoren.jp/wp/wp-content/uploads/2025/09/インドネシア語テキスト翻訳.pdf#page=${q.sourcePage.split("–")[0]}`}>
+                            Acuan topik · Zenryoren Indonesia hlm. {q.sourcePage} ↗
+                          </a>}
                         </div>
                       </div>
                     )}

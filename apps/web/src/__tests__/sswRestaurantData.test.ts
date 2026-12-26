@@ -34,9 +34,9 @@ describe("sswRestaurantData (SSW Restoran / 外食業 OTAFF)", () => {
     expect(ids.size).toBe(40);
   });
 
-  it("provides 150 unique bilingual JP+ID CBT questions across 6 packs of 25 with balanced keys", () => {
-    expect(RESTAURANT_EXAM_PACKS).toHaveLength(6);
-    expect(RESTAURANT_CBT_QUESTIONS).toHaveLength(150);
+  it("provides 600 unique bilingual JP+ID CBT questions across 24 packs of 25 with balanced keys", () => {
+    expect(RESTAURANT_EXAM_PACKS).toHaveLength(24);
+    expect(RESTAURANT_CBT_QUESTIONS).toHaveLength(600);
 
     const seenIds = new Set<string>();
     const seenPrompts = new Set<string>();
@@ -66,8 +66,8 @@ describe("sswRestaurantData (SSW Restoran / 外食業 OTAFF)", () => {
 
     // Balanced A/B/C/D distribution
     for (const k of ["A", "B", "C", "D"]) {
-      expect(keyCounts[k]).toBeGreaterThanOrEqual(35);
-      expect(keyCounts[k]).toBeLessThanOrEqual(40);
+      expect(keyCounts[k]).toBeGreaterThanOrEqual(145);
+      expect(keyCounts[k]).toBeLessThanOrEqual(155);
     }
   });
 

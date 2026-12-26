@@ -1,0 +1,182 @@
+[
+  {
+    "title": "Penerimaan bahan",
+    "rows": [
+      ["納品数と発注数が違う", "Jumlah kiriman berbeda dari pesanan", "現物を再計数する", "Hitung ulang barang fisik", "不足数を確定する", "Menentukan jumlah kekurangan"],
+      ["受入時の品温が不明", "Suhu produk saat masuk belum diketahui", "規定の方法で品温を測る", "Ukur suhu produk sesuai prosedur", "温度基準への適合を確認する", "Menilai kesesuaian batas suhu"],
+      ["袋に穴がある", "Karung berlubang", "破損袋を隔離する", "Pisahkan karung rusak", "破損原料の投入を防ぐ", "Mencegah bahan rusak masuk proses"],
+      ["納品ラベルが読めない", "Label kiriman tak terbaca", "受入を保留し仕入先に照会する", "Tunda penerimaan dan hubungi pemasok", "原料の身元を確かめる", "Memastikan identitas bahan"],
+      ["受入先の工場名が違う", "Nama pabrik tujuan salah", "配送先を運送担当に確認する", "Cek tujuan dengan pengantar", "誤納品を防ぐ", "Mencegah salah kirim"]
+    ]
+  },
+  {
+    "title": "Rotasi persediaan",
+    "rows": [
+      ["期限が異なる同一原料", "Bahan sama dengan batas pakai berbeda", "期限の早い順に並べる", "Urutkan berdasarkan batas terdekat", "期限超過を減らす", "Mengurangi stok lewat batas"],
+      ["入荷順で使う指示", "Instruksi memakai menurut urutan kedatangan", "古い入荷分を手前に置く", "Letakkan stok lama di depan", "先入れ先出しを実行する", "Menerapkan FIFO"],
+      ["原料を開封した", "Kemasan bahan baru dibuka", "開封日時を書く", "Catat tanggal dan jam buka", "開封後の経過を追う", "Melacak lama sejak dibuka"],
+      ["返品用の箱が混在", "Kotak retur tercampur", "返品区画に移す", "Pindahkan ke zona retur", "返品分の再利用を防ぐ", "Mencegah barang retur dipakai lagi"],
+      ["棚卸数が帳簿と違う", "Jumlah inventaris berbeda dari buku", "入出庫履歴をたどる", "Telusuri mutasi gudang", "在庫差の原因を探す", "Mencari penyebab selisih stok"]
+    ]
+  },
+  {
+    "title": "Rantai dingin",
+    "rows": [
+      ["冷蔵庫の扉が半開き", "Pintu lemari pendingin setengah terbuka", "扉を閉め温度履歴を報告する", "Tutup pintu dan laporkan riwayat suhu", "温度逸脱の影響を評価する", "Menilai dampak penyimpangan suhu"],
+      ["冷気の吹出口が箱で塞がる", "Kotak menutup lubang udara dingin", "箱の配置を変える", "Ubah posisi kotak", "冷気の通り道を確保する", "Melancarkan sirkulasi udara dingin"],
+      ["庫内の温度表示に疑問", "Tampilan suhu ruang simpan diragukan", "基準温度計と比べる", "Bandingkan dengan termometer acuan", "表示誤差を調べる", "Menilai galat tampilan"],
+      ["冷凍品の荷下ろし待ちが長い", "Bongkar bahan beku tertunda lama", "受入時刻と人員を調整する", "Koordinasikan jam dan petugas penerimaan", "庫外の滞在時間を短くする", "Memperpendek waktu di luar penyimpanan"],
+      ["冷蔵庫の警報が鳴った", "Alarm lemari pendingin berbunyi", "発報時刻と対象庫を連絡する", "Laporkan waktu alarm dan unit terkait", "異常の発生範囲を知らせる", "Menjelaskan cakupan gangguan"]
+    ]
+  },
+  {
+    "title": "Persiapan bahan",
+    "rows": [
+      ["野菜に土が付着", "Tanah menempel pada sayur", "指定の洗浄槽で洗う", "Cuci di bak yang ditentukan", "土を除去する", "Menghilangkan tanah"],
+      ["豆に小石が混じる", "Kacang bercampur kerikil", "選別工程で取り除く", "Singkirkan pada tahap sortasi", "石の混入を防ぐ", "Mencegah kerikil lolos"],
+      ["果皮を除く仕様", "Spesifikasi tanpa kulit buah", "皮むきを行う", "Kupas buah", "果肉を取り出す", "Mengambil daging buah"],
+      ["冷凍原料から汁が出る", "Cairan keluar dari bahan beku", "汁受け容器を使う", "Gunakan wadah penampung", "解凍液の飛散を防ぐ", "Mencegah cairan pencairan menyebar"],
+      ["切った原料の形が不均一", "Bentuk potongan tidak rata", "見本と寸法を比べる", "Bandingkan ukuran dengan sampel", "切断規格をそろえる", "Menyeragamkan ukuran potong"]
+    ]
+  },
+  {
+    "title": "Penimbangan formula",
+    "rows": [
+      ["空容器の重さが表示される", "Berat wadah kosong ikut terbaca", "風袋引きをする", "Nolkan tara", "正味量を測る", "Mengukur berat bersih"],
+      ["配合表はグラムで秤はキログラム", "Resep gram tetapi timbangan kilogram", "単位を換算する", "Konversi satuan", "桁違いを防ぐ", "Mencegah kesalahan skala angka"],
+      ["少量の材料を量りたい", "Perlu menimbang bahan sedikit", "最小表示を確認する", "Periksa resolusi timbangan", "少量計量に適した秤を選ぶ", "Memilih timbangan cukup teliti"],
+      ["似た粉末が二種類ある", "Dua bubuk tampak mirip", "原料コードを照合する", "Cocokkan kode bahan", "粉末の取り違えを防ぐ", "Mencegah salah memilih bubuk"],
+      ["計量後に容器を移動する", "Wadah dipindah setelah ditimbang", "内容と重量を容器に表示する", "Labeli isi dan berat wadah", "移動後も中身を識別する", "Menjaga identitas setelah dipindah"]
+    ]
+  },
+  {
+    "title": "Pencampuran",
+    "rows": [
+      ["投入順が指定されている", "Ada urutan penambahan bahan", "作業票の順番に従う", "Ikuti urutan pada lembar kerja", "配合工程を再現する", "Menjaga konsistensi proses formulasi"],
+      ["粉に塊がある", "Bubuk menggumpal", "指定のふるいを通す", "Ayak sesuai spesifikasi", "粉の塊をほぐす", "Memecah gumpalan bubuk"],
+      ["混合時間が一定でない", "Durasi pencampuran tidak konsisten", "開始時にタイマーを設定する", "Atur pewaktu saat mulai", "混合時間を管理する", "Mengendalikan waktu pencampuran"],
+      ["混ざり方に差がある", "Campuran tidak merata", "複数箇所から試料を取る", "Ambil sampel dari beberapa titik", "均一性を調べる", "Menilai homogenitas"],
+      ["一つの原料の投入印がない", "Satu bahan belum dicentang", "追加前に投入記録を照合する", "Cek riwayat sebelum menambah", "二重投入を避ける", "Menghindari penambahan ganda"]
+    ]
+  },
+  {
+    "title": "Pemantauan pemanasan",
+    "rows": [
+      ["中心部の温度が必要", "Perlu suhu bagian tengah", "指定位置で中心温度を測る", "Ukur suhu inti di titik yang ditentukan", "内部の加熱状態を調べる", "Memeriksa pemanasan bagian dalam"],
+      ["保持時間の確認が必要", "Perlu memastikan durasi penahanan suhu", "基準到達時刻と終了時刻を記録する", "Catat waktu suhu tercapai dan akhir penahanan", "保持時間を算出する", "Menghitung lama suhu dipertahankan"],
+      ["加熱基準を満たさない", "Standar pemanasan tidak terpenuhi", "該当品を保留して報告する", "Tahan produk terkait dan laporkan", "未達品の出荷を防ぐ", "Mencegah produk tak sesuai dikirim"],
+      ["同時に複数の釜を使う", "Beberapa ketel dipakai bersamaan", "釜番号ごとに記録する", "Catat per nomor ketel", "加熱履歴の混同を防ぐ", "Mencegah riwayat pemanasan tertukar"],
+      ["温度センサーの破損", "Sensor suhu rusak", "使用を止めて交換を依頼する", "Hentikan penggunaan dan minta penggantian", "不確かな測定を避ける", "Menghindari pengukuran tak andal"]
+    ]
+  },
+  {
+    "title": "Pendinginan dan aliran proses",
+    "rows": [
+      ["冷却開始時刻が未記入", "Jam awal pendinginan kosong", "実際の開始記録を確認する", "Periksa catatan awal aktual", "冷却経過時間を把握する", "Mengetahui lama pendinginan"],
+      ["容器の詰めすぎ", "Wadah diisi terlalu penuh", "規定の小分け量に戻す", "Kembalikan ke porsi standar", "冷却むらを抑える", "Mengurangi pendinginan tidak merata"],
+      ["冷却済み品と未冷却品が並ぶ", "Produk dingin dan belum dingin berdampingan", "工程別の表示を付ける", "Beri penanda tahap", "冷却状態を区別する", "Membedakan status pendinginan"],
+      ["加熱後の品が生原料と交差する", "Produk matang bersilangan dengan bahan mentah", "搬送経路を分離する", "Pisahkan jalur pengangkutan", "加熱後の再汚染を防ぐ", "Mencegah kontaminasi ulang setelah pemanasan"],
+      ["冷却設備が満杯", "Mesin pendingin penuh", "次の生産開始を責任者と調整する", "Koordinasikan awal batch berikut dengan atasan", "冷却待ちの滞留を避ける", "Menghindari penumpukan antrean pendinginan"]
+    ]
+  },
+  {
+    "title": "Alergen pada lini produksi",
+    "rows": [
+      ["レシピに卵が追加された", "Telur ditambahkan ke resep", "アレルゲン表示を再確認する", "Tinjau ulang label alergen", "新しい配合を表示に反映する", "Menyesuaikan label dengan resep baru"],
+      ["乳成分を含む粉を扱う", "Menangani bubuk mengandung susu", "指定の専用器具を使う", "Gunakan alat khusus yang ditetapkan", "器具経由の移行を防ぐ", "Mencegah perpindahan lewat alat"],
+      ["品種切替後の清掃結果が不明", "Hasil pembersihan setelah ganti produk tidak jelas", "再開前に清掃確認票を見る", "Cek lembar verifikasi sebelum lanjut", "切替時の清掃完了を確認する", "Memastikan pembersihan pergantian selesai"],
+      ["仕入先から配合変更の通知", "Pemasok memberitahukan perubahan komposisi", "新旧の原料規格書を比較する", "Bandingkan spesifikasi lama dan baru", "変更成分を特定する", "Mengidentifikasi bahan yang berubah"],
+      ["アレルゲン原料の袋が破れた", "Karung bahan alergen robek", "周辺品を保留し拡散を報告する", "Tahan produk sekitar dan laporkan sebaran", "影響を受けた範囲を把握する", "Menilai area terdampak"]
+    ]
+  },
+  {
+    "title": "Pencegahan benda asing",
+    "rows": [
+      ["刃の一部が欠けた", "Sebagian mata pisau patah", "ラインを止め破片を報告する", "Hentikan lini dan lapor pecahan", "金属片の行方を調べる", "Menelusuri serpihan logam"],
+      ["作業服のポケットに硬貨", "Koin di saku pakaian kerja", "私物をロッカーに戻す", "Taruh benda pribadi di loker", "私物の落下を防ぐ", "Mencegah barang pribadi jatuh ke produk"],
+      ["ブラシの毛が抜ける", "Bulu sikat terlepas", "傷んだブラシの使用を止める", "Hentikan penggunaan sikat rusak", "毛の混入を防ぐ", "Mencegah bulu sikat masuk produk"],
+      ["原料袋の切れ端が残る", "Ada potongan sisa karung", "開封片を回収する", "Kumpulkan potongan pembuka", "包装片の投入を防ぐ", "Mencegah potongan kemasan ikut masuk"],
+      ["作業後の工具数が足りない", "Jumlah perkakas kurang setelah kerja", "工具一覧と現物を照合する", "Cocokkan daftar perkakas dan barang", "紛失工具を特定する", "Mengidentifikasi alat hilang"]
+    ]
+  },
+  {
+    "title": "Pengisian dan kemasan",
+    "rows": [
+      ["充填量のばらつき", "Jumlah isi bervariasi", "一定間隔で重量を確認する", "Periksa berat secara berkala", "充填精度の変化を検出する", "Mendeteksi perubahan ketepatan isi"],
+      ["シール部に食品が挟まる", "Makanan terjepit di segel", "不良袋を分けて封口部を確認する", "Pisahkan kantong cacat dan periksa segel", "密封不良を防ぐ", "Mencegah kegagalan segel"],
+      ["袋の寸法が仕様と違う", "Ukuran kantong berbeda dari spesifikasi", "包装資材の品番を確認する", "Periksa nomor bahan kemasan", "適合する袋を選ぶ", "Memilih kantong sesuai ukuran"],
+      ["空の容器にほこりがある", "Wadah kosong berdebu", "汚れた容器を未使用のまま除く", "Singkirkan wadah kotor sebelum dipakai", "清潔な容器だけを使う", "Memastikan hanya wadah bersih dipakai"],
+      ["箱が輸送中につぶれた", "Karton penyok saat transportasi", "中身と内袋を点検する", "Periksa isi dan kemasan dalam", "損傷の深さを判断する", "Menilai tingkat kerusakan"]
+    ]
+  },
+  {
+    "title": "Label produk",
+    "rows": [
+      ["期限印字が薄い", "Cetakan tanggal samar", "印字の読みやすさを点検する", "Cek keterbacaan cetakan", "期限の誤読を防ぐ", "Mencegah salah baca tanggal"],
+      ["前製品のラベルが残る", "Label produk sebelumnya tertinggal", "切替時に旧ラベルを回収する", "Kumpulkan label lama saat pergantian", "別製品のラベル使用を防ぐ", "Mencegah pemakaian label produk lain"],
+      ["保存方法の記載がない", "Petunjuk penyimpanan tidak tercantum", "承認見本の保存欄と比べる", "Cocokkan kolom simpan dengan contoh disetujui", "保存条件の表示漏れを発見する", "Menemukan ketentuan simpan yang terlewat"],
+      ["ロット番号が空白", "Nomor lot kosong", "製造記録と番号設定を調べる", "Periksa catatan produksi dan setelan nomor", "製造単位を追跡可能にする", "Memungkinkan pelacakan batch"],
+      ["バーコードが読めない", "Kode batang tak terbaca", "読取機で印刷状態を試す", "Uji cetakan dengan pemindai", "機械での読取可否を確かめる", "Memastikan kode terbaca mesin"]
+    ]
+  },
+  {
+    "title": "HACCP",
+    "rows": [
+      ["工程ごとの危害を洗い出す", "Mengidentifikasi bahaya setiap tahap", "危害要因分析を行う", "Lakukan analisis bahaya", "管理すべき危害を特定する", "Menentukan bahaya yang harus dikendalikan"],
+      ["特に重要な管理工程を決める", "Menetapkan tahap kendali yang kritis", "重要管理点を設定する", "Tentukan CCP", "重点監視の工程を定める", "Menentukan tahap prioritas pemantauan"],
+      ["許容できる境界が必要", "Dibutuhkan batas yang bisa diterima", "管理基準を設定する", "Tentukan batas kritis", "適否を分ける基準を示す", "Menetapkan pemisah memenuhi atau gagal"],
+      ["運転中に基準の達成を追う", "Memantau pemenuhan batas saat operasi", "モニタリングを実施する", "Lakukan pemantauan", "逸脱を速やかに見つける", "Mendeteksi penyimpangan segera"],
+      ["基準逸脱が確認された", "Penyimpangan batas terkonfirmasi", "定められた改善措置を取る", "Jalankan tindakan koreksi yang ditentukan", "異常時の管理を取り戻す", "Memulihkan kendali setelah penyimpangan"]
+    ]
+  },
+  {
+    "title": "5S di tempat produksi",
+    "rows": [
+      ["不要な備品が多い", "Banyak benda tak diperlukan", "整理を行う", "Lakukan seiri", "必要品だけを残す", "Menyisakan barang yang perlu"],
+      ["器具を探す時間が長い", "Pencarian alat terlalu lama", "整頓して定位置を示す", "Terapkan seiton dan tandai lokasi tetap", "すぐに取り出せるようにする", "Memudahkan pengambilan"],
+      ["床に粉が積もる", "Bubuk menumpuk di lantai", "清掃を実施する", "Lakukan seisō", "目に見える汚れを除く", "Menghilangkan kotoran yang tampak"],
+      ["清掃後の状態が続かない", "Kondisi bersih tidak bertahan", "清潔を保つ基準を決める", "Tetapkan standar seiketsu", "良い状態を維持する", "Mempertahankan kondisi baik"],
+      ["決めた習慣が定着しない", "Kebiasaan kerja belum konsisten", "しつけとして繰り返し指導する", "Lakukan pembinaan berulang melalui shitsuke", "規則を日常の習慣にする", "Menjadikan aturan sebagai kebiasaan"]
+    ]
+  },
+  {
+    "title": "Sanitasi alat",
+    "rows": [
+      ["洗浄前に大きな残りかすがある", "Sisa besar menempel sebelum pencucian", "残さを先に取り除く", "Singkirkan sisa kasar dahulu", "洗浄の負担を減らす", "Mengurangi beban pencucian"],
+      ["洗剤の種類が不明", "Jenis deterjen tidak diketahui", "使用を保留し容器表示を確かめる", "Tunda pemakaian dan cek label wadah", "薬剤の誤使用を防ぐ", "Menghindari salah bahan pembersih"],
+      ["すすぎ後も泡が残る", "Busa masih ada setelah bilas", "手順に沿って再度すすぐ", "Bilas ulang sesuai prosedur", "洗剤の残留を減らす", "Mengurangi sisa deterjen"],
+      ["分解洗浄後に部品が余る", "Komponen tersisa setelah pencucian bongkar", "起動前に組立図と照合する", "Cek diagram perakitan sebelum menyalakan", "組付け漏れを見つける", "Menemukan bagian belum terpasang"],
+      ["洗浄済みの器具を保管する", "Menyimpan peralatan yang telah dicuci", "清潔な保管棚を使う", "Gunakan rak penyimpanan bersih", "保管中の再汚染を防ぐ", "Mencegah kontaminasi ulang selama penyimpanan"]
+    ]
+  },
+  {
+    "title": "Pemeriksaan akhir",
+    "rows": [
+      ["検出機の始業試験が不合格", "Uji awal detektor gagal", "稼働を見合わせて連絡する", "Tunda pengoperasian dan beri tahu petugas", "未確認の装置での検査を防ぐ", "Mencegah pemeriksaan dengan alat belum lolos"],
+      ["色が標準品と違う", "Warna berbeda dari standar", "色見本と並べて判定する", "Nilai berdampingan dengan sampel warna", "外観の差を評価する", "Menilai perbedaan tampilan"],
+      ["検査済み品と未検査品が混在", "Produk diperiksa bercampur dengan yang belum", "判定状態別に区分する", "Pisahkan menurut status pemeriksaan", "未検査品の流出を防ぐ", "Mencegah produk belum diperiksa lolos"],
+      ["保存試料の採取指示", "Ada instruksi mengambil sampel simpan", "試料に採取情報を書く", "Labeli informasi pengambilan sampel", "後日の再調査に備える", "Menyiapkan penelusuran mendatang"],
+      ["出荷承認欄が空白", "Kolom persetujuan kirim kosong", "承認を得るまで出荷を保留する", "Tahan pengiriman sampai disetujui", "無承認出荷を防ぐ", "Mencegah pengiriman tanpa persetujuan"]
+    ]
+  },
+  {
+    "title": "Distribusi dan penelusuran",
+    "rows": [
+      ["不良原料の使用先を探す", "Menelusuri pemakaian bahan cacat", "投入履歴から製造ロットを探す", "Cari lot produksi dari riwayat input", "対象製品を絞る", "Mempersempit produk terdampak"],
+      ["製品の出荷先が必要", "Perlu mengetahui tujuan pengiriman produk", "出荷台帳で納入先を見る", "Lihat penerima pada buku pengiriman", "配送先を特定する", "Mengidentifikasi lokasi penerima"],
+      ["回収品が工場に戻った", "Produk penarikan kembali ke pabrik", "専用区画で数量を記録する", "Catat jumlah di zona khusus", "回収済みの量を把握する", "Mengetahui jumlah yang kembali"],
+      ["積込時に箱数が合わない", "Jumlah karton saat muat tidak cocok", "伝票と積載数を数え直す", "Hitung ulang muatan terhadap slip", "数量の誤配送を防ぐ", "Mencegah salah jumlah terkirim"],
+      ["配送車の庫内が汚れている", "Ruang muat kendaraan kotor", "積込前に清掃を求める", "Minta pembersihan sebelum muat", "輸送環境を清潔にする", "Menjaga kebersihan transportasi"]
+    ]
+  },
+  {
+    "title": "Keselamatan dan pelaporan",
+    "rows": [
+      ["非常停止ボタンの位置が不明", "Posisi tombol darurat belum diketahui", "始業前に場所を教わる", "Minta ditunjukkan sebelum bekerja", "緊急停止に備える", "Bersiap untuk penghentian darurat"],
+      ["機械から異音がする", "Mesin mengeluarkan bunyi tidak biasa", "手順に従い停止して報告する", "Hentikan sesuai prosedur dan laporkan", "故障の拡大を防ぐ", "Mencegah kerusakan meluas"],
+      ["床に油がこぼれた", "Minyak tumpah di lantai", "周囲に知らせ区域を区切る", "Peringatkan sekitar dan batasi area", "滑り事故を避ける", "Menghindari kecelakaan terpeleset"],
+      ["清掃中の表示がある", "Ada tanda pembersihan berlangsung", "勝手に起動しない", "Jangan menyalakan tanpa izin", "清掃者を誤起動から守る", "Melindungi petugas dari mesin menyala tak terduga"],
+      ["交代時に点検が未完了", "Pemeriksaan belum selesai ketika ganti sif", "未点検箇所を引き継ぐ", "Serahkan daftar titik belum diperiksa", "点検漏れを防ぐ", "Mencegah pemeriksaan terlewat"]
+    ]
+  }
+]

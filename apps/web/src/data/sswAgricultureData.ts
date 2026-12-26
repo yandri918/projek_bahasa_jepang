@@ -1,10 +1,14 @@
+import appliedCases from "./sswAgricultureCases.json";
+import { tg1Bank, type AdditionalPackId } from "./sswTg1Applied";
 import { AGRI_BANK_1 } from "./sswAgricultureBank1";
 import { AGRI_BANK_2 } from "./sswAgricultureBank2";
 import { AGRI_BANK_3 } from "./sswAgricultureBank3";
 import { AGRI_BANK_4 } from "./sswAgricultureBank4";
 import { AGRI_VOCAB_100_KANJI } from "./sswAgricultureVocab100";
 
-export type AgriPackId =
+const applied = tg1Bank("p", 12, appliedCases);
+
+export type AgriPackId = AdditionalPackId<"p">
   | "p1"
   | "p2"
   | "p3"
@@ -115,6 +119,7 @@ export const AGRI_EXAM_PACKS: Array<{
   { id: "p10", code: "Paket 10", group: "Bahasa Jepang", label: "Kata Kerja Lapangan & APD", desc: "25 kata kerja wajib ASAT JP: さわる, けす, のせる, かぶる, はく, はずす" },
   { id: "p11", code: "Paket 11", group: "Teknis Lanjutan", label: "Grafting, Terowongan & Pangkas", desc: "Budidaya terowongan, sambung pucuk, stroberi, pemangkasan, & alat ukur" },
   { id: "p12", code: "Paket 12", group: "Bahasa Jepang", label: "Alat, Tanaman & Situasi Kerja", desc: "Bagian tanaman, alat kebun, APD, istilah BBM & etika komunikasi kerja" },
+  ...applied.packs,
 ];
 
 export const AGRI_CHAPTERS: AgriChapter[] = [
@@ -352,4 +357,5 @@ export const AGRI_CBT_QUESTIONS: AgriQuestion[] = [
   ...AGRI_BANK_2,
   ...AGRI_BANK_3,
   ...AGRI_BANK_4,
+  ...applied.questions,
 ];

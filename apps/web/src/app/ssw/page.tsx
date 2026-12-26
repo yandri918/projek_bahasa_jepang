@@ -54,7 +54,10 @@ import { SswFoodWorkspace } from "@/components/SswFoodWorkspace";
 import { SswRestaurantWorkspace } from "@/components/SswRestaurantWorkspace";
 import { SswHotelWorkspace } from "@/components/SswHotelWorkspace";
 import { SswPractice } from "@/components/SswPractice";
+import { appliedKaigo } from "@/data/sswKaigoApplied";
 import { SswHotelGuide } from "@/components/SswHotelGuide";
+import dynamic from "next/dynamic";
+const SswTg2 = dynamic(() => import("@/components/SswTg2").then(m => m.SswTg2));
 
 type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt" | "nihongo";
 type VocabCategory = "all" | KaigoVocabItem["category"];
@@ -80,6 +83,7 @@ const VOCAB_CAT_LABELS: Record<VocabCategory, string> = {
 
 export default function SswModulePage() {
   const [selectedSector, setSelectedSector] = useState<SswSectorId>("kaigo");
+  const [tg2, setTg2] = useState(false);
   const [tab, setTab] = useState<KaigoTab>("materi");
   const [doneSubChapters, setDoneSubChapters] = useState<string[]>([]);
 
@@ -89,6 +93,8 @@ export default function SswModulePage() {
 
   // CBT state
   const [cbtPack, setCbtPack] = useState<KaigoPackId | "all">("bab1");
+  const [kaigoPage, setKaigoPage] = useState(0);
+  const [showKaigoId, setShowKaigoId] = useState(true);
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
 
@@ -141,6 +147,7 @@ export default function SswModulePage() {
       ...KAIGO_CHAPTER_3_QUESTIONS,
       ...KAIGO_CHAPTER_4_QUESTIONS,
       ...KAIGO_JAPANESE_EXAM_QUESTIONS,
+      ...appliedKaigo.flatMap(pack=>pack.items),
     ],
     []
   );
@@ -151,7 +158,7 @@ export default function SswModulePage() {
     if (cbtPack === "bab3") return KAIGO_CHAPTER_3_QUESTIONS;
     if (cbtPack === "bab4") return KAIGO_CHAPTER_4_QUESTIONS;
     if (cbtPack === "nihongo") return KAIGO_JAPANESE_EXAM_QUESTIONS;
-    return allKaigoQuestions;
+    return appliedKaigo.find(pack=>pack.id===cbtPack)?.items ?? allKaigoQuestions;
   }, [cbtPack, allKaigoQuestions]);
 
   const filteredKnUnits = useMemo(() => {
@@ -191,7 +198,7 @@ export default function SswModulePage() {
               <HeartHandshake className="h-3.5 w-3.5" /> Modul Tokutei Ginou (特定技能 · SSW)
             </span>
             <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#141413] sm:text-2xl">
-              Persiapan Ujian Keterampilan SSW — 6 Bidang Aktif · 1.000 Soal CBT + Latihan Tambahan
+              Persiapan Ujian Keterampilan SSW — 6 Bidang Aktif · 3.600 Soal CBT + 1.000 Latihan TG2
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
               Ekosistem terpadu setelah lulus <strong>JFT-Basic A2</strong>: pelajari materi resmi
@@ -216,7 +223,12 @@ export default function SswModulePage() {
               <button
                 key={sec.id}
                 type="button"
-                onClick={() => setSelectedSector(sec.id)}
+                onClick={() => {
+                  if (!isSelected) {
+                    setTg2(false);
+                    setSelectedSector(sec.id);
+                  }
+                }}
                 className={`flex flex-col justify-between rounded-2xl border p-3.5 text-left transition ${
                   isSelected
                     ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
@@ -257,12 +269,24 @@ export default function SswModulePage() {
         </div>
       </section>
 
+      {(selectedSector === "agriculture" || selectedSector === "livestock") && (
+        <div className="flex gap-2 rounded-2xl bg-stone-100 p-2 text-sm font-bold">
+          {["TG1 · Materi & CBT", "TG2 · 500 soal"].map((label,i)=>(
+            <button key={label} type="button" aria-pressed={tg2 === !!i}
+              onClick={()=>setTg2(!!i)}
+              className={"flex-1 rounded-xl p-3 "+(tg2 === !!i ? "bg-[#08665B] text-white":"text-[#192741]")}>{label}</button>
+          ))}
+        </div>
+      )}
+      {tg2 && (selectedSector === "agriculture" || selectedSector === "livestock") && <SswTg2 key={selectedSector} sector={selectedSector}/>}
       {selectedSector === "hotel" && <SswHotelGuide />}
+      {!tg2 &&
       <SswPractice key={selectedSector} sector={selectedSector} />
+      }
       {selectedSector === "agriculture" ? (
-        <SswAgricultureWorkspace />
+        !tg2 && <SswAgricultureWorkspace />
       ) : selectedSector === "livestock" ? (
-        <SswLivestockWorkspace />
+        !tg2 && <SswLivestockWorkspace />
       ) : selectedSector === "food" ? (
         <SswFoodWorkspace />
       ) : selectedSector === "restaurant" ? (
@@ -295,7 +319,7 @@ export default function SswModulePage() {
               <div className="text-[11px] text-[#192741]/60">Lengkap audio pelafalan ja-JP</div>
             </div>
             <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-              <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Bab 1</div>
+                <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT terpilih</div>
               <div className="mt-1 text-base font-extrabold text-[#192741]">
                 {checkedCount > 0 ? `${scorePct}% (${correctCount}/${filteredQuestions.length})` : "Belum dikerjakan"}
               </div>
@@ -722,67 +746,28 @@ export default function SswModulePage() {
             </div>
           )}
 
-          {/* TAB 4: LATIHAN CBT KAIGO (5 PAKET · 100 SOAL) */}
+          {/* Latihan CBT Kaigo */}
           {tab === "cbt" && (
             <div className="space-y-4">
-              <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                {KAIGO_EXAM_PACKS.map((pk) => {
-                  const isSel = cbtPack === pk.id;
-                  return (
-                    <button
-                      key={pk.id}
-                      type="button"
-                      onClick={() => setCbtPack(pk.id)}
-                      className={`rounded-2xl border p-3.5 text-left transition ${
-                        isSel
-                          ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
-                          : "border-[#E6DFD8] bg-white text-[#141413] hover:border-[#08665B]/50"
-                      }`}
-                    >
-                      <div className="text-xs font-bold">{pk.titleId}</div>
-                      <div
-                        className={`mt-0.5 text-[10.5px] font-semibold ${
-                          isSel ? "text-white/85" : "text-[#08665B]"
-                        }`}
-                      >
-                        {pk.titleJa}
-                      </div>
-                      <p
-                        className={`mt-1 line-clamp-2 text-[10.5px] ${
-                          isSel ? "text-white/80" : "text-[#192741]/60"
-                        }`}
-                      >
-                        {pk.descriptionId}
-                      </p>
-                    </button>
-                  );
-                })}
-                <button
-                  type="button"
-                  onClick={() => setCbtPack("all")}
-                  className={`rounded-2xl border p-3.5 text-left transition ${
-                    cbtPack === "all"
-                      ? "border-[#192741] bg-[#192741] text-white shadow-xs"
-                      : "border-[#E6DFD8] bg-[#FAF9F5] text-[#141413] hover:border-[#08665B]/50"
-                  }`}
-                >
-                  <div className="text-xs font-bold">Maraton Lengkap</div>
-                  <div
-                    className={`mt-0.5 text-[10.5px] font-semibold ${
-                      cbtPack === "all" ? "text-white/85" : "text-[#08665B]"
-                    }`}
-                  >
-                    全{allKaigoQuestions.length}問 · Bab 1–4 + Bahasa Kaigo
-                  </div>
-                  <p
-                    className={`mt-1 text-[10.5px] ${
-                      cbtPack === "all" ? "text-white/80" : "text-[#192741]/60"
-                    }`}
-                  >
-                    Gabungan seluruh {allKaigoQuestions.length} soal resmi bergaya Prometric.
-                  </p>
-                </button>
-              </div>
+              <section id="kaigo-packs" className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4 text-sm">
+                <label className="block font-bold">Pilih paket CBT Kaigo
+                  <select value={cbtPack} className="mt-2 block w-full rounded-xl border bg-white p-3"
+                    onChange={e=>{setCbtPack(e.target.value as KaigoPackId | "all"); setKaigoPage(0);}}>
+                    {KAIGO_EXAM_PACKS.map(pk=><option key={pk.id} value={pk.id}>{pk.titleId}</option>)}
+                    <option value="all">Maraton · {allKaigoQuestions.length} soal</option>
+                  </select>
+                </label>
+                <p>{cbtPack==="all" ? "Gabungan semua paket latihan mandiri." : KAIGO_EXAM_PACKS.find(pk=>pk.id===cbtPack)?.descriptionId}</p>
+                <div className="flex flex-wrap justify-between gap-3">
+                  <label><input type="checkbox" checked={showKaigoId} onChange={e=>setShowKaigoId(e.target.checked)}/> Tampilkan terjemahan sebelum menjawab</label>
+                  <a className="font-bold text-[#08665B] underline" href="https://www.mhlw.go.jp/content/12000000/001471473.pdf" target="_blank" rel="noreferrer">Buku acuan MHLW ↗</a>
+                </div>
+                {cbtPack==="all" && <label>Halaman maraton
+                  <select className="ml-2 rounded-lg border p-2" value={kaigoPage} onChange={e=>setKaigoPage(Number(e.target.value))}>
+                    {Array.from({length:Math.ceil(filteredQuestions.length/25)},(_,i)=><option key={i} value={i}>Soal {i*25+1}–{Math.min(i*25+25,filteredQuestions.length)}</option>)}
+                  </select>
+                </label>}
+              </section>
 
               <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#08665B]/25 bg-[#FAF9F5] p-4 text-xs">
                 <div>
@@ -824,7 +809,7 @@ export default function SswModulePage() {
                 </div>
               </div>
 
-              {filteredQuestions.map((q, idx) => {
+              {filteredQuestions.slice(kaigoPage*25,kaigoPage*25+25).map((q, idx) => {
                 const picked = answers[q.id];
                 const isRevealed = Boolean(revealed[q.id]);
                 const isCorrect = isRevealed && picked === q.correctKey;
@@ -836,7 +821,7 @@ export default function SswModulePage() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="rounded-full bg-[#08665B]/12 px-3 py-1 font-bold text-[#08665B]">
-                        Soal {idx + 1}/{filteredQuestions.length} · {q.subChapterCode}
+                      Soal {kaigoPage*25 + idx + 1}/{filteredQuestions.length} · {q.subChapterCode}
                       </span>
                       <span className="rounded-full bg-[#FAF8F3] px-2.5 py-0.5 text-[11px] font-semibold text-[#192741]/65">
                         {q.part === "skill" ? "介護技能 (Keterampilan)" : "介護日本語 (Bahasa Kaigo)"}
@@ -848,7 +833,7 @@ export default function SswModulePage() {
                         <p className="whitespace-pre-line text-sm font-bold leading-relaxed text-[#192741]">
                           {q.questionJa}
                         </p>
-                        <p className="mt-1 text-xs text-[#192741]/70">{q.questionId}</p>
+                        {(showKaigoId || isRevealed) && <p className="mt-1 text-xs text-[#192741]/70">{q.questionId}</p>}
                       </div>
                       <button
                         type="button"
@@ -893,7 +878,7 @@ export default function SswModulePage() {
                             </span>
                             <div>
                               <div className="font-bold">{opt.textJa}</div>
-                              <div className="mt-0.5 opacity-80">{opt.textId}</div>
+                              {(showKaigoId || isRevealed) && <div className="mt-0.5 opacity-80">{opt.textId}</div>}
                             </div>
                           </button>
                         );
@@ -926,6 +911,14 @@ export default function SswModulePage() {
                   </div>
                 );
               })}
+              {cbtPack==="all" && <div className="flex justify-between gap-2 text-sm font-bold text-[#08665B]">
+                {[-1,1].map(step=><button type="button" key={step}
+                  className="rounded-xl border p-3 disabled:opacity-40"
+                  disabled={kaigoPage+step<0 || (kaigoPage+step)*25>=filteredQuestions.length}
+                  onClick={()=>{setKaigoPage(kaigoPage+step); document.getElementById("kaigo-packs")?.scrollIntoView();}}>
+                  {step<0?"← Sebelumnya":"Berikutnya →"}
+                </button>)}
+              </div>}
             </div>
           )}
 

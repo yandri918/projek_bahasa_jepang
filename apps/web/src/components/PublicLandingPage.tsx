@@ -60,7 +60,7 @@ const PRICING_PLANS = [
     desc: "Khusus calon pekerja Tokutei Ginou (SSW) & peserta IM Japan yang target lulus cepat.",
     features: [
       "Semua fitur Pro JLPT (N5–N1) tanpa batas",
-      "Bank 1.000 Soal JFT-Basic A2 + Pembahasan Indonesia",
+      "Bank 1.400 Soal JFT-Basic A2 + Pembahasan Indonesia",
       "Simulasi CBT JFT-Basic Unlimited (Skor Simulasi + LJD)",
       "36 Bab Irodori A2 · 310 Kanji Challenge · 494 Marugoto",
       "Kyoukasho IM Japan (25 Bab + Aisatsu + K3/5S + Horenso)",
@@ -209,7 +209,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                 {[
                   { val: "2.384", label: "Kanji N5–N1 + Kakijun SVG" },
                   { val: "10.031", label: "Kosakata FSRS + Audio" },
-                  { val: "1.000 Soal", label: "Bank JFT-Basic + CBT 250pt" },
+                  { val: "1.400 Soal", label: "Bank JFT-Basic + CBT 250pt" },
                   { val: "5 Level", label: "Tryout Resmi JLPT N5–N1" },
                 ].map((s) => (
                   <div key={s.label} className="rounded-2xl bg-[#FAF9F5] p-3.5">
@@ -242,7 +242,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                     1. Jalur SSW / JFT-Basic A2
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#192741]/75">
-                    36 Bab Irodori A2, 310 Kanji Nihongo Challenge, 494 Kata Marugoto, 1.000 soal
+                    36 Bab Irodori A2, 310 Kanji Nihongo Challenge, 494 Kata Marugoto, 1.400 soal
                     pembahasan lengkap, dan <strong>Simulasi CBT 60 Menit (Skor Simulasi + LJD)</strong>.
                   </p>
                 </div>

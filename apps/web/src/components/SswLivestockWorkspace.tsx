@@ -144,7 +144,7 @@ export function SswLivestockWorkspace() {
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
               : `${LIVESTOCK_CBT_QUESTIONS.length} Soal Siap`}
           </div>
-          <div className="text-[11px] text-[#192741]/60">6 Paket (×25) + Maraton 150 Soal</div>
+          <div className="text-[11px] text-[#192741]/60">20 Paket (×25) + Maraton 500 Soal</div>
         </div>
       </div>
 
@@ -209,7 +209,7 @@ export function SswLivestockWorkspace() {
           [
             { id: "materi", label: "1. Materi & Angka Wajib (4 Bab)", icon: BookOpen },
             { id: "kosakata", label: "2. Kotoba Peternakan (36 Istilah)", icon: Table2 },
-            { id: "cbt", label: "3. Bank CBT Peternakan (150 Soal · 6 Paket)", icon: ClipboardCheck },
+            { id: "cbt", label: "3. Bank CBT Peternakan (500 Soal · 20 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -417,6 +417,10 @@ export function SswLivestockWorkspace() {
               </button>
             </div>
 
+            <p className="my-3 text-sm leading-relaxed text-[#192741]/80">
+              Paket 7–20 berisi latihan mandiri. Tiap paket menguji 5 situasi kerja dengan 5 pertanyaan per situasi tentang tindakan dan tujuannya.{" "}
+              <a className="font-semibold text-[#08665B] underline" href="https://asat-nca.jp/asat1/textbook" target="_blank" rel="noreferrer">Materi ASAT ↗</a>
+            </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {LIVESTOCK_EXAM_PACKS.map((pk) => {
                 const count = LIVESTOCK_CBT_QUESTIONS.filter((q) => q.packId === pk.id).length;
@@ -457,7 +461,7 @@ export function SswLivestockWorkspace() {
                     : "border-[#08665B]/30 bg-[#08665B]/5 text-[#08665B] hover:bg-[#08665B]/10"
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5" /> Mode Maraton: Semua {LIVESTOCK_CBT_QUESTIONS.length} Soal (6 Paket)
+                <Sparkles className="h-3.5 w-3.5" /> Mode Maraton: Semua {LIVESTOCK_CBT_QUESTIONS.length} Soal (20 Paket)
               </button>
               <span className="text-[11px] font-semibold text-[#192741]/60">
                 Menampilkan{" "}

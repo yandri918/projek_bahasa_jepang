@@ -1,6 +1,10 @@
+import appliedCases from "./sswFoodCases.json";
+import { tg1Bank, type AdditionalPackId } from "./sswTg1Applied";
 import { FOOD_BANK_ALL } from "./sswFoodBank";
 
-export type FoodPackId = "fp1" | "fp2" | "fp3" | "fp4" | "fp5" | "fp6";
+const applied = tg1Bank("fp", 6, appliedCases);
+
+export type FoodPackId = AdditionalPackId<"fp"> | "fp1" | "fp2" | "fp3" | "fp4" | "fp5" | "fp6";
 
 export interface FoodChapter {
   id: string;
@@ -74,6 +78,7 @@ export const FOOD_EXAM_PACKS: Array<{
   { id: "fp4", code: "Paket 4", group: "Alergen & Kimia", label: "Alergen, Kontaminasi Silang & Food Defense", desc: "8 alergen wajib, cegah kontaminasi silang, hipoklorit & Food Defense" },
   { id: "fp5", code: "Paket 5", group: "K3 & Hitungan", label: "Keselamatan Mesin, K3 & Hitung Resep", desc: "Kecelakaan terjepit/terpeleset, forklift, heatstroke & hitung bahan" },
   { id: "fp6", code: "Paket 6", group: "Bahasa Jepang", label: "Kotoba & Kalimat Ujian OTAFF JP", desc: "25 soal istilah Kanji & situasi kerja berbahasa Jepang + audio" },
+  ...applied.packs,
 ];
 
 export const FOOD_KEY_METRICS: FoodMetricRow[] = [
@@ -284,4 +289,4 @@ export const FOOD_VOCAB_LIST: FoodVocabItem[] = [
   { id: "fv-40", ja: "次亜塩素酸ナトリウム", reading: "じあえんそさんなとりうむ", romaji: "jiaensosan natoriumu", meaningId: "Natrium hipoklorit (disinfektan)", category: "pabrik", usageId: "Konsentrasi umum 100–200 ppm" },
 ];
 
-export const FOOD_CBT_QUESTIONS: FoodQuestion[] = FOOD_BANK_ALL;
+export const FOOD_CBT_QUESTIONS: FoodQuestion[] = [...FOOD_BANK_ALL, ...applied.questions];

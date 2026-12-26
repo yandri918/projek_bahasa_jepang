@@ -1,0 +1,122 @@
+[
+  {
+    "title": "Bagian tanaman",
+    "rows": [
+      ["葉の気体交換を調べる", "Mengamati pertukaran gas pada daun", "気孔を見る", "Amati stomata", "気体の出入口を知る", "Mengenali jalur keluar masuk gas"],
+      ["土からの吸水を学ぶ", "Mempelajari penyerapan air dari tanah", "根毛を観察する", "Amati rambut akar", "吸水面積が広がる仕組みを知る", "Memahami perluasan bidang penyerapan"],
+      ["花粉の出る場所を探す", "Mencari tempat serbuk sari dihasilkan", "おしべのやくを調べる", "Periksa kepala sari", "花粉の形成部位を知る", "Mengetahui lokasi pembentukan serbuk sari"],
+      ["受粉時に花粉が付く所を探す", "Mencari tempat menempelnya serbuk sari saat penyerbukan", "めしべの柱頭を見る", "Lihat kepala putik", "花粉を受ける部位を確認する", "Mengidentifikasi penerima serbuk sari"],
+      ["茎の水の通り道を調べる", "Mempelajari jalur air pada batang", "道管を観察する", "Amati xilem", "水の輸送組織を見分ける", "Mengenali jaringan pengangkut air"]
+    ]
+  },
+  {
+    "title": "Persiapan persemaian",
+    "rows": [
+      ["小さな種を一粒ずつまく", "Menyemai benih kecil satu per satu", "セルごとに種を置く", "Letakkan benih per sel", "苗を個別に育てる", "Menumbuhkan bibit terpisah"],
+      ["光を好むレタス種子をまく", "Menyemai benih selada yang perlu cahaya", "覆土を薄くする", "Beri penutup tanah tipis", "発芽に必要な光を通す", "Meneruskan cahaya untuk perkecambahan"],
+      ["播種直後の土が乾いている", "Tanah kering segera setelah semai", "細かい水滴でかん水する", "Siram dengan butir air halus", "種を流さず湿らせる", "Membasahi tanpa menghanyutkan benih"],
+      ["余った種を保存する", "Menyimpan benih tersisa", "乾燥した涼しい場所に置く", "Simpan di tempat sejuk kering", "発芽力の低下を抑える", "Memperlambat penurunan daya kecambah"],
+      ["播種日が異なるトレーを扱う", "Menangani baki berbeda tanggal semai", "日付の札を挿す", "Pasang label tanggal", "苗の日齢を区別する", "Membedakan umur bibit"]
+    ]
+  },
+  {
+    "title": "Pembuatan bedengan",
+    "rows": [
+      ["畑の土が大きな塊になっている", "Tanah menggumpal besar", "砕土する", "Hancurkan bongkah tanah", "細かな播種床を作る", "Membuat media semai halus"],
+      ["畝の線が曲がりやすい", "Garis bedengan mudah melengkung", "両端にひもを張る", "Rentangkan tali di kedua ujung", "直線の目安を作る", "Membuat panduan garis lurus"],
+      ["水のたまりやすい畑に植える", "Menanam di lahan mudah tergenang", "高畝にする", "Buat bedengan tinggi", "根の位置を高くする", "Meninggikan posisi akar"],
+      ["畝間を歩く必要がある", "Perlu berjalan di sela bedengan", "作業通路を残す", "Sisakan jalur kerja", "栽培面の踏み固めを防ぐ", "Mencegah pemadatan bidang tanam"],
+      ["雑草を遮光で抑えたい", "Ingin menekan gulma lewat penghalangan cahaya", "黒マルチを張る", "Pasang mulsa hitam", "地表への光を遮る", "Menghalangi cahaya di permukaan tanah"]
+    ]
+  },
+  {
+    "title": "Cara tanam",
+    "rows": [
+      ["溝に沿って連続してまく", "Menabur kontinu sepanjang alur", "条まきを選ぶ", "Gunakan semai larikan", "種を列状に並べる", "Membentuk barisan benih"],
+      ["一定間隔の穴に数粒ずつ入れる", "Beberapa biji per lubang berjarak tetap", "点まきを選ぶ", "Gunakan semai tugal", "株の位置を決めてまく", "Menentukan titik tiap rumpun"],
+      ["畑全面に広く散らす", "Menyebar ke seluruh bidang lahan", "ばらまきを選ぶ", "Gunakan semai sebar", "面全体に種を配る", "Menyebar benih merata di bidang"],
+      ["ポット苗を畑に移す", "Memindah bibit pot ke lahan", "定植する", "Tanam di tempat tetap", "本畑で生育を続ける", "Melanjutkan tumbuh di lahan utama"],
+      ["親株の枝から苗を作る", "Membuat bibit dari cabang induk", "挿し木をする", "Lakukan stek", "枝から発根させる", "Menumbuhkan akar dari potongan cabang"]
+    ]
+  },
+  {
+    "title": "Padi sebelum tanam",
+    "rows": [
+      ["種もみが乾いた状態", "Benih padi masih kering", "浸種する", "Rendam benih", "発芽前に水を吸わせる", "Memungkinkan penyerapan air sebelum berkecambah"],
+      ["浸種後に芽の出方をそろえたい", "Ingin menyeragamkan awal tumbuh setelah perendaman", "催芽を行う", "Lakukan pemeraman", "芽をそろえて出す", "Menyeragamkan munculnya kecambah"],
+      ["田植機用の苗を作る", "Menyiapkan bibit untuk mesin tanam", "育苗箱に播種する", "Semai dalam baki bibit padi", "機械用の苗マットを作る", "Membuat hamparan bibit untuk mesin"],
+      ["田の土を植付前に泥状にする", "Menyiapkan lumpur sawah sebelum tanam", "代かきをする", "Lakukan pelumpuran", "田植え用に土を整える", "Menyiapkan tanah untuk pindah tanam padi"],
+      ["田植え機に苗を補給する", "Mengisi bibit mesin tanam padi", "停止を確認して苗を載せる", "Pastikan berhenti sebelum memasang bibit", "動く植付部との接触を避ける", "Menghindari kontak dengan bagian penanam bergerak"]
+    ]
+  },
+  {
+    "title": "Padi setelah panen",
+    "rows": [
+      ["稲刈りと脱穀を同時に行う", "Memanen dan merontokkan padi sekaligus", "コンバインを使う", "Gunakan combine", "稲からもみを分けて収穫する", "Memisahkan gabah saat panen"],
+      ["もみから水分を減らす", "Mengurangi air pada gabah", "乾燥機を使う", "Gunakan mesin pengering", "保存性を高める", "Memperbaiki daya simpan"],
+      ["もみ殻を外したい", "Ingin melepas sekam", "もみすり機を使う", "Gunakan pengupas gabah", "玄米を得る", "Menghasilkan beras pecah kulit"],
+      ["玄米のぬかを取りたい", "Ingin membuang lapisan dedak", "精米機を使う", "Gunakan penyosoh", "白米に仕上げる", "Menghasilkan beras putih"],
+      ["収穫後のわらを土に戻す", "Mengembalikan jerami ke tanah", "細断してすき込む", "Cacah dan benamkan", "有機物を土に補う", "Menambah bahan organik tanah"]
+    ]
+  },
+  {
+    "title": "Sayuran dan bagian panen",
+    "rows": [
+      ["ニンジンを収穫する", "Memanen wortel", "肥大した根を抜く", "Cabut akar membesar", "地下の根を利用する", "Memanfaatkan bagian akar"],
+      ["キャベツを収穫する", "Memanen kubis", "結球した部分を切る", "Potong bagian krop", "重なった葉を利用する", "Memanfaatkan daun berlapis"],
+      ["ブロッコリーを収穫する", "Memanen brokoli", "つぼみの集まりを切る", "Potong kumpulan kuncup", "花が開く前の花蕾を得る", "Mengambil kuncup sebelum mekar"],
+      ["アスパラガスを収穫する", "Memanen asparagus", "若い茎を切る", "Potong batang muda", "柔らかな新芽を得る", "Mengambil tunas muda lunak"],
+      ["エダマメを収穫する", "Memanen edamame", "実の詰まった緑のさやを摘む", "Petik polong hijau berisi", "未熟な大豆を利用する", "Memanfaatkan kedelai muda"]
+    ]
+  },
+  {
+    "title": "Penopang dan pemangkasan",
+    "rows": [
+      ["伸びるつるに支えがない", "Sulur memanjang tanpa penyangga", "支柱を立てる", "Pasang ajir", "つるを支える", "Menopang sulur"],
+      ["ひもが茎に食い込む", "Tali menekan batang", "緩く結び直す", "Ikat ulang lebih longgar", "茎の肥大を妨げない", "Memberi ruang pembesaran batang"],
+      ["主枝の先の成長を止める", "Menghentikan pemanjangan ujung utama", "摘心する", "Pangkas pucuk", "生長点を取り除く", "Menghilangkan titik tumbuh"],
+      ["葉の付け根の芽を減らす", "Mengurangi tunas di ketiak daun", "わき芽をかく", "Buang tunas samping", "側枝の増加を抑える", "Menekan pertambahan cabang samping"],
+      ["接ぎ木苗を植える", "Menanam bibit sambung", "接ぎ目を地上に出す", "Jaga sambungan di atas tanah", "穂木からの発根を避ける", "Mencegah akar dari batang atas"]
+    ]
+  },
+  {
+    "title": "Bahan penutup",
+    "rows": [
+      ["畝に小さな屋根を作る", "Membuat atap kecil di bedengan", "弓形の支柱にフィルムを張る", "Bentangkan film di rangka lengkung", "トンネル内を保温する", "Menjaga suhu dalam terowongan"],
+      ["苗を直接軽く覆う", "Menutup bibit langsung dengan bahan ringan", "べたがけ用不織布を使う", "Gunakan kain nonwoven penutup langsung", "支柱なしで苗を保護する", "Melindungi bibit tanpa tiang"],
+      ["葉に雨が当たるのを避ける", "Menghindari hujan langsung pada daun", "雨よけ屋根を使う", "Gunakan atap pelindung hujan", "雨滴を上から遮る", "Menghalangi tetesan dari atas"],
+      ["地温を日光で上げたい", "Menaikkan suhu tanah dengan sinar matahari", "透明マルチを使う", "Gunakan mulsa bening", "日光を土に通す", "Meneruskan sinar ke tanah"],
+      ["飛来する虫を物理的に遮る", "Menghalangi serangga terbang secara fisik", "防虫ネットで囲う", "Pasang jaring serangga", "虫の侵入を減らす", "Mengurangi masuknya serangga"]
+    ]
+  },
+  {
+    "title": "Buah dan bunga",
+    "rows": [
+      ["花が多すぎる果樹", "Pohon buah berbunga terlalu banyak", "摘花する", "Jarangkan bunga", "開花段階で数を調整する", "Menyesuaikan jumlah saat berbunga"],
+      ["花粉を人の手で付けたい", "Menempelkan serbuk sari dengan tangan", "人工授粉する", "Lakukan penyerbukan buatan", "柱頭に花粉を届ける", "Mengantar serbuk sari ke kepala putik"],
+      ["果実一つずつを保護する", "Melindungi buah satu per satu", "袋掛けする", "Bungkus tiap buah", "果面を直接覆う", "Menutupi langsung permukaan buah"],
+      ["切り花の茎が倒れやすい", "Batang bunga potong mudah rebah", "フラワーネットを張る", "Pasang jaring penopang bunga", "茎をまっすぐ支える", "Menopang batang agar tegak"],
+      ["短日植物の夜を光で中断する", "Menyela malam tanaman hari pendek dengan cahaya", "電照を使う", "Gunakan pencahayaan tambahan", "花芽形成を遅らせる", "Menunda pembentukan bakal bunga"]
+    ]
+  },
+  {
+    "title": "Alat dan tugas",
+    "rows": [
+      ["畝の土を手で寄せる", "Menimbun tanah bedengan secara manual", "くわを使う", "Gunakan cangkul", "土を株元に集める", "Mengumpulkan tanah ke pangkal"],
+      ["細い枝を切る", "Memotong ranting kecil", "剪定ばさみを使う", "Gunakan gunting pangkas", "枝を狙って切る", "Memotong cabang tertentu"],
+      ["苗に少量の水を手でやる", "Menyiram bibit sedikit secara manual", "じょうろを使う", "Gunakan gembor", "細かく散水する", "Menyiram dengan percikan halus"],
+      ["畑の表面をならす", "Meratakan permukaan lahan", "レーキを使う", "Gunakan garu", "土の凹凸を減らす", "Mengurangi ketidakrataan tanah"],
+      ["重い収穫箱を一人で運ぶ必要がある", "Perlu mengangkut kotak panen berat sendiri", "運搬台車を用意する", "Siapkan troli angkut", "手で持つ負担を減らす", "Mengurangi beban angkat manual"]
+    ]
+  },
+  {
+    "title": "Instruksi lapangan",
+    "rows": [
+      ["黄色いかごを持ってきて", "Bawakan keranjang kuning", "黄色のかごを運ぶ", "Angkut keranjang kuning", "指定色の容器を届ける", "Mengantar wadah sesuai warna"],
+      ["右の畝から始めて", "Mulai dari bedengan kanan", "右側に移動する", "Pindah ke kanan", "開始位置を合わせる", "Menyesuaikan titik mulai"],
+      ["傷のある実を分けて", "Pisahkan buah terluka", "傷果を別箱に入れる", "Taruh buah rusak di kotak lain", "良品への混入を避ける", "Mencegah tercampur dengan hasil baik"],
+      ["収穫数を数えて", "Hitung jumlah hasil panen", "個数を記録する", "Catat jumlah satuan", "個数で収量を報告する", "Melaporkan hasil berdasarkan jumlah"],
+      ["終わったら知らせて", "Beri tahu setelah selesai", "終了時に声をかける", "Hubungi saat selesai", "完了を伝える", "Menyampaikan penyelesaian"]
+    ]
+  }
+]

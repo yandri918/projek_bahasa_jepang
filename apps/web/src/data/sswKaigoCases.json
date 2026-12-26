@@ -1,0 +1,222 @@
+[
+  {
+    "title": "Pilihan pribadi",
+    "jp": "自己決定",
+    "rows": [
+      ["自分で服を選びたい", "Ingin memilih baju sendiri", "候補を見せて選んでもらう", "Tunjukkan pilihan baju dan biarkan memilih", "服装の自己決定", "Kebebasan menentukan pakaian", "今日は何を着たいですか。", "Hari ini ingin memakai apa?"],
+      ["活動に参加したくない", "Tidak ingin ikut kegiatan", "別の過ごし方を相談する", "Diskusikan kegiatan alternatif", "参加を断る権利", "Hak menolak kegiatan", "今日は見学だけでもいいですよ。", "Hari ini boleh hanya menonton."],
+      ["朝食の席を変えたい", "Ingin pindah tempat duduk saat sarapan", "空席を案内する", "Tunjukkan kursi yang tersedia", "食事場所の選択", "Pilihan tempat makan", "窓側と入口側、どちらがいいですか。", "Lebih suka dekat jendela atau pintu?"],
+      ["日記は一人で書きたい", "Ingin menulis buku harian sendirian", "静かな時間を確保する", "Sediakan waktu tanpa gangguan", "私的な時間の尊重", "Menghormati waktu pribadi", "書き終わったら呼んでください。", "Panggil saya jika sudah selesai menulis."],
+      ["希望の呼び名がある", "Punya panggilan yang disukai", "呼び方を本人に確認する", "Konfirmasi sapaan kepada yang bersangkutan", "名前に関する希望の尊重", "Menghormati preferensi nama", "何とお呼びすればいいですか。", "Sebaiknya saya memanggil Anda apa?"]
+    ]
+  },
+  {
+    "title": "Ruang pribadi dan informasi",
+    "jp": "プライバシー",
+    "rows": [
+      ["個室のドアが閉まっている", "Pintu kamar pribadi tertutup", "ノックして返事を待つ", "Ketuk lalu tunggu jawaban", "入室前の同意", "Persetujuan sebelum masuk", "入ってもよろしいですか。", "Bolehkah saya masuk?"],
+      ["着替えが廊下から見える", "Proses berganti pakaian terlihat dari lorong", "カーテンを閉める", "Tutup tirai", "着替え中の目隠し", "Menjaga privasi saat berganti pakaian", "外から見えないようにしますね。", "Saya tutup agar tidak terlihat dari luar."],
+      ["廊下で個人の相談が始まる", "Percakapan pribadi dimulai di lorong", "話す場所を移す", "Pindahkan tempat berbicara", "会話の秘密を守ること", "Menjaga kerahasiaan percakapan", "相談室でお話ししませんか。", "Bagaimana kalau kita bicara di ruang konsultasi?"],
+      ["共有机に記録が残る", "Catatan tertinggal di meja bersama", "記録を所定の場所に戻す", "Kembalikan catatan ke tempat penyimpanan", "書類の無断閲覧の防止", "Mencegah pembacaan dokumen tanpa izin", "このファイルを保管庫に戻します。", "Saya kembalikan berkas ini ke lemari penyimpanan."],
+      ["写真を広報誌に使いたい", "Ingin memakai foto di buletin", "掲載の可否を本人に尋ねる", "Tanyakan persetujuan publikasi", "写真利用の意思確認", "Memastikan pilihan terkait penggunaan foto", "この写真を広報誌に載せてもいいですか。", "Bolehkah foto ini dimuat di buletin?"]
+    ]
+  },
+  {
+    "title": "Kemandirian",
+    "jp": "自立支援",
+    "rows": [
+      ["袖は自分で通せる", "Bisa memasukkan lengan ke baju sendiri", "袖を通す間は見守る", "Dampingi saat memasukkan lengan", "着衣能力の維持", "Mempertahankan keterampilan memakai baju", "袖はご自分で通してみますか。", "Ingin mencoba memasukkan lengan sendiri?"],
+      ["ボタンだけ難しい", "Hanya kesulitan mengancingkan", "留めにくい所だけ手伝う", "Bantu hanya kancing yang sulit", "部分介助の実践", "Menerapkan bantuan sebagian", "上のボタンだけお手伝いしましょうか。", "Saya bantu kancing atas saja?"],
+      ["タオルを畳む役を希望", "Ingin bertugas melipat handuk", "畳む作業を任せる", "Percayakan pekerjaan melipat", "生活の中の役割", "Memberi peran dalam keseharian", "このタオルをお願いできますか。", "Bisakah Anda membantu melipat handuk ini?"],
+      ["自分で予定を書きたい", "Ingin menulis jadwal sendiri", "書きやすい筆記具を用意する", "Sediakan alat tulis yang mudah digunakan", "自分で記入する機会", "Kesempatan mengisi sendiri", "太いペンを使ってみますか。", "Ingin mencoba pena yang tebal?"],
+      ["片付けの順番を迷う", "Bingung urutan merapikan barang", "一つずつ手順を示す", "Tunjukkan langkah satu per satu", "作業順序の理解", "Memahami urutan pekerjaan", "まず本を棚に戻しましょう。", "Mari kembalikan buku ke rak dahulu."]
+    ]
+  },
+  {
+    "title": "Kebiasaan dan minat",
+    "jp": "生活歴",
+    "rows": [
+      ["以前は花屋で働いていた", "Dahulu bekerja di toko bunga", "花選びを相談する", "Libatkan dalam pemilihan bunga", "職業経験の活用", "Memanfaatkan pengalaman kerja", "どの花を飾りましょうか。", "Bunga mana yang sebaiknya kita pajang?"],
+      ["故郷の歌が好き", "Menyukai lagu daerah asal", "好きな曲名を尋ねる", "Tanyakan judul lagu kesukaan", "音楽の好みの反映", "Menyesuaikan pilihan musik", "どの歌を聞きたいですか。", "Lagu apa yang ingin Anda dengar?"],
+      ["毎朝新聞を読む習慣がある", "Terbiasa membaca koran setiap pagi", "朝に新聞を届ける", "Antarkan koran pada pagi hari", "朝の習慣の継続", "Menjaga kebiasaan pagi", "今朝の新聞をお持ちしました。", "Saya bawakan koran pagi ini."],
+      ["昔の町を懐かしむ", "Merindukan kota tempat tinggal dahulu", "町の写真を一緒に見る", "Lihat foto kota bersama", "思い出を語る機会", "Kesempatan berbagi kenangan", "この通りを覚えていますか。", "Masih ingat jalan ini?"],
+      ["家族に近況を書きたい", "Ingin menulis kabar untuk keluarga", "便箋と封筒を渡す", "Berikan kertas surat dan amplop", "手紙による家族交流", "Menjaga hubungan keluarga melalui surat", "手紙を出すお手伝いをしましょうか。", "Bolehkah saya membantu mengirim surat?"]
+    ]
+  },
+  {
+    "title": "Mendengarkan aktif",
+    "jp": "傾聴",
+    "rows": [
+      ["話の途中で黙った", "Terdiam di tengah cerita", "急がせず待つ", "Tunggu tanpa mendesak", "考える時間の確保", "Memberi waktu berpikir", "ゆっくりで大丈夫ですよ。", "Tidak perlu terburu-buru."],
+      ["声が小さく聞き取れない", "Suara terlalu kecil untuk dipahami", "聞き直す", "Minta pengulangan", "聞き違いの防止", "Mencegah salah dengar", "もう一度お願いできますか。", "Bisakah diulangi sekali lagi?"],
+      ["いくつもの希望を話した", "Menyampaikan beberapa permintaan", "要点をまとめて返す", "Rangkum kembali poin utama", "希望の全体像の確認", "Memastikan keseluruhan keinginan", "ご希望はこの三つですね。", "Jadi ada tiga permintaan ini, ya?"],
+      ["家族に会えず寂しい", "Kesepian karena tidak bertemu keluarga", "寂しさを言葉で受け止める", "Akui rasa kesepian dengan kata-kata", "感情への共感", "Menunjukkan empati", "会えなくて寂しいのですね。", "Anda merasa kesepian karena belum bisa bertemu, ya."],
+      ["話題を自分で決めたい", "Ingin menentukan topik sendiri", "自由に答えられる質問をする", "Ajukan pertanyaan terbuka", "話題を選ぶ自由", "Kebebasan memilih topik", "今日は何について話しましょうか。", "Hari ini kita mau membahas apa?"]
+    ]
+  },
+  {
+    "title": "Pendengaran dan komunikasi",
+    "jp": "聞こえへの配慮",
+    "rows": [
+      ["テレビの音で会話が難しい", "Suara TV mengganggu percakapan", "同意を得て音量を下げる", "Kecilkan volume dengan izin", "雑音の軽減", "Mengurangi kebisingan", "テレビの音を下げてもいいですか。", "Bolehkah saya kecilkan suara TV?"],
+      ["口元を見ながら聞きたい", "Ingin melihat gerak bibir", "正面から話す", "Bicara dari depan", "口の動きの見やすさ", "Memudahkan melihat gerak mulut", "正面に座りますね。", "Saya duduk di depan Anda, ya."],
+      ["筆談を希望する", "Memilih berkomunikasi tertulis", "紙とペンを渡す", "Berikan kertas dan pena", "文字による意思疎通", "Komunikasi melalui tulisan", "こちらに書いてください。", "Silakan tulis di sini."],
+      ["左側の方が聞きやすい", "Lebih mudah mendengar dari kiri", "本人の左側へ移る", "Pindah ke sisi kiri orang tersebut", "聞きやすい側の活用", "Memanfaatkan sisi yang lebih jelas mendengar", "左からお話ししますね。", "Saya akan bicara dari sisi kiri."],
+      ["一度に何人も話している", "Banyak orang bicara bersamaan", "順番に話すよう頼む", "Minta bicara bergiliran", "話者の区別", "Membedakan pembicara", "一人ずつお願いします。", "Mohon satu per satu."]
+    ]
+  },
+  {
+    "title": "Penglihatan dan orientasi",
+    "jp": "見え方への配慮",
+    "rows": [
+      ["献立表の字が小さい", "Tulisan menu terlalu kecil", "拡大した献立を用意する", "Sediakan menu berhuruf besar", "文字の読みやすさ", "Mempermudah membaca tulisan", "大きな文字の献立です。", "Ini menu dengan huruf besar."],
+      ["逆光で顔が見えない", "Wajah tidak terlihat karena cahaya dari belakang", "光の向きに合わせ席を変える", "Ubah posisi duduk sesuai arah cahaya", "顔の見分けやすさ", "Memudahkan mengenali wajah", "窓を背にしない位置に移ります。", "Saya pindah agar tidak membelakangi jendela."],
+      ["誰が来たか分からない", "Tidak tahu siapa yang datang", "最初に名乗る", "Perkenalkan diri di awal", "訪問者の識別", "Mengenali orang yang datang", "担当の佐藤です。", "Saya Sato, petugas yang bertugas."],
+      ["机の物の場所が分からない", "Tidak tahu posisi barang di meja", "具体的な方向を伝える", "Jelaskan arah secara spesifik", "物の位置の把握", "Mengetahui letak barang", "眼鏡は右手側です。", "Kacamata ada di sebelah kanan Anda."],
+      ["相手が離れたことに気づきにくい", "Sulit mengetahui saat lawan bicara pergi", "離れる前に声をかける", "Beri tahu sebelum pergi", "退席の明確化", "Memperjelas saat meninggalkan tempat", "今から部屋を出ますね。", "Saya akan keluar kamar sekarang."]
+    ]
+  },
+  {
+    "title": "Dukungan saat sulit berbicara",
+    "jp": "意思表示",
+    "rows": [
+      ["言葉より絵で伝えやすい", "Lebih mudah menyampaikan melalui gambar", "絵カードを並べる", "Susun kartu bergambar", "絵での選択", "Memilih melalui gambar", "絵を指していただけますか。", "Bisakah Anda menunjuk gambarnya?"],
+      ["うなずきで答えたい", "Ingin menjawab dengan anggukan", "はいかいいえで聞く", "Ajukan pertanyaan ya atau tidak", "短い返答での確認", "Konfirmasi melalui jawaban singkat", "窓を開けますか。", "Apakah jendelanya dibuka?"],
+      ["言葉が出るのに時間がかかる", "Perlu waktu untuk mengucapkan kata", "話し終わるまで待つ", "Tunggu sampai selesai berbicara", "発言の機会の保障", "Menjamin kesempatan berbicara", "お話の続きをお待ちします。", "Saya tunggu kelanjutan cerita Anda."],
+      ["身振りの意味が不明", "Makna isyarat belum jelas", "動作の意味を本人に確かめる", "Konfirmasi makna gerakan kepada orangnya", "身振りの誤解防止", "Mencegah salah tafsir isyarat", "その合図は休みたいという意味ですか。", "Apakah isyarat itu berarti ingin istirahat?"],
+      ["説明に難しい言葉が多い", "Penjelasan mengandung banyak istilah rumit", "日常の言葉に言い換える", "Sampaikan ulang dengan kata sehari-hari", "専門用語の壁を減らすこと", "Mengurangi hambatan istilah teknis", "もっと簡単な言葉で言いますね。", "Saya sampaikan dengan kata lebih sederhana."]
+    ]
+  },
+  {
+    "title": "Orientasi waktu dan tempat",
+    "jp": "見当識への支援",
+    "rows": [
+      ["今日の日付を知りたい", "Ingin mengetahui tanggal hari ini", "カレンダーを一緒に見る", "Lihat kalender bersama", "年月日の確認", "Memastikan tanggal", "今日はこの日です。", "Hari ini tanggal yang ditunjuk ini."],
+      ["自室の場所を迷う", "Bingung letak kamar sendiri", "本人が分かる目印を相談する", "Diskusikan penanda kamar yang mudah dikenali", "自室の識別", "Mengenali kamar sendiri", "ドアに好きな花の印を付けますか。", "Mau diberi tanda bunga kesukaan di pintu?"],
+      ["次の活動が気になる", "Penasaran kegiatan selanjutnya", "予定表の次の欄を示す", "Tunjukkan kolom berikut pada jadwal", "次の予定の理解", "Memahami agenda berikutnya", "この後は体操です。", "Setelah ini ada senam."],
+      ["今の時刻を何度も尋ねる", "Berulang kali bertanya waktu sekarang", "見やすい時計を示す", "Tunjukkan jam yang mudah dilihat", "現在時刻の把握", "Mengetahui waktu saat ini", "こちらの時計をご覧ください。", "Silakan lihat jam ini."],
+      ["初めての施設で食堂を探す", "Mencari ruang makan di fasilitas baru", "食堂まで同行する", "Temani ke ruang makan", "食堂への経路の理解", "Memahami rute ke ruang makan", "一緒に食堂まで行きましょう。", "Mari kita ke ruang makan bersama."]
+    ]
+  },
+  {
+    "title": "Menanggapi kecemasan",
+    "jp": "安心できる対応",
+    "rows": [
+      ["財布が見つからず不安", "Cemas dompet tidak ditemukan", "最後に使った場所から一緒に探す", "Cari bersama dari tempat terakhir memakai", "紛失への不安の軽減", "Meredakan kecemasan kehilangan", "一緒にお財布を探しましょう。", "Mari kita cari dompetnya bersama."],
+      ["家に帰りたいと繰り返す", "Berulang kali ingin pulang", "帰りたい理由に耳を傾ける", "Dengarkan alasan ingin pulang", "帰宅希望の背景理解", "Memahami latar keinginan pulang", "お家のことで何か気になりますか。", "Adakah hal di rumah yang Anda pikirkan?"],
+      ["新しい担当者を怖がる", "Takut kepada petugas baru", "慣れた職員と一緒に紹介する", "Perkenalkan bersama petugas yang dikenal", "新しい職員への安心感", "Membangun rasa nyaman dengan petugas baru", "いつもの担当者と一緒に来ました。", "Saya datang bersama petugas yang biasa membantu Anda."],
+      ["人混みで落ち着かない", "Gelisah dalam keramaian", "静かな場所を提案する", "Tawarkan tempat tenang", "周囲の刺激の軽減", "Mengurangi rangsangan sekitar", "少し静かな所に移りますか。", "Mau pindah ke tempat lebih tenang?"],
+      ["予定変更に戸惑う", "Bingung karena jadwal berubah", "変更点を短く説明する", "Jelaskan perubahan secara singkat", "変更後の見通し", "Memberi kejelasan jadwal baru", "今日は午後に変更になりました。", "Hari ini diubah menjadi sore."]
+    ]
+  },
+  {
+    "title": "Pakaian dan penampilan",
+    "jp": "更衣と整容",
+    "rows": [
+      ["寒いので一枚足したい", "Merasa dingin dan ingin tambahan pakaian", "上着を用意する", "Siapkan jaket", "衣類での温度調整", "Menyesuaikan kehangatan dengan pakaian", "上着をお持ちしますね。", "Saya bawakan jaket."],
+      ["髪形を自分で見たい", "Ingin melihat tatanan rambut sendiri", "鏡を手元に置く", "Letakkan cermin dalam jangkauan", "整髪の仕上がり確認", "Memeriksa hasil penataan rambut", "この鏡で見えますか。", "Apakah terlihat melalui cermin ini?"],
+      ["左右の靴が違う", "Sepatu kiri dan kanan berbeda pasangan", "同じ組の靴を探す", "Cari sepatu yang sepasang", "靴の組み合わせの確認", "Memastikan pasangan sepatu", "もう片方の靴を探しますね。", "Saya cari sepatu pasangannya."],
+      ["今日の服に汚れがある", "Baju hari ini terkena noda", "着替えを提案する", "Tawarkan pakaian pengganti", "清潔な衣類の確保", "Menyediakan pakaian bersih", "別のシャツに替えますか。", "Mau berganti kemeja?"],
+      ["自分のくしを使いたい", "Ingin memakai sisir sendiri", "名前の付いたくしを確認する", "Cek sisir berlabel nama", "個人用品の取り違え防止", "Mencegah tertukarnya barang pribadi", "お名前のあるくしはこちらです。", "Ini sisir yang ada nama Anda."]
+    ]
+  },
+  {
+    "title": "Kegiatan makan",
+    "jp": "食事の場面",
+    "rows": [
+      ["食前に献立を知りたい", "Ingin tahu menu sebelum makan", "料理の名前を伝える", "Sebutkan nama hidangan", "食事内容の理解", "Memahami isi menu", "今日の主菜は魚です。", "Lauk utama hari ini ikan."],
+      ["配膳前に同姓の人がいる", "Ada dua orang dengan nama keluarga sama sebelum penyajian", "氏名と食札を照合する", "Cocokkan nama lengkap dan kartu makan", "配膳先の誤り防止", "Mencegah salah penerima makanan", "フルネームを確認させてください。", "Mohon izin memastikan nama lengkap."],
+      ["食べ終わったか不明", "Belum jelas apakah selesai makan", "下膳前に意思を尋ねる", "Tanyakan sebelum mengangkat piring", "本人の食事ペースの尊重", "Menghargai tempo makan", "お膳を下げてもよろしいですか。", "Bolehkah saya angkat nampannya?"],
+      ["食後の量を記録する必要がある", "Perlu mencatat jumlah makanan yang dimakan", "提供量と残量を比べる", "Bandingkan porsi awal dan sisa", "摂取量の把握", "Mengetahui jumlah yang dikonsumsi", "どれくらい召し上がったか記録します。", "Saya catat berapa banyak yang dimakan."],
+      ["いつもの食具を探している", "Mencari alat makan yang biasa digunakan", "普段の食具を確認する", "Periksa alat makan yang biasa dipakai", "使い慣れた道具の用意", "Menyiapkan alat yang sudah biasa dipakai", "いつものスプーンはこちらです。", "Ini sendok yang biasa Anda pakai."]
+    ]
+  },
+  {
+    "title": "Kamar mandi dan toilet",
+    "jp": "排せつと入浴",
+    "rows": [
+      ["トイレの希望を小声で伝えた", "Berbisik ingin ke toilet", "周囲に聞こえない声で応じる", "Tanggapi tanpa terdengar orang lain", "排せつ時の羞恥心への配慮", "Menjaga perasaan malu terkait toileting", "小さな声でお話ししますね。", "Saya akan bicara pelan."],
+      ["トイレの呼出ボタンが分からない", "Tidak tahu tombol panggil di toilet", "ボタンの位置と使い方を示す", "Tunjukkan letak dan cara memakai tombol", "援助を呼ぶ手段の確保", "Memastikan cara meminta bantuan", "必要な時はここを押してください。", "Tekan di sini bila perlu bantuan."],
+      ["入浴の時間を変えたい", "Ingin mengubah waktu mandi", "空いている時間を相談する", "Diskusikan waktu mandi yang tersedia", "入浴時間の調整", "Menyesuaikan jadwal mandi", "何時の入浴がよろしいですか。", "Ingin mandi pukul berapa?"],
+      ["入浴後の着替えがない", "Pakaian ganti setelah mandi belum ada", "脱衣前に衣類をそろえる", "Siapkan pakaian sebelum berganti", "入浴後の着替えの準備", "Menyiapkan baju setelah mandi", "新しい下着も準備しました。", "Pakaian dalam bersih juga sudah saya siapkan."],
+      ["自分で顔を洗いたい", "Ingin mencuci wajah sendiri", "手の届く所に洗面用品を置く", "Letakkan perlengkapan cuci muka dalam jangkauan", "洗顔の自立支援", "Mendukung kemandirian mencuci wajah", "タオルはこちらに置きますね。", "Handuknya saya taruh di sini."]
+    ]
+  },
+  {
+    "title": "Lingkungan kamar",
+    "jp": "居室環境",
+    "rows": [
+      ["通路に箱が置かれている", "Kotak berada di jalur jalan", "箱を収納場所へ移す", "Pindahkan kotak ke penyimpanan", "通路の確保", "Menjaga jalur tetap bebas", "通りやすいように箱を移します。", "Saya pindahkan kotak agar mudah lewat."],
+      ["夜に足元が暗い", "Area pijakan gelap saat malam", "足元灯を確認する", "Periksa lampu pijakan", "夜間の視認性", "Memperjelas pandangan malam", "足元の明かりをつけますか。", "Mau dinyalakan lampu pijakan?"],
+      ["呼出ベルに手が届かない", "Bel panggil tidak terjangkau", "ベルの位置を調整する", "Sesuaikan posisi bel", "必要時の連絡手段", "Memastikan akses memanggil petugas", "ここならベルを押せますか。", "Kalau di sini bisa menekan bel?"],
+      ["日差しがまぶしい", "Sinar matahari menyilaukan", "同意を得てブラインドを調整する", "Atur kerai dengan izin", "まぶしさの軽減", "Mengurangi silau", "少し日差しを遮りますか。", "Mau saya kurangi cahaya matahari?"],
+      ["よく使う本が高い棚にある", "Buku yang sering dipakai ada di rak tinggi", "相談して本の置き場を下げる", "Sepakati rak buku yang lebih rendah", "自分で本を取れる環境", "Memudahkan mengambil buku sendiri", "本を下の棚に移してもいいですか。", "Bolehkah buku saya pindahkan ke rak bawah?"]
+    ]
+  },
+  {
+    "title": "Pekerjaan rumah",
+    "jp": "家事支援",
+    "rows": [
+      ["洗濯物の持ち主が不明", "Pemilik cucian tidak jelas", "衣類の名札を確認する", "Periksa label nama pakaian", "洗濯物の誤配防止", "Mencegah salah membagikan cucian", "この服のお名前を見ますね。", "Saya cek nama pada baju ini."],
+      ["洗い方が分からない衣類がある", "Cara mencuci baju belum diketahui", "洗濯表示を読む", "Baca simbol pencucian", "生地に合う洗い方の選択", "Memilih cara cuci sesuai kain", "洗い方の表示を確認します。", "Saya periksa petunjuk pencucian."],
+      ["買い物の予算が限られる", "Anggaran belanja terbatas", "本人と優先順位を決める", "Tentukan prioritas bersama", "予算内での購入", "Berbelanja sesuai anggaran", "何を先に買いましょうか。", "Apa yang kita beli dahulu?"],
+      ["買い物後に残金を返す", "Akan mengembalikan sisa uang belanja", "レシートと釣銭を照合する", "Cocokkan struk dan kembalian", "支出の透明性", "Transparansi pengeluaran", "お釣りとレシートをご確認ください。", "Mohon cek kembalian dan struk."],
+      ["大切な古い箱を残したい", "Ingin menyimpan kotak lama yang berharga", "捨てずに保管場所を相談する", "Diskusikan penyimpanan tanpa membuang", "所有物への意思の尊重", "Menghormati keputusan pemilik barang", "この箱はどこにしまいますか。", "Kotak ini disimpan di mana?"]
+    ]
+  },
+  {
+    "title": "Catatan objektif",
+    "jp": "介護記録",
+    "rows": [
+      ["食事中の本人の言葉を残す", "Mencatat ucapan pengguna saat makan", "発言をそのまま引用する", "Kutip ucapan apa adanya", "本人の言葉と解釈の区別", "Membedakan ucapan dan tafsiran", "「もう十分です」とおっしゃいました。", "Beliau berkata “Sudah cukup”."],
+      ["歩いた距離を報告する", "Melaporkan jarak berjalan", "メートルで記す", "Tulis dalam meter", "移動距離の数値化", "Mengukur jarak secara numerik", "廊下を十メートル歩きました。", "Berjalan sepuluh meter di lorong."],
+      ["面会の開始時刻が必要", "Jam mulai kunjungan diperlukan", "来訪時の時計を確認する", "Cek jam saat pengunjung datang", "面会開始の特定", "Menetapkan waktu mulai kunjungan", "面会は午後二時に始まりました。", "Kunjungan dimulai pukul dua siang."],
+      ["活動の参加回数を知りたい", "Ingin tahu frekuensi keikutsertaan", "参加表を集計する", "Rekap daftar kehadiran", "参加頻度の把握", "Mengukur frekuensi partisipasi", "今週は三回参加しました。", "Minggu ini ikut tiga kali."],
+      ["家族から聞いた内容を記す", "Mencatat informasi dari keluarga", "情報提供者を明記する", "Cantumkan sumber informasi", "伝聞と直接観察の区別", "Membedakan laporan pihak lain dari pengamatan langsung", "娘さんからのお話です。", "Ini keterangan putrinya."]
+    ]
+  },
+  {
+    "title": "Serah terima",
+    "jp": "申し送り",
+    "rows": [
+      ["次の勤務者に未完了の仕事がある", "Ada pekerjaan tersisa untuk sif berikut", "残る作業を具体的に示す", "Sebutkan tugas tersisa secara spesifik", "作業の抜けの防止", "Mencegah pekerjaan terlewat", "タオルの補充はまだです。", "Handuk belum diisi ulang."],
+      ["面会予定が明日に変わった", "Kunjungan diubah ke besok", "予定表を書き直して共有する", "Perbarui jadwal dan bagikan", "変更日の周知", "Menginformasikan tanggal baru", "面会は明日に延期です。", "Kunjungan ditunda sampai besok."],
+      ["同じ作業に二人が向かう", "Dua petugas menuju tugas yang sama", "担当分担を照合する", "Cocokkan pembagian tugas", "重複対応の防止", "Mencegah pengerjaan ganda", "この作業の担当は誰ですか。", "Siapa penanggung jawab tugas ini?"],
+      ["申し送りの数字が聞き取れない", "Angka saat serah terima kurang terdengar", "数値を復唱して確かめる", "Ulangi angka untuk konfirmasi", "数量の伝達ミス防止", "Mencegah salah penyampaian jumlah", "十五枚で合っていますか。", "Benar lima belas lembar?"],
+      ["対応後の様子が未報告", "Kondisi setelah bantuan belum dilaporkan", "支援後の反応を伝える", "Sampaikan respons setelah bantuan", "支援結果の共有", "Membagikan hasil pendampingan", "声かけの後に笑顔が見られました。", "Setelah disapa beliau tersenyum."]
+    ]
+  },
+  {
+    "title": "Kerja tim",
+    "jp": "チームケア",
+    "rows": [
+      ["手順が初めてで分からない", "Belum memahami prosedur baru", "先輩に実演を依頼する", "Minta demonstrasi senior", "手順の習得", "Menguasai langkah kerja", "やり方を見せていただけますか。", "Bisakah Anda memperagakan caranya?"],
+      ["本人の目標が会議で抜けている", "Tujuan pribadi pengguna belum masuk rapat", "本人の希望を議題に加える", "Masukkan keinginan pengguna ke agenda", "本人中心の計画", "Rencana berpusat pada pengguna", "ご本人の希望も話し合いましょう。", "Mari bahas juga keinginan beliau."],
+      ["職種ごとに見方が違う", "Pandangan antarprofesi berbeda", "各職種の意見を整理する", "Rangkum pendapat tiap profesi", "多職種の視点の統合", "Menggabungkan sudut pandang lintas profesi", "それぞれの意見を聞かせてください。", "Mohon sampaikan pendapat masing-masing."],
+      ["応援が必要な作業がある", "Ada tugas yang membutuhkan bantuan rekan", "必要な人数と場所を伝える", "Sebutkan jumlah petugas dan lokasi", "応援の手配", "Mengatur bantuan personel", "食堂にもう一人お願いします。", "Mohon satu orang lagi ke ruang makan."],
+      ["決定事項の理解がばらばら", "Pemahaman hasil rapat berbeda", "最後に合意内容を読み上げる", "Bacakan kesepakatan di akhir", "共通理解の形成", "Menyamakan pemahaman", "決まったことを確認しましょう。", "Mari pastikan hasil keputusan."]
+    ]
+  },
+  {
+    "title": "Kegiatan bersama",
+    "jp": "余暇活動",
+    "rows": [
+      ["以前の趣味を続けたい", "Ingin melanjutkan hobi lama", "必要な材料を一緒に考える", "Bahas bahan untuk hobi bersama", "趣味の継続", "Mempertahankan hobi", "編み物には何が必要ですか。", "Apa yang dibutuhkan untuk merajut?"],
+      ["集団遊びの規則が分からない", "Aturan permainan kelompok belum dipahami", "短い見本を見せる", "Peragakan satu contoh singkat", "遊び方の理解", "Memahami cara bermain", "一回やってみせますね。", "Saya contohkan satu kali."],
+      ["途中で休みたいと伝えた", "Meminta istirahat di tengah kegiatan", "休憩できる場所を案内する", "Tunjukkan tempat beristirahat", "本人のペースの確保", "Menyesuaikan tempo kegiatan", "こちらで少し休みますか。", "Ingin beristirahat sebentar di sini?"],
+      ["作品を家族に見せたい", "Ingin menunjukkan karya kepada keluarga", "面会時に作品を用意する", "Siapkan karya saat kunjungan", "成果を家族と共有すること", "Berbagi hasil karya dengan keluarga", "ご家族にこの絵をお見せしますか。", "Mau memperlihatkan gambar ini kepada keluarga?"],
+      ["行事の感想を集めたい", "Ingin mengumpulkan tanggapan acara", "終了後に参加者に尋ねる", "Tanya peserta seusai acara", "次回の活動改善", "Memperbaiki kegiatan berikutnya", "次は何をしてみたいですか。", "Lain kali ingin mencoba apa?"]
+    ]
+  },
+  {
+    "title": "Keteraturan dan pencegahan risiko",
+    "jp": "環境の安全",
+    "rows": [
+      ["廊下に水がこぼれた", "Air tumpah di lorong", "周囲に知らせ清掃を手配する", "Ingatkan sekitar dan atur pembersihan", "滑りによる転倒防止", "Mencegah jatuh karena licin", "床がぬれていますのでご注意ください。", "Hati-hati, lantai basah."],
+      ["道具に破損が見つかった", "Menemukan alat rusak", "使用を中止して報告する", "Hentikan pemakaian dan laporkan", "破損品の使用防止", "Mencegah pemakaian alat rusak", "この道具は点検が必要です。", "Alat ini perlu diperiksa."],
+      ["非常口の前に台車がある", "Troli di depan pintu darurat", "台車を指定場所に戻す", "Kembalikan troli ke tempatnya", "避難口の確保", "Menjaga akses pintu darurat", "非常口の前を空けましょう。", "Mari kosongkan depan pintu darurat."],
+      ["清潔な布と使用済みの布が混ざりそう", "Kain bersih dan bekas hampir tercampur", "回収袋を別にする", "Pisahkan kantong pengumpulan", "清潔物と使用済み品の区別", "Membedakan barang bersih dan bekas", "使った布はこちらの袋です。", "Kain bekas masuk kantong ini."],
+      ["事故には至らない危険な出来事があった", "Ada kejadian nyaris celaka", "ヒヤリハットを記録する", "Catat kejadian nyaris celaka", "似た事故の予防", "Mencegah kecelakaan serupa", "危なかった場面を共有しましょう。", "Mari bagikan situasi yang hampir menimbulkan bahaya."]
+    ]
+  }
+]

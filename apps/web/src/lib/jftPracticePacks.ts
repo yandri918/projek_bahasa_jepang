@@ -36,9 +36,12 @@ export function buildJftPracticePacks(
   let packNumber = 1;
   let globalCursor = 1;
 
-  for (const sec of SECTION_ORDER) {
-    const secQuestions = questions.filter((q) => q.section === sec.id);
-    let secChunkIdx = 1;
+  // Append the expansion after all original packs to preserve progress IDs.
+  const batches = [false,true].flatMap(life=>SECTION_ORDER.map(sec=>({
+    sec,secQuestions:questions.filter(q=>q.section===sec.id && q.id.startsWith("jft-life-")===life),
+  })));
+  for (const {sec,secQuestions} of batches) {
+    let secChunkIdx = packs.filter(p=>p.section===sec.id).length+1;
 
     for (let i = 0; i < secQuestions.length; i += packSize) {
       const slice = secQuestions.slice(i, i + packSize);

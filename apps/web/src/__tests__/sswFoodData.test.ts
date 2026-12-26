@@ -9,12 +9,12 @@ import {
 } from "@/data/sswFoodData";
 import { SSW_SECTORS } from "@/data/sswKaigoData";
 
-describe("sswFoodData (OTAFF Pengolahan Makanan — 150 Questions)", () => {
+describe("sswFoodData (OTAFF Pengolahan Makanan — 600 Questions)", () => {
   it("activates the food sector in SSW_SECTORS", () => {
     const sector = SSW_SECTORS.find((s) => s.id === "food");
     expect(sector).toBeDefined();
     expect(sector?.status).toBe("active");
-    expect(sector?.badge).toContain("150");
+    expect(sector?.badge).toContain("600");
   });
 
   it("provides official verified otaff.or.jp 2026 PDF download links", () => {
@@ -33,9 +33,9 @@ describe("sswFoodData (OTAFF Pengolahan Makanan — 150 Questions)", () => {
     expect(ids.size).toBe(40);
   });
 
-  it("provides 150 unique CBT questions across 6 packs (25 each) with balanced A/B/C/D keys", () => {
-    expect(FOOD_EXAM_PACKS.length).toBe(6);
-    expect(FOOD_CBT_QUESTIONS.length).toBe(150);
+  it("provides 600 unique CBT questions across 24 packs (25 each) with balanced A/B/C/D keys", () => {
+    expect(FOOD_EXAM_PACKS.length).toBe(24);
+    expect(FOOD_CBT_QUESTIONS.length).toBe(600);
 
     const ids = new Set<string>();
     const packCounts: Record<string, number> = {};

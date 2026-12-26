@@ -1,0 +1,82 @@
+[
+  {
+    "title": "Kegiatan pagi",
+    "rows": [
+      ["佐藤", "Sato", "7:00", "食堂", "ruang makan", "朝食を終えた", "selesai sarapan", "新聞を読む予定だ", "akan membaca koran"],
+      ["田中", "Tanaka", "7:30", "居室", "kamar pribadi", "服を選んだ", "memilih pakaian", "着替える予定だ", "akan berganti pakaian"],
+      ["山田", "Yamada", "8:00", "洗面所", "ruang cuci muka", "顔を洗った", "mencuci muka", "髪をとかす予定だ", "akan menyisir rambut"],
+      ["林", "Hayashi", "8:30", "談話室", "ruang santai", "天気予報を見た", "menonton prakiraan cuaca", "友人に電話する予定だ", "akan menelepon teman"],
+      ["森", "Mori", "9:00", "玄関", "pintu masuk", "靴を履いた", "memakai sepatu", "家族と外出する予定だ", "akan pergi bersama keluarga"]
+    ]
+  },
+  {
+    "title": "Kunjungan",
+    "rows": [
+      ["田中", "Tanaka", "13:00", "受付", "resepsionis", "娘を迎えた", "menyambut putri", "中庭を案内する予定だ", "akan mengajak berkeliling taman dalam"],
+      ["山田", "Yamada", "13:30", "面会室", "ruang kunjungan", "写真を見せた", "menunjukkan foto", "手紙を渡す予定だ", "akan menyerahkan surat"],
+      ["林", "Hayashi", "14:00", "庭", "taman", "家族と話した", "berbicara dengan keluarga", "一緒にお茶を飲む予定だ", "akan minum teh bersama"],
+      ["森", "Mori", "14:30", "ロビー", "lobi", "孫と会った", "bertemu cucu", "絵本を読む予定だ", "akan membaca buku bergambar"],
+      ["佐藤", "Sato", "15:00", "テラス", "teras", "兄と写真を撮った", "berfoto bersama kakak laki-laki", "次の面会日を決める予定だ", "akan menentukan jadwal kunjungan berikut"]
+    ]
+  },
+  {
+    "title": "Kegiatan kreatif",
+    "rows": [
+      ["山田", "Yamada", "10:00", "工作室", "ruang kerajinan", "色紙を選んだ", "memilih kertas warna", "鶴を折る予定だ", "akan melipat bangau"],
+      ["林", "Hayashi", "10:30", "図書室", "perpustakaan", "本を借りた", "meminjam buku", "感想を書く予定だ", "akan menulis kesan"],
+      ["森", "Mori", "11:00", "音楽室", "ruang musik", "曲を選んだ", "memilih lagu", "歌の練習をする予定だ", "akan berlatih menyanyi"],
+      ["佐藤", "Sato", "11:30", "集会室", "ruang pertemuan", "花を生けた", "merangkai bunga", "作品を飾る予定だ", "akan memajang karya"],
+      ["田中", "Tanaka", "12:00", "和室", "ruang bergaya Jepang", "筆を用意した", "menyiapkan kuas", "名前を書く予定だ", "akan menulis nama"]
+    ]
+  },
+  {
+    "title": "Pekerjaan sehari-hari",
+    "rows": [
+      ["林", "Hayashi", "9:00", "洗濯室", "ruang cuci", "タオルを畳んだ", "melipat handuk", "棚にしまう予定だ", "akan menyimpan di rak"],
+      ["森", "Mori", "9:30", "台所", "dapur", "野菜を洗った", "mencuci sayur", "献立を確認する予定だ", "akan memeriksa menu"],
+      ["佐藤", "Sato", "10:00", "ベランダ", "balkon", "洗濯物を取り込んだ", "mengangkat jemuran", "靴下をそろえる予定だ", "akan memasangkan kaus kaki"],
+      ["田中", "Tanaka", "10:30", "居間", "ruang keluarga", "机を拭いた", "mengelap meja", "花瓶を置く予定だ", "akan meletakkan vas"],
+      ["山田", "Yamada", "11:00", "売店", "kios", "切手を買った", "membeli perangko", "はがきを出す予定だ", "akan mengirim kartu pos"]
+    ]
+  },
+  {
+    "title": "Lingkungan sekitar",
+    "rows": [
+      ["森", "Mori", "10:00", "公園", "taman umum", "花を見た", "melihat bunga", "ベンチで休む予定だ", "akan duduk beristirahat di bangku"],
+      ["佐藤", "Sato", "10:30", "商店街", "pusat pertokoan", "買い物を済ませた", "selesai berbelanja", "バスで帰る予定だ", "akan pulang naik bus"],
+      ["田中", "Tanaka", "11:00", "駅前", "depan stasiun", "地図を確認した", "memeriksa peta", "友人を待つ予定だ", "akan menunggu teman"],
+      ["山田", "Yamada", "11:30", "郵便局", "kantor pos", "荷物を送った", "mengirim paket", "銀行に寄る予定だ", "akan mampir ke bank"],
+      ["林", "Hayashi", "12:00", "市民会館", "gedung warga", "受付を済ませた", "selesai mendaftar", "講演を聞く予定だ", "akan mendengarkan ceramah"]
+    ]
+  },
+  {
+    "title": "Pilihan rekreasi",
+    "rows": [
+      ["佐藤", "Sato", "14:00", "ホール", "aula", "体操に参加した", "mengikuti senam", "水彩画を描く予定だ", "akan melukis dengan cat air"],
+      ["田中", "Tanaka", "14:30", "中庭", "taman dalam", "苗を植えた", "menanam bibit", "花壇に水をやる予定だ", "akan menyiram petak bunga"],
+      ["山田", "Yamada", "15:00", "趣味室", "ruang hobi", "毛糸を選んだ", "memilih benang wol", "帽子を編む予定だ", "akan merajut topi"],
+      ["林", "Hayashi", "15:30", "喫茶室", "ruang minum teh", "紅茶を注文した", "memesan teh hitam", "雑誌を読む予定だ", "akan membaca majalah"],
+      ["森", "Mori", "16:00", "多目的室", "ruang serbaguna", "将棋を指した", "bermain shogi", "仲間と話す予定だ", "akan mengobrol dengan teman kelompok"]
+    ]
+  },
+  {
+    "title": "Komunikasi",
+    "rows": [
+      ["田中", "Tanaka", "15:00", "相談室", "ruang konsultasi", "希望を伝えた", "menyampaikan keinginan", "担当者の返事を待つ予定だ", "akan menunggu jawaban petugas"],
+      ["山田", "Yamada", "15:30", "電話室", "ruang telepon", "息子に電話した", "menelepon putra", "住所をメモする予定だ", "akan mencatat alamat"],
+      ["林", "Hayashi", "16:00", "事務室", "kantor", "書類を受け取った", "menerima dokumen", "内容を読む予定だ", "akan membaca isinya"],
+      ["森", "Mori", "16:30", "会議室", "ruang rapat", "意見を述べた", "mengemukakan pendapat", "次の議題を提案する予定だ", "akan mengusulkan agenda berikut"],
+      ["佐藤", "Sato", "17:00", "休憩室", "ruang istirahat", "友人に挨拶した", "menyapa teman", "一緒に散歩する予定だ", "akan berjalan-jalan bersama"]
+    ]
+  },
+  {
+    "title": "Menjelang malam",
+    "rows": [
+      ["山田", "Yamada", "18:00", "浴室", "kamar mandi", "入浴を終えた", "selesai mandi", "着替えを受け取る予定だ", "akan menerima pakaian ganti"],
+      ["林", "Hayashi", "18:30", "食堂", "ruang makan", "夕食を済ませた", "selesai makan malam", "自室に戻る予定だ", "akan kembali ke kamar sendiri"],
+      ["森", "Mori", "19:00", "談話室", "ruang santai", "ニュースを見た", "menonton berita", "日記を書く予定だ", "akan menulis buku harian"],
+      ["佐藤", "Sato", "19:30", "洗面所", "ruang cuci muka", "歯を磨いた", "menyikat gigi", "明日の服を選ぶ予定だ", "akan memilih pakaian untuk besok"],
+      ["田中", "Tanaka", "20:00", "寝室", "kamar tidur", "目覚ましを設定した", "mengatur alarm", "就寝する予定だ", "akan tidur"]
+    ]
+  }
+]

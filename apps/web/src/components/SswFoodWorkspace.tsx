@@ -150,7 +150,7 @@ export function SswFoodWorkspace() {
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
               : `${FOOD_CBT_QUESTIONS.length} Soal Siap`}
           </div>
-          <div className="text-[11px] text-[#192741]/60">6 Paket (×25) · Standar lulus ≥ 65%</div>
+          <div className="text-[11px] text-[#192741]/60">24 Paket (×25) · Standar lulus ≥ 65%</div>
         </div>
       </div>
 
@@ -215,7 +215,7 @@ export function SswFoodWorkspace() {
           [
             { id: "materi", label: "1. Materi & Standar Suhu OTAFF (4 Bab)", icon: BookOpen },
             { id: "kosakata", label: "2. Kotoba Pabrik Makanan (40 Kanji)", icon: ShieldCheck },
-            { id: "cbt", label: "3. Bank CBT OTAFF (150 Soal · 6 Paket)", icon: ClipboardCheck },
+            { id: "cbt", label: "3. Bank CBT OTAFF (600 Soal · 24 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -449,6 +449,10 @@ export function SswFoodWorkspace() {
               </div>
             </div>
 
+            <p className="my-3 text-sm leading-relaxed text-[#192741]/80">
+              Paket 7–24 berisi latihan mandiri. Tiap paket menguji 5 situasi kerja dengan 5 pertanyaan per situasi tentang tindakan dan tujuannya.{" "}
+              <a className="font-semibold text-[#08665B] underline" href="https://otaff.or.jp/tokutei/insyoku-1/materials/" target="_blank" rel="noreferrer">Materi OTAFF ↗</a>
+            </p>
             <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-3">
               {FOOD_EXAM_PACKS.map((pk) => {
                 const count = FOOD_CBT_QUESTIONS.filter((q) => q.packId === pk.id).length;
@@ -490,7 +494,7 @@ export function SswFoodWorkspace() {
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5" /> Mode Maraton: Semua {FOOD_CBT_QUESTIONS.length}{" "}
-                Soal (6 Paket)
+                Soal (24 Paket)
               </button>
               <span className="text-[11px] font-semibold text-[#192741]/60">
                 Menampilkan{" "}

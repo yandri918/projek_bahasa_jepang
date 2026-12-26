@@ -3,8 +3,8 @@ import { JFT_PRACTICE_QUESTIONS as bank, JFT_SECTION_GUIDES } from "@/data/jftBa
 import { diagnosticIds, startDiagnostic, diagnosticItems } from "@/lib/jftDiagnostic";
 import { evidence, nextAdaptive, readAttempts, type Attempt } from "@/lib/jftAdaptive";
 
-it("covers all 1,000 questions with section, source and skill", () => {
-  expect(bank).toHaveLength(1000);
+it("covers all 1,400 questions with section, source and skill", () => {
+  expect(bank).toHaveLength(1400);
   expect(new Set(bank.map(q=>q.competency.skill)).size).toBe(16);
   for (const q of bank) {
     expect(q.competency.label).toBeTruthy();

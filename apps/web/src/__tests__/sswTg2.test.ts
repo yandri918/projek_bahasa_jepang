@@ -1,0 +1,42 @@
+import { expect, it } from "vitest";
+import { tgPacks } from "@/data/sswTg2";
+import cases from "@/data/sswTg2Cases.json";
+
+for (const sector of ["agriculture","livestock"] as const) {
+  const packs=tgPacks(sector);
+  it(sector+" TG2 has 20 bilingual packs and unambiguous option keys",()=>{
+    expect(packs).toHaveLength(20);
+    const all=packs.flatMap(p=>p.items);
+    expect(new Set(all.map(q=>q.id)).size).toBe(500);
+    for (const language of [0,1]){
+      expect(new Set(all.map(q=>q.prompt[language])).size).toBe(500);
+      for(const q of all){
+        expect(new Set(q.options.map(o=>o[language])).size).toBe(4);
+        expect(q.options.every(o=>!!o[language]?.trim())).toBe(true);
+      }
+    }
+    for(const p of packs) {
+      expect(p.items).toHaveLength(25);
+      for(const q of p.items) expect(q.explanation).toContain(q.options[q.correct][1]);
+    }
+  });
+  it(sector+" matches every scenario to its bilingual answer",()=>{
+    cases[sector].forEach(({rows},n)=>{
+      for(const [i,q] of packs[n].items.entries()){
+        const [from,to]=[[0,2],[2,4],[4,6],[6,0],[4,2]][Math.floor(i/5)];
+        const row=rows.find(r=>q.prompt[0].startsWith("「"+r[from]+"」"))!;
+        expect(q.options[q.correct]).toEqual(row.slice(to,to+2));
+      }
+    });
+  });
+  it(sector+" report answers match displayed input values",()=>{
+    packs.slice(12).forEach(({items},p)=>items.forEach((q,i)=>{
+      const [,a,b,c,d]=q.prompt[1].match(/\d+/g)!.map(Number);
+      const expected=p<2?[a+b,a+b-c,b-c,a+b-c*2,d-(a+b-c)]
+        :p<4?[a-b-c,b/a*100,c/a*100,(a-b-c)/a*100,a-b]
+        :p<6?[a*b,c/a/b,c/b,c/a,c+c/a]
+        :[Math.floor(a/b),a%b,Math.ceil(a/b),a-2*b,Math.ceil(a/b)*b-a];
+      expect(parseFloat(q.options[q.correct][1])).toBeCloseTo(expected[Math.floor(i/5)]);
+    }));
+  });
+}

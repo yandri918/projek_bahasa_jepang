@@ -1,0 +1,182 @@
+[
+  {
+    "title": "Reservasi telepon",
+    "rows": [
+      ["予約の電話が入った", "Telepon reservasi masuk", "希望日時を聞く", "Tanyakan tanggal dan jam", "空席を調べる", "Memeriksa ketersediaan meja"],
+      ["同姓の予約が二件ある", "Ada dua reservasi dengan nama keluarga sama", "フルネームを確認する", "Konfirmasi nama lengkap", "予約を区別する", "Membedakan reservasi"],
+      ["予約人数が増えた", "Jumlah tamu bertambah", "席の配置を見直す", "Tinjau susunan kursi", "全員分の席を確保する", "Menyediakan kursi untuk semua"],
+      ["予約を取り消したい", "Ingin membatalkan pesanan meja", "取消条件を案内する", "Jelaskan ketentuan pembatalan", "取消料の誤解を防ぐ", "Mencegah salah paham biaya pembatalan"],
+      ["来店が遅れる連絡", "Tamu mengabarkan keterlambatan", "到着見込みを記録する", "Catat perkiraan kedatangan", "変更時刻を共有する", "Menyampaikan jam kedatangan baru"]
+    ]
+  },
+  {
+    "title": "Penyambutan tamu",
+    "rows": [
+      ["入口に客が来た", "Tamu tiba di pintu", "いらっしゃいませと迎える", "Sambut dengan irasshaimase", "歓迎を示す", "Menunjukkan sambutan hangat"],
+      ["店内が満席", "Semua meja terisi", "待ち時間の目安を伝える", "Sampaikan estimasi tunggu", "待つか判断してもらう", "Membantu tamu memutuskan akan menunggu"],
+      ["順番待ちの席が空いた", "Meja tersedia untuk antrean", "受付番号を呼ぶ", "Panggil nomor antrean", "受付順に案内する", "Mempersilakan sesuai urutan"],
+      ["乳幼児連れの来店", "Tamu membawa balita", "子供椅子が必要か聞く", "Tanyakan kebutuhan kursi anak", "子供用の席を整える", "Menyiapkan tempat anak"],
+      ["大きな荷物を持つ客", "Tamu membawa barang besar", "荷物置きを案内する", "Tunjukkan tempat barang", "通路を空ける", "Menjaga jalur jalan bebas"]
+    ]
+  },
+  {
+    "title": "Pesanan khusus",
+    "rows": [
+      ["注文を聞き終えた", "Selesai mencatat pesanan", "品名と数量を復唱する", "Ulangi menu dan jumlah", "聞き間違いを防ぐ", "Mencegah salah dengar"],
+      ["料理の辛さを選べる", "Level pedas bisa dipilih", "辛さの希望を聞く", "Tanya tingkat pedas", "好みの味に合わせる", "Menyesuaikan selera rasa"],
+      ["追加注文を受けた", "Ada pesanan tambahan", "元の卓番号に登録する", "Masukkan pada nomor meja asal", "追加分を同じ会計にまとめる", "Menggabungkan tambahan ke tagihan yang sama"],
+      ["一品だけ取り消したい", "Ingin membatalkan satu menu", "厨房に進行状況を聞く", "Tanyakan status proses ke dapur", "取消可能か判断する", "Menilai kemungkinan pembatalan"],
+      ["希望の品が売り切れ", "Menu pilihan habis", "代わりの品を提案する", "Tawarkan menu pengganti", "別の料理を選べるようにする", "Memberi pilihan hidangan lain"]
+    ]
+  },
+  {
+    "title": "Penjelasan menu",
+    "rows": [
+      ["単品を希望", "Ingin hidangan satuan", "アラカルトを示す", "Tunjukkan menu à la carte", "セット以外の注文を受ける", "Melayani pesanan di luar paket"],
+      ["予算が決まっている", "Tamu punya batas anggaran", "税込価格を案内する", "Jelaskan harga termasuk pajak", "支払総額を見積もる", "Memperkirakan total pembayaran"],
+      ["量について質問された", "Ditanya ukuran porsi", "何人前か伝える", "Jelaskan untuk berapa orang", "注文量を決めてもらう", "Membantu menentukan jumlah pesanan"],
+      ["旬の料理を聞かれた", "Ditanya hidangan musiman", "今季のおすすめを紹介する", "Perkenalkan rekomendasi musim ini", "季節の食材を伝える", "Memperkenalkan bahan sesuai musim"],
+      ["食べ方が分からない", "Tamu bingung cara makan", "たれの使い方を説明する", "Jelaskan pemakaian saus cocol", "料理の楽しみ方を案内する", "Memandu cara menikmati hidangan"]
+    ]
+  },
+  {
+    "title": "Alergen dan permintaan bahan",
+    "rows": [
+      ["食物アレルギーの申告", "Tamu melaporkan alergi", "対象食材を尋ねる", "Tanya bahan pemicu", "避ける食材を特定する", "Mengidentifikasi bahan yang dihindari"],
+      ["ソースの成分が不明", "Komposisi saus tidak diketahui", "原材料表を照合する", "Cek daftar bahan", "成分の推測を避ける", "Menghindari tebakan komposisi"],
+      ["調理器具を共用している", "Alat masak dipakai bersama", "共用の事実を伝える", "Jelaskan pemakaian bersama", "混入の可能性を知らせる", "Menginformasikan potensi kontak silang"],
+      ["特別注文の提供直前", "Pesanan khusus siap disajikan", "伝票と提供相手を照合する", "Cocokkan slip dan penerima", "誤配を防ぐ", "Mencegah salah penerima"],
+      ["安全を保証できない", "Keamanan tidak dapat dijamin", "保証できないと明言する", "Tegaskan keterbatasan jaminan", "根拠のない安心を与えない", "Menghindari kepastian palsu"]
+    ]
+  },
+  {
+    "title": "Meja dan peralatan",
+    "rows": [
+      ["卓上に水滴が残る", "Tetes air tersisa di meja", "清潔な台拭きで拭く", "Lap dengan kain meja bersih", "卓上を乾かす", "Mengeringkan meja"],
+      ["コップの縁が欠けた", "Bibir gelas gompal", "使用から外して交換する", "Singkirkan dan ganti gelas", "口元のけがを防ぐ", "Mencegah luka pada mulut"],
+      ["箸の数が足りない", "Jumlah sumpit kurang", "人数分の箸を補う", "Lengkapi sumpit sesuai jumlah tamu", "各自の食具をそろえる", "Menyediakan alat makan tiap orang"],
+      ["テーブルがぐらつく", "Meja goyah", "安定した卓に案内する", "Arahkan ke meja stabil", "食器の転倒を防ぐ", "Mencegah peralatan makan terguling"],
+      ["調味料の容器が空", "Wadah bumbu meja kosong", "補充済みの容器と替える", "Ganti dengan wadah terisi", "調味料を使える状態にする", "Menjaga ketersediaan bumbu meja"]
+    ]
+  },
+  {
+    "title": "Penyajian makanan",
+    "rows": [
+      ["熱い鉄板を運ぶ", "Membawa pelat panas", "熱いと声をかける", "Beri tahu bahwa pelat panas", "やけどを防ぐ", "Mencegah luka bakar"],
+      ["同時に似た料理が届く", "Dua hidangan mirip datang bersamaan", "料理名を伝票と確認する", "Cocokkan nama dengan slip", "品違いを防ぐ", "Mencegah menu tertukar"],
+      ["大皿を分けたい", "Tamu ingin berbagi hidangan besar", "取り皿を用意する", "Siapkan piring kecil", "個別に取り分ける", "Membagi menjadi porsi individu"],
+      ["食事中か判断できない", "Belum jelas apakah tamu selesai", "下げる前に許可を求める", "Minta izin sebelum mengangkat", "食事を中断させない", "Menghindari gangguan saat makan"],
+      ["料理の提供が遅れている", "Penyajian terlambat", "残り時間を厨房に確認する", "Cek sisa waktu ke dapur", "提供予定を客に伝える", "Mengabarkan perkiraan penyajian"]
+    ]
+  },
+  {
+    "title": "Minuman dan penutupan pesanan",
+    "rows": [
+      ["コーヒーに二種類ある", "Ada dua jenis suhu kopi", "温かいか冷たいか聞く", "Tanyakan panas atau dingin", "希望の温度で出す", "Menyajikan sesuai suhu yang diminta"],
+      ["氷なしの注文", "Pesanan tanpa es", "伝票に氷抜きと書く", "Tulis tanpa es di slip", "氷の入れ間違いを防ぐ", "Mencegah es ditambahkan keliru"],
+      ["飲み物を食後に希望", "Minuman diminta setelah makan", "提供順を記録する", "Catat urutan saji", "飲み物の早出しを避ける", "Mencegah minuman disajikan terlalu awal"],
+      ["おかわりの料金を質問", "Ditanya biaya isi ulang", "無料か有料か説明する", "Jelaskan gratis atau berbayar", "追加料金の有無を知らせる", "Memberi tahu ada tidaknya biaya tambahan"],
+      ["注文受付の終了が近い", "Batas pemesanan sudah dekat", "ラストオーダーを知らせる", "Umumkan pesanan terakhir", "注文機会を逃さないようにする", "Memberi kesempatan memesan sebelum tutup"]
+    ]
+  },
+  {
+    "title": "Keluhan",
+    "rows": [
+      ["料理が注文と違う", "Hidangan berbeda dari pesanan", "注文履歴と現物を比べる", "Bandingkan riwayat dan hidangan", "相違点を確認する", "Memastikan letak ketidaksesuaian"],
+      ["客が話し続けている", "Tamu masih menyampaikan keluhan", "遮らず最後まで聞く", "Dengarkan sampai selesai", "事情を十分に理解する", "Memahami kejadian secara lengkap"],
+      ["異物の申し出がある", "Tamu melaporkan benda asing", "現物を保全し責任者に報告する", "Amankan bukti dan lapor atasan", "原因調査の資料を残す", "Menjaga bukti untuk penyelidikan"],
+      ["返金が権限を超える", "Pengembalian dana di luar wewenang", "決裁者に相談する", "Konsultasikan dengan pemegang wewenang", "無断の返金約束を避ける", "Menghindari janji pengembalian tanpa izin"],
+      ["調査に時間がかかる", "Penelusuran butuh waktu", "途中経過を知らせる", "Sampaikan perkembangan", "待つ客の不安を減らす", "Mengurangi kecemasan tamu menunggu"]
+    ]
+  },
+  {
+    "title": "Kasir",
+    "rows": [
+      ["一人ずつ会計したい", "Tamu ingin membayar sendiri-sendiri", "各人の注文を分ける", "Pisahkan pesanan masing-masing", "個別の支払額を算出する", "Menghitung tagihan per orang"],
+      ["現金を受け取った", "Menerima uang tunai", "預かり額を読み上げる", "Sebutkan nominal yang diterima", "受取額の認識を合わせる", "Menyamakan pemahaman nominal"],
+      ["会社の領収書を希望", "Diminta kuitansi perusahaan", "宛名の表記を聞く", "Tanya penulisan nama penerima", "社名の誤記を防ぐ", "Mencegah salah nama perusahaan"],
+      ["割引券が提示された", "Tamu menunjukkan kupon", "利用期限と条件を見る", "Periksa masa dan syarat berlaku", "割引の適用可否を判断する", "Menentukan kelayakan diskon"],
+      ["決済端末が途中で止まった", "Terminal macet saat transaksi", "再操作前に取引結果を調べる", "Periksa hasil sebelum mengulang", "二重決済を防ぐ", "Mencegah penagihan dua kali"]
+    ]
+  },
+  {
+    "title": "Pesanan dibawa pulang",
+    "rows": [
+      ["受取希望時刻がある", "Ada jam pengambilan tertentu", "予約票に時刻を書く", "Catat jam di slip", "受渡しに調理を合わせる", "Menyelaraskan proses dengan waktu pengambilan"],
+      ["汁物を持ち帰る", "Sup dibawa pulang", "ふたの密閉を確認する", "Periksa kerapatan tutup", "汁漏れを防ぐ", "Mencegah kuah bocor"],
+      ["同じ弁当が複数ある", "Beberapa bento identik", "受取番号を照合する", "Cocokkan nomor pengambilan", "別人への受渡しを防ぐ", "Mencegah salah serah"],
+      ["付属のたれが別袋", "Saus dikemas terpisah", "袋詰め時に付属品を確認する", "Cek kelengkapan saat mengemas", "たれの入れ忘れを防ぐ", "Mencegah saus tertinggal"],
+      ["容器が傾きやすい", "Wadah mudah miring", "底の広い袋に水平に入れる", "Masukkan mendatar ke tas berdasar lebar", "盛り付けを保つ", "Mempertahankan susunan hidangan"]
+    ]
+  },
+  {
+    "title": "Potongan sayur",
+    "rows": [
+      ["キュウリを丸い薄片にする", "Mentimun menjadi cakram tipis", "輪切りにする", "Potong melintang bulat", "円形の断面を残す", "Mempertahankan penampang lingkaran"],
+      ["大根を半円にする", "Lobak berbentuk setengah lingkaran", "半月切りにする", "Gunakan potongan hangetsu", "半円形にそろえる", "Menyeragamkan bentuk setengah lingkaran"],
+      ["ニンジンを円の四分の一にする", "Wortel menjadi seperempat lingkaran", "いちょう切りにする", "Gunakan potongan ichō", "扇形の薄片を作る", "Menghasilkan irisan kipas"],
+      ["キャベツを細い糸状にする", "Kubis menjadi helaian halus", "千切りにする", "Gunakan potongan sengiri", "細長い付け合わせを作る", "Membuat pelengkap tipis memanjang"],
+      ["玉ねぎを細かい粒にする", "Bawang bombai menjadi butiran kecil", "みじん切りにする", "Cincang halus", "細かく全体に混ぜる", "Memudahkan pencampuran merata"]
+    ]
+  },
+  {
+    "title": "Metode memasak",
+    "rows": [
+      ["蒸気で加熱する指示", "Diminta memasak dengan uap", "蒸し器を使う", "Gunakan kukusan", "湯に浸さず蒸す", "Mengukus tanpa merendam"],
+      ["だしの中で野菜を調理", "Sayuran dimasak dalam kaldu", "煮る方法を選ぶ", "Pilih metode nimono", "煮汁の味を含ませる", "Meresapkan rasa kaldu"],
+      ["天ぷらの調理", "Membuat tempura", "油で揚げる", "Goreng terendam minyak", "衣を軽く仕上げる", "Menghasilkan lapisan renyah ringan"],
+      ["魚の表面に焼き目が必要", "Perlu permukaan ikan kecokelatan", "グリルで焼く", "Panggang di pemanggang", "香ばしい表面を作る", "Menghasilkan aroma panggang"],
+      ["野菜とごまだれを合わせる", "Sayuran dicampur saus wijen", "たれで和える", "Aduk bersama saus", "表面に味をなじませる", "Meratakan saus di permukaan"]
+    ]
+  },
+  {
+    "title": "Persiapan dapur",
+    "rows": [
+      ["葉に砂が付いている", "Daun berpasir", "流水でよく洗う", "Cuci dengan air mengalir", "付着した砂を落とす", "Melepaskan pasir"],
+      ["米の量が指定されている", "Takaran beras ditentukan", "計量器で量る", "Ukur memakai alat takar", "炊飯量をそろえる", "Menyeragamkan jumlah nasi"],
+      ["魚にうろこが残る", "Sisik ikan masih ada", "うろこ取りを使う", "Gunakan pengikis sisik", "皮の表面を整える", "Membersihkan permukaan kulit"],
+      ["豆腐の余分な水が問題", "Tahu mengandung air berlebih", "水切りをする", "Tiriskan tahu", "料理が水っぽくなるのを防ぐ", "Mencegah hidangan terlalu berair"],
+      ["冷蔵解凍の指定", "Resep meminta pencairan dalam lemari dingin", "必要時間を逆算する", "Hitung mundur waktu pencairan", "仕込み開始に間に合わせる", "Menyiapkan bahan tepat waktu"]
+    ]
+  },
+  {
+    "title": "Pembagian area",
+    "rows": [
+      ["肉用と野菜用の板が似ている", "Talenan daging dan sayur mirip", "用途別に色分けする", "Bedakan warna menurut fungsi", "まな板の混用を防ぐ", "Mencegah talenan tertukar"],
+      ["生肉の汁が落ちそう", "Cairan daging mentah berisiko menetes", "受け皿付き容器に分ける", "Pisahkan di wadah dengan penampung", "他の食品への滴下を防ぐ", "Mencegah tetesan ke pangan lain"],
+      ["使用済み食器が戻る", "Peralatan kotor dikembalikan", "回収専用台に置く", "Taruh di meja pengembalian", "配膳台を汚さない", "Menjaga meja saji bersih"],
+      ["清掃用具が厨房内に散乱", "Alat kebersihan berserakan", "専用庫に収納する", "Simpan di lemari khusus", "清掃具を調理具と分ける", "Memisahkan alat bersih-bersih dari alat masak"],
+      ["客と運搬係の通路が交差", "Jalur tamu dan pengantar berpotongan", "運搬経路を変更する", "Ubah rute pengantaran", "通行中の衝突を減らす", "Mengurangi tabrakan saat berjalan"]
+    ]
+  },
+  {
+    "title": "Kebersihan pelayanan",
+    "rows": [
+      ["手洗い場に石けんがない", "Sabun cuci tangan habis", "石けんを補充する", "Isi ulang sabun", "手洗い環境を整える", "Menyiapkan sarana cuci tangan"],
+      ["髪が帽子から出ている", "Rambut keluar dari penutup", "髪を帽子に収める", "Masukkan rambut ke penutup", "毛髪混入を防ぐ", "Mencegah rambut masuk makanan"],
+      ["制服に汚れがある", "Seragam terkena noda", "清潔な制服に着替える", "Ganti ke seragam bersih", "身だしなみを整える", "Merapikan penampilan petugas"],
+      ["手袋が破れた", "Sarung tangan sobek", "作業を止め手洗い後に交換する", "Hentikan kerja lalu cuci tangan dan ganti", "破損した手袋の使用を防ぐ", "Menghindari pemakaian sarung tangan rusak"],
+      ["勤務前に下痢がある", "Diare sebelum sif", "食品を扱わず責任者に申告する", "Hindari menangani pangan dan lapor atasan", "体調不良時の食品取扱いを避ける", "Menghindari pengolahan saat sakit"]
+    ]
+  },
+  {
+    "title": "Penutupan restoran",
+    "rows": [
+      ["客席に忘れ物がある", "Barang tertinggal di kursi", "発見場所と時刻を記録する", "Catat lokasi dan waktu penemuan", "持ち主の確認に備える", "Memudahkan verifikasi pemilik"],
+      ["レジ残高が合わない", "Saldo kasir tidak cocok", "売上記録と現金を再照合する", "Cocokkan ulang penjualan dan uang", "現金差異を調べる", "Menelusuri selisih kas"],
+      ["翌朝の予約が多い", "Reservasi besok pagi banyak", "朝番に人数を引き継ぐ", "Sampaikan jumlah tamu ke sif pagi", "翌日の席準備を助ける", "Membantu persiapan meja esok hari"],
+      ["洗浄済みの器具がぬれている", "Peralatan selesai dicuci masih basah", "指定の乾燥棚に置く", "Letakkan di rak pengering", "収納前に水分を除く", "Menghilangkan air sebelum penyimpanan"],
+      ["閉店後に照明が残る", "Lampu masih menyala setelah tutup", "不要な照明を消す", "Matikan lampu yang tidak perlu", "電力の無駄を減らす", "Mengurangi pemborosan listrik"]
+    ]
+  },
+  {
+    "title": "Bahasa kerja restoran",
+    "rows": [
+      ["客を待たせた", "Tamu sudah menunggu", "お待たせしましたと言う", "Ucapkan omatase shimashita", "待たせたことに配慮する", "Menghargai waktu tunggu"],
+      ["客の前を横切る", "Melintas di depan tamu", "前を失礼しますと断る", "Ucapkan permisi sebelum lewat", "通過の許しを求める", "Meminta izin melintas"],
+      ["客が退店する", "Tamu meninggalkan restoran", "ありがとうございましたと見送る", "Antar dengan ucapan terima kasih", "利用に感謝する", "Mengapresiasi kunjungan"],
+      ["客の呼び出しに応じる", "Menjawab panggilan tamu", "ただいま参りますと答える", "Jawab saya segera datang", "呼び声に気づいたと伝える", "Menandakan panggilan terdengar"],
+      ["注文内容を承諾した", "Menerima permintaan pesanan", "かしこまりましたと答える", "Jawab kashikomarimashita", "依頼を丁寧に受ける", "Menyatakan kesanggupan dengan sopan"]
+    ]
+  }
+]

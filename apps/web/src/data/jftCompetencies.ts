@@ -1,4 +1,5 @@
 import type { JftQuestion } from "./jftBasicData";
+import { lifeSkills } from "./jftLife";
 
 export const skillLabels = {
   meaning: "Memahami makna kata",
@@ -226,9 +227,9 @@ export function competencyFor(q: JftQuestion) {
   const split = q.id.lastIndexOf("-");
   const series = q.id.slice(0, split);
   const [start, skills] = catalog[series] ?? [0, []];
-  const skill = skills[Number(q.id.slice(split + 1)) - start];
+  const skill = lifeSkills[q.id] ?? skills[Number(q.id.slice(split + 1)) - start];
   if (!skill) throw new Error("Missing JFT competency: " + q.id);
-  const source = ["jft-pdf2-vc-4", "jft-pdf2-vc-5"].includes(q.id) ? "ai" : series.includes("-pdf") ? "pdf" : /-(daily|plus)-/.test(series) ? "ai" : "core";
+  const source = ["jft-pdf2-vc-4", "jft-pdf2-vc-5"].includes(q.id) ? "ai" : series.includes("-pdf") ? "pdf" : /-(daily|plus|life)-/.test(series) ? "ai" : "core";
   return { skill, label: skillLabels[skill], section: q.section, topic: q.situation,
     series, source, review: "pending" as const };
 }

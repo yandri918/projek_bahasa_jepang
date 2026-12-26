@@ -1,6 +1,7 @@
 import type { KaigoQuestion } from "@/data/sswKaigoData";
 
-export type KaigoPackId = "bab1" | "bab2" | "bab3" | "bab4" | "nihongo";
+import { appliedKaigo, type AppliedId } from "./sswKaigoApplied";
+export type KaigoPackId = "bab1" | "bab2" | "bab3" | "bab4" | "nihongo" | AppliedId;
 
 export interface KaigoExamPackMeta {
   id: KaigoPackId;
@@ -40,6 +41,7 @@ export const KAIGO_EXAM_PACKS: KaigoExamPackMeta[] = [
     titleJa: "介護日本語評価試験",
     descriptionId: "Kosakata, kolokasi kata kerja, dialog panti, catatan perawatan & jadwal shift malam (20 soal).",
   },
+  ...appliedKaigo,
 ];
 
 export const KAIGO_CHAPTER_2_QUESTIONS: KaigoQuestion[] = [

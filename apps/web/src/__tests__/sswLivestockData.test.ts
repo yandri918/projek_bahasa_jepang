@@ -9,12 +9,12 @@ import {
 } from "@/data/sswLivestockData";
 import { SSW_SECTORS } from "@/data/sswKaigoData";
 
-describe("sswLivestockData (ASAT Peternakan — 150 Questions)", () => {
+describe("sswLivestockData (ASAT Peternakan — 500 Questions)", () => {
   it("activates the livestock sector in SSW_SECTORS", () => {
     const sector = SSW_SECTORS.find((s) => s.id === "livestock");
     expect(sector).toBeDefined();
     expect(sector?.status).toBe("active");
-    expect(sector?.badge).toContain("150");
+    expect(sector?.badge).toContain("500");
   });
 
   it("provides official verified asat-nca.jp Livestock PDF download links", () => {
@@ -30,9 +30,9 @@ describe("sswLivestockData (ASAT Peternakan — 150 Questions)", () => {
     expect(ids.size).toBe(36);
   });
 
-  it("provides 150 unique CBT questions across 6 packs (25 each) with balanced A/B/C/D keys", () => {
-    expect(LIVESTOCK_EXAM_PACKS.length).toBe(6);
-    expect(LIVESTOCK_CBT_QUESTIONS.length).toBe(150);
+  it("provides 500 unique CBT questions across 20 packs (25 each) with balanced A/B/C/D keys", () => {
+    expect(LIVESTOCK_EXAM_PACKS.length).toBe(20);
+    expect(LIVESTOCK_CBT_QUESTIONS.length).toBe(500);
 
     const ids = new Set<string>();
     const packCounts: Record<string, number> = {};

@@ -670,7 +670,7 @@ export default function JftBasicPage() {
         </div>
       )}
 
-      {/* MODE 3: LATIHAN PER 25 SOAL (40 PAKET BERURUTAN · 1.000 SOAL) */}
+      {/* MODE 3: LATIHAN PER 25 SOAL (56 PAKET · 1.400 SOAL) */}
       {mode === "latihan" && (
         <div className="space-y-5">
           {/* Category Filter & Ordered 25-Question Pack Grid */}

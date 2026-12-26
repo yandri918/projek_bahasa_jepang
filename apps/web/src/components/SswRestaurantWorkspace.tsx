@@ -140,7 +140,7 @@ export function SswRestaurantWorkspace() {
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {RESTAURANT_VOCAB_LIST.length} Istilah · {RESTAURANT_CBT_QUESTIONS.length} Soal
           </div>
-          <div className="text-[11px] text-[#192741]/60">6 Paket × 25 Soal (Full JP + ID)</div>
+          <div className="text-[11px] text-[#192741]/60">24 Paket × 25 Soal (Full JP + ID)</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
           <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Aktif</div>
@@ -211,7 +211,7 @@ export function SswRestaurantWorkspace() {
             },
             {
               id: "cbt",
-              label: `3. Bank CBT OTAFF (${RESTAURANT_CBT_QUESTIONS.length} Soal · 6 Paket)`,
+              label: `3. Bank CBT OTAFF (${RESTAURANT_CBT_QUESTIONS.length} Soal · 24 Paket)`,
               icon: ClipboardCheck,
             },
           ] as const
@@ -396,7 +396,7 @@ export function SswRestaurantWorkspace() {
         </section>
       )}
 
-      {/* TAB 3: BANK CBT OTAFF (6 PAKET · 150 SOAL) */}
+      {/* TAB 3: BANK CBT OTAFF (PAKET LATIHAN) */}
       {tab === "cbt" && (
         <div className="space-y-4">
           {/* Exam Language Mode Switcher */}
@@ -436,6 +436,10 @@ export function SswRestaurantWorkspace() {
             </div>
           </div>
 
+          <p className="my-3 text-sm leading-relaxed text-[#192741]/80">
+            Paket 7–24 berisi latihan mandiri. Tiap paket menguji 5 situasi kerja dengan 5 pertanyaan per situasi tentang tindakan dan tujuannya.{" "}
+            <a className="font-semibold text-[#08665B] underline" href="https://otaff.or.jp/tokutei/gaisyoku-1/materials/" target="_blank" rel="noreferrer">Materi OTAFF ↗</a>
+          </p>
           <div className="grid grid-cols-2 gap-2 sm:gap-2.5 lg:grid-cols-3">
             {RESTAURANT_EXAM_PACKS.map((pk) => {
               const isSel = cbtPack === pk.id;
@@ -497,7 +501,7 @@ export function SswRestaurantWorkspace() {
                   cbtPack === "all" ? "text-white/85" : "text-[#08665B]"
                 }`}
               >
-                外食業 · 6 Paket Gabungan
+                外食業 · 24 Paket Gabungan
               </div>
               <p
                 className={`mt-1 text-[10.5px] ${

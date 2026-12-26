@@ -1,6 +1,7 @@
 import { HOTEL_BANK_ALL } from "./sswHotelBank";
 
-export type HotelPackId = "hp1" | "hp2" | "hp3" | "hp4" | "hp5" | "hp6";
+import { appliedPacks } from "./sswHotelApplied";
+export type HotelPackId = `hp${1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20}`;
 
 export interface HotelMetricRow {
   topic: string;
@@ -43,6 +44,7 @@ export interface HotelQuestion {
   options: Array<{ key: "A" | "B" | "C" | "D"; textJa: string; textId: string }>;
   correctKey: "A" | "B" | "C" | "D";
   explanationId: string;
+  sourcePage?: string;
 }
 
 export const HOTEL_EXAM_PACKS: Array<{
@@ -58,6 +60,7 @@ export const HOTEL_EXAM_PACKS: Array<{
   { id: "hp4", code: "Paket 4", group: "レストラン", label: "Layanan Restoran & Banquet Hotel", desc: "Prasmanan sarapan, kaiseki ryokan, table setting Barat, minuman & alergi" },
   { id: "hp5", code: "Paket 5", group: "企画・広報", label: "Perencanaan, Promosi & KPI Hotel", desc: "Tingkat hunian (稼働率), ADR, RevPAR, paket musiman, OTA & ulasan tamu" },
   { id: "hp6", code: "Paket 6", group: "安全・語彙", label: "Darurat, Hukum Penginapan & Kotoba JP", desc: "Evakuasi kebakaran/gempa, 旅館業法, privasi tamu & istilah Kanji CAIPT" },
+  ...appliedPacks,
 ];
 
 export const HOTEL_KEY_METRICS: HotelMetricRow[] = [

@@ -1,6 +1,10 @@
+import appliedCases from "./sswLivestockCases.json";
+import { tg1Bank, type AdditionalPackId } from "./sswTg1Applied";
 import { LIVESTOCK_BANK_ALL } from "./sswLivestockBank";
 
-export type LivestockPackId = "lp1" | "lp2" | "lp3" | "lp4" | "lp5" | "lp6";
+const applied = tg1Bank("lp", 6, appliedCases);
+
+export type LivestockPackId = AdditionalPackId<"lp"> | "lp1" | "lp2" | "lp3" | "lp4" | "lp5" | "lp6";
 
 export interface LivestockChapter {
   id: string;
@@ -75,6 +79,7 @@ export const LIVESTOCK_EXAM_PACKS: Array<{
   { id: "lp4", code: "Paket 4", group: "Peternakan Babi", label: "Babi: Manajemen, Reproduksi & K3", desc: "Duroc/Landrace/Yorkshire, 114 hari, estrus 21 hari, suhu & biosekuriti" },
   { id: "lp5", code: "Paket 5", group: "Unggas / Ayam", label: "Ayam Petelur, Broiler & Pakan", desc: "Siklus bertelur, bobot broiler, kandang terbuka/windowless, pencernaan & pakan" },
   { id: "lp6", code: "Paket 6", group: "Unggas & Istilah", label: "Mutu Telur, Flu Burung & Kotoba", desc: "Standar telur baik, flu burung (AI), biosekuriti unggas & istilah JP peternakan" },
+  ...applied.packs,
 ];
 
 export const LIVESTOCK_KEY_METRICS: LivestockMetricRow[] = [
@@ -281,4 +286,4 @@ export const LIVESTOCK_VOCAB_LIST: LivestockVocabItem[] = [
   { id: "lv-36", ja: "配合飼料", reading: "はいごうしりょう", romaji: "haigou shiryou", meaningId: "Pakan campuran pabrik", category: "umum", usageId: "Campuran sereal (jagung) & bungkil (kedelai)" },
 ];
 
-export const LIVESTOCK_CBT_QUESTIONS: LivestockQuestion[] = LIVESTOCK_BANK_ALL;
+export const LIVESTOCK_CBT_QUESTIONS: LivestockQuestion[] = [...LIVESTOCK_BANK_ALL, ...applied.questions];

@@ -183,6 +183,16 @@ async function fetchJftPackSummariesUncached(): Promise<{
           };
         });
 
+        // Older databases still contain only the initial 40 practice packs.
+        // Append missing local packs without replacing published questions.
+        const published = new Set(packs.map(p=>p.packNumber));
+        for (const local of buildJftPracticePacks(JFT_PRACTICE_QUESTIONS)) {
+          if (!local.questions[0]?.id.startsWith("jft-life-") || published.has(local.packNumber)) continue;
+          const {questions,...meta}=local;
+          packs.push({...meta,questionCount:questions.length});
+          totalPractice+=questions.length;
+        }
+        packs.sort((a,b)=>a.packNumber-b.packNumber);
         return {
           source: "postgres",
           totalPractice,
@@ -217,7 +227,7 @@ async function fetchJftPackSummariesUncached(): Promise<{
 
 export const getCachedJftPackSummaries = unstable_cache(
   fetchJftPackSummariesUncached,
-  ["jft-pack-summaries-v1"],
+  ["jft-pack-summaries-v2"],
   { revalidate: CACHE_REVALIDATE_SECONDS, tags: [CACHE_TAGS.jft] }
 );
 
@@ -274,7 +284,7 @@ async function fetchJftPackQuestionsUncached(packNumber: number): Promise<JftPac
 export function getCachedJftPackQuestions(packNumber: number): Promise<JftPackDetailResponse> {
   const cached = unstable_cache(
     async () => fetchJftPackQuestionsUncached(packNumber),
-    ["jft-pack-detail-v1", String(packNumber)],
+    ["jft-pack-detail-v2", String(packNumber)],
     { revalidate: CACHE_REVALIDATE_SECONDS, tags: [CACHE_TAGS.jft] }
   );
   return cached();

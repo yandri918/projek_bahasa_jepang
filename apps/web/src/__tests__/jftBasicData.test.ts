@@ -18,24 +18,39 @@ import {
 } from "@/data/jftSession2Summary";
 import { buildJftPracticePacks } from "@/lib/jftPracticePacks";
 
-describe("JFT-Basic practice bank (1000 questions)", () => {
-  it("contains PDF pack 1 (132), PDF pack 2 (131), PDF pack 3 (50), PDF pack 4 (36), core (49), daily (28), plus (574), and 1000 total questions", () => {
+describe("JFT-Basic practice bank (1400 questions)", () => {
+  it("keeps legacy pack IDs and separates the two questions per new stimulus", () => {
+    const bank=JFT_PRACTICE_QUESTIONS;
+    const packs=buildJftPracticePacks(bank);
+    const old=buildJftPracticePacks(bank.filter(q=>!q.id.startsWith("jft-life-")));
+    expect(old).toHaveLength(40);
+    expect(packs.slice(0,40)).toEqual(old);
+    const fresh=packs.slice(40).flatMap(p=>p.questions);
+    expect(fresh).toHaveLength(400);
+    expect(new Set(fresh.map(q=>q.stimulusId)).size).toBe(200);
+    for (const q of fresh) {
+      expect(q.id.startsWith("jft-life-")).toBe(true);
+      expect(q.distractorNote.length).toBeGreaterThan(10);
+    }
+    expect(bank.filter(q=>q.id.startsWith("jft-life-")).every(q=>q.competency.source==="ai")).toBe(true);
+  });
+  it("contains PDF pack 1 (132), PDF pack 2 (131), PDF pack 3 (50), PDF pack 4 (36), core (49), daily (28), plus (574), life (400), and 1400 total questions", () => {
     expect(JFT_PDF_PACK_VOCAB).toHaveLength(80);
     expect(JFT_PDF_PACK_KAIWA_DOKKAI).toHaveLength(52);
     expect(JFT_PDF_PACK2_VOCAB).toHaveLength(80);
     expect(JFT_PDF_PACK2_KAIWA_DOKKAI).toHaveLength(51);
     expect(JFT_PDF_PACK3).toHaveLength(50);
     expect(JFT_PDF_PACK4).toHaveLength(36);
-    expect(JFT_PRACTICE_QUESTIONS).toHaveLength(1000);
+    expect(JFT_PRACTICE_QUESTIONS).toHaveLength(1400);
     expect(JFT_COUPON_TABLE_ITEMS).toHaveLength(15);
   });
 
-  it("has exactly 250 questions in each of the 4 CBT sections", () => {
+  it("has exactly 350 questions in each of the 4 CBT sections", () => {
     const counts = JFT_PRACTICE_QUESTIONS.reduce<Record<string, number>>((acc, q) => {
       acc[q.section] = (acc[q.section] ?? 0) + 1;
       return acc;
     }, {});
-    expect(counts).toEqual({ moji_goi: 250, kaiwa: 250, choukai: 250, dokkai: 250 });
+    expect(counts).toEqual({ moji_goi: 350, kaiwa: 350, choukai: 350, dokkai: 350 });
   });
 
   it("keeps new listening and reading material distinct and playable in practice and CBT", () => {
@@ -128,9 +143,9 @@ describe("JFT-Basic practice bank (1000 questions)", () => {
     expect(JFT_S2_EXPRESSIONS).toHaveLength(12);
   });
 
-  it("organizes all 1000 questions into neat sequential packs of at most 25 questions matching each section", () => {
+  it("organizes all 1400 questions into neat sequential packs of at most 25 questions matching each section", () => {
     const packs = buildJftPracticePacks(JFT_PRACTICE_QUESTIONS, 25);
-    expect(packs).toHaveLength(40);
+    expect(packs).toHaveLength(56);
     let total = 0;
     packs.forEach((p, idx) => {
       expect(p.packNumber).toBe(idx + 1);
@@ -144,6 +159,6 @@ describe("JFT-Basic practice bank (1000 questions)", () => {
       }
       total += p.questions.length;
     });
-    expect(total).toBe(1000);
+    expect(total).toBe(1400);
   });
 });

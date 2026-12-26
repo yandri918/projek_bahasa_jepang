@@ -578,7 +578,7 @@ const localized: Record<string, [string, Record<string,string> | null, string?]>
 
 export function japaneseQuestion(q: JftQuestion) {
   const [prompt, choices, visualCaptionJa] = localized[q.id] ?? [];
-  const promptJa = prompt ?? (q.section === "kaiwa"
+  const promptJa = q.promptJa ?? prompt ?? (q.section === "kaiwa"
     ? "会話に合う表現を選んでください。"
     : q.section === "moji_goi" && /baca/i.test(q.promptId)
       ? "【　】の言葉はどう読みますか。"

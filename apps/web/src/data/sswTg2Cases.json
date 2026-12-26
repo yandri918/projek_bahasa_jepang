@@ -1,0 +1,294 @@
+{
+  "agriculture": [
+    {
+      "title": "Tanah dan drainase",
+      "page": 7,
+      "manual": "CF",
+      "rows": [
+        ["雨後に水が残る", "Air menggenang setelah hujan", "排水溝を点検する", "Periksa saluran drainase", "根の過湿を防ぐ", "Mencegah akar terlalu basah", "水が引くまでの時間", "Waktu surut air"],
+        ["酸性の強さが不明", "Tingkat keasaman belum diketahui", "土壌のpHを測る", "Ukur pH tanah", "酸度調整の要否を判断する", "Menentukan perlunya koreksi keasaman", "土壌pHの測定値", "Nilai pH tanah"],
+        ["硬い層で根が曲がる", "Akar membelok di lapisan keras", "掘って硬盤の位置を探す", "Gali untuk mencari lapisan padat", "根域の制限を把握する", "Mengetahui batas ruang akar", "硬盤までの深さ", "Kedalaman lapisan padat"],
+        ["区画ごとに土質が異なる", "Tekstur tanah berbeda antarpetak", "区画別に採土する", "Ambil sampel per petak", "土質の差を診断に反映する", "Mempertahankan perbedaan tanah dalam analisis", "試料の区画番号", "Nomor petak tiap sampel"],
+        ["肥料の塩類集積が心配", "Ada dugaan penumpukan garam pupuk", "土壌の電気伝導度を調べる", "Periksa konduktivitas listrik tanah", "可溶性塩類の程度を推定する", "Memperkirakan kadar garam terlarut", "土壌ECの推移", "Tren EC tanah"]
+      ]
+    },
+    {
+      "title": "Benih dan pembibitan",
+      "page": 7,
+      "manual": "CF",
+      "rows": [
+        ["古い種子の発芽力が不明", "Daya kecambah benih lama belum pasti", "試しに一定数をまく", "Semai sejumlah benih uji", "使用できる種子の割合を見積もる", "Memperkirakan persentase benih layak", "試験の発芽率", "Persentase kecambah uji"],
+        ["苗が光の方へ傾く", "Bibit condong ke arah cahaya", "日当たりの偏りを調べる", "Periksa ketimpangan pencahayaan", "苗全体に光を届ける", "Meratakan pencahayaan bibit", "場所別の日照時間", "Durasi penyinaran per lokasi"],
+        ["トレーの端だけ乾く", "Hanya tepi baki yang kering", "散水範囲を見直す", "Tinjau jangkauan penyiraman", "水分むらを減らす", "Mengurangi ketimpangan kelembapan", "中央と端の水分差", "Selisih kelembapan tengah dan tepi"],
+        ["品種札が外れた", "Label varietas terlepas", "播種台帳と配置図を照合する", "Cocokkan catatan semai dan denah", "品種の混同を防ぐ", "Mencegah varietas tertukar", "トレーと品種の対応表", "Daftar varietas menurut baki"],
+        ["定植できる苗を選びたい", "Perlu memilih bibit siap pindah", "本葉と根鉢を観察する", "Amati daun sejati dan bola akar", "移植に適した生育を見極める", "Menilai kesiapan pindah tanam", "本葉数と根鉢の状態", "Jumlah daun sejati dan kondisi bola akar"]
+      ]
+    },
+    {
+      "title": "Jadwal dan pemupukan",
+      "page": 7,
+      "manual": "CF",
+      "rows": [
+        ["同じ科の作物が続く", "Tanaman sefamili ditanam beruntun", "異なる科で輪作を組む", "Rancang rotasi beda famili", "連作障害のリスクを下げる", "Mengurangi risiko gangguan tanam berulang", "過去の作付け履歴", "Riwayat tanam"],
+        ["基肥の量を決めたい", "Perlu menentukan pupuk dasar", "土壌診断と施肥基準を照合する", "Bandingkan hasil uji tanah dan pedoman pemupukan", "過剰施肥を避ける", "Menghindari pemupukan berlebih", "診断に基づく必要成分量", "Kebutuhan unsur menurut analisis"],
+        ["肥料の銘柄が変わった", "Produk pupuk berubah", "袋の成分表示を読み直す", "Periksa kembali komposisi pada karung", "同じ重量での成分差を把握する", "Menilai perbedaan kandungan pada berat sama", "窒素などの表示割合", "Persentase unsur seperti nitrogen"],
+        ["収穫が一日に集中する", "Panen menumpuk pada satu hari", "播種日を分散する", "Atur tanggal semai bertahap", "収穫作業を平準化する", "Meratakan beban kerja panen", "日別の収穫予定量", "Proyeksi panen per hari"],
+        ["空き畝の広さが不明", "Luas bedengan kosong belum jelas", "畝の長さと幅を測る", "Ukur panjang dan lebar bedengan", "実際の作付面積を求める", "Menghitung luas tanam aktual", "畝ごとの面積表", "Luas setiap bedengan"]
+      ]
+    },
+    {
+      "title": "Padi dan pengairan",
+      "page": 60,
+      "manual": "CF",
+      "rows": [
+        ["空のもみが種に混じる", "Gabah hampa tercampur benih", "種もみを選別する", "Seleksi gabah benih", "充実した種を確保する", "Mendapatkan benih bernas", "選別後の充実粒の割合", "Proporsi gabah bernas setelah seleksi"],
+        ["田面の高低差が大きい", "Permukaan sawah tidak rata", "代かき時に均平にする", "Ratakan saat pelumpuran", "水深を均一にする", "Meratakan kedalaman air", "地点別の水深差", "Selisih kedalaman air antartitik"],
+        ["田植え後に株が抜けた", "Ada rumpun hilang setelah tanam", "欠株の位置を調べる", "Petakan rumpun yang hilang", "補植の範囲を決める", "Menentukan area penyulaman", "欠株数と分布", "Jumlah dan sebaran rumpun hilang"],
+        ["水口を閉めても水位が下がる", "Air turun walau aliran masuk ditutup", "畦の漏水を調べる", "Periksa kebocoran pematang", "水の流出箇所を見つける", "Menemukan jalur air keluar", "畦の亀裂と水の流れ", "Retakan pematang dan aliran air"],
+        ["中干しの時期を検討中", "Sedang menilai waktu pengeringan tengah musim", "生育と分げつを確認する", "Periksa pertumbuhan dan anakan", "目標茎数への到達を判断する", "Menilai pencapaian target batang", "株当たりの茎数", "Jumlah batang per rumpun"]
+      ]
+    },
+    {
+      "title": "Panen dan pengolahan padi",
+      "page": 60,
+      "manual": "CF",
+      "rows": [
+        ["稲刈りの日を選ぶ", "Memilih hari panen padi", "穂の黄化を調査する", "Amati penguningan malai", "登熟の進み具合を判断する", "Menilai kematangan gabah", "黄化したもみの割合", "Proporsi bulir menguning"],
+        ["収穫直後のもみが湿っている", "Gabah baru dipanen masih lembap", "乾燥機の受入れを手配する", "Atur penerimaan mesin pengering", "高水分のままの放置を避ける", "Menghindari penumpukan gabah basah", "乾燥開始までの待ち時間", "Waktu tunggu sebelum pengeringan"],
+        ["乾燥終了を判断したい", "Perlu menentukan akhir pengeringan", "水分計で試料を測る", "Ukur sampel dengan alat ukur kadar air", "貯蔵前の水分を確かめる", "Memastikan kelembapan sebelum disimpan", "乾燥後の含水率", "Kadar air setelah pengeringan"],
+        ["玄米に殻付きの粒が残る", "Masih ada gabah bersekam dalam beras pecah kulit", "もみすりの仕上がりを調べる", "Periksa hasil pengupasan sekam", "脱ぷの不良を把握する", "Menilai sekam yang gagal terlepas", "未脱ぷ粒の割合", "Proporsi gabah belum terkupas"],
+        ["異なる田の米を区別したい", "Beras dari sawah berbeda perlu dibedakan", "収穫袋に圃場番号を付ける", "Labeli karung dengan nomor sawah", "生産場所を追跡できるようにする", "Menelusuri asal panen", "袋と水田の対応記録", "Catatan hubungan karung dan sawah"]
+      ]
+    },
+    {
+      "title": "Sayuran lapangan",
+      "page": 69,
+      "manual": "CF",
+      "rows": [
+        ["ジャガイモのいもが露出した", "Umbi kentang muncul di permukaan", "土寄せを行う", "Bumbun tanah", "いもへの直射光を防ぐ", "Melindungi umbi dari cahaya langsung", "露出したいもの数", "Jumlah umbi terbuka"],
+        ["ダイコンの発芽後に株が密集", "Lobak tumbuh terlalu rapat setelah berkecambah", "適切な間隔に間引く", "Jarangkan sesuai jarak tanam", "根が太る空間を確保する", "Memberi ruang pembesaran akar", "間引き後の株間", "Jarak tanaman setelah penjarangan"],
+        ["キュウリのつるが地面をはう", "Sulur mentimun menjalar di tanah", "ネットに誘引する", "Arahkan ke jaring penyangga", "つるを上に伸ばす", "Memandu sulur tumbuh ke atas", "ネットへの固定状態", "Kondisi ikatan pada jaring"],
+        ["キャベツの収穫判断に迷う", "Waktu panen kubis belum jelas", "結球の締まりを確認する", "Periksa kepadatan krop", "出荷に適した球を選ぶ", "Memilih krop siap kirim", "球の硬さと大きさ", "Kekerasan dan ukuran krop"],
+        ["一本仕立てのトマトに側枝が増えた", "Tomat sistem satu batang banyak cabang samping", "わき芽を整理する", "Atur tunas ketiak", "主枝中心に仕立てる", "Mempertahankan satu batang utama", "残った側枝の数", "Jumlah cabang samping tersisa"]
+      ]
+    },
+    {
+      "title": "Iklim rumah kaca",
+      "page": 80,
+      "manual": "CF",
+      "rows": [
+        ["晴天時に温室が暑すぎる", "Rumah kaca terlalu panas saat cerah", "換気窓の開閉を点検する", "Periksa bukaan ventilasi", "熱気を外へ逃がす", "Melepaskan udara panas", "換気前後の室温", "Suhu ruangan sebelum dan sesudah ventilasi"],
+        ["夜間の熱損失が大きい", "Panas banyak hilang malam hari", "保温カーテンの隙間を調べる", "Periksa celah tirai termal", "夜間の保温性を高める", "Memperbaiki retensi panas malam", "夜間の最低気温", "Suhu minimum malam"],
+        ["葉に朝露が長く残る", "Embun lama menempel di daun", "早朝の湿度を記録する", "Catat kelembapan dini hari", "結露しやすい時間を特定する", "Menentukan waktu rawan kondensasi", "明け方の相対湿度", "Kelembapan relatif menjelang pagi"],
+        ["夏の日射が強すぎる", "Radiasi matahari musim panas berlebih", "遮光資材を検討する", "Evaluasi bahan peneduh", "強光による葉焼けを抑える", "Mengurangi daun terbakar akibat cahaya kuat", "遮光率", "Persentase penaungan"],
+        ["温度計に直射日光が当たる", "Termometer terkena matahari langsung", "測定器の設置場所を直す", "Perbaiki posisi alat ukur", "気温の測定誤差を減らす", "Mengurangi galat pengukuran suhu", "基準温度計との差", "Selisih terhadap termometer acuan"]
+      ]
+    },
+    {
+      "title": "Irigasi dan sarana",
+      "page": 80,
+      "manual": "CF",
+      "rows": [
+        ["点滴口の一部が詰まる", "Sebagian penetes tersumbat", "各出口の吐出量を比べる", "Bandingkan debit tiap keluaran", "給水不足の列を特定する", "Menentukan baris yang kurang air", "一分間の吐出量", "Volume keluar per menit"],
+        ["養液の濃さが安定しない", "Kepekatan larutan nutrisi berubah-ubah", "養液のECを測定する", "Ukur EC larutan nutrisi", "濃度の変動を把握する", "Menilai fluktuasi konsentrasi", "養液ECの日変化", "Perubahan harian EC larutan"],
+        ["防虫網に破れがある", "Jaring serangga robek", "破損部分を補修する", "Perbaiki bagian rusak", "害虫の侵入口を塞ぐ", "Menutup jalur masuk hama", "補修後の網の隙間", "Celah jaring setelah perbaikan"],
+        ["停電後に自動散水が遅れる", "Penyiraman otomatis terlambat setelah listrik padam", "タイマーの時計を合わせる", "Setel ulang jam pengatur", "指定時刻に散水を始める", "Memulai penyiraman sesuai jadwal", "設定と実際の開始時刻の差", "Selisih waktu mulai aktual dan setelan"],
+        ["育苗台に水が片寄る", "Air terkumpul di satu sisi meja bibit", "台の傾きを調べる", "Periksa kemiringan meja", "育苗面を水平に保つ", "Menjaga permukaan pembibitan rata", "左右の高さの差", "Selisih tinggi sisi kiri dan kanan"]
+      ]
+    },
+    {
+      "title": "Pemeliharaan kebun buah",
+      "page": 95,
+      "manual": "CF",
+      "rows": [
+        ["枝が重なり樹冠の中が暗い", "Cabang tumpang tindih dan tajuk gelap", "混み合う枝を剪定する", "Pangkas cabang terlalu rapat", "樹冠内部に光を通す", "Memasukkan cahaya ke dalam tajuk", "樹冠内部の明るさ", "Intensitas cahaya dalam tajuk"],
+        ["幼果が付きすぎた", "Buah muda terlalu banyak", "適正な数まで摘果する", "Jarangkan buah sesuai target", "一果当たりの生育を支える", "Mendukung perkembangan tiap buah", "枝ごとの着果数", "Jumlah buah tiap cabang"],
+        ["受粉用品種との開花がずれる", "Waktu berbunga berbeda dengan varietas penyerbuk", "両品種の開花暦を比べる", "Bandingkan kalender bunga kedua varietas", "受粉可能な期間を見積もる", "Memperkirakan masa penyerbukan", "開花が重なる日数", "Jumlah hari berbunga bersamaan"],
+        ["果実の重みで枝が下がる", "Cabang melengkung karena berat buah", "支柱で枝を支える", "Sangga cabang dengan tiang", "枝折れを防ぐ", "Mencegah patah cabang", "枝のたわみ", "Besarnya lengkungan cabang"],
+        ["果皮に枝ずれの跡がある", "Kulit buah tergores ranting", "果実と枝の接触を調べる", "Periksa kontak buah dengan ranting", "こすれ傷を減らす", "Mengurangi luka gesekan", "擦り傷のある果実の割合", "Persentase buah tergores"]
+      ]
+    },
+    {
+      "title": "Sortasi dan pengiriman",
+      "page": 95,
+      "manual": "CF",
+      "rows": [
+        ["果実の甘さを数値化したい", "Ingin mengukur kemanisan buah", "糖度計を使う", "Gunakan refraktometer", "可溶性固形分を推定する", "Memperkirakan padatan terlarut", "糖度の測定値", "Nilai Brix"],
+        ["サイズ別の選果が必要", "Buah perlu disortir menurut diameter", "直径ゲージを使う", "Gunakan pengukur diameter", "大きさの規格をそろえる", "Menyeragamkan kelas ukuran", "果実の横径", "Diameter melintang buah"],
+        ["輸送後に打ち傷が多い", "Banyak buah memar setelah transportasi", "緩衝材の配置を見直す", "Tinjau penempatan bantalan", "輸送中の衝撃を和らげる", "Meredam benturan selama perjalanan", "到着時の打撲果率", "Persentase buah memar saat tiba"],
+        ["予冷後も品温が高い", "Suhu buah masih tinggi setelah prapendinginan", "箱の通風孔を点検する", "Periksa lubang udara kotak", "冷気を箱の内部まで通す", "Mengalirkan udara dingin ke dalam kotak", "箱の中心の品温", "Suhu produk di tengah kotak"],
+        ["箱の正味重量が合わない", "Berat bersih sekotak tidak sesuai", "空箱の風袋を確認する", "Periksa tara kotak kosong", "果実だけの重量を求める", "Menghitung berat buah saja", "総重量と風袋の差", "Selisih berat kotor dan tara"]
+      ]
+    },
+    {
+      "title": "Bunga dan pengelolaan panen",
+      "page": 122,
+      "manual": "CF",
+      "rows": [
+        ["切り花の長さにばらつき", "Panjang bunga potong bervariasi", "長さ別に選別する", "Sortir menurut panjang", "規格ごとに花束を作る", "Menyusun ikatan sesuai kelas panjang", "切り花の茎長", "Panjang tangkai"],
+        ["出荷先がつぼみの状態を指定", "Pembeli menentukan kondisi kuncup", "開花段階を照合する", "Cocokkan tahap mekar", "指定の咲き具合で出荷する", "Mengirim pada tingkat mekar pesanan", "つぼみの開き具合", "Derajat bukaan kuncup"],
+        ["鉢花が片側に傾く", "Bunga pot condong satu arah", "鉢の向きと光を点検する", "Periksa arah pot dan cahaya", "草姿の偏りを抑える", "Mengurangi ketimpangan bentuk tanaman", "株の傾き", "Kemiringan tanaman"],
+        ["花の色が注文と異なる", "Warna bunga berbeda dari pesanan", "色別の伝票を確認する", "Periksa slip berdasarkan warna", "指定色の誤出荷を防ぐ", "Mencegah salah kirim warna", "注文色と現物の一致率", "Kecocokan warna pesanan dan barang"],
+        ["一束の本数に誤差", "Jumlah tangkai per ikat keliru", "結束前に数え直す", "Hitung ulang sebelum mengikat", "一本単位の不足を防ぐ", "Mencegah kekurangan tangkai", "束ごとの本数", "Jumlah tangkai tiap ikat"]
+      ]
+    },
+    {
+      "title": "Keselamatan tim tanaman",
+      "page": 30,
+      "manual": "CMN",
+      "rows": [
+        ["始業前に機械のカバーが外れている", "Pelindung mesin terlepas sebelum kerja", "使用を止め責任者に報告する", "Hentikan penggunaan dan lapor penanggung jawab", "回転部への接触を防ぐ", "Mencegah kontak dengan bagian berputar", "保護カバーの固定状態", "Kondisi pengikat pelindung"],
+        ["畑の進入路が狭い", "Akses lahan sempit", "車幅と通路幅を比べる", "Bandingkan lebar kendaraan dan akses", "通行の可否を判断する", "Menilai apakah kendaraan dapat lewat", "通路の最小幅", "Lebar minimum jalan"],
+        ["新人が停止手順を理解していない", "Pekerja baru belum memahami prosedur berhenti", "指導者が停止方法を実演する", "Pembimbing memperagakan prosedur berhenti", "停止操作を習得させる", "Memastikan pekerja menguasai penghentian", "本人による手順の再現", "Demonstrasi ulang oleh pekerja"],
+        ["運搬車と歩行者の動線が交差する", "Jalur kendaraan angkut dan pejalan kaki berpotongan", "歩行区域を分ける", "Pisahkan zona pejalan kaki", "車両との接触を防ぐ", "Mencegah kontak dengan kendaraan", "歩車の交差地点数", "Jumlah perpotongan jalur"],
+        ["交代時に故障情報が伝わらない", "Kerusakan tidak disampaikan saat ganti sif", "引継ぎ表に異常を記入する", "Catat kelainan di lembar serah terima", "次の班に注意点を伝える", "Memberi tahu tim berikutnya", "引継ぎ表の確認欄", "Kolom konfirmasi serah terima"]
+      ]
+    }
+  ],
+  "livestock": [
+    {
+      "title": "Produksi susu",
+      "page": 37,
+      "manual": "LF",
+      "rows": [
+        ["一頭だけ乳量が減った", "Produksi susu satu sapi menurun", "個体別の乳量履歴を比べる", "Bandingkan riwayat susu individu", "減少の開始日を探す", "Menentukan awal penurunan", "日別の搾乳量", "Volume susu harian"],
+        ["牛群の頭数が変わった", "Jumlah sapi dalam kelompok berubah", "搾乳頭数で総乳量を割る", "Bagi total susu dengan jumlah sapi yang diperah", "一頭当たりの生産性を比べる", "Membandingkan produktivitas per ekor", "平均日乳量", "Rata-rata susu harian per ekor"],
+        ["生乳の集荷が遅れる", "Pengambilan susu terlambat", "冷却タンクの空き容量を確認する", "Periksa sisa kapasitas tangki pendingin", "次の搾乳分が入るか判断する", "Menilai kapasitas untuk pemerahan berikut", "タンクの残り容量", "Kapasitas tangki yang tersisa"],
+        ["乳成分の月別変化を知りたい", "Perlu mengetahui perubahan bulanan komposisi susu", "乳成分検査表を比較する", "Bandingkan laporan uji komposisi susu", "乳質の傾向をつかむ", "Menilai tren mutu susu", "乳脂肪率の推移", "Tren persentase lemak susu"],
+        ["搾乳記録の牛番号が不明", "Nomor sapi di catatan perah tidak jelas", "耳標と台帳を照合する", "Cocokkan tanda telinga dengan buku induk", "乳量を正しい牛に割り当てる", "Memasangkan hasil perah ke sapi yang benar", "個体識別番号", "Nomor identifikasi individu"]
+      ]
+    },
+    {
+      "title": "Kandang sapi perah",
+      "page": 119,
+      "manual": "LF",
+      "rows": [
+        ["牛床の敷料がぬれている", "Alas istirahat sapi basah", "乾いた敷料に替える", "Ganti alas kering", "休息場所を乾燥させる", "Menjaga tempat istirahat kering", "敷料の湿り具合", "Kelembapan alas"],
+        ["給水槽に汚れがある", "Bak minum kotor", "給水槽を清掃する", "Bersihkan bak minum", "清潔な飲み水を確保する", "Menyediakan air minum bersih", "槽内の汚れの有無", "Ada tidaknya kotoran dalam bak"],
+        ["牛が飼槽に集中して並べない", "Sapi berdesakan di palung pakan", "採食スペースを測る", "Ukur ruang makan ternak", "同時に食べられる頭数を把握する", "Menilai kapasitas makan bersama", "一頭当たりの飼槽幅", "Lebar palung per ekor"],
+        ["牛舎の空気がこもる", "Udara kandang pengap", "換気設備を点検する", "Periksa sistem ventilasi", "空気の流れを改善する", "Memperbaiki aliran udara", "牛舎内の風速", "Kecepatan udara kandang"],
+        ["通路で牛が滑る", "Sapi tergelincir di lorong", "床面の滑りやすさを調べる", "Periksa kelicinan lantai", "移動中の転倒を防ぐ", "Mencegah jatuh saat berjalan", "通路の転倒件数", "Jumlah kejadian jatuh di lorong"]
+      ]
+    },
+    {
+      "title": "Sapi potong",
+      "page": 55,
+      "manual": "LF",
+      "rows": [
+        ["肥育日数が群ごとに違う", "Lama penggemukan berbeda antarkelompok", "増体量を経過日数で割る", "Bagi pertambahan bobot dengan jumlah hari", "成長速度を比較する", "Membandingkan kecepatan pertumbuhan", "一日平均増体量", "Pertambahan bobot harian rata-rata"],
+        ["体重計の表示が空でもゼロにならない", "Timbangan kosong tidak menunjukkan nol", "使用前にゼロ点を確認する", "Periksa titik nol sebelum memakai", "計量のずれを防ぐ", "Mencegah kesalahan penimbangan", "無負荷時の表示", "Angka tanpa beban"],
+        ["同じ群で体格差が広がる", "Perbedaan ukuran tubuh satu kelompok melebar", "個体別に体重分布を調べる", "Periksa distribusi bobot individu", "成長のばらつきを把握する", "Menilai variasi pertumbuhan", "最大体重と最小体重の差", "Selisih bobot tertinggi dan terendah"],
+        ["出荷目標に近づいた", "Bobot mendekati target pengiriman", "目標体重と実測値を照合する", "Cocokkan bobot aktual dengan target", "出荷候補を選ぶ", "Memilih ternak calon kirim", "目標体重に達した頭数", "Jumlah ternak mencapai target"],
+        ["導入牛の出身が異なる", "Ternak baru berasal dari sumber berbeda", "購入記録を個体台帳に結び付ける", "Hubungkan catatan pembelian ke identitas ternak", "導入元を追跡する", "Melacak asal ternak", "個体ごとの導入先農場名と仕入先", "Catatan peternakan dan pemasok per ekor"]
+      ]
+    },
+    {
+      "title": "Pakan dan gudang",
+      "page": 55,
+      "manual": "LF",
+      "rows": [
+        ["乾草に異臭がある", "Rumput kering berbau tidak biasa", "該当ロットを分けて報告する", "Pisahkan dan laporkan lot terkait", "疑わしい飼料の誤使用を防ぐ", "Mencegah pemakaian pakan meragukan", "隔離したロット番号", "Nomor lot yang dipisahkan"],
+        ["配合飼料の残量が少ない", "Pakan campuran hampir habis", "在庫を一日使用量で割る", "Bagi stok dengan pemakaian harian", "発注の時期を判断する", "Menentukan waktu pemesanan", "在庫で賄える日数", "Jumlah hari cakupan stok"],
+        ["飼料袋の使用期限が異なる", "Tanggal kedaluwarsa pakan berbeda", "期限の近い順に並べる", "Urutkan dari batas terdekat", "期限切れの廃棄を減らす", "Mengurangi limbah kedaluwarsa", "袋別の使用期限", "Batas pemakaian per karung"],
+        ["飼料の実在庫が少ない", "Stok fisik pakan kurang dari catatan", "入庫と払出しを照合する", "Cocokkan penerimaan dan pengeluaran", "帳簿との差を追う", "Menelusuri selisih pembukuan", "帳簿量と実測量の差", "Selisih stok buku dan fisik"],
+        ["粗飼料の水分がロットで異なる", "Kelembapan hijauan berbeda per lot", "乾物量に換算する", "Konversi ke bahan kering", "水分を除いて比較する", "Membandingkan tanpa pengaruh air", "乾物率", "Persentase bahan kering"]
+      ]
+    },
+    {
+      "title": "Induk dan anak babi",
+      "page": 65,
+      "manual": "LF",
+      "rows": [
+        ["母豚の次の分娩予定を知りたい", "Perlu perkiraan waktu induk melahirkan", "交配記録を確認する", "Periksa catatan perkawinan", "分娩準備の予定を立てる", "Merencanakan persiapan kelahiran", "交配年月日", "Tanggal perkawinan"],
+        ["母豚ごとの産子数を比べたい", "Perlu membandingkan jumlah anak per induk", "分娩別に出生頭数を集計する", "Rekap kelahiran setiap persalinan", "一腹の規模を把握する", "Menilai jumlah anak per kelahiran", "一腹当たりの産子数", "Jumlah anak per kelahiran"],
+        ["離乳日が群ごとに異なる", "Tanggal sapih berbeda setiap kelompok", "生年月日から離乳日まで数える", "Hitung hari lahir sampai penyapihan", "離乳時の年齢をそろえて比較する", "Membandingkan berdasarkan umur sapih", "離乳日齢", "Umur sapih dalam hari"],
+        ["子豚の保温区域に温度むらがある", "Suhu area hangat anak babi tidak merata", "床付近の温度を数か所で測る", "Ukur suhu dekat lantai di beberapa titik", "冷えやすい位置を見つける", "Menemukan titik dingin", "場所別の温度差", "Selisih suhu antartitik"],
+        ["子豚の移動先が分からない", "Tujuan pemindahan anak babi tidak diketahui", "移動前後の豚房番号を照合する", "Cocokkan nomor kandang awal dan tujuan", "群の移動経路を追う", "Melacak perpindahan kelompok", "移動先の豚房番号", "Nomor kandang tujuan"]
+      ]
+    },
+    {
+      "title": "Penggemukan babi",
+      "page": 130,
+      "manual": "LF",
+      "rows": [
+        ["豚房ごとに広さが異なる", "Luas kandang babi bervariasi", "有効面積を頭数で割る", "Bagi luas efektif dengan jumlah babi", "飼育空間を比較する", "Membandingkan ruang pemeliharaan", "一頭当たりの床面積", "Luas lantai per ekor"],
+        ["給餌器の下に飼料が散らばる", "Pakan tercecer di bawah alat pakan", "給餌器の開口部を点検する", "Periksa bukaan alat pakan", "こぼれによる損失を減らす", "Mengurangi pakan tercecer", "床に落ちた飼料の重量", "Berat pakan di lantai"],
+        ["一つの給水器から水が出ない", "Satu alat minum tidak mengalir", "代替給水を確保し修理を頼む", "Sediakan air alternatif dan minta perbaikan", "飲水の中断を防ぐ", "Mencegah putusnya akses air", "使用可能な給水器数", "Jumlah alat minum berfungsi"],
+        ["豚の出荷後に頭数が合わない", "Jumlah babi tidak cocok setelah pengiriman", "出荷伝票と残頭数を照合する", "Cocokkan surat pengiriman dan sisa ternak", "出荷数の差を特定する", "Menemukan selisih jumlah terkirim", "出荷前後の頭数差", "Perbedaan populasi sebelum dan sesudah kirim"],
+        ["豚房の清掃が予定より遅い", "Pembersihan kandang terlambat", "作業工程別に時間を測る", "Ukur waktu setiap tahap kerja", "遅れの原因工程を探す", "Menemukan tahap penyebab keterlambatan", "工程別の所要時間", "Durasi tiap tahap"]
+      ]
+    },
+    {
+      "title": "Ayam petelur",
+      "page": 73,
+      "manual": "LF",
+      "rows": [
+        ["鶏群の規模が異なる", "Ukuran populasi ayam berbeda", "産卵数を飼育羽数で割る", "Bagi jumlah telur harian dengan jumlah ayam petelur", "産卵成績を同じ尺度で比較する", "Membandingkan produktivitas telur secara setara", "一日当たりの産卵率", "Persentase produksi telur harian"],
+        ["卵の大きさを重量で分けたい", "Perlu mengelompokkan telur menurut berat", "選卵機の重量設定を確認する", "Periksa setelan berat mesin sortir", "規格別に卵をそろえる", "Menyeragamkan kelas berat telur", "卵一個の重量", "Berat per butir"],
+        ["集卵後にひびが増えた", "Retak bertambah setelah pengumpulan telur", "搬送中の衝突箇所を調べる", "Cari titik benturan saat pengangkutan", "破卵を減らす", "Mengurangi telur pecah", "工程ごとの破卵率", "Persentase telur pecah per tahap"],
+        ["卵に汚れが多く付く", "Banyak telur kotor", "集卵ベルトの清潔さを点検する", "Periksa kebersihan sabuk pengumpul", "表面の汚れを減らす", "Mengurangi kotoran permukaan", "汚卵の割合", "Persentase telur kotor"],
+        ["産卵日が違う卵を扱う", "Menangani telur dengan tanggal produksi berbeda", "採卵日別に箱を表示する", "Beri label kotak menurut tanggal pengumpulan", "日付の混同を防ぐ", "Mencegah tanggal tertukar", "箱の採卵日表示", "Label tanggal pengumpulan pada kotak"]
+      ]
+    },
+    {
+      "title": "Ayam pedaging",
+      "page": 96,
+      "manual": "LF",
+      "rows": [
+        ["異なる日齢の群の体重を評価する", "Menilai bobot kelompok berbeda umur", "日齢別の成長表と比べる", "Bandingkan dengan grafik pertumbuhan sesuai umur", "発育の目安からの差を知る", "Mengetahui penyimpangan dari acuan pertumbuhan", "日齢別の標準体重との差", "Selisih dari bobot acuan menurut umur"],
+        ["鶏舎の入口だけで体重を測っている", "Penimbangan hanya di pintu kandang", "複数の区域から抽出する", "Ambil sampel dari beberapa zona", "標本の偏りを減らす", "Mengurangi bias sampel", "採取区域の分布", "Sebaran zona sampling"],
+        ["飼料の利用効率を比べたい", "Ingin membandingkan efisiensi pakan", "飼料消費量を増体量で割る", "Bagi pakan termakan dengan kenaikan bobot", "増体に必要な飼料量を評価する", "Menilai kebutuhan pakan per kenaikan bobot", "飼料要求率", "Rasio konversi pakan"],
+        ["敷料が給水管の下だけぬれる", "Alas basah hanya di bawah pipa air", "接続部からの水漏れを調べる", "Periksa kebocoran sambungan", "局所的な水漏れを見つける", "Menemukan kebocoran lokal", "接続部の水滴", "Tetesan di sambungan"],
+        ["鶏が一か所に集中している", "Ayam berkumpul di satu titik", "鶏舎内の分布と環境を記録する", "Catat sebaran ayam dan lingkungan", "場所と行動の関係を探る", "Menelaah kaitan lokasi dan perilaku", "区域ごとの羽数と室温", "Jumlah ayam dan suhu per zona"]
+      ]
+    },
+    {
+      "title": "Pengamatan ternak",
+      "page": 149,
+      "manual": "LF",
+      "rows": [
+        ["牛が片脚をかばって歩く", "Sapi tampak menghindari tumpuan satu kaki", "歩き方を記録し報告する", "Catat dan laporkan pola berjalan", "歩行異常を共有する", "Menyampaikan kelainan berjalan", "左右の歩幅の差", "Perbedaan langkah kiri dan kanan"],
+        ["飼槽の残りが急に増えた", "Sisa di palung tiba-tiba bertambah", "給与量と残餌を照合する", "Cocokkan pakan diberikan dan sisa", "実際の採食量を把握する", "Menilai konsumsi pakan aktual", "給与量から残餌を引いた量", "Pakan diberikan dikurangi sisa"],
+        ["一頭だけ群れから離れた", "Satu ternak memisahkan diri", "離れた個体の行動を報告する", "Laporkan perilaku individu yang menyendiri", "群れとの行動差を伝える", "Mengomunikasikan perbedaan perilaku dari kelompok", "群れを離れた時刻", "Waktu memisahkan diri"],
+        ["いつもと違うふんを発見", "Menemukan kotoran tidak biasa", "ふんの外観と場所を記録する", "Catat tampilan dan lokasi kotoran", "排せつ物の変化を伝える", "Menyampaikan perubahan kotoran", "ふんの形と色", "Bentuk dan warna kotoran"],
+        ["牛の反すうが少なく見える", "Sapi tampak jarang memamah biak", "同じ時間帯の反すうを比較する", "Bandingkan aktivitas memamah pada waktu setara", "反すう行動の変化を確認する", "Memeriksa perubahan perilaku memamah biak", "観察時間内の反すう回数", "Frekuensi memamah selama observasi"]
+      ]
+    },
+    {
+      "title": "Kebersihan peternakan",
+      "page": 115,
+      "manual": "LF",
+      "rows": [
+        ["入場記録のない訪問者がいる", "Ada pengunjung tanpa catatan masuk", "受付で入場簿を確認する", "Periksa buku masuk di penerimaan", "人の出入りを追跡する", "Menelusuri lalu lintas orang", "訪問者名と入場時刻", "Nama pengunjung dan waktu masuk"],
+        ["外用の靴と畜舎用の靴が混在", "Sepatu luar bercampur dengan alas kaki kandang", "履き替え場所を区分する", "Pisahkan tempat ganti alas kaki", "外の汚れの持込みを減らす", "Mengurangi masuknya kotoran luar", "専用靴の保管位置", "Lokasi penyimpanan sepatu khusus"],
+        ["清掃道具の所属が分からない", "Peralatan kebersihan tidak jelas milik kandang mana", "畜舎別に色分けする", "Beri kode warna per kandang", "道具の取り違えを防ぐ", "Mencegah alat tertukar", "柄の識別色", "Warna identitas gagang"],
+        ["点検時に防鳥網の穴を発見", "Jaring penghalau burung berlubang", "破れた網の補修を手配する", "Atur perbaikan jaring rusak", "野鳥の侵入を防ぐ", "Mencegah burung liar masuk", "網の破損箇所数", "Jumlah kerusakan jaring"],
+        ["手洗い場の備品が不足", "Persediaan tempat cuci tangan menipis", "石けん等の補充担当を決める", "Tunjuk petugas isi ulang sabun dan perlengkapan", "手洗い用品を切らさない", "Menjaga persediaan cuci tangan", "洗浄用品の残量", "Sisa perlengkapan cuci tangan"]
+      ]
+    },
+    {
+      "title": "Keselamatan di kandang",
+      "page": 115,
+      "manual": "LF",
+      "rows": [
+        ["牛の移動中に退路が狭い", "Jalur keluar pekerja sempit saat sapi dipindah", "退避場所を事前に確保する", "Siapkan tempat menghindar sebelum bekerja", "家畜と壁の間に挟まれるのを防ぐ", "Menghindari terjepit ternak dan dinding", "退避経路の幅", "Lebar jalur menghindar"],
+        ["柵の留め具が緩い", "Pengunci pagar longgar", "移動前に修理を依頼する", "Minta perbaikan sebelum pemindahan", "家畜の逸走を防ぐ", "Mencegah ternak lepas", "扉の施錠状態", "Kondisi kunci pintu pagar"],
+        ["夜間の通路が暗い", "Lorong gelap pada malam hari", "照明の点灯を確認する", "Periksa fungsi lampu", "夜の足元を見やすくする", "Meningkatkan visibilitas pijakan malam", "通路の明るさ", "Penerangan lorong"],
+        ["運搬作業で合図が統一されていない", "Isyarat pengangkutan tidak seragam", "合図役と停止信号を決める", "Tentukan pemberi isyarat dan sinyal berhenti", "作業者の意思を合わせる", "Menyelaraskan komunikasi tim", "全員による合図の復唱", "Pengulangan tanda oleh seluruh tim"],
+        ["飼料袋が通路に積まれている", "Karung pakan menumpuk di lorong", "指定の保管区画に移す", "Pindahkan ke area penyimpanan", "通行の妨げを除く", "Menghilangkan penghalang jalan", "通路上の荷物の数", "Jumlah barang di lorong"]
+      ]
+    },
+    {
+      "title": "Pelaporan dan pembagian tugas",
+      "page": 1,
+      "manual": "CMN",
+      "rows": [
+        ["作業開始の記録が抜けている", "Catatan awal kerja hilang", "本人と出勤記録を確認する", "Cek catatan masuk bersama pekerja", "実際の始業時刻を確かめる", "Menentukan waktu mulai sebenarnya", "出勤打刻時刻", "Jam presensi masuk"],
+        ["休憩の順番が重なる", "Giliran istirahat bertabrakan", "交代の時間表を調整する", "Sesuaikan jadwal bergiliran", "休憩中も担当者を確保する", "Menjaga ketersediaan petugas saat istirahat", "休憩中の配置人数", "Jumlah petugas saat istirahat"],
+        ["週末の担当が未定", "Petugas akhir pekan belum jelas", "休日予定と当番表を照合する", "Cocokkan rencana libur dengan piket", "休日の担当漏れを防ぐ", "Mencegah kekosongan piket hari libur", "未割当の当番枠", "Slot piket tanpa petugas"],
+        ["給与明細と勤務表の時間が違う", "Jam pada slip gaji dan jadwal kerja berbeda", "実働時間の集計を見直す", "Periksa ulang rekap jam aktual", "計算に使った時間を検証する", "Memverifikasi jam dasar penghitungan", "期間内の総実働時間", "Total jam aktual periode tersebut"],
+        ["新人に担当内容が伝わっていない", "Pekerja baru belum memahami tugas", "作業分担を説明し復唱を求める", "Jelaskan pembagian tugas dan minta pengulangan", "担当範囲の誤解を減らす", "Mengurangi salah paham tentang tanggung jawab", "本人が説明した担当内容", "Tugas yang dijelaskan kembali pekerja"]
+      ]
+    }
+  ]
+}

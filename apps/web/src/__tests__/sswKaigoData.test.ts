@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { appliedKaigo } from "@/data/sswKaigoApplied";
 import {
   KAIGO_CHAPTER_1_DIALOGUES,
   KAIGO_CHAPTER_1_QUESTIONS,
@@ -60,8 +61,20 @@ describe("SSW Kaigo Bab 1 dataset integrity", () => {
     }
   });
 
-  it("contains 100 total unique SSW Kaigo CBT questions across 5 Prometric packs", () => {
-    expect(KAIGO_EXAM_PACKS).toHaveLength(5);
+  it("retains 100 legacy questions and adds 28 packs of 25", () => {
+    expect(new Set(KAIGO_EXAM_PACKS.map(p=>p.id)).size).toBe(33);
+    expect(appliedKaigo).toHaveLength(28);
+    for(const pack of appliedKaigo){
+      expect(pack.items).toHaveLength(25);
+      for(const q of pack.items){
+        const key=q.options.find(o=>o.key===q.correctKey)!;
+        expect(q.explanationId).toContain(key.textJa);
+        expect(q.explanationId).toContain(key.textId);
+        expect(new Set(q.options.map(o=>o.textJa)).size).toBe(4);
+        expect(new Set(q.options.map(o=>o.textId)).size).toBe(4);
+        expect(q.questionId+q.questionJa+q.explanationId).not.toContain("undefined");
+      }
+    }
     const all = [
       ...KAIGO_CHAPTER_1_QUESTIONS,
       ...KAIGO_CHAPTER_2_QUESTIONS,
@@ -70,8 +83,11 @@ describe("SSW Kaigo Bab 1 dataset integrity", () => {
       ...KAIGO_JAPANESE_EXAM_QUESTIONS,
     ];
     expect(all).toHaveLength(100);
+    all.push(...appliedKaigo.flatMap(p=>p.items));
+    expect(new Set(all.map(q=>q.questionJa)).size).toBe(800);
+    expect(new Set(all.map(q=>q.questionId)).size).toBe(800);
     const ids = new Set(all.map((q) => q.id));
-    expect(ids.size).toBe(100);
+    expect(ids.size).toBe(800);
     for (const q of all) {
       expect(q.options).toHaveLength(4);
       expect(q.options.some((o) => o.key === q.correctKey)).toBe(true);
