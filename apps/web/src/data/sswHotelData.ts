@@ -8,6 +8,25 @@ export interface HotelMetricRow {
   detail: string;
 }
 
+export interface HotelManualPart {
+  id: string;
+  partLabel: string;
+  titleId: string;
+  titleJa: string;
+  summaryId: string;
+  sections: Array<{
+    heading: string;
+    points: string[];
+  }>;
+}
+
+export interface HotelJtaGlossaryItem {
+  ja: string;
+  reading: string;
+  meaningId: string;
+  noteId: string;
+}
+
 export interface HotelQuestion {
   id: string;
   packId: HotelPackId;
@@ -47,6 +66,144 @@ export const HOTEL_KEY_METRICS: HotelMetricRow[] = [
   { topic: "Keselamatan Kebakaran & Gempa", standard: "JANGAN pakai lift · Arahkan ke tangga darurat", detail: "Prioritas utama menyelamatkan nyawa tamu, padamkan api awal jika aman, dan pandu lewat 非常口 (pintu darurat)" },
   { topic: "Privasi Tamu (個人情報保護)", standard: "Dilarang menyebut nomor kamar keras-keras", detail: "Saat check-in tunjuk nomor kamar di kartu tanpa mengucapkannya keras; jangan beri info tamu ke pihak luar tanpa izin" },
   { topic: "Standar Kelulusan CAIPT", standard: "Minimal 65% (Ujian Tulis + Praktik)", detail: "Ujian SSW 1 Perhotelan menguji pengetahuan tertulis (CBT) dan skenario pelayanan pelanggan" },
+];
+
+export const HOTEL_JTA_MANUAL_PARTS: HotelManualPart[] = [
+  {
+    id: "jta-part-1",
+    partLabel: "Bagian I · 生活編",
+    titleId: "Panduan Hidup & Administrasi di Jepang (Manual Resmi 観光庁)",
+    titleJa: "日本で暮らし、働くために",
+    summaryId:
+      "Bekal wajib bagi pekerja SSW Perhotelan sejak mendarat di Jepang: izin tinggal, sewa apartemen, pendaftaran penduduk, asuransi, bank, HP, sampah, rumah sakit, remitansi, dan kesiapsiagaan bencana.",
+    sections: [
+      {
+        heading: "1. Status Tinggal SSW 1 (在留資格) & Pendaftaran Penduduk (住民登録)",
+        points: [
+          "SSW 1 Perhotelan (特定技能1号・宿泊): masa tinggal diperpanjang tiap 1 tahun/6 bulan/4 bulan hingga total maksimal 5 tahun; syarat bahasa JLPT N4 atau JFT-Basic A2; pada dasarnya tidak membawa keluarga.",
+          "Wajib lapor alamat (住民登録) ke kantor kota/kelurahan (市区町村) dalam 14 hari sejak menetap sambil membawa Zairyu Card & paspor; telat tanpa alasan sah berisiko denda hingga pencabutan izin tinggal.",
+          "Asuransi Sosial (社会保険): di perusahaan/korporasi atau usaha tertentu ≥ 5 karyawan tetap wajib ikut Asuransi Kesehatan & Pensiun Kesejahteraan (premi 50% perusahaan, 50% pekerja dipotong gaji). Jika tidak wajib, daftar Asuransi Kesehatan Nasional & Pensiun Nasional (usia 20–60 thn) di balai kota.",
+        ],
+      },
+      {
+        heading: "2. Sewa Rumah (部屋探し), Bank, HP & Pengiriman Uang",
+        points: [
+          "Sewa Rumah: pahami 敷金 (uang jaminan/deposit, dikembalikan saat keluar setelah potong biaya perbaikan) vs 礼金 (uang terima kasih ke pemilik, TIDAK kembali), biasanya masing-masing 1–2 bulan sewa; perlu 連帯保証人 (penjamin) atau perusahaan penjamin, serta 原状回復義務 (kewajiban mengembalikan kondisi rumah).",
+          "Bank & HP: buka rekening pada hari kerja dengan Zairyu Card, stempel/inkan, & ID karyawan. DILARANG KERAS menjual, membeli, atau meminjamkan rekening bank maupun kartu SIM ke orang lain (tindak pidana!).",
+          "Pengiriman Uang ke Luar Negeri (海外送金): gunakan rekening pribadi lewat bank/ATM/aplikasi resmi; dilarang mengirim uang atas nama orang lain.",
+        ],
+      },
+      {
+        heading: "3. Pemilahan Sampah, Rumah Sakit & Siaga Bencana (防災)",
+        points: [
+          "Sampah: pisahkan sesuai aturan kota tempat tinggal — Sampah mudah terbakar (dapur/kertas), tidak mudah terbakar (kaca/keramik/logam/elektronik kecil), daur ulang/資源 (botol PET, kaleng, kardus, kain), dan sampah besar/粗大ごみ (furnitur, sepeda).",
+          "Rumah Sakit: selalu bawa kartu asuransi kesehatan (tanpa kartu bayar 100%); RS besar ≥ 500 tempat tidur biasanya meminta surat rujukan (紹介状); isi formulir gejala (問診票) dan tebus resep (処方箋) di apotek.",
+          "Siaga Bencana: siapkan stok air & makanan minimal 3 hari, pasang penahan furnitur agar tidak jatuh, hafalkan 2–3 rute evakuasi (避難経路), dan siapkan tas darurat (senter, baterai, radio, helm, sarung tangan, toilet darurat).",
+        ],
+      },
+    ],
+  },
+  {
+    id: "jta-part-2",
+    partLabel: "Bagian II · 業務編",
+    titleId: "Standar Kerja, Shift, 5 Bidang Tugas & Hak Pekerja Hotel",
+    titleJa: "宿泊業で働くための知識・ノウハウ",
+    summaryId:
+      "Etika profesional di hotel dan ryokan Jepang berdasarkan buku resmi Japan Tourism Agency (観光庁): salam & keigo, penampilan, siklus kerja 24 jam, rapat serah terima, detail 5 tugas, keluhan, dan cuti.",
+    sections: [
+      {
+        heading: "1. Salam, Keigo Dasar & Penampilan (身だしなみ)",
+        points: [
+          "Keigo wajib di hotel: makan → 召し上がる (hormat) / いただく (merendah); pergi/datang → いらっしゃる / 参る; melihat → ご覧になる / 拝見する.",
+          "Cek penampilan sebelum shift (di depan cermin / saling cek dengan rekan): seragam bersih & disetrika, rambut rapi, kuku pendek, napas segar, janggut rapi (pria), bebas bau badan, sepatu bersih (khusus ryokan perhatikan kerapian kimono/yukata staf).",
+          "Siklus Kerja 24 Jam (シフト制): pahami jadwal shift pagi (早番), shift akhir (遅番), dan shift malam (夜勤); datang lebih awal, aktif berbagi 5W1H saat rapat serah terima (引き継ぎ), dan jangan ragu melaporkan kesalahan maupun usulan perbaikan.",
+        ],
+      },
+      {
+        heading: "2. Poin Kunci 5 Bidang Tugas Penginapan (観光庁)",
+        points: [
+          "Front Office: kuitansi (領収書) bernilai ≥ ¥50.000 wajib ditempeli materai pendapatan (収入印紙); fasilitas onsen memungut pajak onsen (入湯税) biasanya untuk usia SMP ke atas; tamu asing non-residen wajib fotokopi paspor; shift malam umumnya dijaga minimal 2 staf.",
+          "Perencanaan & Humas: dilarang menggunakan data pribadi reservasi (nama/email/telepon) untuk promosi acara tanpa persetujuan terpisah; dilarang memakai foto/video promosi yang memuat wajah tamu tanpa izin.",
+          "Pelayanan Pelanggan & Restoran: DILARANG menolak tamu disabilitas yang membawa anjing penolong (補助犬: anjing pemandu/pendengar/asisten); di restoran cek alergi & pantangan, tolak alkohol untuk usia < 20 tahun & pengemudi, serta segera ganti sumpit/sendok yang jatuh ke lantai.",
+          "Tugas Terkait (関連業務): toko suvenir (wajib cek usia ≥ 20 tahun untuk rokok/alkohol) serta inspeksi/penggantian amenitas kamar (selalu minta izin jika ada tamu, siapkan TV berteks untuk tamu tunarungu & penempatan barang mudah dijangkau untuk pengguna kursi roda).",
+        ],
+      },
+      {
+        heading: "3. Keluhan Pelanggan & Hak Istirahat / Cuti (休憩・休暇)",
+        points: [
+          "Penanganan Keluhan (クレーム): jika kelalaian kita, segera minta maaf tulus; meski bukan salah kita, jangan berdebat di tempat — dengarkan alasan tamu lalu konsultasikan dengan atasan/rekan untuk solusi (perbaikan alat atau pindah kamar).",
+          "Hak Pekerja: jam kerja, waktu istirahat, dan hari libur tertulis di kontrak kerja dilindungi oleh UU Standar Ketenagakerjaan (労働基準法), UU Upah Minimum (最低賃金法), dan UU K3 (労働安全衛生法). Jika ingin mengambil cuti di luar shift, konsultasikan lebih awal ke atasan.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "jta-part-3",
+    partLabel: "Bagian III · キャリア編",
+    titleId: "Pengembangan Karier & Aturan Pindah Kerja SSW Perhotelan",
+    titleJa: "宿泊業でのキャリア形成",
+    summaryId:
+      "Peluang karier jangka panjang SDM asing di industri pariwisata Jepang beserta batasan resmi perpindahan tempat kerja untuk pemegang visa SSW 1.",
+    sections: [
+      {
+        heading: "1. Peran Strategis SDM Asing & Contoh Langkah Karier Senior",
+        points: [
+          "Industri penginapan Jepang sangat membutuhkan perspektif staf asing untuk melayani wisatawan mancanegara (inbound): pembuatan situs/pamflet multibahasa, perbaikan papan petunjuk (signage), hingga perencanaan acara.",
+          "Contoh jenjang karier nyata senior asing (dari manual 観光庁): Sekolah Bahasa Jepang → Lulus JLPT N2 & Ujian SSW Perhotelan → Staf Front Office & Restoran → Instruktur Karyawan Baru → Target Manajer Hotel (dapat lanjut ke SSW 2 Perhotelan!).",
+        ],
+      },
+      {
+        heading: "2. Aturan Pindah Kerja (転職) Pemegang SSW 1",
+        points: [
+          "Pindah kerja hanya diperbolehkan dalam bidang industri yang SAMA (dari penginapan ke fasilitas penginapan lain).",
+          "Wajib memastikan perusahaan tujuan memenuhi syarat hukum penerimaan SSW (dapat dikonfirmasi ke perusahaan atau Organisasi Pendukung Terdaftar / 登録支援機関).",
+          "Diskusikan lebih awal dengan atasan saat ini mengenai tanggal berhenti, pembayaran gaji terakhir, dan sisa hari cuti agar disepakati bersama secara baik.",
+        ],
+      },
+    ],
+  },
+  {
+    id: "jta-part-4",
+    partLabel: "Bagian IV · 資料編",
+    titleId: "Nomor Darurat & Saluran Bantuan Bahasa Asing di Jepang",
+    titleJa: "役立つ情報・緊急連絡先",
+    summaryId:
+      "Daftar kontak darurat penting dan saluran konsultasi resmi multibahasa (termasuk Bahasa Indonesia) yang wajib disimpan setiap pekerja SSW di Jepang.",
+    sections: [
+      {
+        heading: "1. Nomor Darurat Nasional Jepang",
+        points: [
+          "119 — Ambulans (sakit/cedera mendadak) & Pemadam Kebakaran: sebutkan 「救急です」(ambulans) atau 「火事です」(kebakaran), lokasi, situasi, nama, & nomor telepon. Jika kesulitan bahasa Jepang, gunakan aplikasi terjemahan atau minta bantuan orang sekitar.",
+          "110 — Polisi (kecelakaan lalu lintas atau kejahatan): pindah ke tempat aman dulu, sebutkan 「事故です」(kecelakaan) atau 「事件です」(kejahatan), lokasi, ciri pelaku (jika kejahatan), nama, & nomor kontak.",
+        ],
+      },
+      {
+        heading: "2. Saluran Konsultasi Medis & Imigrasi Multibahasa",
+        points: [
+          "AMDA International Medical Information Center (Konsultasi & terjemahan medis telepon): 03-6233-9266 (Senin–Jumat 10:00–15:00, tutup hari libur & 29 Des–3 Jan).",
+          "Pusat Dukungan Konsultasi Terpadu Orang Asing (Imigrasi & Izin Tinggal): 03-3202-5535 / 03-5155-4039 — tersedia layanan Bahasa Indonesia (Selasa), Inggris, Mandarin, Vietnam, dll.",
+          "Pusat Konsultasi Saitama (048-833-3296) & Hamamatsu One-Stop Center (053-458-2170) untuk panduan imigrasi, ketenagakerjaan, dan kehidupan sehari-hari.",
+        ],
+      },
+    ],
+  },
+];
+
+export const HOTEL_JTA_GLOSSARY: HotelJtaGlossaryItem[] = [
+  { ja: "健康保険", reading: "けんこうほけん", meaningId: "Asuransi Kesehatan", noteId: "Sistem asuransi publik untuk meringankan biaya pengobatan saat sakit/cedera" },
+  { ja: "厚生年金保険", reading: "こうせいねんきんほけん", meaningId: "Asuransi Pensiun Kesejahteraan", noteId: "Program pensiun bagi karyawan perusahaan; iuran dibagi 50:50" },
+  { ja: "国民年金保険", reading: "こくみんねんきんほけん", meaningId: "Asuransi Pensiun Nasional", noteId: "Wajib bagi seluruh penduduk di Jepang berusia 20–60 tahun" },
+  { ja: "控除", reading: "こうじょ", meaningId: "Potongan / Pengurangan", noteId: "Pengurangan nominal tertentu (mis. pajak/asuransi dari gaji atau biaya dari deposit)" },
+  { ja: "最低賃金法", reading: "さいていちんぎんほう", meaningId: "UU Upah Minimum", noteId: "Hukum yang mewajibkan pemberi kerja membayar upah minimal sesuai standar prefektur" },
+  { ja: "処方箋", reading: "しょほうせん", meaningId: "Resep Dokter", noteId: "Dokumen dari dokter berisi jenis dan dosis obat untuk ditebus di apotek" },
+  { ja: "収入印紙", reading: "しゅうにゅういんし", meaningId: "Materai Pendapatan", noteId: "Materai resmi pemerintah yang ditempel pada kuitansi ≥ ¥50.000" },
+  { ja: "賃貸借契約", reading: "ちんたいしゃくけいやく", meaningId: "Perjanjian Sewa Rumah", noteId: "Kontrak resmi antara penyewa dan pemilik properti saat menyewa apartemen" },
+  { ja: "入湯税", reading: "にゅうとうぜい", meaningId: "Pajak Pemandian Air Panas (Onsen)", noteId: "Pajak daerah bagi tamu yang menggunakan fasilitas sumber air panas" },
+  { ja: "補助犬", reading: "ほじょけん", meaningId: "Anjing Penolong (Disabilitas)", noteId: "Anjing pemandu tunanetra/pendengar/asisten; hotel dilarang menolak" },
+  { ja: "問診票", reading: "もんしんひょう", meaningId: "Formulir Kuesioner Medis", noteId: "Lembar isian nama, usia, gejala, dan riwayat alergi saat berobat di RS" },
+  { ja: "連帯保証人", reading: "れんたいほしょうにん", meaningId: "Penjamin Bersama", noteId: "Pihak yang menanggung sewa/ganti rugi jika penyewa gagal bayar" },
+  { ja: "労働基準法", reading: "ろうどうきじゅんほう", meaningId: "UU Standar Ketenagakerjaan", noteId: "Aturan standar minimum jam kerja, lembur, istirahat, dan cuti pekerja" },
+  { ja: "労働安全衛生法", reading: "ろうどうあんぜんえいせいほう", meaningId: "UU Keselamatan & Kesehatan Kerja (K3)", noteId: "Hukum untuk menjamin keselamatan, kesehatan, dan lingkungan kerja nyaman" },
 ];
 
 export const HOTEL_CBT_QUESTIONS: HotelQuestion[] = HOTEL_BANK_ALL;

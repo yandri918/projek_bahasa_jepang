@@ -4,8 +4,11 @@ import React, { useMemo, useState } from "react";
 import {
   Award,
   BedDouble,
+  BookOpen,
   CheckCircle2,
   ClipboardCheck,
+  ExternalLink,
+  PhoneCall,
   RotateCcw,
   Table2,
   Volume2,
@@ -14,12 +17,14 @@ import {
 import {
   HOTEL_CBT_QUESTIONS,
   HOTEL_EXAM_PACKS,
+  HOTEL_JTA_GLOSSARY,
+  HOTEL_JTA_MANUAL_PARTS,
   HOTEL_KEY_METRICS,
   type HotelPackId,
 } from "@/data/sswHotelData";
 import { addUserXpCloud } from "@/lib/accountSync";
 
-type HotelTab = "cbt" | "ringkasan";
+type HotelTab = "cbt" | "ringkasan" | "manual";
 
 function speakJa(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -85,7 +90,7 @@ export function SswHotelWorkspace() {
         </div>
       </div>
 
-      {/* 2-Tab Bar */}
+      {/* 3-Tab Bar */}
       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto rounded-2xl border border-[#192741]/10 bg-white p-2 shadow-sm sm:flex-wrap sm:p-2.5">
         {(
           [
@@ -98,6 +103,11 @@ export function SswHotelWorkspace() {
               id: "ringkasan",
               label: "2. Tabel Standar & Rumus Hotel (12 Poin)",
               icon: Table2,
+            },
+            {
+              id: "manual",
+              label: "3. Manual Hidup, Kerja & Karier (観光庁)",
+              icon: BookOpen,
             },
           ] as const
         ).map((item) => {
@@ -119,6 +129,126 @@ export function SswHotelWorkspace() {
           );
         })}
       </div>
+
+      {/* TAB 3: MANUAL RESMI JAPAN TOURISM AGENCY (観光庁) */}
+      {tab === "manual" && (
+        <div className="space-y-4">
+          <div className="rounded-3xl border border-[#08665B]/25 bg-[#FAF9F5] p-4 shadow-xs sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-[11px] font-bold text-[#08665B]">
+                  <BookOpen className="h-3.5 w-3.5" /> Badan Pariwisata Jepang (観光庁 · JTA)
+                </span>
+                <h3 className="mt-2 text-base font-extrabold text-[#141413] sm:text-lg">
+                  Manual Hidup, Kerja, Karier &amp; Darurat di Industri Penginapan Jepang
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#192741]/75">
+                  Ringkasan terstruktur dari buku manual resmi <em>Japan Tourism Agency</em> (4
+                  Bagian lengkap) untuk bekal praktis sebelum dan selama bekerja di hotel/ryokan
+                  Jepang.
+                </p>
+              </div>
+              <a
+                href="https://www.mlit.go.jp/kankocho/page06_000018.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#08665B] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#065249] sm:w-auto"
+              >
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" /> Portal Resmi 観光庁 (MLIT)
+              </a>
+            </div>
+
+            {/* Emergency Numbers Strip */}
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {[
+                { label: "Ambulans & Kebakaran", val: "119", note: "救急 / 火事" },
+                { label: "Polisi Jepang", val: "110", note: "事故 / 事件" },
+                { label: "Medis Asing (AMDA)", val: "03-6233-9266", note: "Sen–Jum 10–15" },
+                { label: "Imigrasi (B. Indonesia)", val: "03-3202-5535", note: "Layanan Selasa" },
+              ].map((em) => (
+                <div
+                  key={em.label}
+                  className="rounded-2xl border border-[#E6DFD8] bg-white p-3 text-left"
+                >
+                  <div className="flex items-center gap-1 text-[10.5px] font-bold text-[#192741]/60">
+                    <PhoneCall className="h-3 w-3 text-[#08665B]" /> {em.label}
+                  </div>
+                  <div className="mt-0.5 text-sm font-black text-[#08665B]">{em.val}</div>
+                  <div className="text-[10px] text-[#192741]/55">{em.note}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {HOTEL_JTA_MANUAL_PARTS.map((part) => (
+            <article
+              key={part.id}
+              className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-sm sm:p-6"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-[#08665B]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
+                  {part.partLabel}
+                </span>
+                <span className="text-xs font-semibold text-[#192741]/60">{part.titleJa}</span>
+              </div>
+              <h3 className="mt-1.5 text-base font-bold text-[#192741] sm:text-lg">
+                {part.titleId}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/75">{part.summaryId}</p>
+
+              <div className="mt-4 space-y-3">
+                {part.sections.map((sec) => (
+                  <div
+                    key={sec.heading}
+                    className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4"
+                  >
+                    <h4 className="text-xs font-bold text-[#08665B] sm:text-sm">{sec.heading}</h4>
+                    <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#192741]/85">
+                      {sec.points.map((pt, i) => (
+                        <li key={i}>{pt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+
+          {/* Official JTA Glossary */}
+          <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-sm sm:p-6">
+            <h3 className="text-base font-bold text-[#192741]">
+              Glosarium Istilah Resmi Hidup &amp; Kerja Jepang ({HOTEL_JTA_GLOSSARY.length} Istilah
+              · Audio JP)
+            </h3>
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              {HOTEL_JTA_GLOSSARY.map((item) => (
+                <div
+                  key={item.ja}
+                  className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-3.5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="text-sm font-bold text-[#192741]">{item.ja}</div>
+                      <div className="text-[11px] font-semibold text-[#08665B]">
+                        {item.reading} · {item.meaningId}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => speakJa(item.ja)}
+                      className="rounded-lg bg-white p-1.5 text-[#08665B] shadow-2xs hover:bg-[#08665B] hover:text-white"
+                      title="Dengar pelafalan Jepang"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <p className="mt-1.5 text-xs text-[#192741]/75">{item.noteId}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
 
       {/* TAB 2: QUICK REFERENCE TABLE */}
       {tab === "ringkasan" && (
