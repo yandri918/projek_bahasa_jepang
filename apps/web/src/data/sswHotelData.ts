@@ -27,6 +27,13 @@ export interface HotelJtaGlossaryItem {
   noteId: string;
 }
 
+export interface HotelCaiptTrapItem {
+  statementJa: string;
+  statementId: string;
+  isTrue: boolean;
+  reasonId: string;
+}
+
 export interface HotelQuestion {
   id: string;
   packId: HotelPackId;
@@ -65,7 +72,87 @@ export const HOTEL_KEY_METRICS: HotelMetricRow[] = [
   { topic: "Etika Pemandian Umum (大浴場/温泉)", standard: "Bilas badan dulu · Handuk jangan masuk air", detail: "Tamu wajib mencuci badan sebelum berendam, ikat rambut panjang, tidak memakai baju renang, dan handuk kecil ditaruh di kepala/pinggir" },
   { topic: "Keselamatan Kebakaran & Gempa", standard: "JANGAN pakai lift · Arahkan ke tangga darurat", detail: "Prioritas utama menyelamatkan nyawa tamu, padamkan api awal jika aman, dan pandu lewat 非常口 (pintu darurat)" },
   { topic: "Privasi Tamu (個人情報保護)", standard: "Dilarang menyebut nomor kamar keras-keras", detail: "Saat check-in tunjuk nomor kamar di kartu tanpa mengucapkannya keras; jangan beri info tamu ke pihak luar tanpa izin" },
-  { topic: "Standar Kelulusan CAIPT", standard: "Minimal 65% (Ujian Tulis + Praktik)", detail: "Ujian SSW 1 Perhotelan menguji pengetahuan tertulis (CBT) dan skenario pelayanan pelanggan" },
+  { topic: "Standar Kelulusan CAIPT", standard: "Minimal 65% (Ujian Tulis 30 Soal + Praktek 2 Soal)", detail: "Ujian SSW 1 Perhotelan terdiri dari 30 soal tertulis (CBT) dan 2 soal praktik pelayanan" },
+  { topic: "Ukuran Lebar Bed Hotel (ベッドの幅)", standard: "Semi-Double 120 · Double 140 · Queen 160 · King 180 cm", detail: "Tipe kamar: 洋室 (Barat), 和室 (Jepang), 和洋室 (Campuran), Hollywood Twin (2 single dirapatkan), 露天風呂付き客室" },
+  { topic: "Jam Check-in / Check-out Umum JP", standard: "IN 14:00–15:00 · OUT 10:00–11:00 (~20 jam)", detail: "Kamar TIDAK otomatis dipakai 24 jam penuh; berbeda tergantung paket menginap" },
+  { topic: "5 Cara Komunikasi Tamu Tunarungu", standard: "手話 · 筆談 · ジェスチャー · 口話 · 空書", detail: "Bahasa isyarat, tulisan (筆談), gestur, gerak mulut (口話), dan menulis di udara (空書)" },
+  { topic: "Istilah Kuliner Restoran Hotel", standard: "ハイボール · ムニエル · かいせき料理", detail: "Highball = wiski + air soda (炭酸水); Meunière = ikan garam+lada+tepung dipanggang mentega; Kaiseki = course Jepang" },
+  { topic: "Posisi Duduk Kehormatan (上座)", standard: "Paling jauh dari pintu / dekat tokonoma", detail: "Penyajian makanan selalu dimulai dari tamu di posisi 上座 (Kamiza); di lift jauh dari panel tombol" },
+];
+
+export const HOTEL_CAIPT_TRAPS: HotelCaiptTrapItem[] = [
+  {
+    statementJa: "チェックインより24時間まで、客室を利用することができる。",
+    statementId: "Kamar hotel dapat digunakan selama 24 jam penuh terhitung sejak jam check-in.",
+    isTrue: false,
+    reasonId: "SALAH (×). Standar umum di Jepang adalah check-in 14:00/15:00 dan check-out 10:00/11:00 keesokan hari (~20 jam), tergantung paket.",
+  },
+  {
+    statementJa: "宿泊施設で現金支払の時、各国の通貨で精算することが可能である。",
+    statementId: "Saat membayar tunai di penginapan Jepang, tamu bisa membayar dengan mata uang negara masing-masing.",
+    isTrue: false,
+    reasonId: "SALAH (×). Pembayaran tunai di Jepang menggunakan Yen Jepang (kecuali ada layanan penukaran uang terpisah).",
+  },
+  {
+    statementJa: "避難口は2ヵ所以上でなければならない。",
+    statementId: "Pintu darurat evakuasi (避難口) wajib tersedia di 2 lokasi atau lebih.",
+    isTrue: true,
+    reasonId: "BENAR (○). Jalur evakuasi wajib minimal 2 rute berbeda dan harus dipahami staf sebelum bertugas.",
+  },
+  {
+    statementJa: "メタサーチでは、ホームページのプランが自動的に掲載される。",
+    statementId: "Di metasearch (Trivago/Google Hotels), paket dari situs resmi hotel otomatis tampil sendiri.",
+    isTrue: false,
+    reasonId: "SALAH (×). Paket web hotel tidak muncul otomatis di metasearch; perlu integrasi/kontrak khusus.",
+  },
+  {
+    statementJa: "従業員の個人SNSであれば、勤務している宿泊施設で知り得た情報を流してもよい。",
+    statementId: "Boleh membagikan informasi hotel/tamu di media sosial pribadi milik pegawai.",
+    isTrue: false,
+    reasonId: "SALAH (×). Melanggar kewajiban kerahasiaan (守秘義務) dan perlindungan data pribadi.",
+  },
+  {
+    statementJa: "お泊まりいただいたお客様に対して、お客様の同意を得た上でイベント情報を送付しても良い。",
+    statementId: "Boleh mengirim info acara/promosi ke tamu yang pernah menginap jika sudah mendapat persetujuan mereka.",
+    isTrue: true,
+    reasonId: "BENAR (○). Kunci utamanya adalah persetujuan eksplisit (同意) dari tamu terlebih dahulu.",
+  },
+  {
+    statementJa: "会釈でも常に45度の角度でするべきである。",
+    statementId: "Saat melakukan salam membungkuk Eshaku (会釈), sudutnya harus selalu 45 derajat.",
+    isTrue: false,
+    reasonId: "SALAH (×). Eshaku = 15°, Keirei = 30°, dan Saikeirei = 45°.",
+  },
+  {
+    statementJa: "お年寄りのお客様は、「おじいちゃん」「おばあちゃん」と呼ぶ。",
+    statementId: "Tamu lanjut usia sebaiknya dipanggil 'Ojiichan' atau 'Obaachan' (kakek/nenek).",
+    isTrue: false,
+    reasonId: "SALAH (×). Semua tamu tanpa memandang usia wajib dipanggil 「お客様」 atau dengan nama belakang + 様.",
+  },
+  {
+    statementJa: "聴覚障害のお客様とのコミュニケーションには、手話・筆談・ジェスチャー・口話・空書の五つの手段がある。",
+    statementId: "Ada 5 cara komunikasi dengan tamu tunarungu: bahasa isyarat, tulisan, gestur, gerak mulut, dan menulis di udara.",
+    isTrue: true,
+    reasonId: "BENAR (○). Kelima metode tersebut adalah standar komunikasi inklusif CAIPT.",
+  },
+  {
+    statementJa: "お客様が呼んでいなければ、注文を聞きにいってはならない。",
+    statementId: "Jika tamu restoran belum memanggil, staf tidak boleh mendatangi untuk menanyakan pesanan.",
+    isTrue: false,
+    reasonId: "SALAH (×). Tergantung situasi (mis. tamu sudah menutup menu/melihat sekeliling), staf boleh proaktif menghampiri dengan sopan.",
+  },
+  {
+    statementJa: "魚に塩と胡椒をし、小麦粉をまぶし、バターで焼き上げたものは「ムニエル」という料理である。",
+    statementId: "Ikan yang dibumbui garam-merica, dibalur tepung terigu, lalu dipanggang mentega disebut Meunière (ムニエル).",
+    isTrue: true,
+    reasonId: "BENAR (○). Begitu pula Highball (ハイボール) adalah campuran wiski dan air soda (炭酸水).",
+  },
+  {
+    statementJa: "有給休暇は入社した月から使用可能である。",
+    statementId: "Cuti berbayar (有給休暇) dapat langsung digunakan sejak bulan pertama masuk kerja.",
+    isTrue: false,
+    reasonId: "SALAH (×). Menurut UU Ketenagakerjaan Jepang, hak cuti berbayar baru muncul setelah bekerja 6 bulan terus-menerus dengan kehadiran ≥ 80%.",
+  },
 ];
 
 export const HOTEL_JTA_MANUAL_PARTS: HotelManualPart[] = [

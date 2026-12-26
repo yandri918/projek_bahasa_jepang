@@ -15,6 +15,7 @@ import {
   XCircle,
 } from "lucide-react";
 import {
+  HOTEL_CAIPT_TRAPS,
   HOTEL_CBT_QUESTIONS,
   HOTEL_EXAM_PACKS,
   HOTEL_JTA_GLOSSARY,
@@ -101,7 +102,7 @@ export function SswHotelWorkspace() {
             },
             {
               id: "ringkasan",
-              label: "2. Tabel Standar & Rumus Hotel (12 Poin)",
+              label: "2. Standar, Ukuran Bed & Jebakan ○/× CAIPT",
               icon: Table2,
             },
             {
@@ -250,36 +251,86 @@ export function SswHotelWorkspace() {
         </div>
       )}
 
-      {/* TAB 2: QUICK REFERENCE TABLE */}
+      {/* TAB 2: QUICK REFERENCE TABLE + CAIPT TRUE/FALSE TRAPS */}
       {tab === "ringkasan" && (
-        <section className="overflow-hidden rounded-3xl border border-[#08665B]/20 bg-white shadow-sm">
-          <div className="flex items-center gap-2 bg-[#192741] px-5 py-3.5 text-white">
-            <Table2 className="h-4 w-4 text-emerald-300" />
-            <h3 className="text-sm font-bold">
-              Tabel Hafalan Wajib SSW Perhotelan (CAIPT · Front, KPI, Hukum &amp; Darurat)
-            </h3>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-[#FAF8F3] text-[#192741]/75">
-                <tr>
-                  <th className="px-4 py-2.5 font-bold">Topik Kunci</th>
-                  <th className="px-4 py-2.5 font-bold text-[#08665B]">Standar / Rumus</th>
-                  <th className="px-4 py-2.5 font-bold">Keterangan Operasional</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#192741]/10">
-                {HOTEL_KEY_METRICS.map((row) => (
-                  <tr key={row.topic} className="hover:bg-[#FAF9F5]">
-                    <td className="px-4 py-2.5 font-bold text-[#192741]">{row.topic}</td>
-                    <td className="px-4 py-2.5 font-semibold text-[#08665B]">{row.standard}</td>
-                    <td className="px-4 py-2.5 text-[#192741]/80">{row.detail}</td>
+        <div className="space-y-4">
+          <section className="overflow-hidden rounded-3xl border border-[#08665B]/20 bg-white shadow-sm">
+            <div className="flex items-center gap-2 bg-[#192741] px-5 py-3.5 text-white">
+              <Table2 className="h-4 w-4 text-emerald-300" />
+              <h3 className="text-sm font-bold">
+                Tabel Hafalan Wajib SSW Perhotelan (CAIPT · Ukuran Bed, Kamiza, KPI, Hukum &amp; Darurat)
+              </h3>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-[#FAF8F3] text-[#192741]/75">
+                  <tr>
+                    <th className="px-4 py-2.5 font-bold">Topik Kunci</th>
+                    <th className="px-4 py-2.5 font-bold text-[#08665B]">Standar / Rumus</th>
+                    <th className="px-4 py-2.5 font-bold">Keterangan Operasional</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+                </thead>
+                <tbody className="divide-y divide-[#192741]/10">
+                  {HOTEL_KEY_METRICS.map((row) => (
+                    <tr key={row.topic} className="hover:bg-[#FAF9F5]">
+                      <td className="px-4 py-2.5 font-bold text-[#192741]">{row.topic}</td>
+                      <td className="px-4 py-2.5 font-semibold text-[#08665B]">{row.standard}</td>
+                      <td className="px-4 py-2.5 text-[#192741]/80">{row.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-sm sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span className="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-[10.5px] font-bold text-amber-900">
+                  Jebakan Ujian Resmi CAIPT · Benar (○) vs Salah (×)
+                </span>
+                <h3 className="mt-1.5 text-base font-bold text-[#192741]">
+                  {HOTEL_CAIPT_TRAPS.length} Pernyataan Jebakan Paling Sering Keluar di Ujian Hotel
+                </h3>
+              </div>
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {HOTEL_CAIPT_TRAPS.map((trap, i) => (
+                <div
+                  key={trap.statementJa}
+                  className={`rounded-2xl border p-3.5 text-xs ${
+                    trap.isTrue
+                      ? "border-emerald-500/25 bg-emerald-50/50"
+                      : "border-rose-500/25 bg-rose-50/50"
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <span
+                      className={`inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-[10px] font-extrabold ${
+                        trap.isTrue ? "bg-emerald-600 text-white" : "bg-rose-600 text-white"
+                      }`}
+                    >
+                      #{i + 1} · {trap.isTrue ? "○ BENAR" : "× SALAH"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => speakJa(trap.statementJa)}
+                      className="rounded-lg bg-white p-1.5 text-[#08665B] shadow-2xs hover:bg-[#08665B] hover:text-white"
+                      title="Dengar kalimat Jepang"
+                    >
+                      <Volume2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  <p className="mt-2 font-bold text-[#192741]">{trap.statementJa}</p>
+                  <p className="mt-0.5 text-[#192741]/70">{trap.statementId}</p>
+                  <p className="mt-2 rounded-xl bg-white/85 px-2.5 py-2 leading-relaxed text-[#192741]/85">
+                    {trap.reasonId}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
       )}
 
       {/* TAB 1: BANK CBT CAIPT (6 PAKET · 150 SOAL) */}

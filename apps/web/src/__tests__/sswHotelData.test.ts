@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  HOTEL_CAIPT_TRAPS,
   HOTEL_CBT_QUESTIONS,
   HOTEL_EXAM_PACKS,
   HOTEL_JTA_GLOSSARY,
@@ -18,8 +19,9 @@ describe("sswHotelData (SSW Perhotelan / 宿泊業 CAIPT)", () => {
     expect(hotel?.badge).toContain("150 Soal");
   });
 
-  it("provides 12 CAIPT quick-reference metrics and 4-part JTA manual with 14 glossary items", () => {
-    expect(HOTEL_KEY_METRICS.length).toBeGreaterThanOrEqual(12);
+  it("provides 17 CAIPT metrics, 12 True/False traps, and 4-part JTA manual with 14 glossary items", () => {
+    expect(HOTEL_KEY_METRICS.length).toBeGreaterThanOrEqual(17);
+    expect(HOTEL_CAIPT_TRAPS).toHaveLength(12);
     expect(HOTEL_JTA_MANUAL_PARTS).toHaveLength(4);
     expect(HOTEL_JTA_GLOSSARY).toHaveLength(14);
   });
