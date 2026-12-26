@@ -92,12 +92,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [drawerQuery, setDrawerQuery] = useState("");
   const [darkMode, setDarkMode] = useState(false);
 
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    setDrawerQuery("");
+  };
+
   useEffect(() => {
     if (!drawerOpen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setDrawerOpen(false);
+      if (e.key === "Escape") closeDrawer();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
@@ -212,7 +217,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="fixed inset-0 z-50 md:hidden print:hidden">
           <div
             className="absolute inset-0 bg-[#192741]/45 backdrop-blur-[1px]"
-            onClick={() => setDrawerOpen(false)}
+            onClick={closeDrawer}
           />
           <div className="absolute inset-y-0 right-0 flex w-80 max-w-[88vw] flex-col bg-white p-4 shadow-2xl">
             <div className="flex items-center justify-between border-b border-[#192741]/10 pb-3">
@@ -227,7 +232,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
               <button
                 type="button"
-                onClick={() => setDrawerOpen(false)}
+                onClick={closeDrawer}
                 aria-label="Tutup menu"
                 className="flex h-9 w-9 items-center justify-center rounded-xl text-[#192741]/70 hover:bg-[#FAF8F3]"
               >
@@ -248,56 +253,71 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <nav className="mt-3 flex flex-1 flex-col gap-4 overflow-y-auto pr-1 pb-6">
-              {NAV_GROUPS.map((group) => {
+              {(() => {
                 const q = drawerQuery.trim().toLowerCase();
-                const items = q
-                  ? group.items.filter((i) => i.label.toLowerCase().includes(q))
-                  : group.items;
-                if (items.length === 0) return null;
-                return (
-                  <div key={group.title} className="space-y-1">
-                    <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#192741]/45">
-                      {group.title}
+                const filteredGroups = NAV_GROUPS.map((group) => ({
+                  ...group,
+                  items: q
+                    ? group.items.filter((i) => i.label.toLowerCase().includes(q))
+                    : group.items,
+                })).filter((g) => g.items.length > 0);
+                const showAdmin = !q || "admin cms (no-code)".includes(q);
+
+                if (filteredGroups.length === 0 && !showAdmin) {
+                  return (
+                    <div className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] px-4 py-6 text-center text-xs text-[#192741]/65">
+                      Menu tidak ditemukan untuk &ldquo;{drawerQuery.trim()}&rdquo;.
                     </div>
-                    {items.map((item) => {
-                      const Icon = item.icon;
-                      const active = pathname === item.href;
-                      return (
+                  );
+                }
+
+                return (
+                  <>
+                    {filteredGroups.map((group) => (
+                      <div key={group.title} className="space-y-1">
+                        <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-[#192741]/45">
+                          {group.title}
+                        </div>
+                        {group.items.map((item) => {
+                          const Icon = item.icon;
+                          const active = pathname === item.href;
+                          return (
+                            <Link
+                              key={item.href}
+                              href={item.href}
+                              onClick={closeDrawer}
+                              className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
+                                active
+                                  ? "bg-[#08665B] text-white"
+                                  : "text-[#192741]/80 hover:bg-[#FAF8F3]"
+                              }`}
+                            >
+                              <Icon className="h-4 w-4 shrink-0" />
+                              {item.label}
+                            </Link>
+                          );
+                        })}
+                      </div>
+                    ))}
+
+                    {showAdmin && (
+                      <div className="mt-2 border-t border-[#192741]/10 pt-2">
                         <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => {
-                            setDrawerOpen(false);
-                            setDrawerQuery("");
-                          }}
-                          className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
-                            active
+                          href="/admin"
+                          onClick={closeDrawer}
+                          className={`flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${
+                            pathname === "/admin"
                               ? "bg-[#08665B] text-white"
-                              : "text-[#192741]/80 hover:bg-[#FAF8F3]"
+                              : "bg-[#FAF8F3] text-[#192741]/80"
                           }`}
                         >
-                          <Icon className="h-4 w-4 shrink-0" />
-                          {item.label}
+                          <ShieldCheck className="h-4 w-4 shrink-0" /> Admin CMS (No-Code)
                         </Link>
-                      );
-                    })}
-                  </div>
+                      </div>
+                    )}
+                  </>
                 );
-              })}
-
-              <div className="mt-2 border-t border-[#192741]/10 pt-2">
-                <Link
-                  href="/admin"
-                  onClick={() => setDrawerOpen(false)}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition ${
-                    pathname === "/admin"
-                      ? "bg-[#08665B] text-white"
-                      : "bg-[#FAF8F3] text-[#192741]/80"
-                  }`}
-                >
-                  <ShieldCheck className="h-4 w-4 shrink-0" /> Admin CMS (No-Code)
-                </Link>
-              </div>
+              })()}
             </nav>
           </div>
         </div>

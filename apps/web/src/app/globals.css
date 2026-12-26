@@ -37,19 +37,25 @@ a,
   display: none;
 }
 
-/* Mobile-specific ergonomics (prevent iOS input zoom & tighten horizontal overflow) */
+/* Mobile-specific ergonomics (prevent iOS input zoom & preserve Tailwind table utilities) */
 @media (max-width: 640px) {
+  input:not([type]),
   input[type="text"],
   input[type="search"],
   input[type="email"],
   input[type="number"],
+  input[type="password"],
   textarea,
   select {
     font-size: 16px;
   }
+}
 
-  table {
-    font-size: 12px;
+@layer base {
+  @media (max-width: 640px) {
+    table {
+      font-size: 12px;
+    }
   }
 }
 
