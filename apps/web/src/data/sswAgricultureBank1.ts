@@ -1,5 +1,6 @@
 import type { AgriPackId, AgriQuestion } from "./sswAgricultureData";
 
+import { questionJaById } from "./sswQuestionJa";
 type ChoiceKey = "A" | "B" | "C" | "D";
 type RawAgriQ = [
   id: string,
@@ -31,7 +32,7 @@ export function mapRawAgriQuestions(rows: RawAgriQ[]): AgriQuestion[] {
       packId,
       subTopic,
       questionId,
-      ...(questionJa ? { questionJa } : {}),
+      questionJa: questionJa || questionJaById[id],
       ...(colorSwatch ? { colorSwatch } : {}),
       options: keys.map((k, idx) => ({ key: k, text: rotated[idx] })),
       correctKey: keys[newCorrectIdx],

@@ -1,5 +1,6 @@
 import type { LivestockPackId, LivestockQuestion } from "./sswLivestockData";
 
+import { questionJaById } from "./sswQuestionJa";
 type ChoiceKey = "A" | "B" | "C" | "D";
 type RawLivestockQ = [
   id: string,
@@ -29,7 +30,7 @@ function mapRawLivestockQuestions(rows: RawLivestockQ[]): LivestockQuestion[] {
       packId,
       subTopic,
       questionId,
-      ...(questionJa ? { questionJa } : {}),
+      questionJa: questionJa || questionJaById[id],
       options: keys.map((k, idx) => ({ key: k, text: rotated[idx] })),
       correctKey: keys[newCorrectIdx],
       explanationId,

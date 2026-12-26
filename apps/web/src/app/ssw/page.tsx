@@ -52,6 +52,7 @@ import { SswAgricultureWorkspace } from "@/components/SswAgricultureWorkspace";
 import { SswLivestockWorkspace } from "@/components/SswLivestockWorkspace";
 import { SswFoodWorkspace } from "@/components/SswFoodWorkspace";
 import { SswRestaurantWorkspace } from "@/components/SswRestaurantWorkspace";
+import { SswPractice } from "@/components/SswPractice";
 
 type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt" | "nihongo";
 type VocabCategory = "all" | KaigoVocabItem["category"];
@@ -176,8 +177,7 @@ export default function SswModulePage() {
   const scorePct =
     checkedCount > 0 ? Math.round((correctCount / filteredQuestions.length) * 100) : 0;
 
-  const activeSectorObj =
-    SSW_SECTORS.find((s) => s.id === selectedSector) ?? SSW_SECTORS[0];
+
 
   return (
     <div className="space-y-6">
@@ -189,7 +189,7 @@ export default function SswModulePage() {
               <HeartHandshake className="h-3.5 w-3.5" /> Modul Tokutei Ginou (特定技能 · SSW)
             </span>
             <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#141413] sm:text-2xl">
-              Persiapan Ujian Keterampilan SSW — 5 Bidang Aktif (850 Soal CBT)
+              Persiapan Ujian Keterampilan SSW — 6 Bidang Aktif · 850 Soal CBT + Latihan Tambahan
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
               Ekosistem terpadu setelah lulus <strong>JFT-Basic A2</strong>: pelajari materi resmi
@@ -255,7 +255,7 @@ export default function SswModulePage() {
         </div>
       </section>
 
-      {/* Agriculture, Livestock, Food Manufacturing & Restaurant Active Workspaces */}
+      <SswPractice key={selectedSector} sector={selectedSector} />
       {selectedSector === "agriculture" ? (
         <SswAgricultureWorkspace />
       ) : selectedSector === "livestock" ? (
@@ -264,60 +264,7 @@ export default function SswModulePage() {
         <SswFoodWorkspace />
       ) : selectedSector === "restaurant" ? (
         <SswRestaurantWorkspace />
-      ) : selectedSector !== "kaigo" ? (
-        <section className="rounded-3xl border border-[#192741]/12 bg-white p-8 text-center shadow-sm">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FAF8F3] text-[#08665B]">
-            <Lock className="h-6 w-6" />
-          </div>
-          <h2 className="mt-3 text-lg font-bold text-[#192741]">
-            Bidang SSW {activeSectorObj.nameId} ({activeSectorObj.nameJa}) — Segera Hadir
-          </h2>
-          <p className="mx-auto mt-1.5 max-w-xl text-xs leading-relaxed text-[#192741]/70">
-            Fokus ujian: {activeSectorObj.examSummary}. Target kelulusan:{" "}
-            <strong>{activeSectorObj.passingScore}</strong>. Saat ini 5 bidang sudah aktif:{" "}
-            <strong>Kaigo</strong>, <strong>Pengolahan Makanan</strong>,{" "}
-            <strong>Restoran</strong>, <strong>Pertanian Tanaman</strong>, dan{" "}
-            <strong>Peternakan</strong>.
-          </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedSector("kaigo")}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white hover:bg-[#065249]"
-            >
-              <HeartHandshake className="h-3.5 w-3.5" /> Kaigo (100 Soal)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSector("food")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
-            >
-              Pengolahan Makanan (150 Soal)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSector("restaurant")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
-            >
-              Restoran (150 Soal)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSector("agriculture")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
-            >
-              Pertanian (300 Soal)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedSector("livestock")}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] bg-white px-4 py-2 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
-            >
-              Peternakan (150 Soal)
-            </button>
-          </div>
-        </section>
-      ) : (
+      ) : selectedSector === "hotel" ? null : (
         <>
           {/* Kaigo Bab 1 KPI Strip */}
           <div className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
