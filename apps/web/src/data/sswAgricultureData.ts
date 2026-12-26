@@ -126,145 +126,280 @@ export const AGRI_CHAPTERS: AgriChapter[] = [
   {
     id: "agri-ch1",
     code: "Bab 1",
-    titleId: "Dasar Budidaya & Fisiologi Tanaman",
-    titleJa: "作物栽培の基礎と植物生理",
-    reading: "さくもつさいばいのきそとしょくぶつせいり",
+    titleId: "Pertanian Umum di Jepang & Aturan Karantina (hlm. 1)",
+    titleJa: "日本の農業一般と検疫ルール",
+    reading: "にほんののうぎょういっぱんとけんえきルール",
     summaryId:
-      "Klasifikasi tanaman pangan (padi, sayuran, buah), fungsi organ vegetatif vs generatif, fotosintesis, respirasi, transpirasi, syarat perkecambahan, dan pengelompokan famili tanaman untuk rotasi lahan.",
+      "Karakteristik geografis & 4 musim pertanian Jepang, ragam produk pertanian utama (padi, sayuran, buah, bunga), serta aturan karantina wajib saat masuk ke Jepang.",
     sections: [
       {
-        heading: "1. Padi, Sayuran & Pohon Buah di Jepang",
+        heading: "1. Karakteristik Pertanian Jepang (4 Musim & Geografis)",
         points: [
-          "Padi budidaya utama di Asia terdiri dari tipe Indica (bulir panjang) dan Japonica (bulir pendek-bulat yang umum di Jepang). Buah padi yang sudah dibuang sekamnya disebut beras (bukan nasi).",
-          "Padi pakan ternak meliputi beras pakan (dipilih varietas tahan penyakit & hasil tinggi) dan WCS (Whole Crop Silage — seluruh batang dan bulir difermentasi).",
-          "Sayuran dibagi menjadi 3 kelompok berdasarkan bagian yang dimakan: sayuran daun/batang (bayam, kubis), sayuran akar/umbi (lobak, wortel), dan sayuran buah (tomat, mentimun, terong). Dibudidayakan sepanjang tahun lewat metode percepatan (sokusei) dan perlambatan panen (yokusei) di lahan terbuka maupun rumah kaca.",
-          "Pohon buah dibagi menjadi: pohon hijau abadi (jeruk Unshiu/mikan, sitrus, biwa/loquat — cocok iklim hangat) dan pohon peluruh daun (apel, anggur, pir — cocok iklim dingin/sejuk).",
+          "Jepang memanjang dari utara ke selatan dengan 4 musim yang jelas (semi, panas, gugur, dingin) dan curah hujan tinggi — memungkinkan produksi padi sawah serta beragam sayuran, buah, dan bunga sesuai iklim daerah.",
+          "Tanah lahan kering khas Jepang banyak berasal dari abu vulkanik (Andosol / 黒ボク土) yang gembur namun cenderung asam sehingga membutuhkan pengapuran dan kompos.",
+          "Pertanian Jepang sangat menekankan mutu, keseragaman ukuran/warna, keamanan pangan (GAP), serta pengiriman sepanjang tahun melalui kombinasi lahan terbuka dan rumah kaca.",
         ],
       },
       {
-        heading: "2. Organ Tanaman, Fotosintesis & Perkecambahan",
+        heading: "2. Aturan Karantina Hewan & Tumbuhan Masuk Jepang",
         points: [
-          "Organ vegetatif (pertumbuhan badan tanaman): akar, batang, dan daun. Organ generatif (reproduksi): bunga, buah, dan benih.",
-          "Fotosintesis mengubah cahaya matahari + CO₂ + air menjadi karbohidrat dan oksigen. Respirasi membakar karbohidrat menjadi energi; suhu malam terlalu tinggi meningkatkan respirasi sehingga cadangan nutrisi menyusut.",
-          "Transpirasi adalah penguapan air lewat stomata daun untuk mengatur suhu tanaman dan menarik air beserta unsur hara dari akar.",
-          "3 syarat utama perkecambahan benih: (1) Air, (2) Suhu udara sesuai, dan (3) Oksigen (bukan karbon dioksida).",
-          "Benih fotoblastik positif memerlukan cahaya untuk berkecambah (contoh: wortel, selada/letus), sedangkan fotoblastik negatif terhambat oleh cahaya. Benih F1 memanfaatkan efek heterosis agar tumbuh seragam dan kuat.",
-        ],
-      },
-      {
-        heading: "3. Diferensiasi Bunga & Famili Tanaman (Penting untuk Rotasi)",
-        points: [
-          "Diferensiasi pucuk bunga ada yang teratur sesuai fase tumbuh (tomat) dan ada yang dipicu faktor lingkungan seperti suhu rendah/panjang hari (lobak, bayam — tanaman hari panjang / gelap pendek).",
-          "Famili Terong-terongan (Solanaceae): tomat, terong, kentang, paprika. Famili Labu-labuan (Cucurbitaceae): mentimun, melon, semangka, labu.",
-          "Famili Kubis-kubisan (Brassicaceae): lobak, kubis, sawi. Famili Kenikir (Asteraceae): gobo (burdock), selada. Famili Polong-polongan (Fabaceae): kacang tanah, kedelai. Umbi-umbian: konnyaku.",
+          "Dilarang keras membawa produk daging, buah segar, tanaman hidup, atau tanah dari luar negeri ke Jepang tanpa pemeriksaan karantina resmi.",
+          "Pekerja pertanian wajib menjaga kebersihan sepatu dan pakaian kerja saat masuk Jepang agar tidak membawa hama maupun penyakit tanaman/ternak lintas negara (7 hari sebelum/sesudah masuk hindari kontak dengan ternak/kandang di luar negeri).",
         ],
       },
     ],
     examTipId:
-      "Soal ASAT sering menanyakan 3 syarat perkecambahan (Air, Suhu, Oksigen — bukan CO₂) serta membedakan pohon buah hijau abadi (sitrus/jeruk) vs peluruh (apel/anggur/pir).",
+      "Pahami peran 4 musim dan metode budidaya percepatan (sokusei) vs perlambatan (yokusei) yang membuat Jepang bisa memanen sayuran sepanjang tahun.",
   },
   {
     id: "agri-ch2",
     code: "Bab 2",
-    titleId: "Tanah, Pemupukan, Irigasi, Mulsa & Rumah Kaca",
-    titleJa: "土壌・肥料・かん水・マルチ・施設園芸",
-    reading: "どじょう・ひりょう・かんすい・マルチ・しせつえんげい",
+    titleId: "Pertanaman Umum: Fisiologi, Tanah, Pupuk, Perawatan & Hama (hlm. 2–29)",
+    titleJa: "耕種農業全般（生理・土壌・肥料・管理・防除）",
+    reading: "こうしゅのうぎょうぜんぱん",
     summaryId:
-      "Sifat fisik & kimia tanah Jepang, perhitungan dosis pupuk NPK & pupuk tunggal, teknik pemulsaan, penyiraman hemat air, hingga tipe rumah kaca, membran penutup, dan hidroponik.",
+      "Inti Bab 2 buku asli ASAT: organ tanaman, fotosintesis/respirasi/transpirasi, pembibitan & penjarangan, tanah & rotasi tanaman, pupuk NPK, pemangkasan/penyerbukan, mulsa, dan pengendalian hama/gulma.",
     sections: [
       {
-        heading: "1. Struktur, Tekstur & pH Tanah",
+        heading: "1. Organ Tanaman, Fisiologi & Diferensiasi Bunga",
         points: [
-          "Tekstur tanah Jepang diklasifikasikan berdasarkan kadar liat: pasir, geluh, geluh lempung (liat 25,0–37,5%), dan lempung. Tanah khas dataran tinggi Jepang adalah Andosol (berasal dari abu vulkanik).",
-          "Struktur tanah remah (agregat) ideal karena seimbang antara ventilasi udara, daya simpan air, dan penyimpanan unsur hara. Pembajakan memperbaiki sifat fisik tanah (kegemburan & drainase), bukan mengubah sifat kimia secara langsung.",
-          "Tanah dengan pH < 7 bersifat asam, pH 7 netral, pH > 7 basa. Bayam menyukai tanah agak netral (pH 6,6–7,0).",
-          "Penanaman berurutan dari famili yang sama memicu gangguan tanam berulang (akumulasi patogen spesifik & terkurasnya unsur hara tertentu). Solusinya: penanaman bergilir (rotasi tanaman beda famili).",
+          "Organ vegetatif: akar, batang, dan daun. Organ generatif: bunga, buah, dan benih.",
+          "Fotosintesis: cahaya matahari + CO₂ + air → karbohidrat + oksigen. Respirasi: membakar karbohidrat → energi (suhu malam terlalu tinggi menguras cadangan nutrisi). Transpirasi: penguapan air lewat stomata daun untuk mengatur suhu dan menarik hara.",
+          "Diferensiasi pucuk bunga: dipicu fase tumbuh (tomat), hari pendek (stroberi, krisan), hari panjang (bayam), atau suhu rendah (lobak, kol, brokoli).",
+          "3 syarat utama perkecambahan benih: (1) Air, (2) Suhu sesuai, dan (3) Oksigen (bukan CO₂).",
         ],
       },
       {
-        heading: "2. Unsur Pupuk NPK & Cara Pemupukan",
+        heading: "2. Pembibitan, Penjarangan, Bedengan & Pemeliharaan Tanaman",
         points: [
-          "3 unsur hara utama pupuk: Nitrogen (N — daun & batang), Fosfor (P — bunga, buah & akar), dan Kalium (K — ketahanan batang, akar & mutu buah).",
-          "Pupuk kerja cepat bereaksi segera (efektif sekitar 30 hari), sedangkan pupuk lepas lambat menyediakan nutrisi bertahap dalam jangka panjang.",
-          "Pupuk dasar (motogoe) diberikan sebelum penanaman; pupuk tambahan (tsuigi) diberikan saat tanaman sudah tumbuh.",
+          "Penjarangan (間引き / mabiki): mencabut sebagian tunas/bibit yang tumbuh terlalu rapat agar jarak tanam, cahaya, dan sirkulasi udara optimal.",
+          "Pembibitan (育苗 / ikubyou) & Penanaman pindah (定植 / teishoku): membesarkan bibit sehat di pot/tray sebelum dipindahkan ke lahan atau rumah kaca.",
+          "Pembentukan bedengan (うね立て / unetate): membuat gundukan tanah untuk memperbaiki drainase (terutama di lahan bermuka air tanah tinggi agar akar tidak busuk).",
+          "Pemangkasan tunas samping (わき芽かき), pemangkasan ujung (摘心 / tekishin), pemangkasan daun (摘葉 / tekiyou), penjarangan buah (摘果 / tekika), penyerbukan buatan (人工授粉), perapian ranting (整枝), dan pengikatan ke ajir (誘引).",
+          "Setelah panen, lakukan pra-pendinginan (予冷 / yorei) segera untuk menurunkan panas lapang dan menjaga kesegaran hasil panen.",
         ],
       },
       {
-        heading: "3. Mulsa, Penyiraman & Rumah Kaca",
+        heading: "3. Tanah, Pupuk NPK, Mulsa & Pengendalian Hama/Gulma",
         points: [
-          "Pemulsaan (mulching) berfungsi mengatur suhu tanah, menjaga kelembapan, dan menekan gulma. Mulsa bening menaikkan suhu tanah paling tinggi; mulsa hitam paling efektif menghambat pertumbuhan gulma. Limbah plastik mulsa wajib diserahkan ke pengelola limbah berizin (dilarang dibakar sembarangan atau dibuang ke sungai).",
-          "Penyiraman hemat air dilakukan di pangkal tanaman menggunakan selang tetes (tube penyiram air). Alat lain: sprinkler dan mulut gembor. Kadar air tanah ideal berkisar 35–55% yang diukur memakai tensiometer. Di lahan dengan muka air tanah tinggi, buat bedengan tinggi agar akar tidak busuk.",
-          "Tipe rumah kaca: atap kedua sisi, tipe bulat (pipe house), tipe three-quarter, dan tipe Venlo (hemat rangka tapi punya kekurangan sedikit kurang cahaya di area sambungan atap).",
-          "Bahan penutup: membran vinil klorida (tembus cahaya & retensi panas tinggi), membran plastik tegar (tahan >10 tahun), kain kanreisha (menghalangi cahaya berlebih namun tetap berventilasi), dan kain nonwoven (tirai retensi panas malam hari).",
-          "Hidroponik: sistem hiponika (tanpa media padat) dan kultur rockwool (wol batu). Setelah panen, lakukan pra-pendinginan (yorei) untuk menurunkan panas lapang dan menjaga kesegaran produk.",
+          "Tekstur tanah Jepang: pasir, geluh, geluh lempung (liat 25,0–37,5%), dan lempung. Struktur remah (agregat) ideal untuk udara, air, dan hara. Pembajakan memperbaiki sifat fisik tanah (bukan sifat kimia langsung).",
+          "pH < 7 asam, pH 7 netral, pH > 7 basa (bayam ideal pH 6,6–7,0). Penanaman berurutan satu famili memicu gangguan tanam berulang (連作障害) — cegah dengan rotasi beda famili.",
+          "Pupuk NPK: N (daun/batang), P (bunga/buah/akar), K (batang/akar/mutu). Pupuk kerja cepat efektif ~30 hari; pupuk dasar (元肥) sebelum tanam, pupuk tambahan (追肥) saat tumbuh.",
+          "Pemulsaan (マルチ): mulsa bening menaikkan suhu tanah paling tinggi; mulsa hitam paling ampuh menekan gulma. Limbah plastik wajib diserahkan ke pengelola limbah berizin.",
+          "Pengendalian hama terpadu: insektisida (serangga), fungisida (jamur/penyakit), herbisida (gulma), serta metode non-kimia seperti perangkap feromon seks, jaring serangga, dan musuh alami.",
         ],
       },
     ],
     examTipId:
-      "Wajib kuasai cara membaca rasio NPK di karung pupuk (misal 11-6-8 artinya 11% N, 6% P, 8% K) dan cara menghitung kebutuhan pupuk tunggal seperti Superfosfat!",
+      "Soal ASAT sering menanyakan perbedaan penjarangan (間引き), pemangkasan tunas ujung (摘心), penjarangan buah (摘果), dan manfaat mulsa bening vs hitam.",
   },
   {
     id: "agri-ch3",
     code: "Bab 3",
-    titleId: "Budidaya Padi, Mesin Pertanian, BBM, Pestisida & K3",
-    titleJa: "水稲栽培・農業機械・農薬と安全作業",
-    reading: "すいとうさいばい・のうぎょうきかい・のうやくとあんぜんさぎょう",
+    titleId: "Keselamatan & Kesehatan Kerja (K3), Mesin, BBM, 5S & Tangga (hlm. 30–37)",
+    titleJa: "安全衛生・農業機械・農薬・5S・脚立作業",
+    reading: "あんぜんえいせい・のうぎょうきかい・のうやく",
     summaryId:
-      "Alur budidaya padi sawah Jepang dari perendaman benih hingga pengeringan gabah, pengenalan mesin & bahan bakar, keselamatan traktor, serta perhitungan & prosedur penyemprotan pestisida yang aman.",
+      "Standar keselamatan kerja lapangan ASAT: pengoperasian mesin pertanian, jenis bahan bakar & listrik 200V, penyemprotan pestisida & APD, 5S, serta cara aman memakai tangga berkaki tiga.",
     sections: [
       {
-        heading: "1. Alur Budidaya Padi Sawah (Suitou)",
+        heading: "1. Mesin Pertanian, Bahan Bakar & Listrik",
         points: [
-          "Struktur benih padi: kulit padi (sekam) melindungi beras cokelat yang terdiri atas endosperma (cadangan pati) dan embrio (calon tunas).",
-          "Perendaman benih (shinsu): 7–10 hari pada suhu air 10–15°C. Dilanjutkan penghangatan pertunasan (saiga) pada suhu 30–32°C agar tunas keluar seragam.",
-          "Umur bibit tanam: bibit muda 20–25 hari, bibit sedang 30–35 hari. Sebelum tanam dilakukan pelumpuran sawah (shirokaki) agar permukaan rata dan menahan air.",
-          "Pemupukan malai (hogoe) diberikan 15–25 hari sebelum malai keluar. Penyakit utama daun padi yang sering keluar di ujian: penyakit blas (imochi-byou).",
-          "Saat panen, kadar air gabah berada di kisaran 20–27% dan harus segera dikeringkan hingga 14–15% agar tahan disimpan tanpa berjamur.",
+          "Fungsi mesin: Seeder (penabur benih), Transplanter (penanam bibit), Rotary / Rotary harrow (pembajak & penggembur), Combine (pemanen & perontok padi), Speed sprayer (penyemprot kebun buah), dan Hammer knife (pemotong rumput/gulma).",
+          "BBM & Listrik: Bensin campuran (oli + bensin) untuk mesin 2-tak (pemotong rumput); Minyak ringan/solar untuk traktor & combine; Minyak berat untuk pengering gabah & pemanas rumah kaca; Listrik 200V 3-fasa untuk pengering, motor, dan pemanas.",
+          "K3 Traktor & Mesin: matikan mesin sebelum isi BBM atau membuka penutup/membersihkan macet; kunci/hubungkan pedal rem kiri-kanan saat berkendara di jalan umum; jangan simpan bensin di tangki polietilen minyak tanah.",
         ],
       },
       {
-        heading: "2. Mesin Pertanian, Bahan Bakar & Keselamatan",
+        heading: "2. Penyemprotan Pestisida Aman & Prosedur APD",
         points: [
-          "Fungsi mesin: Seeder (penabur benih), Transplanter (penanam bibit), Rotary / Rotary harrow (pembajak & penggembur tanah), Combine (pemanen sekaligus perontok padi), Speed sprayer (penyemprot hama kebun buah), dan Hammer knife (pemotong gulma/rumput).",
-          "Bahan bakar & listrik: Bensin campuran (oli + bensin) untuk mesin pemotong rumput 2-tak; Minyak ringan / solar untuk traktor dan combine; Minyak berat untuk pengering biji-bijian & pemanas rumah kaca; Listrik 200V tiga fasa untuk mesin pengering, motor penggerak, dan pemanas.",
-          "Aturan K3 Mesin: selalu matikan mesin sebelum mengisi bahan bakar atau membuka penutup mesin; sambungkan kunci pedal rem kiri dan kanan traktor saat berkendara di jalan agar tidak tergelincir; dilarang menyimpan bensin di tangki polietilen minyak tanah.",
-        ],
-      },
-      {
-        heading: "3. Pestisida, Pengenceran 1000× & Prosedur APD",
-        points: [
-          "Insektisida untuk membasmi serangga hama; Herbisida untuk membasmi gulma. Metode pengendalian hama non-kimia ramah lingkungan antara lain perangkap feromon seks.",
           "Waktu semprot terbaik: pagi hari saat angin tenang. Posisi penyemprot wajib MEMBELAKANGI arah angin agar kabut pestisida tidak mengenai wajah/tubuh.",
-          "APD wajib saat menyemprot: topi, kacamata pelindung, masker khusus pestisida, pakaian lengan panjang, dan sarung tangan karet.",
-          "Urutan higienis setelah selesai menyemprot: (1) Cuci peralatan semprot → (2) Cuci tangan dan bagian kulit terbuka dengan sabun → (3) Berkumur.",
+          "APD wajib: topi, kacamata pelindung, masker khusus pestisida, baju lengan panjang, dan sarung tangan karet.",
+          "Urutan higienis setelah menyemprot: (1) Cuci peralatan semprot → (2) Cuci tangan dan kulit terbuka dengan sabun → (3) Berkumur.",
+        ],
+      },
+      {
+        heading: "3. Pembenahan 5S & Keselamatan Memakai Tangga (脚立・三脚)",
+        points: [
+          "5S (整理・整頓・清掃・清潔・躾): pisahkan barang perlu/tidak perlu, tata alat di tempat tetap, bersihkan area kerja agar mencegah terpeleset dan kecelakaan alat tajam.",
+          "Tangga berkaki tiga (三脚) di kebun buah: letakkan di tanah rata & stabil, jangan berdiri di anak tangga paling atas, jangan menjulurkan badan terlalu jauh ke samping, dan pastikan pengunci/rantai kaki terpasang.",
+          "Cegah heatstroke (熱中症) di musim panas: istirahat berkala di tempat teduh, minum air & garam/elektrolit teratur, dan gunakan topi berventilasi.",
         ],
       },
     ],
     examTipId:
-      "Hafalkan pengenceran 1000×: cukup ubah Liter air menjadi mL pestisida! Contoh: 25 Liter air → 25 mL pestisida; 40 Liter air → 40 mL pestisida.",
+      "Hafalkan pengenceran 1000× (Liter air = mL pestisida), posisi membelakangi angin saat menyemprot, serta mengunci pedal rem kiri-kanan traktor di jalan raya!",
   },
   {
     id: "agri-ch4",
     code: "Bab 4",
+    titleId: "Kegiatan Budidaya Padi Sawah & Padi Pakan (hlm. 38–44)",
+    titleJa: "稲作作業（水稲栽培・飼料用米・WCS）",
+    reading: "いなさくさぎょう・すいとうさいばい",
+    summaryId:
+      "Tahapan lengkap budidaya padi sawah Jepang dari seleksi benih hingga pengeringan gabah, pascapanen sawah, serta padi pakan ternak (beras pakan & WCS padi).",
+    sections: [
+      {
+        heading: "1. Persiapan Benih & Pembibitan Padi",
+        points: [
+          "Tipe padi utama Asia: Indica (bulir panjang) dan Japonica (bulir pendek-bulat umum di Jepang). Struktur benih: sekam melindungi beras cokelat (endosperma + embrio).",
+          "Seleksi benih dengan air garam (塩水選) untuk memisahkan benih bernas, lalu disinfeksi benih.",
+          "Perendaman benih (浸種 / shinsu): 7–10 hari pada suhu air 10–15°C. Penghangatan pertunasan (催芽 / saiga): suhu 30–32°C agar tunas keluar seragam.",
+          "Umur bibit tanam: bibit muda (稚苗) 20–25 hari; bibit sedang (中苗) 30–35 hari.",
+        ],
+      },
+      {
+        heading: "2. Pengelolaan Sawah, Pemupukan Malai & Pengeringan Gabah",
+        points: [
+          "Pelumpuran sawah (代かき / shirokaki) sebelum tanam agar permukaan rata, mudah ditanam transplanter, dan menahan air.",
+          "Pengeringan tengah (中干し / nakaboshi) di pertengahan fase tumbuh untuk membuang gas beracun, memperkuat akar, dan mengeraskan tanah agar mesin panen tidak amblas.",
+          "Pemupukan malai (穂肥 / hogoe): diberikan 15–25 hari sebelum malai keluar. Penyakit utama daun padi: blas (いもち病).",
+          "Kadar air gabah saat panen: 20–27% → segera dikeringkan hingga 14–15% agar tahan simpan tanpa berjamur. Setelah panen, bajak jerami ke tanah (pembajakan musim gugur) untuk kesuburan.",
+        ],
+      },
+      {
+        heading: "3. Beras Pakan & WCS Padi (Silase Seluruh Tanaman)",
+        points: [
+          "Beras untuk pakan ternak memilih varietas hasil tinggi, batang kuat tidak mudah rebah, tahan penyakit, dan ukuran bulir besar dengan biaya produksi rendah (tanam benih langsung/jarak lebar & pupuk kandang).",
+          "WCS padi (Whole Crop Silage): memanen batang, daun, dan malai bersamaan pada tahap 'matang kuning' lalu difermentasi kedap udara sebagai pakan ternak.",
+        ],
+      },
+    ],
+    examTipId:
+      "Angka wajib Bab 4: shinsu 7–10 hari (10–15°C), saiga 30–32°C, bibit muda 20–25 hari, hogoe 15–25 hari sebelum malai, kadar air panen 20–27% → kering 14–15%, WCS dipanen tahap matang kuning!",
+  },
+  {
+    id: "agri-ch5",
+    code: "Bab 5",
+    titleId: "Kegiatan Budidaya Sayuran di Ladang & Benih (hlm. 45–54)",
+    titleJa: "露地野菜栽培・分類・種子と播種",
+    reading: "ろじやさいさいばい・しゅしとはしゅ",
+    summaryId:
+      "Taksonomi 11 suku sayuran alami, ciri 10+ sayuran ladang utama, tanaman industri (teh, konnyaku, kacang tanah), manajemen kadar air 35–55%, batas usia benih, benih olahan, dan 3 metode tanam benih.",
+    sections: [
+      {
+        heading: "1. Taksonomi Alami (11 Suku) & Karakteristik Sayuran Ladang",
+        points: [
+          "11 Suku Alami: Labu-labuan (timun, melon, semangka, labu), Terong-terongan (terong, tomat, paprika, kentang), Bawang (bombai, daun bawang), Kenikir (letus, gobo, shungiku), Bayam (bayam), Kubis (kol, sawi putih, lobak), Adas (wortel), Talas (talas), Padi-padian (jagung), Kangkung (ubi jalar), Mawar (stroberi).",
+          "Sayuran Daun: Kol & Sawi putih (iklim sejuk, tanam pindah); Letus (fotoblastik positif, lemah asam, suhu tinggi picu bunga); Bayam (panen 1,5–2 bulan saat tinggi ~25 cm).",
+          "Sayuran Akar: Bawang bombai (lapisan daun/batang membentuk bola, tanam pindah); Lobak (tanam langsung, suhu rendah terus-menerus picu bunga); Kentang (tanam umbi bibit); Ubi jalar (tumbuh baik di tanah minim pupuk — terlalu banyak pupuk membuat daun rimbun tapi umbi tidak membesar!); Wortel (tanam langsung, sulit bertunas jika tanah kering).",
+          "Sayuran Buah: Tomat (tanam pindah, pangkas tunas samping untuk batang tunggal); Timun (dipanen buah hijau muda panjang ~20 cm); Terong (masa tanam panjang, butuh pemupukan cukup & tiang penopang).",
+        ],
+      },
+      {
+        heading: "2. Tanaman Industri, Pakan Silase & Pengelolaan Ladang",
+        points: [
+          "Tanaman industri: Teh (pohon dipangkas setinggi pinggang agar mudah petik), Konnyaku (dari umbi akar di lahan berdrainase baik/lereng), Kacang tanah (setelah penyerbukan, tangkai putik/ginofor menusuk ke tanah dan membesar menjadi polong!).",
+          "Cahaya & Fotosintesis: memiliki titik saturasi cahaya. Butuh cahaya kuat: tomat, melon, jagung, wortel. Tumbuh di cahaya lemah: mitsuba, myoga.",
+          "Kadar air tanah optimal: 35–55% (diukur dengan tensiometer dalam % atau nilai pF). Terlalu kering membuat layu; terlalu basah membuat kekurangan oksigen dan akar busuk.",
+        ],
+      },
+      {
+        heading: "3. Benih, Batas Usia, Benih Olahan & 3 Cara Tanam",
+        points: [
+          "Fotoblastik positif (perlu cahaya → tutup tanah tipis!): wortel, letus. Fotoblastik negatif (terhambat cahaya): lobak, tomat, semangka.",
+          "Batas usia benih (simpan di suhu rendah & kering): 1–2 tahun (wortel, jagung, bayam); 2–3 tahun (daun bawang, bombai, lobak, kol); 3–4 tahun (tomat, terong).",
+          "Benih olahan: Benih dilapisi (coated seed — bulat seragam), Benih telanjang (kulit keras dibuang, mis. bayam), Benih steril, Seed tape (pita benih berjarak tetap), dan Benih F1 (efek heterosis, seragam & kuat).",
+          "3 Cara Tanam Benih: Penanaman dalam satu titik/tugal (lobak), Penanaman sesuai jalur/larikan (wortel), dan Penanaman disebar merata (persemaian bawang bombai).",
+        ],
+      },
+    ],
+    examTipId:
+      "Sering keluar dari Bab 5: tinggi panen bayam ~25 cm, panjang panen timun ~20 cm, ubi jalar jangan terlalu banyak pupuk, ginofor kacang tanah menusuk tanah, serta batas usia benih (1–2 / 2–3 / 3–4 tahun)!",
+  },
+  {
+    id: "agri-ch6",
+    code: "Bab 6",
+    titleId: "Kegiatan dalam Hortikultura Rumah Kaca & Okulasi (hlm. 55–67)",
+    titleJa: "施設園芸・環境管理・養液栽培・接ぎ木",
+    reading: "しせつえんげい・かんきょうかんり・つぎき",
+    summaryId:
+      "Tanaman sayur & bunga rumah kaca, 4 tipe struktur fasilitas, bahan penutup, pengelolaan lingkungan (suhu, kelembapan, cahaya, CO₂), hidroponik, serta teknik pembibitan & sambung pucuk (grafting).",
+    sections: [
+      {
+        heading: "1. Sayuran & Bunga Potong Rumah Kaca",
+        points: [
+          "Tomat (butuh cahaya kuat, suhu agak tinggi); Stroberi (suku mawar, makin banyak pakai budidaya bangku tinggi agar kerja sambil berdiri, diperbanyak vegetatif lewat geragih/stolon); Timun (bisa berbuah tanpa penyerbukan / partenokarpi, memakai tiang penopang).",
+          "Bunga potong fasilitas: Krisan (tanaman hari pendek — disinari lampu malam hari untuk menunda mekar agar pas jadwal panen, diperbanyak setek), Mawar (pohon bunga), dan Lili (dari umbi bunga dengan perlakuan suhu rendah).",
+        ],
+      },
+      {
+        heading: "2. Tipe Rumah Kaca, Bahan Penutup & Kontrol Lingkungan",
+        points: [
+          "4 Tipe Rumah Kaca: Atap dua sisi (両屋根型), Tipe bulat / pipe house (丸屋根型), Tipe three-quarter, dan Tipe Venlo (hemat rangka, sedikit kurang cahaya di sambungan atap).",
+          "Bahan penutup: Membran vinil klorida (tembus cahaya & retensi panas tinggi), Membran plastik tegar (tahan >10 tahun), Kain kanreisha (peneduh berventilasi), dan Kain nonwoven (tirai penahan panas malam hari).",
+          "Kontrol lingkungan: termometer max-min, kipas sirkulasi, pemanas (ketel minyak berat/listrik), tirai peneduh/penahan panas, serta penambahan CO₂ di pagi hari untuk memacu fotosintesis.",
+        ],
+      },
+      {
+        heading: "3. Hidroponik & Sambung Pucuk / Okulasi (接ぎ木)",
+        points: [
+          "Hidroponik (養液栽培): sistem hiponika (kultur air tanpa media padat) dan kultur rockwool (wol batu) — kontrol nutrisi dan EC larutan secara presisi.",
+          "Sambung pucuk / okulasi (接ぎ木): menyambung batang atas (entres/varietas buah unggul) ke batang bawah (rootstock tahan penyakit tanah & suhu rendah) untuk mencegah gangguan tanam berulang pada tomat, timun, terong, dan semangka.",
+          "Ciri bibit sehat siap tanam: ruas batang pendek dan kokoh (tidak kurus memanjang/etiolasi), warna daun hijau sehat, perakaran putih kuat, bebas hama & penyakit.",
+        ],
+      },
+    ],
+    examTipId:
+      "Hafalkan: stroberi diperbanyak dengan geragih (stolon) & budidaya bangku tinggi; timun bersifat partenokarpi; krisan disinari malam untuk menunda bunga; okulasi (接ぎ木) untuk ketahanan penyakit tanah!",
+  },
+  {
+    id: "agri-ch7",
+    code: "Bab 7",
+    titleId: "Kegiatan Budidaya Pohon Buah (hlm. 68–89)",
+    titleJa: "果樹栽培（常緑・落葉・剪定・摘果・袋かけ）",
+    reading: "かじゅさいばい・せんてい・てきか・ふくろかけ",
+    summaryId:
+      "Materi lengkap Bab 7 buku asli ASAT: pohon buah hijau abadi vs peluruh, pH tanah 9 jenis buah, teknik pemangkasan, penyerbukan, penjarangan, pembungkusan kantong, penyimpanan CA apel, giberelin anggur, dan alat kebun buah.",
+    sections: [
+      {
+        heading: "1. Klasifikasi Pohon Buah, pH Ideal & Bentuk Tajuk",
+        points: [
+          "Pohon buah hijau abadi (常緑果樹 — daerah hangat): Jeruk Unshiu/mikan, sitrus, biwa (loquat). Pohon buah peluruh daun (落葉果樹 — daerah dingin/sejuk): Apel, anggur, pir Jepang (nashi), persik (momo), kesemek (kaki), ceri.",
+          "pH tanah ideal buah: Blueberry paling suka asam (pH 4,3–4,8); Jeruk Unshiu (5,5–6,0); Apel, Persik, Pir, Kesemek (6,0–6,5); Anggur menyukai agak netral (6,5–7,0).",
+          "Bentuk tajuk: Bentuk berdiri (立木仕立て — apel, jeruk, persik) dan Bentuk rak/para-para (棚仕立て — pir Jepang dan anggur) agar tahan angin topan dan mudah dipanen.",
+        ],
+      },
+      {
+        heading: "2. Perawatan Buah: Pangkas, Penjarangan, Pembungkusan & Lembar Reflektif",
+        points: [
+          "Pemangkasan musim dingin (冬季剪定 — saat dorman/daun gugur) membentuk rangka cabang & mengatur cahaya; Pemangkasan musim panas membuang tunas air (徒長枝) agar sirkulasi udara dan cahaya matahari masuk ke buah.",
+          "Penyerbukan buatan (人工授粉) dengan serbuk sari atau lebah (apel, pir) untuk memastikan pembuahan; diikuti Penjarangan bunga/buah (摘花・摘果) agar ukuran buah besar, manis, dan mencegah berbuah selang-seling (隔年結果).",
+          "Pembungkusan buah (袋かけ — apel, pir, persik, anggur): melindungi buah dari hama/penyakit, gesekan angin, dan menghasilkan kulit buah mulus cerah. Di kebun apel/jeruk, digelar lembar reflektif (反射シート) di tanah agar bagian bawah buah ikut memerah merata.",
+        ],
+      },
+      {
+        heading: "3. Ciri Khas 5 Buah Utama Jepang & Pasca Panen",
+        points: [
+          "Jeruk Unshiu (温州みかん): panen dengan gunting khusus memotong tangkai 2 kali (二度切り) agar sisa tangkai tidak menusuk dan merusak buah jeruk lain di keranjang!",
+          "Apel (りんご): dilakukan pemetikan daun di sekitar buah (葉摘み) dan pemutaran buah (玉回し) agar warna merah merata; disimpan jangka panjang dengan Penyimpanan CA (Controlled Atmosphere — suhu rendah, O₂ rendah, CO₂ tinggi).",
+          "Anggur (ぶどう): perlakuan hormon giberelin (ジベレリン処理) dilakukan untuk menghasilkan anggur tanpa biji (種なしぶどう) dan membesarkan ukuran butir.",
+          "Pir Jepang (なし) & Persik (もも): ditanam di rak (pir) atau tajuk terbuka (persik), sangat sensitif terhadap memar sehingga saat panen & penyortiran harus ditangani ekstra lembut.",
+        ],
+      },
+    ],
+    examTipId:
+      "Soal favorit Bab 7: potong tangkai jeruk 2 kali (二度切り), giberelin untuk anggur tanpa biji, penyimpanan CA pada apel, pH blueberry (4,3–4,8 paling asam), dan fungsi pembungkusan buah (袋かけ)!",
+  },
+  {
+    id: "agri-ch8",
+    code: "Bab 8",
     titleId: "Rangkuman Angka Penting & Rumus Hitung ASAT",
     titleJa: "重要数値と計算公式まとめ",
     reading: "じゅうようすうちとけいさんこうしきまとめ",
     summaryId:
-      "Kumpulan angka suhu, kadar air, persentase tanah, dan rumus perhitungan pupuk serta pestisida yang paling sering diujikan pada CBT ASAT Crop Farming.",
+      "Kumpulan angka suhu, kadar air, persentase tanah, pH, batas usia benih, dan rumus perhitungan pupuk serta pestisida dari seluruh Bab 1–7 ASAT Crop Farming.",
     sections: [
       {
-        heading: "Angka Wajib Hafal Menjelang Ujian",
+        heading: "Angka Wajib Hafal Menjelang Ujian ASAT",
         points: [
           "Kadar liat tanah geluh lempung: 25,0% – 37,5%.",
-          "pH ideal tanaman bayam: 6,6 – 7,0 (sedikit asam hingga netral).",
+          "pH ideal: Blueberry 4,3–4,8 · Jeruk 5,5–6,0 · Apel/Pir/Persik 6,0–6,5 · Anggur 6,5–7,0 · Bayam 6,6–7,0.",
           "Kadar air tanah optimal (tensiometer): 35% – 55%.",
-          "Efek pupuk kerja cepat: langsung bekerja hingga sekitar 30 hari.",
-          "Umur pakai membran plastik tegar rumah kaca: lebih dari 10 tahun.",
-          "Perendaman benih padi: 7–10 hari pada suhu 10–15°C.",
-          "Penghangatan pertunasan padi (saiga): suhu 30–32°C.",
-          "Umur bibit padi: bibit muda 20–25 hari; bibit sedang 30–35 hari.",
-          "Pemupukan malai (hogoe): 15–25 hari sebelum malai keluar.",
-          "Kadar air gabah panen: 20–27% → dikeringkan hingga 14–15%.",
+          "Batas usia benih: 1–2 thn (wortel/jagung/bayam) · 2–3 thn (bawang/lobak/kol) · 3–4 thn (tomat/terong).",
+          "Panen sayur: tinggi bayam ~25 cm (1,5–2 bln) · panjang timun ~20 cm.",
+          "Efek pupuk kerja cepat: ~30 hari · Umur membran plastik tegar rumah kaca: > 10 tahun.",
+          "Padi sawah: shinsu 7–10 hari (10–15°C) · saiga 30–32°C · bibit muda 20–25 hari · bibit sedang 30–35 hari · hogoe 15–25 hari sebelum malai · gabah panen 20–27% → kering 14–15%.",
         ],
       },
     ],

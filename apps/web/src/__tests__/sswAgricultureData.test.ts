@@ -25,8 +25,8 @@ describe("sswAgricultureData (ASAT Crop Farming — 600 Questions)", () => {
     }
   });
 
-  it("provides 4 study chapters, 4 calculation formulas, and 136 vocab items (100 Kanji + 36 core)", () => {
-    expect(AGRI_CHAPTERS.length).toBe(4);
+  it("provides 8 official ASAT study chapters, 4 calculation formulas, and 136 vocab items (100 Kanji + 36 core)", () => {
+    expect(AGRI_CHAPTERS.length).toBe(8);
     expect(AGRI_FORMULAS.length).toBe(4);
     expect(AGRI_VOCAB_LIST.length).toBe(136);
     const kanjiCount = AGRI_VOCAB_LIST.filter((v) => v.category === "kanji").length;

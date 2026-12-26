@@ -212,7 +212,7 @@ export function SswAgricultureWorkspace() {
       <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:pb-0">
         {(
           [
-            { id: "materi", label: "1. Materi & Rumus ASAT (4 Bab)", icon: BookOpen },
+            { id: "materi", label: "1. Materi Lengkap Buku Asli ASAT (8 Bab)", icon: BookOpen },
             { id: "kosakata", label: "2. Kotoba Pertanian (136 Kata · 100 Kanji)", icon: Sprout },
             { id: "cbt", label: "3. Bank CBT ASAT (600 Soal · 24 Paket)", icon: ClipboardCheck },
           ] as const
@@ -264,10 +264,10 @@ export function SswAgricultureWorkspace() {
             </div>
           </section>
 
-          {/* 4 Chapters — TG2-style Step-by-Step Flow */}
+          {/* 8 Chapters (Full Official ASAT_CF_id.pdf) — TG2-style Step-by-Step Flow */}
           <SswChapterStepper
             chapters={AGRI_CHAPTERS.map((ch, idx) => {
-              const packMap = ["p1", "p2", "p3", "p4"] as const;
+              const packMap = ["p1", "p2", "p8", "p7", "p3", "p6", "p11", "p5"] as const;
               const targetPack = packMap[idx] ?? "p1";
               return {
                 id: ch.id,
@@ -278,7 +278,7 @@ export function SswAgricultureWorkspace() {
                 summaryId: ch.summaryId,
                 sections: ch.sections,
                 examTipId: ch.examTipId,
-                practiceLabel: `Latihan CBT ${ch.code} (Paket ${idx + 1})`,
+                practiceLabel: `Latihan CBT ${ch.code} (ASAT)`,
                 onPractice: () => {
                   setCbtPack(targetPack);
                   setTab("cbt");
