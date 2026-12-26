@@ -27,6 +27,7 @@ import {
   type LivestockVocabItem,
 } from "@/data/sswLivestockData";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { SswChapterStepper } from "@/components/SswChapterStepper";
 
 type LivestockTab = "materi" | "kosakata" | "cbt";
 type LivestockVocabCat = "all" | LivestockVocabItem["category"];
@@ -264,68 +265,32 @@ export function SswLivestockWorkspace() {
             </div>
           </section>
 
-          {/* 4 Chapters */}
-          <div className="space-y-4">
-            {LIVESTOCK_CHAPTERS.map((ch) => {
-              const isDone = doneChapters.includes(ch.id);
-              return (
-                <article
-                  key={ch.id}
-                  className="rounded-3xl border border-[#E6DFD8] bg-white p-5 shadow-xs"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#08665B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
-                        {ch.code} · {ch.titleJa}
-                      </span>
-                      <h2 className="mt-1.5 text-base font-extrabold text-[#141413]">
-                        {ch.titleId}
-                      </h2>
-                      <p className="mt-0.5 text-xs text-[#192741]/70">{ch.summaryId}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => toggleChapterDone(ch.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                        isDone
-                          ? "bg-emerald-600 text-white"
-                          : "border border-[#E6DFD8] bg-[#FAF9F5] text-[#192741] hover:border-[#08665B]"
-                      }`}
-                    >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      {isDone ? "Selesai (+15 XP)" : "Tandai Selesai"}
-                    </button>
-                  </div>
-
-                  <div className="mt-4 grid gap-3 md:grid-cols-3">
-                    {ch.sections.map((sec) => (
-                      <div
-                        key={sec.heading}
-                        className="rounded-2xl border border-[#E6DFD8]/80 bg-[#FAF9F5]/60 p-4"
-                      >
-                        <h3 className="text-xs font-extrabold text-[#141413]">{sec.heading}</h3>
-                        <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-[#192741]/80">
-                          {sec.points.map((pt, idx) => (
-                            <li key={idx} className="flex items-start gap-2">
-                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#08665B]" />
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-3.5 flex items-start gap-2 rounded-2xl bg-amber-50/80 px-3.5 py-2.5 text-xs text-amber-950">
-                    <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
-                    <span>
-                      <strong>Tips Ujian ASAT Peternakan:</strong> {ch.examTipId}
-                    </span>
-                  </div>
-                </article>
-              );
+          {/* 4 Chapters — TG2-style Step-by-Step Flow */}
+          <SswChapterStepper
+            chapters={LIVESTOCK_CHAPTERS.map((ch, idx) => {
+              const packMap = ["lp1", "lp2", "lp3", "lp4"] as const;
+              const targetPack = packMap[idx] ?? "lp1";
+              return {
+                id: ch.id,
+                code: ch.code,
+                titleId: ch.titleId,
+                titleJa: ch.titleJa,
+                reading: ch.reading,
+                summaryId: ch.summaryId,
+                sections: ch.sections,
+                examTipId: ch.examTipId,
+                practiceLabel: `Latihan CBT ${ch.code} (Paket ${idx + 1})`,
+                onPractice: () => {
+                  setCbtPack(targetPack);
+                  setTab("cbt");
+                },
+              };
             })}
-          </div>
+            doneIds={doneChapters}
+            onToggleDone={toggleChapterDone}
+            tipLabel="Tips Ujian ASAT Peternakan"
+            onSpeakJa={speakJa}
+          />
         </div>
       )}
 

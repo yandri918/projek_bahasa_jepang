@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Award,
   BedDouble,
@@ -24,8 +24,11 @@ import {
   type HotelPackId,
 } from "@/data/sswHotelData";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { SswChapterStepper } from "@/components/SswChapterStepper";
 
 type HotelTab = "cbt" | "ringkasan" | "manual";
+
+const STORAGE_HOTEL_DONE_KEY = "ai_sensei_ssw_hotel_done_v1";
 
 function speakJa(text: string) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -39,11 +42,35 @@ function speakJa(text: string) {
 
 export function SswHotelWorkspace() {
   const [tab, setTab] = useState<HotelTab>("cbt");
+  const [doneParts, setDoneParts] = useState<string[]>([]);
   const [cbtPack, setCbtPack] = useState<HotelPackId | "all">("hp1");
   const [examLangMode, setExamLangMode] = useState<"jp_only" | "bilingual">("jp_only");
   const [maratonVisible, setMaratonVisible] = useState(25);
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_HOTEL_DONE_KEY);
+      if (raw) setDoneParts(JSON.parse(raw) as string[]);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const togglePartDone = (id: string) => {
+    setDoneParts((prev) => {
+      const exists = prev.includes(id);
+      const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
+      try {
+        window.localStorage.setItem(STORAGE_HOTEL_DONE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      if (!exists) void addUserXpCloud(15);
+      return next;
+    });
+  };
 
   const filteredQuestions = useMemo(() => {
     if (cbtPack === "all") return HOTEL_CBT_QUESTIONS;
@@ -181,39 +208,29 @@ export function SswHotelWorkspace() {
             </div>
           </div>
 
-          {HOTEL_JTA_MANUAL_PARTS.map((part) => (
-            <article
-              key={part.id}
-              className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-sm sm:p-6"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#08665B]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
-                  {part.partLabel}
-                </span>
-                <span className="text-xs font-semibold text-[#192741]/60">{part.titleJa}</span>
-              </div>
-              <h3 className="mt-1.5 text-base font-bold text-[#192741] sm:text-lg">
-                {part.titleId}
-              </h3>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/75">{part.summaryId}</p>
-
-              <div className="mt-4 space-y-3">
-                {part.sections.map((sec) => (
-                  <div
-                    key={sec.heading}
-                    className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4"
-                  >
-                    <h4 className="text-xs font-bold text-[#08665B] sm:text-sm">{sec.heading}</h4>
-                    <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#192741]/85">
-                      {sec.points.map((pt, i) => (
-                        <li key={i}>{pt}</li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-            </article>
-          ))}
+          {/* 4 Parts of JTA Manual — TG2-style Step-by-Step Flow */}
+          <SswChapterStepper
+            chapters={HOTEL_JTA_MANUAL_PARTS.map((part, idx) => {
+              const packMap = ["hp1", "hp2", "hp5", "hp6"] as const;
+              const targetPack = packMap[idx] ?? "hp1";
+              return {
+                id: part.id,
+                code: part.partLabel,
+                titleId: part.titleId,
+                titleJa: part.titleJa,
+                summaryId: part.summaryId,
+                sections: part.sections,
+                practiceLabel: `Latihan CBT Terkait (${part.partLabel})`,
+                onPractice: () => {
+                  setCbtPack(targetPack);
+                  setTab("cbt");
+                },
+              };
+            })}
+            doneIds={doneParts}
+            onToggleDone={togglePartDone}
+            onSpeakJa={speakJa}
+          />
 
           {/* Official JTA Glossary */}
           <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-sm sm:p-6">

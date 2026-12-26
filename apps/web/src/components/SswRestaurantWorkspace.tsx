@@ -28,6 +28,7 @@ import {
   type RestaurantVocabItem,
 } from "@/data/sswRestaurantData";
 import { addUserXpCloud } from "@/lib/accountSync";
+import { SswChapterStepper } from "@/components/SswChapterStepper";
 
 type RestTab = "materi" | "kosakata" | "cbt";
 type RestVocabCat = "all" | RestaurantVocabItem["category"];
@@ -235,70 +236,34 @@ export function SswRestaurantWorkspace() {
         })}
       </div>
 
-      {/* TAB 1: MATERI */}
+      {/* TAB 1: MATERI — TG2-style Step-by-Step Flow */}
       {tab === "materi" && (
         <div className="space-y-4">
-          {RESTAURANT_CHAPTERS.map((ch) => {
-            const isDone = doneChapters.includes(ch.id);
-            return (
-              <article
-                key={ch.id}
-                className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm sm:p-6"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#08665B]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
-                        {ch.code}
-                      </span>
-                      <span className="text-xs font-semibold text-[#192741]/60">
-                        {ch.titleJa} ({ch.reading})
-                      </span>
-                    </div>
-                    <h2 className="mt-1.5 text-lg font-bold text-[#192741]">{ch.titleId}</h2>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => toggleChapterDone(ch.id)}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
-                      isDone
-                        ? "bg-emerald-600 text-white"
-                        : "border border-[#08665B]/30 bg-[#FAF8F3] text-[#08665B] hover:bg-[#08665B] hover:text-white"
-                    }`}
-                  >
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    {isDone ? "Selesai Dipelajari" : "Tandai Selesai (+15 XP)"}
-                  </button>
-                </div>
-
-                <p className="mt-3 text-xs leading-relaxed text-[#192741]/80 sm:text-sm">
-                  {ch.summaryId}
-                </p>
-
-                <div className="mt-4 space-y-3">
-                  {ch.sections.map((sec) => (
-                    <div
-                      key={sec.heading}
-                      className="rounded-2xl border border-[#192741]/10 bg-[#FAF8F3] p-4"
-                    >
-                      <h3 className="text-xs font-bold text-[#08665B] sm:text-sm">
-                        {sec.heading}
-                      </h3>
-                      <ul className="mt-2 list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-[#192741]/85">
-                        {sec.points.map((pt, i) => (
-                          <li key={i}>{pt}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-4 rounded-2xl border border-amber-500/25 bg-amber-50/70 p-3.5 text-xs leading-relaxed text-amber-950">
-                  <strong>Tips Ujian OTAFF:</strong> {ch.examTipId}
-                </div>
-              </article>
-            );
-          })}
+          <SswChapterStepper
+            chapters={RESTAURANT_CHAPTERS.map((ch, idx) => {
+              const packMap = ["rp1", "rp2", "rp4", "rp5"] as const;
+              const targetPack = packMap[idx] ?? "rp1";
+              return {
+                id: ch.id,
+                code: ch.code,
+                titleId: ch.titleId,
+                titleJa: ch.titleJa,
+                reading: ch.reading,
+                summaryId: ch.summaryId,
+                sections: ch.sections,
+                examTipId: ch.examTipId,
+                practiceLabel: `Latihan CBT ${ch.code} (OTAFF)`,
+                onPractice: () => {
+                  setCbtPack(targetPack);
+                  setTab("cbt");
+                },
+              };
+            })}
+            doneIds={doneChapters}
+            onToggleDone={toggleChapterDone}
+            tipLabel="Tips Ujian OTAFF"
+            onSpeakJa={speakJa}
+          />
 
           {/* High-Yield Quick Reference Table */}
           <section className="overflow-hidden rounded-3xl border border-[#08665B]/20 bg-white shadow-sm">
