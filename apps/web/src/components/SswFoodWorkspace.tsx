@@ -271,6 +271,7 @@ export function SswFoodWorkspace() {
 
           {/* 4 Chapters — TG2-style Step-by-Step Flow */}
           <SswChapterStepper
+            progressKey={STORAGE_FOOD_DONE_KEY}
             chapters={FOOD_CHAPTERS.map((ch, idx) => {
               const packMap = ["fp1", "fp2", "fp3", "fp5"] as const;
               const targetPack = packMap[idx] ?? "fp1";

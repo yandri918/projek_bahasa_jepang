@@ -267,6 +267,7 @@ export function SswLivestockWorkspace() {
 
           {/* 4 Chapters — TG2-style Step-by-Step Flow */}
           <SswChapterStepper
+            progressKey={STORAGE_LIVESTOCK_DONE_KEY}
             chapters={LIVESTOCK_CHAPTERS.map((ch, idx) => {
               const packMap = ["lp1", "lp2", "lp3", "lp4"] as const;
               const targetPack = packMap[idx] ?? "lp1";

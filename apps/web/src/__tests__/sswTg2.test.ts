@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { tgPacks } from "@/data/sswTg2";
 import cases from "@/data/sswTg2Cases.json";
-import { tgLessons } from "@/data/sswTg2Lessons";
+import { tgLessons, tgReading } from "@/data/sswTg2Lessons";
 
 for (const sector of ["agriculture","livestock"] as const) {
   const packs=tgPacks(sector);
@@ -54,3 +54,18 @@ for (const sector of ["agriculture","livestock"] as const) {
     }));
   });
 }
+
+it("covers all Japanese case fields with hiragana readings",()=>{
+  for(const lesson of [...tgLessons("agriculture"),...tgLessons("livestock")]){
+    expect(lesson.content[0]).toMatch(/^.+（[ぁ-ん]+）/);
+    for(const text of lesson.rows.flat()){
+      for(const word of text.match(/[一-龯々]+/g)??[]){
+        expect(tgReading(text,word),text).toMatch(/^[ぁ-ん]+$/);
+      }
+    }
+  }
+  expect(tgReading("明け方","方")).toBe("がた");
+  expect(tgReading("光の方","方")).toBe("ほう");
+  expect(tgReading("水位が下がる","下")).toBe("さ");
+  expect(tgReading("給餌器の下","下")).toBe("した");
+});

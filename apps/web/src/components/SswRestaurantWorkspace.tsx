@@ -240,6 +240,7 @@ export function SswRestaurantWorkspace() {
       {tab === "materi" && (
         <div className="space-y-4">
           <SswChapterStepper
+            progressKey={STORAGE_REST_DONE_KEY}
             chapters={RESTAURANT_CHAPTERS.map((ch, idx) => {
               const packMap = ["rp1", "rp2", "rp4", "rp5"] as const;
               const targetPack = packMap[idx] ?? "rp1";

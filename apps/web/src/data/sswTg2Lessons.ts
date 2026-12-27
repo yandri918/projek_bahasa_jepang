@@ -1,4 +1,23 @@
 import cases from "./sswTg2Cases.json";
+import readings from "./sswTg2Readings.json";
+
+const dictionary: Record<string,string> = readings;
+const contextual: Record<string,Record<string,string>> = {
+  探:{探す:"さが"}, 方:{光の方:"ほう",明け方:"がた"}, 明:{明け:"あ"},
+  外:{外れ:"はず"}, 下:{下が:"さ",下げ:"さ"}, 空:{空き:"あ"}, 混:{混じ:"ま"},
+  分:{分げ:"ぶん"}, 重:{重み:"おも"}, 花:{切り花:"ばな"}, 数:{数え:"かぞ",数か:"すう"},
+  一:{一つ:"ひと"}, 遅:{遅い:"おそ"}, 群:{群れ:"む"},
+};
+
+export function tgReading(text:string, kanji:string) {
+  const variants = contextual[kanji];
+  if (variants) {
+    for (const phrase of Object.keys(variants)) {
+      if (text.includes(phrase)) return variants[phrase];
+    }
+  }
+  return dictionary[kanji];
+}
 import { manualUrl, type TgSector } from "./sswTg2";
 
 type Lesson = [term:string, concept:string, example:string];

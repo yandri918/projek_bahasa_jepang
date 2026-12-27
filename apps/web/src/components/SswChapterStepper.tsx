@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Volume2 } from "lucide-react";
 
 export interface SswStepperChapter {
@@ -26,6 +26,7 @@ interface SswChapterStepperProps {
   onToggleDone: (id: string) => void;
   tipLabel?: string;
   onSpeakJa?: (text: string) => void;
+  progressKey?: string;
 }
 
 export function SswChapterStepper({
@@ -34,9 +35,19 @@ export function SswChapterStepper({
   onToggleDone,
   tipLabel = "Tips Ujian",
   onSpeakJa,
+  progressKey,
 }: SswChapterStepperProps) {
   const [chapterIdx, setChapterIdx] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!progressKey) return;
+    try {
+      const saved = window.localStorage.getItem(`${progressKey}-chapter`);
+      const index = Number(saved);
+      if (saved !== null && Number.isInteger(index) && index >= 0 && index < chapters.length) setChapterIdx(index);
+    } catch { /* Browsers may disable local storage. */ }
+  }, [progressKey, chapters.length]);
 
   if (chapters.length === 0) return null;
 
@@ -47,6 +58,10 @@ export function SswChapterStepper({
 
   const goTo = (nextIdx: number) => {
     setChapterIdx(nextIdx);
+    if (progressKey) {
+      try { window.localStorage.setItem(`${progressKey}-chapter`, String(nextIdx)); }
+      catch { /* Navigation still works without storage. */ }
+    }
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -77,7 +92,7 @@ export function SswChapterStepper({
         Pilih bab materi
         <select
           value={safeIdx}
-          onChange={(e) => setChapterIdx(Number(e.target.value))}
+          onChange={(e) => goTo(Number(e.target.value))}
           className="mt-1.5 w-full rounded-xl border border-[#192741]/15 bg-[#FAF9F5] p-3 text-xs font-semibold text-[#192741] outline-none focus:border-[#08665B] sm:text-sm"
         >
           {chapters.map((item, i) => (

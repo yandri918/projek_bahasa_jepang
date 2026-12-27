@@ -266,6 +266,7 @@ export function SswAgricultureWorkspace() {
 
           {/* 8 Chapters (Full Official ASAT_CF_id.pdf) — TG2-style Step-by-Step Flow */}
           <SswChapterStepper
+            progressKey={STORAGE_AGRI_DONE_KEY}
             chapters={AGRI_CHAPTERS.map((ch, idx) => {
               const packMap = ["p1", "p2", "p8", "p7", "p3", "p6", "p11", "p5"] as const;
               const targetPack = packMap[idx] ?? "p1";

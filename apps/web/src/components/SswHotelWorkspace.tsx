@@ -210,6 +210,7 @@ export function SswHotelWorkspace() {
 
           {/* 4 Parts of JTA Manual — TG2-style Step-by-Step Flow */}
           <SswChapterStepper
+            progressKey={STORAGE_HOTEL_DONE_KEY}
             chapters={HOTEL_JTA_MANUAL_PARTS.map((part, idx) => {
               const packMap = ["hp1", "hp2", "hp5", "hp6"] as const;
               const targetPack = packMap[idx] ?? "hp1";

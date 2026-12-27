@@ -420,6 +420,7 @@ export default function SswModulePage() {
           {tab === "materi" && (
             <div className="space-y-4">
               <SswChapterStepper
+            progressKey={STORAGE_DONE_KEY}
                 chapters={[
                   ...KAIGO_CHAPTER_1_SUBCHAPTERS.map((sub) => ({
                     id: sub.id,

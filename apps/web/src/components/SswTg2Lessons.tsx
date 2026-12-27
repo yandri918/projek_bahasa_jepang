@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { tgLessons } from "@/data/sswTg2Lessons";
+import { tgLessons, tgReading } from "@/data/sswTg2Lessons";
 import type { TgSector } from "@/data/sswTg2";
+
+function Japanese({text}:{text:string}) {
+  return <span lang="ja" className="leading-[2.2]">
+    {text.split(/([一-龯々]+)/).map((part,i)=>i%2
+      ? <ruby key={i}>{part}<rt className="text-[0.6em]">{tgReading(text,part)}</rt></ruby>
+      : part)}
+  </span>;
+}
 
 export function SswTg2Lessons({sector,onPractice,titles}:{
   sector:TgSector;onPractice:(index:number)=>void;titles:string[];
@@ -27,6 +35,7 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
   }
   const lesson=lessons[chapter];
   const [term,concept,example]=lesson.content;
+  const [word,kana,meaning]=term.split(/[（）]/);
   const finished=done.includes(chapter);
   return <div className="space-y-5 text-sm">
     <div>
@@ -46,7 +55,7 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
     <article key={chapter} className="space-y-4 leading-relaxed">
       <div>
         <h3 className="text-lg font-bold">{chapter+1}. {lesson.title}</h3>
-        <p className="font-semibold text-[#08665B]">{term}</p>
+        <p className="font-semibold text-[#08665B] mt-2 text-base"><ruby lang="ja">{word}<rt className="text-[0.6em]">{kana}</rt></ruby> {meaning}</p>
       </div>
       <p>{concept}</p>
       <div className="rounded-xl bg-emerald-50 p-4">
@@ -58,11 +67,11 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
         <p>Pilih situasi untuk melihat tindakan, tujuan, dan indikator yang perlu diperiksa.</p>
         <div className="divide-y rounded-xl border px-4">
           {lesson.rows.map(([ja,id,...fields])=><details key={ja} className="py-3">
-            <summary className="cursor-pointer font-semibold">{id} <span lang="ja" className="font-normal text-stone-600">· {ja}</span></summary>
+            <summary className="cursor-pointer font-semibold">{id} <span lang="ja" className="font-normal text-stone-600">· <Japanese text={ja}/></span></summary>
             <dl className="mt-3 grid gap-3 sm:grid-cols-3">
               {["Tindakan","Tujuan","Indikator"].map((name,i)=><div key={name}>
                 <dt className="font-semibold text-[#08665B]">{name}</dt>
-                <dd>{fields[2*i+1]}<span className="block text-stone-600" lang="ja">{fields[2*i]}</span></dd>
+                <dd>{fields[2*i+1]}<span className="block text-stone-600" lang="ja"><Japanese text={fields[2*i]}/></span></dd>
               </div>)}
             </dl>
           </details>)}
