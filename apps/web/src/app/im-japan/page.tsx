@@ -27,12 +27,13 @@ import {
   IM_PHASE_GROUPS,
 } from "@/data/imJapanCurriculum";
 import { QwenSvgSceneGallery } from "@/components/QwenSvgSceneGallery";
+import { ImJapanSelection } from "@/components/ImJapanSelection";
 import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
 import { loadCloudProgress, saveCloudProgress } from "@/lib/progressCloudSync";
 import type { ImPhaseGroup } from "@/types/imJapan";
 
-type ActiveTab = "kyoukasho" | "aisatsu" | "k3_horenso" | "evaluasi";
+type ActiveTab = "seleksi" | "kyoukasho" | "aisatsu" | "k3_horenso" | "evaluasi";
 
 const COMPLETED_KEY = "ai_sensei_im_japan_completed_chapters_v1";
 
@@ -47,7 +48,7 @@ function speakJa(text: string) {
 }
 
 export default function ImJapanPage() {
-  const [tab, setTab] = useState<ActiveTab>("kyoukasho");
+  const [tab, setTab] = useState<ActiveTab>("seleksi");
   const [selectedPhase, setSelectedPhase] = useState<ImPhaseGroup>(IM_PHASE_GROUPS[0]);
   const [chapterNum, setChapterNum] = useState<number>(1);
   const [completedChapters, setCompletedChapters] = useState<number[]>([]);
@@ -189,20 +190,20 @@ export default function ImJapanPage() {
   return (
     <div className="space-y-6">
       {/* Hero Header (DESIGN.md warm cream + terracotta editorial) */}
-      <section className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 shadow-xs">
+      <section id="im-japan-menu" className="scroll-mt-20 rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-6 shadow-xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-2xl space-y-2">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#CC785C]/30 bg-[#CC785C]/10 px-3 py-1 text-xs font-semibold text-[#A9583E]">
               <Plane className="h-3.5 w-3.5" />
-              Kurikulum Pra-Pemberangkatan Magang (IM Japan)
+              Program Pemagangan IM Japan
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
-              Kyoukasho Bahasa Jepang Dasar — Siap Berangkat
+              {tab === "seleksi" ? "Pendaftaran dan seleksi IM Japan" : "Kyoukasho Bahasa Jepang Dasar — Siap Berangkat"}
             </h1>
             <p className="text-sm leading-relaxed text-[#3D3D3A]">
-              Materi terstruktur <strong>Bab 1–25</strong> khusus calon pemagang (<em>jisshuusei</em>):
-              Aisatsu asrama &amp; pabrik, pola kalimat kerja, K3 &amp; 5S, laporan Horenso, serta tes
-              evaluasi Fukushuu sebelum keberangkatan ke Jepang.
+              {tab === "seleksi"
+                ? "Cek jadwal daerah, siapkan berkas dan pelajari tahapan tes. Pendaftaran dilakukan melalui portal IM Japan dan kanal yang ditunjuk panitia daerah."
+                : "Pelajari bab 1–25, aisatsu, pola kalimat kerja, K3, 5S dan laporan Horenso. Uji pemahaman melalui evaluasi Fukushuu."}
             </p>
           </div>
 
@@ -220,7 +221,7 @@ export default function ImJapanPage() {
               />
             </div>
             <p className="mt-2 text-[11px] text-[#6C6A64]">
-              Target kelulusan pelatihan daerah: kuasai Bab 1–25 &amp; skor evaluasi ≥ 80%.
+              Target belajar di AI Sensei · Bab 1–25 dan skor latihan ≥ 80%.
             </p>
           </div>
         </div>
@@ -229,6 +230,7 @@ export default function ImJapanPage() {
         <div className="mt-5 flex flex-wrap gap-2">
           {(
             [
+              { id: "seleksi", label: "Pendaftaran & Seleksi", icon: ClipboardCheck },
               { id: "kyoukasho", label: "Kyoukasho Bab 1–25", icon: BookOpen },
               { id: "aisatsu", label: `Aisatsu & Etika (${IM_AISATSU_LIST.length})`, icon: MessageSquareText },
               { id: "k3_horenso", label: "K3, 5S & Horenso", icon: HardHat },
@@ -240,6 +242,7 @@ export default function ImJapanPage() {
             return (
               <button
                 key={t.id}
+                aria-pressed={active}
                 type="button"
                 onClick={() => setTab(t.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
@@ -257,7 +260,11 @@ export default function ImJapanPage() {
       </section>
 
       {/* QWEN-SVG ANIMATED SITUATION SCENES (Visible outside evaluation test) */}
-      {tab !== "evaluasi" && <QwenSvgSceneGallery category="im_japan" />}
+      {tab === "seleksi" && <ImJapanSelection onStudy={() => {
+        setTab("kyoukasho");
+        document.getElementById("im-japan-menu")?.scrollIntoView();
+      }} />}
+      {tab !== "evaluasi" && tab !== "seleksi" && <QwenSvgSceneGallery category="im_japan" />}
 
       {/* TAB 1: KYOUKASHO BAB 1–25 */}
       {tab === "kyoukasho" && (

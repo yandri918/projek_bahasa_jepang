@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Kyoukasho IM Japan — Pra-Pemberangkatan Magang Jepang (Bab 1–25)",
+  title: "IM Japan — Pendaftaran, Seleksi Daerah dan Kyoukasho",
   description:
-    "Materi lengkap bahasa Jepang dasar pra-pemberangkatan IM Japan: Aisatsu asrama & pabrik, Bab 1–25 konteks pemagang (jisshuusei), kosakata K3 & 5S, Horenso, dan tes evaluasi Fukushuu.",
+    "Cek alur pendaftaran, persyaratan, jadwal dan lokasi seleksi daerah IM Japan. Pelajari Kyoukasho bab 1–25, K3, Horenso dan latihan Fukushuu.",
   path: "/im-japan",
   keywords: [
     "IM Japan",
