@@ -1,5 +1,7 @@
 "use client";
 
+import { SswCalculator } from "./SswCalculator";
+
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Award,
@@ -280,6 +282,7 @@ export function SswLivestockWorkspace() {
                 summaryId: ch.summaryId,
                 sections: ch.sections,
                 examTipId: ch.examTipId,
+                extraContent: <SswCalculator options={idx === 0 ? ["milk","dry"] : idx === 1 ? ["gain","feed"] : idx === 2 ? ["wean","gain"] : ["eggs","feed"]} />,
                 practiceLabel: `Latihan CBT ${ch.code} (Paket ${idx + 1})`,
                 onPractice: () => {
                   setCbtPack(targetPack);

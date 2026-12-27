@@ -1,5 +1,7 @@
 "use client";
 
+import { SswCalculator } from "./SswCalculator";
+
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Award,
@@ -272,6 +274,7 @@ export function SswHotelWorkspace() {
       {/* TAB 2: QUICK REFERENCE TABLE + CAIPT TRUE/FALSE TRAPS */}
       {tab === "ringkasan" && (
         <div className="space-y-4">
+          <SswCalculator options={["hotel"]} />
           <section className="overflow-hidden rounded-3xl border border-[#08665B]/20 bg-white shadow-sm">
             <div className="flex items-center gap-2 bg-[#192741] px-5 py-3.5 text-white">
               <Table2 className="h-4 w-4 text-emerald-300" />

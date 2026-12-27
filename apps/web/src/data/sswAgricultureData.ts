@@ -415,31 +415,31 @@ export const AGRI_FORMULAS: AgriFormulaCard[] = [
     formula: "Berat Unsur (kg) = Jumlah Karung × Berat/Karung × (% Unsur / 100)",
     example:
       "4 karung × 25 kg pupuk NPK 11-6-8 → Total pupuk 100 kg. Kandungan N = 100 × 11% = 11 kg.",
-    note: "Urutan angka selalu N - P - K (Nitrogen - Fosfor - Kalium).",
+    note: "Untuk contoh ini, angka pada label menyatakan kadar N, P₂O₅, dan K₂O secara berurutan.",
   },
   {
     id: "f-npk-single",
-    title: "2. Hitung Fosfor (P) atau Kalium (K) per Karung",
+    title: "2. Hitung P₂O₅ atau K₂O per Karung",
     formula: "Berat Unsur (kg) = Berat Karung (kg) × (% Unsur / 100)",
     example:
-      "1 karung 20 kg rasio 10-8-8 → Fosfor = 20 × 8% = 1,6 kg. Jika 50 kg rasio 10-8-8 → Kalium = 50 × 8% = 4 kg.",
-    note: "Cek apakah yang ditanyakan N (angka ke-1), P (angka ke-2), atau K (angka ke-3).",
+      "Pupuk 10-8-8 seberat 20 kg mengandung 20 × 8% = 1,6 kg P₂O₅. Untuk 50 kg, kandungan K₂O = 50 × 8% = 4 kg.",
+    note: "Gunakan angka kedua untuk P₂O₅ dan angka ketiga untuk K₂O.",
   },
   {
     id: "f-superfosfat",
     title: "3. Hitung Berat Pupuk Tunggal dari Target Unsur",
     formula: "Berat Pupuk Dibutuhkan (kg) = Target Unsur (kg) ÷ (% Kandungan / 100)",
     example:
-      "Butuh 15 kg Fosfor (P) memakai Superfosfat berkadar 30% → 15 ÷ 0,30 = 50 kg pupuk.",
+      "Target 15 kg P₂O₅ dengan superfosfat berkadar 30% P₂O₅ → 15 ÷ 0,30 = 50 kg pupuk.",
     note: "Jangan terbalik mengalikan! Untuk mencari berat karung pupuk, bagi target unsur dengan persennya.",
   },
   {
     id: "f-pestisida",
-    title: "4. Pengenceran Pestisida 1000×",
-    formula: "Volume Pestisida (mL) = Volume Air (mL) ÷ Faktor Pengenceran",
+    title: "4. Pengenceran larutan 1000×",
+    formula: "Volume pekatan (mL) = Volume akhir (mL) ÷ Faktor pengenceran",
     example:
-      "25 L air (= 25.000 mL) ÷ 1000 = 25 mL pestisida. Sebaliknya, 0,5 mL pestisida × 1000 = 500 mL air.",
-    note: "Trik cepat 1000×: 1 Liter air = 1 mL pestisida (14 L → 14 mL, 40 L → 40 mL).",
+      "25 L larutan akhir = 25.000 mL. Volume pekatan = 25.000 ÷ 1000 = 25 mL.",
+    note: "Pada pengenceran 1000×, setiap liter larutan akhir mengandung 1 mL pekatan.",
   },
 ];
 

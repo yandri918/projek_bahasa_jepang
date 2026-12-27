@@ -1,10 +1,11 @@
 "use client";
 
+import { SswCalculator } from "./SswCalculator";
+
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Award,
   BookOpen,
-  Calculator,
   CheckCircle2,
   ClipboardCheck,
   Download,
@@ -239,12 +240,9 @@ export function SswAgricultureWorkspace() {
       {/* TAB 1: MATERI & RUMUS */}
       {tab === "materi" && (
         <div className="space-y-5">
-          {/* Rumus Hitung Card Grid */}
-          <section className="rounded-3xl border border-[#08665B]/20 bg-[#FAF9F5] p-5 shadow-xs">
-            <div className="flex items-center gap-2 text-sm font-extrabold text-[#141413]">
-              <Calculator className="h-4 w-4 text-[#08665B]" />
-              4 Rumus Hitung Wajib ASAT (Pupuk NPK, Superfosfat &amp; Pengenceran 1000×)
-            </div>
+          <SswCalculator options={["npk","bag","target","dilution","germination","net"]} />
+          <details className="rounded-2xl border border-[#08665B]/20 bg-white p-4">
+            <summary className="cursor-pointer text-sm font-bold text-[#08665B]">Ringkasan rumus pupuk dan pengenceran</summary>
             <div className="mt-3.5 grid gap-3 md:grid-cols-2">
               {AGRI_FORMULAS.map((f) => (
                 <div
@@ -262,7 +260,7 @@ export function SswAgricultureWorkspace() {
                 </div>
               ))}
             </div>
-          </section>
+          </details>
 
           {/* 8 Chapters (Full Official ASAT_CF_id.pdf) — TG2-style Step-by-Step Flow */}
           <SswChapterStepper

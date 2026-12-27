@@ -1,8 +1,20 @@
 "use client";
 
+import { SswCalculator } from "./SswCalculator";
+
 import { useEffect, useMemo, useState } from "react";
 import { tgLessons, tgReading } from "@/data/sswTg2Lessons";
 import type { TgSector } from "@/data/sswTg2";
+import type { FormulaId } from "@/data/sswCalculations";
+
+// Chapter numbers follow the lesson selector, starting at 1.
+const shared: Partial<Record<number, FormulaId[]>> = {
+  13: ["stock"], 14: ["quality"], 15: ["labor"], 16: ["delivery"],
+};
+const calculators: Record<TgSector, Partial<Record<number, FormulaId[]>>> = {
+  agriculture: { ...shared, 2: ["germination"], 3: ["bag","npk","target"], 10: ["net"] },
+  livestock: { ...shared, 1: ["milk"], 3: ["gain"], 4: ["dry","stock"], 5: ["wean"], 7: ["eggs"], 8: ["feed"] },
+};
 
 function Japanese({text}:{text:string}) {
   return <span lang="ja" className="leading-[2.2]">
@@ -34,6 +46,7 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
     catch {setTemporary(true);}
   }
   const lesson=lessons[chapter];
+  const options=calculators[sector][chapter+1];
   const [term,concept,example]=lesson.content;
   const [word,kana,meaning]=term.split(/[（）]/);
   const finished=done.includes(chapter);
@@ -62,6 +75,7 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
         <h4 className="mb-1 font-bold text-[#08665B]">Contoh penerapan</h4>
         <p>{example}</p>
       </div>
+      {options && <SswCalculator options={options} />}
       {lesson.source && <>
         <h4 className="font-bold">Apa tindakan Anda?</h4>
         <p>Pilih situasi untuk melihat tindakan, tujuan, dan indikator yang perlu diperiksa.</p>
