@@ -54,6 +54,13 @@ export default function ImJapanPage() {
   const [tab, setTab] = useState<ActiveTab>("seleksi");
   const [subject, setSubject] = useState<Subject>("math");
   const [inExam, setInExam] = useState(false);
+  useEffect(() => {
+    const link = new URLSearchParams(window.location.search).get("latihan");
+    if (link === "wawancara" || link === "psikotes") {
+      setSubject(link === "wawancara" ? "interview" : "psych");
+      setTab("latihan");
+    }
+  }, []);
   function changeTab(next: ActiveTab) {
     if (next === tab) return;
     if (inExam && !window.confirm("Keluar dari latihan? Jawaban sesi ini akan hilang.")) return;
@@ -191,7 +198,7 @@ export default function ImJapanPage() {
             <p className="text-sm leading-relaxed text-[#3D3D3A]">
               {tab === "seleksi"
                 ? "Cek jadwal daerah, siapkan berkas dan pelajari tahapan tes. Pendaftaran dilakukan melalui portal IM Japan dan kanal yang ditunjuk panitia daerah."
-                : tab === "latihan" ? "Kerjakan contoh soal, pelajari pembahasan dan bandingkan hasil latihan fisik dengan target."
+                : tab === "latihan" ? "Coba soal matematika dan bahasa Jepang, cek target fisik, lalu berlatih wawancara dan psikotes."
                 : "Pelajari bab 1–25, aisatsu, pola kalimat kerja, K3, 5S dan laporan Horenso. Uji pemahaman melalui evaluasi Fukushuu."}
             </p>
           </div>

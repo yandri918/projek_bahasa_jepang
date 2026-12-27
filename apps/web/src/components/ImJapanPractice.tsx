@@ -8,6 +8,8 @@ import {
   clockTime, exams, grade, mathDuration, mathTarget, prepareQuestions, subjects, type Exam, type Subject,
 } from "@/lib/imJapanPractice";
 import { ImJapanFitness } from "./ImJapanFitness";
+import { ImJapanInterview } from "./ImJapanInterview";
+import { ImJapanPsych } from "./ImJapanPsych";
 import { useLearning } from "./LearningProvider";
 
 const primary = "inline-flex items-center justify-center gap-2 rounded-xl bg-[#08665B] px-4 py-3 font-semibold text-white hover:bg-[#065249]";
@@ -243,6 +245,8 @@ export function ImJapanPractice({subject,onSubject,inExam,onExam}: Props) {
           {subjects[id]}
         </button>)}
     </div>
-    {subject === "fitness" ? <ImJapanFitness/> : <Quiz key={subject} exam={subject} onExam={onExam}/>}
+    {subject === "interview" ? <ImJapanInterview onExam={onExam}/> :
+      subject === "psych" ? <ImJapanPsych onExam={onExam}/> :
+      subject === "fitness" ? <ImJapanFitness/> : <Quiz key={subject} exam={subject} onExam={onExam}/>}
   </div>;
 }

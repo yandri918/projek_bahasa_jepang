@@ -4,10 +4,12 @@ export const subjects = {
   math: "Matematika",
   japanese: "Bahasa Jepang dasar",
   fitness: "Kesamaptaan & fisik",
+  interview: "Simulasi Wawancara",
+  psych: "Latihan Psikotes",
 } as const;
 
 export type Subject = keyof typeof subjects;
-export type Exam = Exclude<Subject,"fitness">;
+export type Exam = "math" | "japanese";
 export const exams = {
   math: { bank: mathQuestions, key: "ai_sensei_im_japan_math_tryout_best_v1" },
   japanese: { bank: japaneseQuestions, key: "ai_sensei_im_japan_japanese_tryout_best_v1" },

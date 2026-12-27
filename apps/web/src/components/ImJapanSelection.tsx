@@ -152,6 +152,10 @@ export function ImJapanSelection({onStudy,onPractice}:{
             {i===1 && <button type="button" className={link} onClick={()=>setTab(1)}>Buka checklist</button>}
             {i===3 && <button type="button" className={link} onClick={()=>onPractice("math")}>Coba soal matematika</button>}
             {i===4 && <button type="button" className={link} onClick={()=>onPractice("fitness")}>Cek target latihan fisik</button>}
+            {i===5 && <div className="flex flex-wrap gap-x-4">
+              <button type="button" className={link} onClick={()=>onPractice("interview")}>Latihan wawancara</button>
+              <button type="button" className={link} onClick={()=>onPractice("psych")}>Psikotes tambahan</button>
+            </div>}
             {i===6 && <div className="flex flex-wrap gap-x-4">
               <button type="button" className={link} onClick={()=>onPractice("japanese")}>Coba soal bahasa Jepang</button>
               <button type="button" className={link} onClick={onStudy}>Buka Kyoukasho</button>
