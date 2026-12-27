@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import { SswCalculator } from "./SswCalculator";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -28,7 +29,6 @@ import {
   type LivestockPackId,
   type LivestockVocabItem,
 } from "@/data/sswLivestockData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { SswChapterStepper } from "@/components/SswChapterStepper";
 
 type LivestockTab = "materi" | "kosakata" | "cbt";
@@ -54,6 +54,7 @@ const VOCAB_CAT_LABELS: Record<LivestockVocabCat, string> = {
 };
 
 export function SswLivestockWorkspace() {
+  const learning = useLearning();
   const [tab, setTab] = useState<LivestockTab>("materi");
   const [doneChapters, setDoneChapters] = useState<string[]>([]);
 
@@ -69,7 +70,7 @@ export function SswLivestockWorkspace() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_LIVESTOCK_DONE_KEY);
+      const raw = learning.getItem(STORAGE_LIVESTOCK_DONE_KEY);
       if (raw) setDoneChapters(JSON.parse(raw) as string[]);
     } catch {
       // ignore
@@ -81,11 +82,11 @@ export function SswLivestockWorkspace() {
       const exists = prev.includes(id);
       const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
       try {
-        window.localStorage.setItem(STORAGE_LIVESTOCK_DONE_KEY, JSON.stringify(next));
+        learning.setItem(STORAGE_LIVESTOCK_DONE_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
-      if (!exists) void addUserXpCloud(15);
+      if (!exists) learning.addXp(15);
       return next;
     });
   };
@@ -531,7 +532,7 @@ export function SswLivestockWorkspace() {
                         disabled={!selected}
                         onClick={() => {
                           setRevealed((prev) => ({ ...prev, [q.id]: true }));
-                          if (selected === q.correctKey) void addUserXpCloud(5);
+                          if (selected === q.correctKey) learning.addXp(5);
                         }}
                         className="rounded-xl bg-[#08665B] px-4 py-1.5 text-xs font-bold text-white transition hover:bg-[#065249] disabled:opacity-40"
                       >

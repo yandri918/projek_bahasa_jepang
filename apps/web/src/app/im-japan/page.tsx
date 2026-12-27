@@ -28,9 +28,8 @@ import {
 } from "@/data/imJapanCurriculum";
 import { QwenSvgSceneGallery } from "@/components/QwenSvgSceneGallery";
 import { ImJapanSelection } from "@/components/ImJapanSelection";
-import { addUserXpCloud } from "@/lib/accountSync";
+import { useLearning } from "@/components/LearningProvider";
 import { recordMistake } from "@/lib/mistakeNotebook";
-import { loadCloudProgress, saveCloudProgress } from "@/lib/progressCloudSync";
 import type { ImPhaseGroup } from "@/types/imJapan";
 
 type ActiveTab = "seleksi" | "kyoukasho" | "aisatsu" | "k3_horenso" | "evaluasi";
@@ -48,6 +47,7 @@ function speakJa(text: string) {
 }
 
 export default function ImJapanPage() {
+  const learning = useLearning();
   const [tab, setTab] = useState<ActiveTab>("seleksi");
   const [selectedPhase, setSelectedPhase] = useState<ImPhaseGroup>(IM_PHASE_GROUPS[0]);
   const [chapterNum, setChapterNum] = useState<number>(1);
@@ -68,7 +68,7 @@ export default function ImJapanPage() {
   useEffect(() => {
     let localNums: number[] = [];
     try {
-      const raw = window.localStorage.getItem(COMPLETED_KEY);
+      const raw = learning.getItem(COMPLETED_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -80,23 +80,7 @@ export default function ImJapanPage() {
       // ignore storage errors
     }
 
-    let cancelled = false;
-    void loadCloudProgress<{ completedChapters: number[] }>(COMPLETED_KEY).then((cloud) => {
-      if (cancelled || !cloud || !Array.isArray(cloud.completedChapters)) return;
-      const merged = Array.from(
-        new Set([...localNums, ...cloud.completedChapters.filter((n) => typeof n === "number")])
-      );
-      setCompletedChapters(merged);
-      try {
-        window.localStorage.setItem(COMPLETED_KEY, JSON.stringify(merged));
-      } catch {
-        // ignore
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  }, [learning]);
 
   const chaptersInPhase = useMemo(
     () => IM_JAPAN_CHAPTERS.filter((c) => c.phase === selectedPhase),
@@ -107,18 +91,11 @@ export default function ImJapanPage() {
     IM_JAPAN_CHAPTERS.find((c) => c.chapter === chapterNum) ?? IM_JAPAN_CHAPTERS[0];
 
   const markChapterDone = (num: number) => {
-    setCompletedChapters((prev) => {
-      if (prev.includes(num)) return prev;
-      const next = [...prev, num];
-      try {
-        window.localStorage.setItem(COMPLETED_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      void saveCloudProgress(COMPLETED_KEY, { completedChapters: next });
-      void addUserXpCloud(20);
-      return next;
-    });
+    if (completedChapters.includes(num)) return;
+    const next = [...completedChapters, num];
+    learning.setItem(COMPLETED_KEY, JSON.stringify(next));
+    learning.addXp(20);
+    setCompletedChapters(next);
   };
 
   const handleSelectPhase = (phase: ImPhaseGroup) => {
@@ -152,7 +129,7 @@ export default function ImJapanPage() {
     if (evalSelected === currentEvalQ.answerIndex) {
       setEvalScore((s) => s + 1);
     } else {
-      recordMistake({
+      recordMistake(learning, {
         id: `im-japan-${currentEvalQ.id}`,
         source: "belajar",
         jlptLevel: 5,
@@ -169,7 +146,7 @@ export default function ImJapanPage() {
   const handleNextEval = () => {
     if (evalIdx + 1 >= IM_FUKUSHUU_QUIZ.length) {
       setEvalFinished(true);
-      void addUserXpCloud(35);
+      learning.addXp(35);
       return;
     }
     setEvalIdx((i) => i + 1);

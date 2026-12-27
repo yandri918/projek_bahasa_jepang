@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Volume2 } from "lucide-react";
 
@@ -37,13 +38,14 @@ export function SswChapterStepper({
   onSpeakJa,
   progressKey,
 }: SswChapterStepperProps) {
+  const learning = useLearning();
   const [chapterIdx, setChapterIdx] = useState(0);
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!progressKey) return;
     try {
-      const saved = window.localStorage.getItem(`${progressKey}-chapter`);
+      const saved = learning.getItem(`${progressKey}-chapter`);
       const index = Number(saved);
       if (saved !== null && Number.isInteger(index) && index >= 0 && index < chapters.length) setChapterIdx(index);
     } catch { /* Browsers may disable local storage. */ }
@@ -59,7 +61,7 @@ export function SswChapterStepper({
   const goTo = (nextIdx: number) => {
     setChapterIdx(nextIdx);
     if (progressKey) {
-      try { window.localStorage.setItem(`${progressKey}-chapter`, String(nextIdx)); }
+      try { learning.setItem(`${progressKey}-chapter`, String(nextIdx)); }
       catch { /* Navigation still works without storage. */ }
     }
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });

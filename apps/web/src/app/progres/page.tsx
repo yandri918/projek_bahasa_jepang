@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useState } from "react";
 import { StudyPlanner } from "@/components/StudyPlanner";
 import {
@@ -9,6 +10,7 @@ import {
 import type { FsrsCardState } from "@/types/learning";
 
 export default function ProgresPage() {
+  const learning = useLearning();
   const [tab, setTab] = useState<"planner" | "analytics">("planner");
   const [kanjiHistory, setKanjiHistory] = useState<KanjiHistoryItem[]>([]);
   const [vocabCards, setVocabCards] = useState<FsrsCardState[]>([]);
@@ -18,11 +20,11 @@ export default function ProgresPage() {
 
   useEffect(() => {
     try {
-      const kRaw = window.localStorage.getItem("ai_sensei_kanji_history");
+      const kRaw = learning.getItem("ai_sensei_kanji_history");
       if (kRaw) setKanjiHistory(JSON.parse(kRaw) as KanjiHistoryItem[]);
-      const uRaw = window.localStorage.getItem("ai_sensei_u04_last");
+      const uRaw = learning.getItem("ai_sensei_u04_last");
       if (uRaw) setU04Last(JSON.parse(uRaw) as { correct: number; total: number; xp: number });
-      const vRaw = window.localStorage.getItem("ai_sensei_fsrs_vocab_v1");
+      const vRaw = learning.getItem("ai_sensei_fsrs_vocab_v1");
       if (vRaw) {
         const parsed = JSON.parse(vRaw) as Record<string, FsrsCardState>;
         setVocabCards(Object.values(parsed));

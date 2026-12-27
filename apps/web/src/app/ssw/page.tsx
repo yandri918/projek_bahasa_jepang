@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -47,7 +48,6 @@ import {
   KAIGO_NIHONGO_TOTAL_WORDS,
   KAIGO_NIHONGO_UNITS,
 } from "@/data/sswKaigoNihongoData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { SswAgricultureWorkspace } from "@/components/SswAgricultureWorkspace";
 import { SswLivestockWorkspace } from "@/components/SswLivestockWorkspace";
 import { SswFoodWorkspace } from "@/components/SswFoodWorkspace";
@@ -83,6 +83,7 @@ const VOCAB_CAT_LABELS: Record<VocabCategory, string> = {
 };
 
 export default function SswModulePage() {
+  const learning = useLearning();
   const [selectedSector, setSelectedSector] = useState<SswSectorId>("kaigo");
   const [tg2, setTg2] = useState(false);
   const [tab, setTab] = useState<KaigoTab>("materi");
@@ -106,7 +107,7 @@ export default function SswModulePage() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_DONE_KEY);
+      const raw = learning.getItem(STORAGE_DONE_KEY);
       if (raw) setDoneSubChapters(JSON.parse(raw) as string[]);
     } catch {
       // ignore
@@ -118,11 +119,11 @@ export default function SswModulePage() {
       const exists = prev.includes(id);
       const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
       try {
-        window.localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(next));
+        learning.setItem(STORAGE_DONE_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
-      if (!exists) void addUserXpCloud(15);
+      if (!exists) learning.addXp(15);
       return next;
     });
   };
@@ -814,7 +815,7 @@ export default function SswModulePage() {
                             onClick={() => {
                               setAnswers((prev) => ({ ...prev, [q.id]: opt.key }));
                               setRevealed((prev) => ({ ...prev, [q.id]: true }));
-                              if (opt.key === q.correctKey) void addUserXpCloud(5);
+                              if (opt.key === q.correctKey) learning.addXp(5);
                             }}
                             className={`flex items-start gap-3 rounded-2xl border p-3.5 text-left text-xs transition ${cls}`}
                           >
@@ -1065,7 +1066,7 @@ export default function SswModulePage() {
                                 disabled={done}
                                 onClick={() => {
                                   setKnQuizAns((prev) => ({ ...prev, [q.id]: opt.key }));
-                                  if (opt.key === q.correctKey) void addUserXpCloud(5);
+                                  if (opt.key === q.correctKey) learning.addXp(5);
                                 }}
                                 className={`rounded-xl border px-3 py-2 text-left text-xs transition ${cls}`}
                               >

@@ -81,8 +81,8 @@ export async function GET(request: Request) {
   }
 
   try {
-    const { rows } = await pool.query<{ progress_key: string; payload: unknown }>(
-      `SELECT progress_key, payload
+    const { rows } = await pool.query<{ progress_key: string; payload: unknown; updated_at: string }>(
+      `SELECT progress_key, payload, updated_at
        FROM clerk_user_progress
        WHERE clerk_user_id = $1`,
       [userId]
@@ -96,6 +96,8 @@ export async function GET(request: Request) {
     return NextResponse.json({
       configured: true,
       synced: true,
+      owner: userId,
+      updated: Object.fromEntries(rows.map(row => [row.progress_key, row.updated_at])),
       items,
     });
   } catch {

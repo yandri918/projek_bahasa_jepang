@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -14,7 +15,6 @@ import {
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { KOTOBA_LEVEL_TOTALS, KOTOBA_TOTAL } from "@/data/jlptCounts";
 import { KOTOBA_STARTER_DATA } from "@/data/kotobaStarter";
-import { recordFsrsCardCloud } from "@/lib/accountSync";
 import {
   createNewFsrsCard,
   formatIntervalLabel,
@@ -46,6 +46,7 @@ function speakJapanese(text: string) {
 }
 
 export default function KotobaPage() {
+  const learning = useLearning();
   const [activeTab, setActiveTab] = useState<ActiveTab>("review");
   const [level, setLevel] = useState<JlptLevel>(5);
   const [posFilter, setPosFilter] = useState<KotobaPosFilter>("all");
@@ -78,7 +79,7 @@ export default function KotobaPage() {
       // ignore
     }
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = learning.getItem(STORAGE_KEY);
       if (raw) {
         setCardMap(JSON.parse(raw) as Record<string, FsrsCardState>);
       }
@@ -223,11 +224,11 @@ export default function KotobaPage() {
     setReviewedToday((prev) => prev + 1);
     setFlipped(false);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(nextMap));
+      learning.setItem(STORAGE_KEY, JSON.stringify(nextMap));
     } catch {
       // ignore
     }
-    void recordFsrsCardCloud(currentVocab.external_id, updated);
+
   };
 
   const handleResetDemoQueue = () => {
@@ -235,7 +236,7 @@ export default function KotobaPage() {
     setReviewedToday(0);
     setFlipped(false);
     try {
-      window.localStorage.removeItem(STORAGE_KEY);
+      learning.removeItem(STORAGE_KEY);
     } catch {
       // ignore
     }

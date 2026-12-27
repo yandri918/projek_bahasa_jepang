@@ -17,10 +17,11 @@ import {
   Trophy,
 } from "lucide-react";
 import { BELAJAR_UNITS } from "@/data/belajarCurriculum";
-import { fetchFullAccountSnapshot, type FullAccountSnapshot } from "@/lib/accountSync";
+import { useUser } from "@clerk/nextjs";
+import { useLearning } from "./LearningProvider";
 import { isCardDue } from "@/lib/fsrs";
 import { loadMistakes } from "@/lib/mistakeNotebook";
-import { getSupabaseClient } from "@/lib/supabase";
+
 import type { FsrsCardState } from "@/types/learning";
 
 interface KanjiHistoryEntry {
@@ -76,51 +77,46 @@ export function HomeDashboardClient() {
   const [kanjiHistory, setKanjiHistory] = useState<KanjiHistoryEntry[]>([]);
   const [simHistory, setSimHistory] = useState<SimulasiHistoryEntry[]>([]);
   const [mistakeCount, setMistakeCount] = useState(0);
-  const [cloud, setCloud] = useState<FullAccountSnapshot | null>(null);
+  const learning=useLearning();
+  const {user}=useUser();
+  const [xpTotal,setXp]=useState(0);
 
   useEffect(() => {
     setGreeting(getTimeGreeting());
 
     try {
-      const cuRaw = window.localStorage.getItem("ai_sensei_belajar_completed_units_v1");
+      const cuRaw = learning.getItem("ai_sensei_belajar_completed_units_v1");
       if (cuRaw) {
         const parsed = JSON.parse(cuRaw);
         if (Array.isArray(parsed)) setCompletedUnits(parsed.filter((s) => typeof s === "string"));
       }
-      const luRaw = window.localStorage.getItem("ai_sensei_u04_last");
+      const luRaw = learning.getItem("ai_sensei_u04_last");
       if (luRaw) setLastUnit(JSON.parse(luRaw) as LastUnitEntry);
 
-      const fsrsRaw = window.localStorage.getItem("ai_sensei_fsrs_vocab_v1");
+      const fsrsRaw = learning.getItem("ai_sensei_fsrs_vocab_v1");
       if (fsrsRaw) {
         const map = JSON.parse(fsrsRaw) as Record<string, FsrsCardState>;
         setFsrsCards(Object.values(map));
       }
 
-      const khRaw = window.localStorage.getItem("ai_sensei_kanji_history");
+      const khRaw = learning.getItem("ai_sensei_kanji_history");
       if (khRaw) {
         const arr = JSON.parse(khRaw);
         if (Array.isArray(arr)) setKanjiHistory(arr as KanjiHistoryEntry[]);
       }
 
-      const shRaw = window.localStorage.getItem("ai_sensei_simulasi_history_v1");
+      const shRaw = learning.getItem("ai_sensei_simulasi_history_v1");
       if (shRaw) {
         const arr = JSON.parse(shRaw);
         if (Array.isArray(arr)) setSimHistory(arr as SimulasiHistoryEntry[]);
       }
-      setMistakeCount(loadMistakes().length);
+      setMistakeCount(loadMistakes(learning).length);
     } catch {
       // ignore storage errors
     }
 
-    const sb = getSupabaseClient();
-    if (sb) {
-      void sb.auth.getUser().then(({ data }) => {
-        if (data.user?.id) {
-          void fetchFullAccountSnapshot(data.user.id).then(setCloud);
-        }
-      });
-    }
-  }, []);
+    setXp(Number(learning.getItem("ai_sensei_xp_v2") ?? 0));
+  }, [learning]);
 
   // Next recommended unit in /belajar
   const nextUnit = useMemo(() => {
@@ -134,17 +130,14 @@ export function HomeDashboardClient() {
     () => fsrsCards.filter((c) => isCardDue(c)),
     [fsrsCards]
   );
-  const dueCount = Math.max(localDueCards.length, cloud?.fsrsDueCount ?? 0);
-  const reviewedVocabCount = Math.max(
-    fsrsCards.filter((c) => c.reps > 0).length,
-    cloud?.fsrsCardsCount ?? 0
-  );
+  const dueCount = localDueCards.length;
+  const reviewedVocabCount = fsrsCards.filter((c) => c.reps > 0).length;
 
   const localPassedKanji = useMemo(
     () => new Set(kanjiHistory.filter((k) => k.passed).map((k) => k.character)).size,
     [kanjiHistory]
   );
-  const passedKanjiCount = Math.max(localPassedKanji, cloud?.kanjiPassedCount ?? 0);
+  const passedKanjiCount = localPassedKanji;
 
   const latestSim = simHistory[0] ?? null;
 
@@ -152,10 +145,8 @@ export function HomeDashboardClient() {
   const doneKanjiToday = kanjiHistory.some((k) => isSameLocalDay(k.at));
   const doneSimToday = simHistory.some((s) => isSameLocalDay(s.at));
 
-  const displayName = cloud?.profile?.display_name;
-  const streakDays = cloud?.profile?.streak_days ?? 0;
-  const xpTotal = cloud?.profile?.xp_total ?? completedUnits.length * 60 + (lastUnit?.xp ?? 0);
-  const targetLevel = cloud?.goal?.target_level ?? `JLPT N${nextUnit.jlptLevel}`;
+  const displayName = user?.firstName;
+  const targetLevel = `JLPT N${nextUnit.jlptLevel}`;
 
   return (
     <div className="space-y-6">
@@ -166,7 +157,7 @@ export function HomeDashboardClient() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
                 <Flame className="h-3.5 w-3.5 text-[#F6C48B]" />
-                {streakDays > 0 ? `Streak ${streakDays} Hari` : "Sesi Harian Personal"} ·{" "}
+                Sesi Harian Personal ·{" "}
                 {targetLevel}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full bg-[#F6C48B]/20 px-2.5 py-1 text-xs font-bold text-[#F6C48B]">

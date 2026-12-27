@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
@@ -12,7 +13,6 @@ import {
   XCircle,
 } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
-import { addUserXpCloud } from "@/lib/accountSync";
 import {
   clearAllMistakes,
   loadMistakes,
@@ -37,6 +37,7 @@ export function MistakeNotebookPanel({
 }: {
   onCountChange?: (count: number) => void;
 }) {
+  const learning = useLearning();
   const [entries, setEntries] = useState<MistakeEntry[]>([]);
   const [levelFilter, setLevelFilter] = useState<LevelFilter>("all");
   const [drillMode, setDrillMode] = useState(false);
@@ -48,7 +49,7 @@ export function MistakeNotebookPanel({
   const [masteredThisRun, setMasteredThisRun] = useState(0);
 
   useEffect(() => {
-    const loaded = loadMistakes();
+    const loaded = loadMistakes(learning);
     setEntries(loaded);
     onCountChange?.(loaded.length);
   }, [onCountChange]);
@@ -62,13 +63,13 @@ export function MistakeNotebookPanel({
   );
 
   const handleMarkMastered = (id: string) => {
-    const next = markMistakeMastered(id);
+    const next = markMistakeMastered(learning, id);
     setEntries(next);
     onCountChange?.(next.length);
   };
 
   const handleClearAll = () => {
-    clearAllMistakes();
+    clearAllMistakes(learning);
     setEntries([]);
     setDrillMode(false);
     onCountChange?.(0);
@@ -90,7 +91,7 @@ export function MistakeNotebookPanel({
     setChecked(true);
     if (opt === currentDrill.correctAnswer) {
       setMasteredThisRun((p) => p + 1);
-      void addUserXpCloud(15);
+      learning.addXp(15);
     }
   };
 
@@ -98,7 +99,7 @@ export function MistakeNotebookPanel({
     if (!currentDrill) return;
     const wasCorrect = picked === currentDrill.correctAnswer;
     if (wasCorrect) {
-      const nextList = markMistakeMastered(currentDrill.id);
+      const nextList = markMistakeMastered(learning, currentDrill.id);
       setEntries(nextList);
       onCountChange?.(nextList.length);
       // Since current item was removed, keep same index if more remain

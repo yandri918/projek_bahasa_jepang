@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -25,7 +26,6 @@ import {
 } from "@/components/BelajarLevelMaterials";
 import { BELAJAR_LEVEL_META, BELAJAR_UNITS } from "@/data/belajarCurriculum";
 import { BUNPOU_LEVEL_TOTALS, KANJI_LEVEL_TOTALS, KOTOBA_LEVEL_TOTALS } from "@/data/jlptCounts";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
@@ -43,6 +43,7 @@ function speakJa(text: string) {
 }
 
 export default function BelajarMultiLevelPage() {
+  const learning = useLearning();
   const [level, setLevel] = useState<JlptLevel>(5);
   const [activeTab, setActiveTab] = useState<"units" | MaterialTab>("units");
   const [selectedUnitId, setSelectedUnitId] = useState<string>("n5-u1");
@@ -86,7 +87,7 @@ export default function BelajarMultiLevelPage() {
     }
 
     try {
-      const raw = window.localStorage.getItem(COMPLETED_STORAGE_KEY);
+      const raw = learning.getItem(COMPLETED_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -135,7 +136,7 @@ export default function BelajarMultiLevelPage() {
     const next = [...completedUnits, unitId];
     setCompletedUnits(next);
     try {
-      window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(next));
+      learning.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(next));
     } catch {
       // ignore
     }
@@ -147,7 +148,7 @@ export default function BelajarMultiLevelPage() {
     if (selected === exercise.correctAnswer) {
       setCorrectCount((prev) => prev + 1);
     } else {
-      recordMistake({
+      recordMistake(learning, {
         id: `belajar:${exercise.id}`,
         source: "belajar",
         jlptLevel: activeUnit.jlptLevel,
@@ -170,7 +171,7 @@ export default function BelajarMultiLevelPage() {
         markUnitDone(activeUnit.id);
       }
       try {
-        window.localStorage.setItem(
+        learning.setItem(
           "ai_sensei_u04_last",
           JSON.stringify({
             unitId: activeUnit.id,
@@ -180,7 +181,7 @@ export default function BelajarMultiLevelPage() {
             at: new Date().toISOString(),
           })
         );
-        void addUserXpCloud(xpEarned);
+        learning.addXp(xpEarned);
       } catch {
         // ignore storage errors
       }

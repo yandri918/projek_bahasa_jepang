@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { auth, currentUser } from "@clerk/nextjs/server";
+import { lpkSession, studentInScope } from "@/lib/lpkServer";
 import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { checkRateLimit } from "@/lib/rateLimit";
 import type { LpkCertificateRecord } from "@/lib/lpkGrading";
@@ -40,50 +40,13 @@ function mapCertRow(r: DbCertRow): LpkCertificateRecord {
   };
 }
 
-async function getCertificateSession() {
-  try {
-    const s = await auth();
-    if (!s.userId) return null;
-    const u = await currentUser();
-    const email = u?.primaryEmailAddress?.emailAddress ?? "";
-    const name = u?.fullName || u?.username || email || "Admin LPK";
-    const allowedAdmins = new Set(
-      (process.env.ADMIN_EMAILS ?? "")
-        .split(",")
-        .map((e) => e.trim().toLowerCase())
-        .filter(Boolean)
-    );
-    const isSenseiOrAdmin =
-      s.orgRole === "org:admin" ||
-      s.orgRole === "org:sensei" ||
-      u?.publicMetadata?.role === "admin" ||
-      u?.publicMetadata?.role === "sensei" ||
-      (email.length > 0 && allowedAdmins.has(email.toLowerCase()));
-
-    // Inside a Clerk Organization, only Admin/Sensei LPK can edit/issue certificates.
-    // Outside an org (solo preview/owner workspace), allow managing own certificate.
-    const canManageCertificate = isSenseiOrAdmin || !s.orgId;
-
-    return {
-      userId: s.userId,
-      orgId: s.orgId ?? null,
-      name,
-      email,
-      isSenseiOrAdmin,
-      canManageCertificate,
-    };
-  } catch {
-    return null;
-  }
-}
-
 export async function GET(request: Request) {
   const rate = checkRateLimit("lpk-cert-get", request, 120, 60_000);
   if (!rate.allowed) {
     return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
-  const session = await getCertificateSession();
+  const session = await lpkSession(request);
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -110,8 +73,8 @@ export async function GET(request: Request) {
   try {
     await ensureClerkProgressSchema(pool);
     const { rows } = await pool.query<DbCertRow>(
-      `SELECT * FROM lpk_certificates WHERE clerk_user_id = $1 LIMIT 1`,
-      [requestedUserId]
+      `SELECT * FROM lpk_certificates WHERE clerk_user_id = $1 AND clerk_org_id IS NOT DISTINCT FROM $2 AND (published OR $3::boolean) LIMIT 1`,
+      [requestedUserId,session.orgId,session.canManageCertificate]
     );
     return NextResponse.json({
       configured: true,
@@ -130,7 +93,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
-  const session = await getCertificateSession();
+  const session = await lpkSession(request);
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -197,11 +160,13 @@ export async function POST(request: Request) {
 
   try {
     await ensureClerkProgressSchema(pool);
+    if(!(await studentInScope(pool,session,targetUserId))) return NextResponse.json({error:"Siswa di luar kelas."},{status:403});
+    if(!session.orgId && published) return NextResponse.json({error:"Publikasi memerlukan organisasi."},{status:403});
     const { rows } = await pool.query<DbCertRow>(
       `INSERT INTO lpk_certificates
         (clerk_user_id, clerk_org_id, lpk_name, lpk_city, official_student_name, student_nis, cohort_label, certificate_number, director_name, sensei_name, issued_date, published, issued_by, updated_at)
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, NOW())
-       ON CONFLICT (clerk_user_id)
+       ON CONFLICT (clerk_user_id,(COALESCE(clerk_org_id,'')))
        DO UPDATE SET
          clerk_org_id = COALESCE(EXCLUDED.clerk_org_id, lpk_certificates.clerk_org_id),
          lpk_name = EXCLUDED.lpk_name,

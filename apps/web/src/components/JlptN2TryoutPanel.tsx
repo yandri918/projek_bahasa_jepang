@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Award,
@@ -18,7 +19,6 @@ import {
   JLPT_N2_INFO_TABLE_ROWS,
   JLPT_N2_TRYOUT_QUESTIONS,
 } from "@/data/jlptN2TryoutData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import {
   formatN2Timer,
   JLPT_N2_DURATION_SECONDS,
@@ -30,11 +30,7 @@ import {
   type JlptN2SessionId,
 } from "@/lib/jlptN2Scoring";
 import { recordMistake } from "@/lib/mistakeNotebook";
-import {
-  loadCloudProgress,
-  mergeNumericBestScore,
-  saveCloudProgress,
-} from "@/lib/progressCloudSync";
+import { mergeNumericBestScore } from "@/lib/progressCloudSync";
 
 const N2_TRYOUT_BEST_KEY = "ai_sensei_jlpt_n2_tryout_best_v1";
 
@@ -84,6 +80,7 @@ function speakJa(text: string) {
 }
 
 export function JlptN2TryoutPanel() {
+  const learning = useLearning();
   const [phase, setPhase] = useState<Phase>("intro");
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -100,7 +97,7 @@ export function JlptN2TryoutPanel() {
   useEffect(() => {
     let localVal: number | null = null;
     try {
-      const raw = window.localStorage.getItem(N2_TRYOUT_BEST_KEY);
+      const raw = learning.getItem(N2_TRYOUT_BEST_KEY);
       if (raw) {
         const parsed = Number(raw);
         if (Number.isFinite(parsed) && parsed > 0) {
@@ -112,13 +109,13 @@ export function JlptN2TryoutPanel() {
       // ignore
     }
     let cancelled = false;
-    void loadCloudProgress<{ bestScore: number }>(N2_TRYOUT_BEST_KEY).then((cloud) => {
+    void learning.loadCloudProgress<{ bestScore: number }>(N2_TRYOUT_BEST_KEY).then((cloud) => {
       if (cancelled || !cloud || typeof cloud.bestScore !== "number") return;
       const merged = mergeNumericBestScore(localVal, cloud.bestScore);
       if (merged !== null) {
         setBestScore(merged);
         try {
-          window.localStorage.setItem(N2_TRYOUT_BEST_KEY, String(merged));
+          learning.setItem(N2_TRYOUT_BEST_KEY, String(merged));
         } catch {
           // ignore
         }
@@ -141,7 +138,7 @@ export function JlptN2TryoutPanel() {
     for (const q of JLPT_N2_TRYOUT_QUESTIONS) {
       const picked = curAns[q.id];
       if (picked !== q.correctAnswer) {
-        recordMistake({
+        recordMistake(learning, {
           id: `jlpt-n2-tryout-${q.id}`,
           source: "simulasi",
           jlptLevel: 2,
@@ -158,15 +155,15 @@ export function JlptN2TryoutPanel() {
     setBestScore((prev) => {
       const next = prev !== null ? Math.max(prev, result.totalScore) : result.totalScore;
       try {
-        window.localStorage.setItem(N2_TRYOUT_BEST_KEY, String(next));
+        learning.setItem(N2_TRYOUT_BEST_KEY, String(next));
       } catch {
         // ignore
       }
-      void saveCloudProgress(N2_TRYOUT_BEST_KEY, { bestScore: next });
+      void learning.saveCloudProgress(N2_TRYOUT_BEST_KEY, { bestScore: next });
       return next;
     });
 
-    void addUserXpCloud(result.passed ? 100 : 60);
+    learning.addXp(result.passed ? 100 : 60);
   }, []);
 
   useEffect(() => {

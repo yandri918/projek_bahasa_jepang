@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -15,12 +16,12 @@ import {
 } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
 import { CHOUKAI_QUESTIONS, type ChoukaiQuestion } from "@/data/choukaiData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
 
 export function ChoukaiWorkspace() {
+  const learning = useLearning();
   const [level, setLevel] = useState<JlptLevel>(5);
   const [idx, setIdx] = useState(0);
   const [rate, setRate] = useState<number>(0.92);
@@ -118,9 +119,9 @@ export function ChoukaiWorkspace() {
     setShowTranscript(true);
     if (optIdx === current.correctIndex) {
       setScore((s) => s + 1);
-      void addUserXpCloud(15);
+      learning.addXp(15);
     } else {
-      recordMistake({
+      recordMistake(learning, {
         id: `choukai:${current.id}`,
         source: "simulasi",
         jlptLevel: current.jlptLevel,

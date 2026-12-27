@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookOpen, Database, Search } from "lucide-react";
@@ -8,7 +9,6 @@ import { KanjiCanvas } from "@/components/KanjiCanvas";
 import { QwenSvgKakijunPlayer } from "@/components/QwenSvgKakijunPlayer";
 import { KANJI_LEVEL_TOTALS, KANJI_TOTAL } from "@/data/jlptCounts";
 import { KANJI_STARTER_DATA } from "@/data/kanjiStarter";
-import { recordKanjiAttemptCloud } from "@/lib/accountSync";
 import type { KanjiEntry, KanjiEvalResult, KanjiPracticeMode } from "@/types/learning";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
@@ -18,6 +18,7 @@ const LEVEL_TOTALS: Record<JlptLevel, number> = KANJI_LEVEL_TOTALS;
 const levelCache = new Map<JlptLevel, KanjiEntry[]>();
 
 export default function KanjiPage() {
+  const learning = useLearning();
   const [level, setLevel] = useState<JlptLevel>(5);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -152,30 +153,25 @@ export default function KanjiPage() {
     mode: KanjiPracticeMode
   ) => {
     try {
-      const raw = window.localStorage.getItem("ai_sensei_kanji_history");
+      const raw = learning.getItem("ai_sensei_kanji_history");
       const history = raw ? (JSON.parse(raw) as Array<Record<string, unknown>>) : [];
       const next = [
         {
           character: kanji.character,
           jlpt_level: kanji.jlpt_level,
           mode,
+          strokeCountDrawn: result.drawnStrokes,
           accuracy: result.overallAccuracy,
           passed: result.isPassed,
           at: new Date().toISOString(),
         },
         ...history,
       ].slice(0, 50);
-      window.localStorage.setItem("ai_sensei_kanji_history", JSON.stringify(next));
+      learning.setItem("ai_sensei_kanji_history", JSON.stringify(next));
     } catch {
       // ignore storage quota errors
     }
-    void recordKanjiAttemptCloud({
-      character: kanji.character,
-      practiceMode: mode,
-      strokeCountDrawn: result.drawnStrokes,
-      strokeAccuracy: result.overallAccuracy,
-      isPassed: result.isPassed,
-    });
+
   };
 
   return (

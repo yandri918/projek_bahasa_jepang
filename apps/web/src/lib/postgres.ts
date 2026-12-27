@@ -1,4 +1,5 @@
 import { Pool } from "pg";
+import { learningSchema } from "./learningSchema";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -96,6 +97,7 @@ export async function ensureClerkProgressSchema(pool: Pool): Promise<void> {
         CREATE INDEX IF NOT EXISTS idx_lpk_certificates_org
         ON lpk_certificates (clerk_org_id);
       `);
+      await pool.query(learningSchema);
       await pool.query(`
         CREATE TABLE IF NOT EXISTS cms_catalog_items (
           id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,

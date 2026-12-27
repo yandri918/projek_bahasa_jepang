@@ -1,4 +1,5 @@
 "use client";
+import { useLearning } from "@/components/LearningProvider";
 import { JftTutor } from "./JftTutor";
 
 import { useUser } from "@clerk/nextjs";
@@ -27,13 +28,14 @@ export function JftDiagnostic(props: Props) {
 }
 
 function Session({ storageKey, practice, doneLessons, study, adaptive }: Props & { storageKey: string }) {
+  const learning = useLearning();
   const [test, setTest] = useState<Diagnostic | null>(null);
   const [ready, setReady] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const [audioError, setAudioError] = useState(false);
   const [confirm, setConfirm] = useState(false);
   useEffect(() => {
-    try { setTest(restoreDiagnostic(localStorage.getItem(storageKey))); }
+    try { setTest(restoreDiagnostic(learning.getItem(storageKey))); }
     catch { setSaveError(true); }
     setReady(true);
   }, [storageKey]);
@@ -47,7 +49,7 @@ function Session({ storageKey, practice, doneLessons, study, adaptive }: Props &
 
   function save(next: Diagnostic) {
     setTest(next);
-    try { localStorage.setItem(storageKey, JSON.stringify(next)); setSaveError(false); }
+    try { learning.setItem(storageKey, JSON.stringify(next)); setSaveError(false); }
     catch { setSaveError(true); }
   }
 

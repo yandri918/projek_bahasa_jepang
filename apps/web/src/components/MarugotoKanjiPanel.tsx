@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   CheckCircle2,
@@ -13,7 +14,6 @@ import {
   MARUGOTO_LEVELS,
   type MarugotoLevel,
 } from "@/data/marugotoKanjiData";
-import { addUserXpCloud } from "@/lib/accountSync";
 
 const MASTERED_KEY = "ai_sensei_marugoto_kanji_mastered_v1";
 
@@ -28,6 +28,7 @@ function speakJa(text: string) {
 }
 
 export function MarugotoKanjiPanel() {
+  const learning = useLearning();
   const [selectedLevel, setSelectedLevel] = useState<"Semua" | MarugotoLevel>("Semua");
   const [selectedTopic, setSelectedTopic] = useState<string>("Semua");
   const [query, setQuery] = useState("");
@@ -38,7 +39,7 @@ export function MarugotoKanjiPanel() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(MASTERED_KEY);
+      const raw = learning.getItem(MASTERED_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -84,11 +85,11 @@ export function MarugotoKanjiPanel() {
       const exists = prev.includes(no);
       const next = exists ? prev.filter((id) => id !== no) : [...prev, no];
       try {
-        window.localStorage.setItem(MASTERED_KEY, JSON.stringify(next));
+        learning.setItem(MASTERED_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
-      if (!exists) void addUserXpCloud(5);
+      if (!exists) learning.addXp(5);
       return next;
     });
   };

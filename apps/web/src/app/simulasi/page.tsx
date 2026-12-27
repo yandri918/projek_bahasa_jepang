@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import {
   CheckCircle2,
@@ -9,7 +10,6 @@ import {
   RotateCcw,
   XCircle,
 } from "lucide-react";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { BankSoalResmiWorkspace } from "@/components/BankSoalResmiWorkspace";
 import { ChoukaiWorkspace } from "@/components/ChoukaiWorkspace";
 import { JlptDriveArchivePanel } from "@/components/JlptDriveArchivePanel";
@@ -46,6 +46,7 @@ const EXAM_PRESETS = [
 ] as const;
 
 export default function SimulasiJlptPage() {
+  const learning = useLearning();
   const [sourceTab, setSourceTab] = useState<
     | "official"
     | "n5_tryout"
@@ -89,8 +90,8 @@ export default function SimulasiJlptPage() {
       ) {
         setSourceTab(tabParam);
       }
-      setMistakeCount(loadMistakes().length);
-      const raw = window.localStorage.getItem(HISTORY_KEY);
+      setMistakeCount(loadMistakes(learning).length);
+      const raw = learning.getItem(HISTORY_KEY);
       if (raw) setHistory(JSON.parse(raw) as SimulasiHistoryEntry[]);
     } catch {
       // ignore
@@ -103,7 +104,7 @@ export default function SimulasiJlptPage() {
       for (const q of qs) {
         const picked = ans[q.id];
         if (picked && picked !== q.correctAnswer) {
-          recordMistake({
+          recordMistake(learning, {
             id: `simulasi:${q.id}`,
             source: "simulasi",
             jlptLevel: lvl,
@@ -130,13 +131,13 @@ export default function SimulasiJlptPage() {
       setHistory((prev) => {
         const next = [entry, ...prev].slice(0, 15);
         try {
-          window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+          learning.setItem(HISTORY_KEY, JSON.stringify(next));
         } catch {
           // ignore
         }
         return next;
       });
-      void addUserXpCloud(correct * 5);
+      learning.addXp(correct * 5);
       setPhase("result");
     },
     []
@@ -293,7 +294,7 @@ export default function SimulasiJlptPage() {
           <button
             type="button"
             onClick={() => {
-              setMistakeCount(loadMistakes().length);
+              setMistakeCount(loadMistakes(learning).length);
               setSourceTab("mistakes");
             }}
             className={`rounded-xl px-2.5 py-2.5 text-xs font-extrabold transition ${

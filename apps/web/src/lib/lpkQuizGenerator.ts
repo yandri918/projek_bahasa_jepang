@@ -13,6 +13,7 @@ import { MARUGOTO_KANJI_WORDS, type MarugotoLevel } from "@/data/marugotoKanjiDa
 export type GeneratedQuizSource = "default" | "bank_lokal" | "gemini_ai";
 
 export interface GeneratedQuizResult {
+  version?: string;
   packCode: string;
   source: GeneratedQuizSource;
   poolSize: number;

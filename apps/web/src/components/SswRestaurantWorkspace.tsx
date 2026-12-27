@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Award,
@@ -27,7 +28,6 @@ import {
   type RestaurantPackId,
   type RestaurantVocabItem,
 } from "@/data/sswRestaurantData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { SswChapterStepper } from "@/components/SswChapterStepper";
 
 type RestTab = "materi" | "kosakata" | "cbt";
@@ -54,6 +54,7 @@ const VOCAB_CAT_LABELS: Record<RestVocabCat, string> = {
 };
 
 export function SswRestaurantWorkspace() {
+  const learning = useLearning();
   const [tab, setTab] = useState<RestTab>("materi");
   const [doneChapters, setDoneChapters] = useState<string[]>([]);
 
@@ -70,7 +71,7 @@ export function SswRestaurantWorkspace() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_REST_DONE_KEY);
+      const raw = learning.getItem(STORAGE_REST_DONE_KEY);
       if (raw) setDoneChapters(JSON.parse(raw) as string[]);
     } catch {
       // ignore
@@ -82,11 +83,11 @@ export function SswRestaurantWorkspace() {
       const exists = prev.includes(id);
       const next = exists ? prev.filter((item) => item !== id) : [...prev, id];
       try {
-        window.localStorage.setItem(STORAGE_REST_DONE_KEY, JSON.stringify(next));
+        learning.setItem(STORAGE_REST_DONE_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
-      if (!exists) void addUserXpCloud(15);
+      if (!exists) learning.addXp(15);
       return next;
     });
   };
@@ -592,7 +593,7 @@ export function SswRestaurantWorkspace() {
                         disabled={!selected}
                         onClick={() => {
                           setRevealed((prev) => ({ ...prev, [q.id]: true }));
-                          if (selected === q.correctKey) void addUserXpCloud(10);
+                          if (selected === q.correctKey) learning.addXp(10);
                         }}
                         className="rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#065249] disabled:cursor-not-allowed disabled:opacity-45"
                       >

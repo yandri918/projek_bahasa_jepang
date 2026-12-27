@@ -1,8 +1,8 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import { useEffect, useState } from "react";
 import { useUser } from "@clerk/nextjs";
-import { loadCloudProgress, saveCloudProgress } from "@/lib/progressCloudSync";
 import type { ReadingQuestion } from "@/lib/newsLesson";
 
 type Word = {word:string; reading:string; meaning_id:string};
@@ -11,6 +11,7 @@ const button = "rounded-xl border border-teal-800/25 bg-white px-3 py-2 font-sem
 export function NewsPractice({quiz, words, speak}: {
   quiz: ReadingQuestion[]; words: Word[]; speak: (s:string)=>void;
 }) {
+  const learning = useLearning();
   const [answers, select] = useState<Record<number,number>>({});
   const [done, finish] = useState(false);
   const [card, flip] = useState(-1);
@@ -19,16 +20,16 @@ export function NewsPractice({quiz, words, speak}: {
   const {user} = useUser();
   const key = "news_" + quiz.map(q=>q.question+q.options.join("|")+q.answer).join("|")
     .split("").reduce((h,c)=>Math.imul(h ^ c.charCodeAt(0),16777619)>>>0,2166136261);
-  const local = key + "_" + user?.id;
+  const local = key;
   useEffect(()=>{
     let active = true;
     setBest(null);
     if (!user?.id || !quiz.length) return;
     try {
-      const value = localStorage.getItem(local);
+      const value = learning.getItem(local);
       if (value !== null && Number.isInteger(+value)) setBest(+value);
     } catch { /* mode privat */ }
-    void loadCloudProgress<{best:number}>(key).then(data=>{
+    void learning.loadCloudProgress<{best:number}>(key).then(data=>{
       if (active && data && Number.isInteger(data.best))
         setBest(prev=>Math.max(prev ?? 0,data.best));
     });
@@ -42,9 +43,9 @@ export function NewsPractice({quiz, words, speak}: {
     const value = Math.max(score,best ?? 0);
     setBest(value);
     let saved = false;
-    try { localStorage.setItem(local,String(value)); saved=true; } catch { /* coba server */ }
+    try { learning.setItem(local,String(value)); saved=true; } catch { /* coba server */ }
     setStatus("Menyimpan hasil…");
-    const synced = await saveCloudProgress(key,{best:value,total:quiz.length});
+    const synced = await learning.saveCloudProgress(key,{best:value,total:quiz.length});
     setStatus(synced ? "Hasil tersimpan di akun." : saved ? "Hasil hanya tersimpan di browser ini." : "Hasil belum tersimpan.");
   }
   return <div className="space-y-3 text-sm text-[#192741]">

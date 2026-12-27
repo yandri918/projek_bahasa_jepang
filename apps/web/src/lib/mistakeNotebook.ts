@@ -18,10 +18,11 @@ export interface MistakeEntry {
 
 export const MISTAKE_STORAGE_KEY = "ai_sensei_mistake_notebook_v1";
 
-export function loadMistakes(): MistakeEntry[] {
+type Store = Pick<Storage,"getItem"|"setItem">;
+export function loadMistakes(storage:Store): MistakeEntry[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(MISTAKE_STORAGE_KEY);
+    const raw = storage.getItem(MISTAKE_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? (parsed as MistakeEntry[]) : [];
@@ -30,19 +31,20 @@ export function loadMistakes(): MistakeEntry[] {
   }
 }
 
-function saveMistakes(entries: MistakeEntry[]): void {
+function saveMistakes(storage:Store,entries: MistakeEntry[]): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(MISTAKE_STORAGE_KEY, JSON.stringify(entries.slice(0, 120)));
+    storage.setItem(MISTAKE_STORAGE_KEY, JSON.stringify(entries.slice(0, 120)));
   } catch {
     // ignore quota errors
   }
 }
 
 export function recordMistake(
+  storage:Store,
   input: Omit<MistakeEntry, "wrongCount" | "lastWrongAt">
 ): MistakeEntry[] {
-  const existing = loadMistakes();
+  const existing = loadMistakes(storage);
   const prev = existing.find((item) => item.id === input.id);
   const nowIso = new Date().toISOString();
   const updated: MistakeEntry = {
@@ -51,16 +53,16 @@ export function recordMistake(
     lastWrongAt: nowIso,
   };
   const next = [updated, ...existing.filter((item) => item.id !== input.id)];
-  saveMistakes(next);
+  saveMistakes(storage,next);
   return next;
 }
 
-export function markMistakeMastered(id: string): MistakeEntry[] {
-  const next = loadMistakes().filter((item) => item.id !== id);
-  saveMistakes(next);
+export function markMistakeMastered(storage:Store,id: string): MistakeEntry[] {
+  const next = loadMistakes(storage).filter((item) => item.id !== id);
+  saveMistakes(storage,next);
   return next;
 }
 
-export function clearAllMistakes(): void {
-  saveMistakes([]);
+export function clearAllMistakes(storage:Store): void {
+  saveMistakes(storage,[]);
 }

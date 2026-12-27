@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import { SswCalculator } from "./SswCalculator";
 
 import { useEffect, useMemo, useState } from "react";
@@ -27,6 +28,7 @@ function Japanese({text}:{text:string}) {
 export function SswTg2Lessons({sector,onPractice,titles}:{
   sector:TgSector;onPractice:(index:number)=>void;titles:string[];
 }) {
+  const learning = useLearning();
   const lessons=useMemo(()=>tgLessons(sector),[sector]);
   const key="ssw-tg2-lessons-v1-"+sector;
   const [chapter,select]=useState(0);
@@ -34,7 +36,7 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
   const [temporary,setTemporary]=useState(false);
   useEffect(()=>{
     try {
-      const saved=JSON.parse(localStorage.getItem(key)??"{}");
+      const saved=JSON.parse(learning.getItem(key)??"{}");
       if(lessons[saved.chapter]) select(saved.chapter);
       if(Array.isArray(saved.done)) setDone(lessons.map((_,i)=>i).filter(i=>saved.done.includes(i)));
     } catch {setTemporary(true);}
@@ -42,7 +44,7 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
   function update(next:number,completed:number[]){
     select(next);
     setDone(completed);
-    try {localStorage.setItem(key,JSON.stringify({chapter:next,done:completed}));}
+    try {learning.setItem(key,JSON.stringify({chapter:next,done:completed}));}
     catch {setTemporary(true);}
   }
   const lesson=lessons[chapter];
@@ -54,7 +56,7 @@ export function SswTg2Lessons({sector,onPractice,titles}:{
     <div>
       <div className="flex flex-wrap justify-between gap-1">
         <strong>{done.length} dari {lessons.length} bab selesai</strong>
-        <span className="text-xs text-stone-600">{temporary?"Progres hanya untuk sesi ini":"Progres di perangkat ini"}</span>
+        <span className="text-xs text-stone-600">{temporary?"Progres hanya untuk sesi ini":"Progres belajar TG2"}</span>
       </div>
       <progress max={lessons.length} value={done.length} className="h-2 w-full accent-emerald-700"/>
     </div>

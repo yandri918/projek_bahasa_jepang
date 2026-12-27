@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -117,6 +118,7 @@ export function StudyPlanner({
   passedKanjiCount: number;
   vocabReviewedCount: number;
 }) {
+  const learning = useLearning();
   const [goal, setGoal] = useState<GoalKey>("N4");
   const [examDate, setExamDate] = useState<string>(defaultExamDate);
   const [dailyMinutes, setDailyMinutes] = useState<number>(30);
@@ -127,7 +129,7 @@ export function StudyPlanner({
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(PLAN_STORAGE_KEY);
+      const raw = learning.getItem(PLAN_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<SavedPlan>;
         if (parsed.goal && parsed.goal in GOAL_SPECS) setGoal(parsed.goal);
@@ -150,7 +152,7 @@ export function StudyPlanner({
         daysPerWeek,
         checkedDays,
       };
-      window.localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(payload));
+      learning.setItem(PLAN_STORAGE_KEY, JSON.stringify(payload));
     } catch {
       // ignore
     }

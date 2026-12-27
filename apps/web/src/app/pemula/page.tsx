@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -22,6 +23,7 @@ import type { PemulaModuleGroup } from "@/types/pemula";
 const STORAGE_KEY = "ai_sensei_pemula_completed_v1";
 
 export default function PaketPemulaPage() {
+  const learning = useLearning();
   const [activeSection, setActiveSection] = useState<"kana" | "chapters" | "fukushuu">("kana");
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(1);
   const [mobileView, setMobileView] = useState<"list" | "detail">("list");
@@ -31,7 +33,7 @@ export default function PaketPemulaPage() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = learning.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -46,7 +48,7 @@ export default function PaketPemulaPage() {
   const persistCompleted = (next: number[]) => {
     setCompletedChapters(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      learning.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
       // ignore storage errors
     }

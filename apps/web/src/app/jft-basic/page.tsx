@@ -1,4 +1,5 @@
 "use client";
+import { useLearning } from "@/components/LearningProvider";
 import { JftTutor } from "@/components/JftTutor";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -37,7 +38,6 @@ import {
 } from "@/data/jftBasicData";
 import { JFT_COUPON_TABLE_ITEMS } from "@/data/jftPdfPackKaiwaDokkai";
 import { NIHONGO_CHALLENGE_LESSONS } from "@/data/nihongoChallengeData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { buildJftPracticePacks } from "@/lib/jftPracticePacks";
 
 const IRODORI_DONE_KEY = "ai_sensei_irodori_done_v1";
@@ -52,6 +52,7 @@ function speakJapanese(text: string) {
 }
 
 export default function JftBasicPage() {
+  const learning = useLearning();
   const [mode, setMode] = useState<"adaptive" | "diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt">("irodori");
   const {user, isLoaded} = useUser();
   const account = user?.id ?? "guest";
@@ -110,7 +111,7 @@ export default function JftBasicPage() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(IRODORI_DONE_KEY);
+      const raw = learning.getItem(IRODORI_DONE_KEY);
       if (raw) setDoneLessons(JSON.parse(raw) as string[]);
     } catch {
       // ignore
@@ -122,11 +123,11 @@ export default function JftBasicPage() {
       const exists = prev.includes(lessonId);
       const next = exists ? prev.filter((id) => id !== lessonId) : [...prev, lessonId];
       try {
-        window.localStorage.setItem(IRODORI_DONE_KEY, JSON.stringify(next));
+        learning.setItem(IRODORI_DONE_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
-      if (!exists) void addUserXpCloud(10);
+      if (!exists) learning.addXp(10);
       return next;
     });
   };
@@ -188,11 +189,11 @@ export default function JftBasicPage() {
     if (!answers[qId] || revealed[qId]) return;
     setRevealed((prev) => ({ ...prev, [qId]: true }));
     if (isLoaded) {
-      try { recordAttempt(account, {id:qId, correct: answers[qId] === correctAnswer}); }
+      try { recordAttempt(learning, account, {id:qId, correct: answers[qId] === correctAnswer}); }
       catch { /* Practice still works without browser storage. */ }
     }
     if (answers[qId] === correctAnswer) {
-      void addUserXpCloud(15);
+      learning.addXp(15);
     }
   };
 

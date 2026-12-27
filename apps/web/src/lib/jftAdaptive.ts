@@ -13,10 +13,10 @@ export function readAttempts(raw: string | null): Attempt[] {
   } catch { return []; }
 }
 
-export function recordAttempt(account: string, attempt: Attempt) {
+export function recordAttempt(storage:Pick<Storage,"getItem"|"setItem">, account: string, attempt: Attempt) {
   const key = historyKey(account);
-  const next = [...readAttempts(localStorage.getItem(key)), attempt].slice(-500);
-  localStorage.setItem(key, JSON.stringify(next));
+  const next = [...readAttempts(storage.getItem(key)), attempt].slice(-500);
+  storage.setItem(key, JSON.stringify(next));
   return next;
 }
 

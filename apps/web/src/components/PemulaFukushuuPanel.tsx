@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useState } from "react";
 import {
   Award,
@@ -15,13 +16,8 @@ import {
   type FukushuuExamId,
 } from "@/data/pemulaFukushuuData";
 import { PEMULA_FUKUSHUU_BOOK2_EXAMS } from "@/data/pemulaFukushuu2Data";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
-import {
-  loadCloudProgress,
-  mergeScoreMap,
-  saveCloudProgress,
-} from "@/lib/progressCloudSync";
+import { mergeScoreMap } from "@/lib/progressCloudSync";
 
 const BEST_SCORE_KEY = "ai_sensei_pemula_fukushuu_best_v1";
 
@@ -36,6 +32,7 @@ function speakJa(text: string) {
 }
 
 export function PemulaFukushuuPanel() {
+  const learning = useLearning();
   const [selectedBook, setSelectedBook] = useState<FukushuuBook>("I");
   const [selectedExamId, setSelectedExamId] = useState<FukushuuExamId>("fuk-1-8");
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -48,7 +45,7 @@ export function PemulaFukushuuPanel() {
   useEffect(() => {
     let localMap: Record<string, number> = {};
     try {
-      const raw = window.localStorage.getItem(BEST_SCORE_KEY);
+      const raw = learning.getItem(BEST_SCORE_KEY);
       if (raw) {
         localMap = JSON.parse(raw) as Record<string, number>;
         setBestScores(localMap);
@@ -57,12 +54,12 @@ export function PemulaFukushuuPanel() {
       // ignore
     }
     let cancelled = false;
-    void loadCloudProgress<Record<string, number>>(BEST_SCORE_KEY).then((cloud) => {
+    void learning.loadCloudProgress<Record<string, number>>(BEST_SCORE_KEY).then((cloud) => {
       if (cancelled || !cloud) return;
       const merged = mergeScoreMap(localMap, cloud);
       setBestScores(merged);
       try {
-        window.localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(merged));
+        learning.setItem(BEST_SCORE_KEY, JSON.stringify(merged));
       } catch {
         // ignore
       }
@@ -106,7 +103,7 @@ export function PemulaFukushuuPanel() {
       if (picked === q.answerIndex) {
         right += 1;
       } else {
-        recordMistake({
+        recordMistake(learning, {
           id: `pemula-fuk-${q.id}`,
           source: "belajar",
           jlptLevel: exam.book === "II" ? 4 : 5,
@@ -125,14 +122,14 @@ export function PemulaFukushuuPanel() {
       const nextBest = Math.max(prev[exam.id] ?? 0, score);
       const next = { ...prev, [exam.id]: nextBest };
       try {
-        window.localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(next));
+        learning.setItem(BEST_SCORE_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
-      void saveCloudProgress(BEST_SCORE_KEY, next);
+      void learning.saveCloudProgress(BEST_SCORE_KEY, next);
       return next;
     });
-    void addUserXpCloud(40);
+    learning.addXp(40);
   };
 
   const handleReset = () => {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowLeft,
@@ -15,7 +16,6 @@ import {
   XCircle,
 } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { recordMistake } from "@/lib/mistakeNotebook";
 
 type JlptLevel = 5 | 4 | 3 | 2 | 1;
@@ -65,6 +65,7 @@ function speakJa(text: string) {
 }
 
 export function BankSoalResmiWorkspace() {
+  const learning = useLearning();
   const [level, setLevel] = useState<JlptLevel>(5);
   const [section, setSection] = useState<"all" | BankSoalSection>("all");
   const [mode, setMode] = useState<"practice" | "exam">("practice");
@@ -153,9 +154,9 @@ export function BankSoalResmiWorkspace() {
     if (mode === "practice") {
       setCheckedMap((prev) => ({ ...prev, [q.id]: true }));
       if (optIdx === q.correctIndex) {
-        void addUserXpCloud(10);
+        learning.addXp(10);
       } else {
-        recordMistake({
+        recordMistake(learning, {
           id: `bank:${q.id}`,
           source: "bank_soal",
           jlptLevel: q.jlptLevel,
@@ -175,7 +176,7 @@ export function BankSoalResmiWorkspace() {
     for (const q of filtered) {
       const picked = answers[q.id];
       if (picked !== undefined && picked !== q.correctIndex) {
-        recordMistake({
+        recordMistake(learning, {
           id: `bank:${q.id}`,
           source: "bank_soal",
           jlptLevel: q.jlptLevel,
@@ -189,7 +190,7 @@ export function BankSoalResmiWorkspace() {
       }
     }
     if (correctCount > 0) {
-      void addUserXpCloud(correctCount * 10);
+      learning.addXp(correctCount * 10);
     }
   };
 

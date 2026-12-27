@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -17,7 +18,6 @@ import {
   NIHONGO_CHALLENGE_DRIVE_URL,
   NIHONGO_CHALLENGE_LESSONS,
 } from "@/data/nihongoChallengeData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import { loadKanjiLevel } from "@/lib/jlptDataLoader";
 import type { KanjiEntry } from "@/types/learning";
 
@@ -35,6 +35,7 @@ function speakJa(text: string) {
 let cachedKanjiMap: Map<string, KanjiEntry> | null = null;
 
 export function NihongoChallengePanel() {
+  const learning = useLearning();
   const [part, setPart] = useState<"N5" | "N4">("N4");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string>("nc-n4-01");
@@ -49,7 +50,7 @@ export function NihongoChallengePanel() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(NC_DONE_KEY);
+      const raw = learning.getItem(NC_DONE_KEY);
       if (raw) setDoneLessons(JSON.parse(raw) as string[]);
     } catch {
       // ignore
@@ -124,11 +125,11 @@ export function NihongoChallengePanel() {
       const exists = prev.includes(lessonId);
       const next = exists ? prev.filter((id) => id !== lessonId) : [...prev, lessonId];
       try {
-        window.localStorage.setItem(NC_DONE_KEY, JSON.stringify(next));
+        learning.setItem(NC_DONE_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
-      if (!exists) void addUserXpCloud(10);
+      if (!exists) learning.addXp(10);
       return next;
     });
   };
@@ -137,7 +138,7 @@ export function NihongoChallengePanel() {
     if (!quizChoice || quizSubmitted) return;
     setQuizSubmitted(true);
     if (quizChoice === activeLesson.quiz.correctAnswer) {
-      void addUserXpCloud(15);
+      learning.addXp(15);
     }
   };
 

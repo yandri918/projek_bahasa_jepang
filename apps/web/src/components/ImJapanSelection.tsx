@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLearning } from "./LearningProvider";
 import { checklist, nationalSchedule, phases, regionalArchive, regionalGuide, selectionGuide } from "@/data/imJapanSelection";
 
 const storageKey = "im-japan-checklist-v1";
@@ -81,18 +82,19 @@ function RegionalSchedule() {
 }
 
 function Requirements() {
+  const learning = useLearning();
   const [done,setDone] = useState<string[]>([]);
   const [temporary,setTemporary] = useState(false);
   useEffect(()=>{
     try {
-      const stored = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+      const stored = JSON.parse(learning.getItem(storageKey) ?? "[]");
       if (Array.isArray(stored)) setDone(itemIds.filter(id => stored.includes(id)));
     } catch { setTemporary(true); }
   },[]);
   function toggle(id:string) {
     const next = done.includes(id) ? done.filter(key=>key!==id) : [...done,id];
     setDone(next);
-    try { localStorage.setItem(storageKey,JSON.stringify(next)); }
+    try { learning.setItem(storageKey,JSON.stringify(next)); }
     catch { setTemporary(true); }
   }
   return <section className={panel}>
@@ -113,7 +115,7 @@ function Requirements() {
     <div>
       <strong>{done.length} dari {itemIds.length} poin diperiksa</strong>
       <progress aria-label="Progres persiapan" className="block my-2 h-2 w-full accent-[#08665B]" max={itemIds.length} value={done.length}/>
-      <p className="text-xs text-stone-600">{temporary ? "Penyimpanan tidak tersedia. Centang hanya berlaku selama panel terbuka." : "Centang tersimpan di peramban ini. Anda tidak perlu mengunggah dokumen di sini."}</p>
+      <p className="text-xs text-stone-600">{temporary ? "Penyimpanan tidak tersedia. Centang hanya berlaku selama panel terbuka." : "Progres mengikuti akun belajar. Anda tidak perlu mengunggah dokumen di sini."}</p>
     </div>
     <div className="grid gap-4 lg:grid-cols-2">
       {checklist.map(group=><fieldset key={group.title} className="min-w-0 rounded-2xl border p-4">

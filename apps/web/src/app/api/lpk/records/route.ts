@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { auth, currentUser } from "@clerk/nextjs/server";
+import { lpkSession, scoreQuiz, studentInScope } from "@/lib/lpkServer";
+import { isCustomHomeworkId } from "@/lib/lpkGrading";
+import { LPK_HOMEWORK_TASKS } from "@/data/lpkCurriculumData";
 import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { checkRateLimit } from "@/lib/rateLimit";
 import type { LpkRecordItemType, LpkStudentRecord } from "@/lib/lpkGrading";
@@ -39,45 +41,13 @@ function mapRow(r: DbRow): LpkStudentRecord {
   };
 }
 
-async function getClerkSession() {
-  try {
-    const s = await auth();
-    if (!s.userId) return null;
-    const u = await currentUser();
-    const email = u?.primaryEmailAddress?.emailAddress ?? "";
-    const name = u?.fullName || u?.username || email || "Siswa LPK";
-    const allowedAdmins = new Set(
-      (process.env.ADMIN_EMAILS ?? "")
-        .split(",")
-        .map((e) => e.trim().toLowerCase())
-        .filter(Boolean)
-    );
-    const isSenseiOrAdmin =
-      s.orgRole === "org:admin" ||
-      s.orgRole === "org:sensei" ||
-      u?.publicMetadata?.role === "admin" ||
-      u?.publicMetadata?.role === "sensei" ||
-      (email.length > 0 && allowedAdmins.has(email.toLowerCase()));
-
-    return {
-      userId: s.userId,
-      orgId: s.orgId ?? null,
-      name,
-      email,
-      isSenseiOrAdmin,
-    };
-  } catch {
-    return null;
-  }
-}
-
 export async function GET(request: Request) {
   const rate = checkRateLimit("lpk-records-get", request, 120, 60_000);
   if (!rate.allowed) {
     return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
-  const session = await getClerkSession();
+  const session = await lpkSession(request);
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -92,31 +62,14 @@ export async function GET(request: Request) {
     const url = new URL(request.url);
     const scope = url.searchParams.get("scope") ?? "me";
 
-    if (scope === "org" && session.isSenseiOrAdmin) {
-      const { rows } = session.orgId
-        ? await pool.query<DbRow>(
-            `SELECT * FROM lpk_student_records WHERE clerk_org_id = $1 ORDER BY updated_at DESC LIMIT 300`,
-            [session.orgId]
-          )
-        : await pool.query<DbRow>(
-            `SELECT * FROM lpk_student_records ORDER BY updated_at DESC LIMIT 300`
-          );
-      return NextResponse.json({
-        configured: true,
-        isSenseiOrAdmin: true,
-        records: rows.map(mapRow),
-      });
-    }
-
-    const { rows } = await pool.query<DbRow>(
-      `SELECT * FROM lpk_student_records WHERE clerk_user_id = $1 ORDER BY updated_at DESC`,
-      [session.userId]
-    );
-    return NextResponse.json({
-      configured: true,
-      isSenseiOrAdmin: session.isSenseiOrAdmin,
-      records: rows.map(mapRow),
-    });
+    const org = scope==="org" && session.isSenseiOrAdmin;
+    const cursor=url.searchParams.get("before");
+    if(cursor && !/^\d{1,19}$/.test(cursor)) return NextResponse.json({error:"Halaman tidak valid."},{status:400});
+    const { rows } = await pool.query<DbRow & {id:string}>(
+      "SELECT * FROM lpk_student_records WHERE clerk_org_id IS NOT DISTINCT FROM $1 AND ($2::boolean OR clerk_user_id=$3) AND ($4::bigint IS NULL OR id<$4) ORDER BY id DESC LIMIT 201",
+      [session.orgId,org,session.userId,cursor]);
+    return NextResponse.json({configured:true,isSenseiOrAdmin:session.isSenseiOrAdmin,
+      records:rows.slice(0,200).map(mapRow), next:rows.length>200 ? String(rows[199].id) : null});
   } catch {
     return NextResponse.json({ error: "Gagal membaca data LPK." }, { status: 500 });
   }
@@ -128,7 +81,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
-  const session = await getClerkSession();
+  const session = await lpkSession(request);
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -159,35 +112,27 @@ export async function POST(request: Request) {
       if (!VALID_TYPES.has(itemType)) {
         return NextResponse.json({ error: "Tipe item tidak valid." }, { status: 400 });
       }
-      const submissionText =
-        typeof body.submissionText === "string" ? body.submissionText.trim().slice(0, 4000) : null;
-      const rawScore = body.score;
-      const score =
-        typeof rawScore === "number" && Number.isFinite(rawScore)
-          ? Math.max(0, Math.min(100, Math.round(rawScore)))
-          : null;
-
-      await pool.query(
+      const homework=itemType==="homework";
+      const result=homework ? null : await scoreQuiz(pool,session,itemId,itemType,body);
+      if(homework ? !(LPK_HOMEWORK_TASKS.some(t=>t.id===itemId) || isCustomHomeworkId(itemId)) : !result) {
+        return NextResponse.json({error:"Periksa paket dan lengkapi semua jawaban."},{status:400});
+      }
+      const submissionText=result?.summary ?? String(body.submissionText??"").trim().slice(0,4000);
+      const saved=await pool.query(
         `INSERT INTO lpk_student_records
-          (clerk_user_id, clerk_org_id, student_name, student_email, item_type, item_id, submission_text, score, updated_at)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, NOW())
-         ON CONFLICT (clerk_user_id, item_id)
-         DO UPDATE SET
-           clerk_org_id = COALESCE(EXCLUDED.clerk_org_id, lpk_student_records.clerk_org_id),
-           student_name = EXCLUDED.student_name,
-           student_email = EXCLUDED.student_email,
-           submission_text = COALESCE(EXCLUDED.submission_text, lpk_student_records.submission_text),
-           score = CASE
-             WHEN EXCLUDED.score IS NOT NULL THEN EXCLUDED.score
-             ELSE lpk_student_records.score
-           END,
-           updated_at = NOW()`,
-        [session.userId, session.orgId, session.name, session.email, itemType, itemId, submissionText, score]
-      );
-
-      return NextResponse.json({ ok: true, configured: true, saved: true });
+          (clerk_user_id, clerk_org_id, student_name, student_email, item_type, item_id, submission_text, score, quiz_version, answers, updated_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10::jsonb,NOW())
+         ON CONFLICT (clerk_user_id,(COALESCE(clerk_org_id,'')),item_id)
+         DO UPDATE SET student_name=EXCLUDED.student_name,student_email=EXCLUDED.student_email,
+           submission_text=EXCLUDED.submission_text, score=EXCLUDED.score,
+           quiz_version=EXCLUDED.quiz_version, answers=EXCLUDED.answers, updated_at=NOW()
+         WHERE lpk_student_records.graded_at IS NULL`,
+        [session.userId,session.orgId,session.name,session.email,itemType,itemId,submissionText,
+         result?.score ?? null,result?.version ?? null,result?.answers ?? null]);
+      if(!saved.rowCount) return NextResponse.json({error:"Nilai sudah ditetapkan pengajar."},{status:409});
+      return NextResponse.json({ok:true,configured:true,saved:true,score:result?.score});
     }
-
+    if(!session.isSenseiOrAdmin) return NextResponse.json({error:"Khusus pengajar organisasi."},{status:403});
     if (action === "grade") {
       const targetUserId =
         typeof body.targetUserId === "string" && body.targetUserId.trim().length > 0
@@ -202,7 +147,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const rawScore = Number(body.score);
+      const rawScore = typeof body.score==="number" ? body.score : NaN;
       if (!Number.isFinite(rawScore) || rawScore < 0 || rawScore > 100) {
         return NextResponse.json({ error: "Nilai harus antara 0 sampai 100." }, { status: 400 });
       }
@@ -210,16 +155,17 @@ export async function POST(request: Request) {
       const feedback =
         typeof body.feedbackSensei === "string" ? body.feedbackSensei.trim().slice(0, 1500) : "";
 
-      await pool.query(
+      const updated=await pool.query(
         `UPDATE lpk_student_records
          SET score = $1,
              feedback_sensei = $2,
              graded_by = $3,
              graded_at = NOW(),
              updated_at = NOW()
-         WHERE clerk_user_id = $4 AND item_id = $5`,
-        [score, feedback, session.name, targetUserId, itemId]
+         WHERE clerk_user_id = $4 AND item_id = $5 AND clerk_org_id = $6`,
+        [score, feedback, session.name, targetUserId, itemId,session.orgId]
       );
+      if(!updated.rowCount) return NextResponse.json({error:"Catatan tidak ditemukan."},{status:404});
 
       return NextResponse.json({ ok: true, configured: true, graded: true });
     }
@@ -241,7 +187,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const rawScore = Number(body.score);
+      const rawScore = typeof body.score==="number" ? body.score : NaN;
       if (!Number.isFinite(rawScore) || rawScore < 0 || rawScore > 100) {
         return NextResponse.json({ error: "Nilai harus antara 0 sampai 100." }, { status: 400 });
       }
@@ -259,18 +205,14 @@ export async function POST(request: Request) {
         : `[Input Manual · ${modeLabel}]`;
       const feedback =
         typeof body.feedbackSensei === "string" ? body.feedbackSensei.trim().slice(0, 1500) : "";
-      const targetName =
-        typeof body.studentName === "string" && body.studentName.trim().length > 0
-          ? body.studentName.trim().slice(0, 120)
-          : session.name;
-      const targetEmail =
-        typeof body.studentEmail === "string" ? body.studentEmail.trim().slice(0, 160) : session.email;
-
+      const student=await studentInScope(pool,session,targetUserId);
+      if(!student) return NextResponse.json({error:"Siswa di luar kelas."},{status:403});
+      const {name:targetName,email:targetEmail}=student;
       await pool.query(
         `INSERT INTO lpk_student_records
           (clerk_user_id, clerk_org_id, student_name, student_email, item_type, item_id, submission_text, score, feedback_sensei, graded_by, graded_at, updated_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, NOW(), NOW())
-         ON CONFLICT (clerk_user_id, item_id)
+         ON CONFLICT (clerk_user_id,(COALESCE(clerk_org_id,'')),item_id)
          DO UPDATE SET
            submission_text = EXCLUDED.submission_text,
            score = EXCLUDED.score,

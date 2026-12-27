@@ -1,4 +1,5 @@
 "use client";
+import { useLearning } from "@/components/LearningProvider";
 import { JftTutor } from "./JftTutor";
 
 import { useEffect, useState } from "react";
@@ -12,6 +13,7 @@ const size = 10;
 type Props = { focusId: string; account: string; section?: JftSectionId; diagnostic: () => void };
 
 export function JftAdaptive({account, section, diagnostic, focusId}: Props) {
+  const learning = useLearning();
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [session, setSession] = useState<Attempt[]>([]);
   const [item, setItem] = useState<ReturnType<typeof nextAdaptive>>();
@@ -22,8 +24,8 @@ export function JftAdaptive({account, section, diagnostic, focusId}: Props) {
   useEffect(() => {
     let data: Attempt[] = [];
     try {
-      data = evidence(restoreDiagnostic(localStorage.getItem("jft-diagnostic-v1:" + account)),
-        readAttempts(localStorage.getItem(historyKey(account))));
+      data = evidence(restoreDiagnostic(learning.getItem("jft-diagnostic-v1:" + account)),
+        readAttempts(learning.getItem(historyKey(account))));
     } catch { setError(true); }
     setAttempts(data);
     setItem(nextAdaptive(data, [], section, focusId));
@@ -37,7 +39,7 @@ export function JftAdaptive({account, section, diagnostic, focusId}: Props) {
     setSession([...session, answer]);
     setAttempts([...attempts, answer]);
     setChecked(true);
-    try { recordAttempt(account, answer); } catch { setError(true); }
+    try { recordAttempt(learning, account, answer); } catch { setError(true); }
   }
   function advance(restart = false) {
     window.speechSynthesis?.cancel();

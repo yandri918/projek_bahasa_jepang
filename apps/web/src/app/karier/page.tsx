@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useState } from "react";
 import {
   Briefcase,
@@ -16,7 +17,6 @@ import {
   SSW_FIELDS,
   type SswFieldId,
 } from "@/data/karierData";
-import { addUserXpCloud } from "@/lib/accountSync";
 import type { SenseiStructuredResponse } from "@/types/learning";
 
 function speakJapanese(text: string) {
@@ -39,6 +39,7 @@ interface SpeechRecognitionLike {
 }
 
 export default function KarierPage() {
+  const learning = useLearning();
   const [tab, setTab] = useState<"rirekisho" | "kk" | "mensetsu">("rirekisho");
   const [fieldId, setFieldId] = useState<SswFieldId>("perhotelan");
 
@@ -112,7 +113,7 @@ export default function KarierPage() {
       });
       const data = (await res.json()) as SenseiStructuredResponse;
       setMensetsuReply(data);
-      void addUserXpCloud(20);
+      learning.addXp(20);
     } finally {
       setSenseiLoading(false);
     }

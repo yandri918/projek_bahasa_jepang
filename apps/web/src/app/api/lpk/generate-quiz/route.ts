@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
-import { auth } from "@clerk/nextjs/server";
+import { lpkSession } from "@/lib/lpkServer";
+import { getPostgresPool, ensureClerkProgressSchema } from "@/lib/postgres";
+import type { LpkQuizPack } from "@/data/lpkCurriculumData";
 import { LPK_QUIZ_PACKS, type LpkQuizQuestion } from "@/data/lpkCurriculumData";
 import { generateDynamicLpkQuizPack } from "@/lib/lpkQuizGenerator";
 import { checkRateLimit } from "@/lib/rateLimit";
@@ -62,14 +64,8 @@ export async function POST(request: Request) {
     );
   }
 
-  let userId: string | null = null;
-  try {
-    const session = await auth();
-    userId = session.userId;
-  } catch {
-    userId = null;
-  }
-  if (!userId) {
+  const session=await lpkSession(request);
+  if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -96,12 +92,21 @@ export async function POST(request: Request) {
         ? 25
         : 20;
 
-  const geminiKey = process.env.GEMINI_API_KEY?.trim();
+  const pool=getPostgresPool();
+  if(!pool) return NextResponse.json({error:"Penyimpanan paket belum tersedia."},{status:503});
+  await ensureClerkProgressSchema(pool);
+  const issue=async (result:{quiz:LpkQuizPack;source:string;packCode:string;poolSize:number;message:string;ok:boolean;aiConfigured:boolean})=>{
+    const version=crypto.randomUUID();
+    await pool.query("INSERT INTO lpk_quiz_versions(id,clerk_user_id,clerk_org_id,item_id,quiz) VALUES ($1,$2,$3,$4,$5::jsonb)",
+      [version,session.userId,session.orgId,quizId,JSON.stringify(result.quiz)]);
+    return NextResponse.json({...result,version});
+  };
+  const geminiKey = body.local ? undefined : process.env.GEMINI_API_KEY?.trim();
 
   // If GEMINI_API_KEY is not configured yet, return a clean local fallback pack (Opsi 1)
   if (!geminiKey) {
     const fallback = generateDynamicLpkQuizPack(quizId, { topicHint: topicPrompt });
-    return NextResponse.json({
+    return issue({
       ok: true,
       aiConfigured: false,
       source: "bank_lokal",
@@ -112,7 +117,7 @@ export async function POST(request: Request) {
         questions: fallback.quiz.questions.slice(0, count),
       },
       message:
-        "GEMINI_API_KEY belum dipasang di Railway — sistem otomatis men-generate paket soal baru dari Bank Lokal sesuai cakupan.",
+        "Paket latihan baru dari bank lokal siap digunakan.",
     });
   }
 
@@ -159,7 +164,7 @@ export async function POST(request: Request) {
       throw new Error("Jumlah soal AI valid kurang dari batas minimal.");
     }
 
-    return NextResponse.json({
+    return issue({
       ok: true,
       aiConfigured: true,
       source: "gemini_ai",
@@ -173,7 +178,7 @@ export async function POST(request: Request) {
     });
   } catch {
     const fallback = generateDynamicLpkQuizPack(quizId, { topicHint: topicPrompt });
-    return NextResponse.json({
+    return issue({
       ok: true,
       aiConfigured: true,
       source: "bank_lokal",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ClipboardCheck, RotateCcw } from "lucide-react";
@@ -16,6 +17,7 @@ const GROUP_LABEL: Record<string, string> = {
 };
 
 export default function TesAwalPage() {
+  const learning = useLearning();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [results, setResults] = useState<GroupRecommendation[] | null>(null);
@@ -32,7 +34,7 @@ export default function TesAwalPage() {
       const evaluated = evaluatePlacement(answers);
       setResults(evaluated);
       try {
-        window.localStorage.setItem(
+        learning.setItem(
           "ai_sensei_placement_result",
           JSON.stringify({ evaluated, at: new Date().toISOString() })
         );

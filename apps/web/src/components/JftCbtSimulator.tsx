@@ -1,4 +1,5 @@
 "use client";
+import { useLearning } from "@/components/LearningProvider";
 import { useUser } from "@clerk/nextjs";
 import { canPlay, canVisit, examSpecs, makeExam, remaining, restoreExam, type ExamSnapshot } from "@/lib/jftExamSession";
 import { JftTutor } from "./JftTutor";
@@ -22,7 +23,6 @@ import {
   type JftSectionId,
 } from "@/data/jftBasicData";
 import { JFT_COUPON_TABLE_ITEMS } from "@/data/jftPdfPackKaiwaDokkai";
-import { addUserXpCloud } from "@/lib/accountSync";
 import {
   formatCbtTimer,
   JFT_CBT_DURATION_SECONDS,
@@ -32,11 +32,7 @@ import {
   scoreJftCbtExam,
 } from "@/lib/jftCbtScoring";
 import { recordMistake } from "@/lib/mistakeNotebook";
-import {
-  loadCloudProgress,
-  mergeNumericBestScore,
-  saveCloudProgress,
-} from "@/lib/progressCloudSync";
+import { mergeNumericBestScore } from "@/lib/progressCloudSync";
 
 const CBT_BEST_SCORE_KEY = "ai_sensei_jft_cbt_best_v1";
 
@@ -59,6 +55,7 @@ export function JftCbtSimulator() {
 }
 
 function CbtSession({storageKey}: {storageKey: string}) {
+  const learning = useLearning();
   const [strict, setStrict] = useState(true);
   const [deadline, setDeadline] = useState(0);
   const [plays, setPlays] = useState<Record<string,number>>({});
@@ -88,7 +85,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
   useEffect(() => {
     let localVal: number | null = null;
     try {
-      const raw = window.localStorage.getItem(CBT_BEST_SCORE_KEY);
+      const raw = learning.getItem(CBT_BEST_SCORE_KEY);
       if (raw) {
         const parsed = Number(raw);
         if (Number.isFinite(parsed) && parsed > 0) {
@@ -101,13 +98,13 @@ function CbtSession({storageKey}: {storageKey: string}) {
     }
 
     let cancelled = false;
-    void loadCloudProgress<{ bestScore: number }>(CBT_BEST_SCORE_KEY).then((cloud) => {
+    void learning.loadCloudProgress<{ bestScore: number }>(CBT_BEST_SCORE_KEY).then((cloud) => {
       if (cancelled || !cloud || typeof cloud.bestScore !== "number") return;
       const merged = mergeNumericBestScore(localVal, cloud.bestScore);
       if (merged !== null) {
         setBestScore(merged);
         try {
-          window.localStorage.setItem(CBT_BEST_SCORE_KEY, String(merged));
+          learning.setItem(CBT_BEST_SCORE_KEY, String(merged));
         } catch {
           // ignore
         }
@@ -124,7 +121,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
     audioRef.current = null;
     window.speechSynthesis?.cancel();
     setBusy(false);
-    try { localStorage.removeItem(storageKey); } catch { setSaveError(true); }
+    try { learning.removeItem(storageKey); } catch { setSaveError(true); }
     setConfirmSubmit(false);
     setPhase("result");
 
@@ -135,7 +132,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
     for (const q of currentQs) {
       const picked = currentAns[q.id];
       if (picked !== q.correctAnswer) {
-        recordMistake({
+        recordMistake(learning, {
           id: `jft-cbt-${q.id}`,
           source: "simulasi",
           jlptLevel: 4,
@@ -152,20 +149,20 @@ function CbtSession({storageKey}: {storageKey: string}) {
     setBestScore((prev) => {
       const next = prev !== null ? Math.max(prev, result.totalScore) : result.totalScore;
       try {
-        window.localStorage.setItem(CBT_BEST_SCORE_KEY, String(next));
+        learning.setItem(CBT_BEST_SCORE_KEY, String(next));
       } catch {
         // ignore
       }
-      void saveCloudProgress(CBT_BEST_SCORE_KEY, { bestScore: next });
+      void learning.saveCloudProgress(CBT_BEST_SCORE_KEY, { bestScore: next });
       return next;
     });
 
-    void addUserXpCloud(result.targetReached ? 80 : 50);
+    learning.addXp(result.targetReached ? 80 : 50);
   }, [storageKey]);
 
   useEffect(() => {
     const saved = (() => {
-      try { return restoreExam(localStorage.getItem(storageKey)); }
+      try { return restoreExam(learning.getItem(storageKey)); }
       catch { setSaveError(true); return null; }
     })();
     if (saved) {
@@ -191,7 +188,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
     const data: ExamSnapshot = {
       ids: questions.map(q => q.id), strict, deadline, index: currentIndex, answers, flagged, plays,
     };
-    try { localStorage.setItem(storageKey, JSON.stringify(data)); }
+    try { learning.setItem(storageKey, JSON.stringify(data)); }
     catch { setSaveError(true); }
   }, [storageKey, phase, questions, strict, deadline, currentIndex, answers, flagged, plays]);
 

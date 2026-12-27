@@ -35,6 +35,7 @@ interface Props {
   targetUserId: string;
   studentEmail: string;
   defaultOrgName: string;
+  canPublish?: boolean;
   report: LpkGradeReport;
   records: readonly LpkStudentRecord[];
   certificate: LpkCertificateRecord | null;
@@ -49,6 +50,7 @@ export function LpkCertificateView({
   targetUserId,
   studentEmail,
   defaultOrgName,
+  canPublish=false,
   report,
   records,
   certificate,
@@ -97,8 +99,8 @@ export function LpkCertificateView({
     setDirectorName(certificate?.directorName || "");
     setSenseiName(certificate?.senseiName || "");
     setIssuedDate(certificate?.issuedDate || defaultDate);
-    setPublished(certificate?.published ?? false);
-  }, [certificate, defaultOrgName, report.certificateNumber, defaultDate]);
+    setPublished(canPublish && (certificate?.published ?? false));
+  }, [canPublish, certificate, defaultOrgName, report.certificateNumber, defaultDate]);
 
   const displayLpkName = (canManageCertificate ? lpkName : certificate?.lpkName) || defaultOrgName;
   const displayLpkCity = (canManageCertificate ? lpkCity : certificate?.lpkCity) || "";
@@ -130,7 +132,7 @@ export function LpkCertificateView({
       directorName: directorName.trim(),
       senseiName: senseiName.trim(),
       issuedDate: issuedDate.trim() || defaultDate,
-      published,
+      published:canPublish && published,
     });
   };
 
@@ -300,11 +302,12 @@ export function LpkCertificateView({
             <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-bold text-[#141413]">
               <input
                 type="checkbox"
-                checked={published}
+                disabled={!canPublish}
+                checked={canPublish && published}
                 onChange={(e) => setPublished(e.target.checked)}
                 className="h-4 w-4 accent-[#08665B]"
               />
-              Terbitkan Sertifikat Resmi (aktifkan unduh/cetak PDF resmi di akun siswa)
+              {canPublish ? "Terbitkan sertifikat resmi" : "Hanya pengajar organisasi yang dapat menerbitkan sertifikat."}
             </label>
 
             <button

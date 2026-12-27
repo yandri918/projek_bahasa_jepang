@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useOrganization, useUser } from "@clerk/nextjs";
@@ -44,17 +45,23 @@ import {
   type LpkStudentRecord,
 } from "@/lib/lpkGrading";
 import {
-  generateDynamicLpkQuizPack,
+
   type GeneratedQuizResult,
 } from "@/lib/lpkQuizGenerator";
 
 const LOCAL_LPK_KEY = "ai_sensei_lpk_records_v1";
-const LOCAL_LPK_CERT_KEY = "ai_sensei_lpk_cert_v1";
+import { classClient, allRecords, csvCell } from "@/lib/lpkClient";
 const NEW_CUSTOM_PR_OPTION = "__NEW_CUSTOM_PR__";
 
 type LpkTab = "alur" | "ulangan" | "sensei" | "sertifikat";
 
 export default function LpkClassPage() {
+  const learning = useLearning();
+  const send=useMemo(()=>classClient(learning.user,learning.org),[learning]);
+  const [teacher,setTeacher]=useState(false);
+  const [manualTarget,setManualTarget]=useState("");
+  const [reportReady,setReportReady]=useState(false);
+  const certRequest=React.useRef(0);
   const { user } = useUser();
   const { organization } = useOrganization();
   const [tab, setTab] = useState<LpkTab>("alur");
@@ -97,7 +104,7 @@ export default function LpkClassPage() {
   // Official LPK Certificate issuance state (Tab 4)
   const [certTargetUserId, setCertTargetUserId] = useState<string>("");
   const [certificateRecord, setCertificateRecord] = useState<LpkCertificateRecord | null>(null);
-  const [canManageCertificate, setCanManageCertificate] = useState<boolean>(true);
+  const [canManageCertificate, setCanManageCertificate] = useState<boolean>(false);
   const [savingCertificate, setSavingCertificate] = useState<boolean>(false);
 
   const studentName = user?.fullName || user?.username || "Peserta LPK";
@@ -107,7 +114,7 @@ export default function LpkClassPage() {
   const loadRecords = useCallback(async () => {
     // 1. Load local fallback first
     try {
-      const raw = window.localStorage.getItem(LOCAL_LPK_KEY);
+      const raw = learning.getItem(LOCAL_LPK_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as LpkStudentRecord[];
         if (Array.isArray(parsed)) setMyRecords(parsed);
@@ -116,38 +123,20 @@ export default function LpkClassPage() {
       // ignore
     }
 
-    // 2. Load from Railway PostgreSQL via /api/lpk/records
+    setReportReady(false);
     try {
-      const res = await fetch("/api/lpk/records?scope=me", { cache: "no-store" });
-      if (res.ok) {
-        const json = (await res.json()) as {
-          configured?: boolean;
-          records?: LpkStudentRecord[];
-        };
-        if (json.configured && Array.isArray(json.records)) {
-          setMyRecords(json.records);
-          try {
-            window.localStorage.setItem(LOCAL_LPK_KEY, JSON.stringify(json.records));
-          } catch {
-            // ignore
-          }
-        }
-      }
-
-      const orgRes = await fetch("/api/lpk/records?scope=org", { cache: "no-store" });
-      if (orgRes.ok) {
-        const orgJson = (await orgRes.json()) as {
-          configured?: boolean;
-          records?: LpkStudentRecord[];
-        };
-        if (orgJson.configured && Array.isArray(orgJson.records)) {
-          setOrgRecords(orgJson.records);
-        }
-      }
+      const mine=await allRecords(send,"me");
+      setMyRecords(mine.rows);
+      learning.setItem(LOCAL_LPK_KEY,JSON.stringify(mine.rows));
+      setTeacher(mine.teacher);
+      setOrgRecords(mine.teacher ? (await allRecords(send,"org")).rows : []);
+      setReportReady(true);
     } catch {
-      // keep local records
+      setOrgRecords([]);
+      setTeacher(false);
+      setStatusMsg("Laporan server belum lengkap. Muat ulang saat koneksi tersedia.");
     }
-  }, []);
+  }, [learning,send]);
 
   useEffect(() => {
     void loadRecords();
@@ -156,20 +145,12 @@ export default function LpkClassPage() {
   const activeCertUserId = certTargetUserId || user?.id || "local";
 
   const loadCertificate = useCallback(async (targetId: string) => {
-    try {
-      const raw = window.localStorage.getItem(`${LOCAL_LPK_CERT_KEY}:${targetId}`);
-      if (raw) {
-        setCertificateRecord(JSON.parse(raw) as LpkCertificateRecord);
-      } else {
-        setCertificateRecord(null);
-      }
-    } catch {
-      // ignore
-    }
-
+    const token=++certRequest.current;
+    setCanManageCertificate(false);
+    setCertificateRecord(null);
     if (!targetId || targetId === "local") return;
     try {
-      const res = await fetch(
+      const res = await send(
         `/api/lpk/certificate?targetUserId=${encodeURIComponent(targetId)}`,
         { cache: "no-store" }
       );
@@ -179,21 +160,13 @@ export default function LpkClassPage() {
           canManageCertificate?: boolean;
           certificate?: LpkCertificateRecord | null;
         };
+        if(token!==certRequest.current) return;
         if (typeof json.canManageCertificate === "boolean") {
           setCanManageCertificate(json.canManageCertificate);
         }
         if (json.configured) {
           setCertificateRecord(json.certificate ?? null);
-          try {
-            if (json.certificate) {
-              window.localStorage.setItem(
-                `${LOCAL_LPK_CERT_KEY}:${targetId}`,
-                JSON.stringify(json.certificate)
-              );
-            }
-          } catch {
-            // ignore
-          }
+
         }
       }
     } catch {
@@ -240,34 +213,9 @@ export default function LpkClassPage() {
   const handleSaveCertificate = async (payload: LpkCertificateFormPayload) => {
     setSavingCertificate(true);
     setStatusMsg(null);
-    const localCert: LpkCertificateRecord = {
-      clerkUserId: payload.targetUserId,
-      clerkOrgId: organization?.id || null,
-      lpkName: payload.lpkName,
-      lpkCity: payload.lpkCity,
-      officialStudentName: payload.officialStudentName,
-      studentNis: payload.studentNis,
-      cohortLabel: payload.cohortLabel,
-      certificateNumber: payload.certificateNumber,
-      directorName: payload.directorName,
-      senseiName: payload.senseiName,
-      issuedDate: payload.issuedDate,
-      published: payload.published,
-      issuedBy: studentName,
-      updatedAt: new Date().toISOString(),
-    };
-    setCertificateRecord(localCert);
+    const token=++certRequest.current;
     try {
-      window.localStorage.setItem(
-        `${LOCAL_LPK_CERT_KEY}:${payload.targetUserId}`,
-        JSON.stringify(localCert)
-      );
-    } catch {
-      // ignore
-    }
-
-    try {
-      const res = await fetch("/api/lpk/certificate", {
+      const res = await send("/api/lpk/certificate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -281,6 +229,7 @@ export default function LpkClassPage() {
         setStatusMsg(json.error || "Gagal menyimpan sertifikat LPK.");
         return;
       }
+      if(token!==certRequest.current) return;
       if (json.certificate) {
         setCertificateRecord(json.certificate);
       }
@@ -290,7 +239,7 @@ export default function LpkClassPage() {
           : `Draft sertifikat atas nama "${payload.officialStudentName}" berhasil disimpan.`
       );
     } catch {
-      setStatusMsg("Data sertifikat tersimpan lokal (akan sinkron saat online).");
+      setStatusMsg("Sertifikat belum tersimpan. Coba lagi.");
     } finally {
       setSavingCertificate(false);
     }
@@ -316,7 +265,7 @@ export default function LpkClassPage() {
       const filtered = prev.filter((r) => r.itemId !== nextRec.itemId);
       const next = [nextRec, ...filtered];
       try {
-        window.localStorage.setItem(LOCAL_LPK_KEY, JSON.stringify(next));
+        learning.setItem(LOCAL_LPK_KEY, JSON.stringify(next));
       } catch {
         // ignore
       }
@@ -333,25 +282,10 @@ export default function LpkClassPage() {
     setSavingId(hwId);
     setStatusMsg(null);
 
-    const existing = myRecordMap.get(hwId);
-    const localRec: LpkStudentRecord = {
-      clerkUserId: user?.id || "local",
-      clerkOrgId: organization?.id || null,
-      studentName,
-      studentEmail,
-      itemType: "homework",
-      itemId: hwId,
-      submissionText: text,
-      score: existing?.score ?? null,
-      feedbackSensei: existing?.feedbackSensei ?? null,
-      gradedBy: existing?.gradedBy ?? null,
-      gradedAt: existing?.gradedAt ?? null,
-      updatedAt: new Date().toISOString(),
-    };
-    upsertLocalRecord(localRec);
+
 
     try {
-      await fetch("/api/lpk/records", {
+      const response=await send("/api/lpk/records", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -361,10 +295,11 @@ export default function LpkClassPage() {
           submissionText: text,
         }),
       });
+      if(!response.ok) {setStatusMsg((await response.json()).error ?? "Belum tersimpan.");return;}
       await loadRecords();
       setStatusMsg("PR berhasil dikumpulkan! Menunggu penilaian & feedback dari Sensei.");
     } catch {
-      setStatusMsg("PR tersimpan di perangkat (akan sinkron saat online).");
+      setStatusMsg("PR belum terkirim. Coba kirim ulang.");
     } finally {
       setSavingId(null);
     }
@@ -384,23 +319,10 @@ export default function LpkClassPage() {
     setSavingId("custom-pr");
     setStatusMsg(null);
 
-    upsertLocalRecord({
-      clerkUserId: user?.id || "local",
-      clerkOrgId: organization?.id || null,
-      studentName,
-      studentEmail,
-      itemType: "homework",
-      itemId,
-      submissionText,
-      score: null,
-      feedbackSensei: null,
-      gradedBy: null,
-      gradedAt: null,
-      updatedAt: new Date().toISOString(),
-    });
+
 
     try {
-      await fetch("/api/lpk/records", {
+      const response=await send("/api/lpk/records", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -410,12 +332,13 @@ export default function LpkClassPage() {
           submissionText,
         }),
       });
+      if(!response.ok) {setStatusMsg((await response.json()).error ?? "Belum tersimpan.");return;}
       await loadRecords();
       setCustomPrTitle("");
       setCustomPrNote("");
       setStatusMsg(`PR Manual "${title}" berhasil dicatat! Sensei dapat memberi nilai di Tab 3.`);
     } catch {
-      setStatusMsg(`PR Manual "${title}" tersimpan lokal.`);
+      setStatusMsg(`PR Manual "${title}" belum terkirim. Coba lagi.`);
     } finally {
       setSavingId(null);
     }
@@ -433,28 +356,18 @@ export default function LpkClassPage() {
         ? `Bank Lokal · ${activeGenerated.poolSize} soal`
         : "Paket Standar";
 
-  const handleGenerateLocalPack = () => {
-    const res = generateDynamicLpkQuizPack(selectedQuizId, {
-      topicHint: aiTopicPrompt.trim() || undefined,
-    });
-    setGeneratedPacks((prev) => ({ ...prev, [selectedQuizId]: res }));
-    setQuizAnswers({});
-    setQuizSubmitted(false);
-    setStatusMsg(
-      `Paket soal baru ${res.packCode} berhasil di-generate (${res.quiz.questions.length} soal acak dari pool ${res.poolSize} soal, siap untuk Mode CBT & Cetak PDF A4)!`
-    );
-  };
+  const handleGenerateLocalPack = () => void handleGenerateAiPack(undefined,true);
 
-  const handleGenerateAiPack = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleGenerateAiPack = async (e?: React.FormEvent, local=false) => {
+    e?.preventDefault();
     setGeneratingAi(true);
     setStatusMsg(null);
     try {
-      const res = await fetch("/api/lpk/generate-quiz", {
+      const res = await send("/api/lpk/generate-quiz", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          quizId: selectedQuizId,
+          quizId: selectedQuizId, local,
           topicPrompt: aiTopicPrompt.trim(),
           questionCount: baseQuiz.kind === "final_exam" ? 25 : 20,
         }),
@@ -465,10 +378,11 @@ export default function LpkClassPage() {
         message?: string;
         source?: "bank_lokal" | "gemini_ai";
         packCode?: string;
+        version?: string;
         poolSize?: number;
         quiz?: LpkQuizPack;
       };
-      if (!res.ok || !json.quiz || !json.packCode) {
+      if (!res.ok || !json.quiz || !json.packCode || !json.version) {
         setStatusMsg(json.error || "Gagal men-generate soal AI.");
         return;
       }
@@ -478,6 +392,7 @@ export default function LpkClassPage() {
           packCode: json.packCode!,
           source: json.source ?? "bank_lokal",
           poolSize: json.poolSize ?? json.quiz!.questions.length,
+          version: json.version,
           quiz: json.quiz!,
         },
       }));
@@ -504,55 +419,28 @@ export default function LpkClassPage() {
 
   const handleSubmitQuiz = async () => {
     if (quizSubmitted) return;
-    setQuizSubmitted(true);
-    const right = activeQuiz.questions.filter(
-      (q) => quizAnswers[q.id] === q.correctIndex
-    ).length;
-    const score = Math.round((right / activeQuiz.questions.length) * 100);
-
-    const localRec: LpkStudentRecord = {
-      clerkUserId: user?.id || "local",
-      clerkOrgId: organization?.id || null,
-      studentName,
-      studentEmail,
-      itemType: activeQuiz.kind,
-      itemId: activeQuiz.id,
-      submissionText: `Benar ${right}/${activeQuiz.questions.length} · Kode ${activePackCode} (${activeSourceLabel})`,
-      score,
-      feedbackSensei:
-        score >= activeQuiz.passingScore
-          ? "Tuntas! Pertahankan ritme belajar untuk tahap berikutnya."
-          : "Belum tuntas. Ulangi materi bab terkait lalu coba kerjakan ulang.",
-      gradedBy: "Sistem Evaluasi Otomatis",
-      gradedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-    upsertLocalRecord(localRec);
-
-    try {
-      await fetch("/api/lpk/records", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "submit",
-          itemType: activeQuiz.kind,
-          itemId: activeQuiz.id,
-          submissionText: localRec.submissionText,
-          score,
-        }),
-      });
-      await loadRecords();
-      setStatusMsg(
-        `${activeQuiz.title} selesai! Nilai: ${score}/100 (tersimpan ke Rapor Digital).`
-      );
-    } catch {
-      setStatusMsg(`${activeQuiz.title} selesai! Nilai: ${score}/100 (tersimpan lokal).`);
+    if (activeQuiz.questions.some(q=>quizAnswers[q.id]===undefined)) {
+      setStatusMsg("Jawab semua pertanyaan sebelum mengumpulkan."); return;
     }
+    setSavingId("quiz");
+    try {
+      const res=await send("/api/lpk/records",{
+        method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({action:"submit",itemType:activeQuiz.kind,itemId:activeQuiz.id,
+          answers:quizAnswers,version:activeGenerated?.version ?? "standard-v1"}),
+      });
+      const result=await res.json();
+      if(!res.ok || !result.saved) {setStatusMsg(result.error ?? "Nilai belum tersimpan.");return;}
+      setQuizSubmitted(true);
+      setStatusMsg("Nilai tersimpan di rapor · "+result.score+"/100");
+      await loadRecords();
+    } catch {setStatusMsg("Nilai belum tersimpan. Coba kirim ulang.");}
+    finally {setSavingId(null);}
   };
 
   const senseiList = useMemo(
-    () => (orgRecords.length > 0 ? orgRecords : myRecords),
-    [orgRecords, myRecords]
+    () => teacher ? orgRecords : myRecords,
+    [orgRecords, myRecords,teacher]
   );
 
   const handleSaveGrade = async (rec: LpkStudentRecord) => {
@@ -568,7 +456,7 @@ export default function LpkClassPage() {
 
     setSavingId(key);
     try {
-      const res = await fetch("/api/lpk/records", {
+      const res = await send("/api/lpk/records", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -632,31 +520,13 @@ export default function LpkClassPage() {
     setSavingId("manual-input");
     const rounded = Math.round(scoreNum);
     const feedback = manualFeedback.trim() || `Dinilai manual (${manualExamMode})`;
-    const submissionText = isNewCustomPr
-      ? encodeCustomHomeworkSubmission(cleanCustomTitle, `[Input Manual · ${manualExamMode}]`)
-      : `[Input Manual · ${manualExamMode}]`;
-
-    upsertLocalRecord({
-      clerkUserId: user?.id || "local",
-      clerkOrgId: organization?.id || null,
-      studentName,
-      studentEmail,
-      itemType,
-      itemId: resolvedItemId,
-      submissionText,
-      score: rounded,
-      feedbackSensei: feedback,
-      gradedBy: studentName,
-      gradedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    });
-
     try {
-      await fetch("/api/lpk/records", {
+      const response=await send("/api/lpk/records", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "manual_grade",
+          targetUserId: manualTarget || user?.id,
           itemType,
           itemId: resolvedItemId,
           customTitle: isNewCustomPr ? cleanCustomTitle : undefined,
@@ -667,6 +537,7 @@ export default function LpkClassPage() {
           studentEmail,
         }),
       });
+      if(!response.ok) {setStatusMsg((await response.json()).error ?? "Belum tersimpan.");return;}
       await loadRecords();
       setManualFeedback("");
       if (isNewCustomPr) setManualCustomTitle("");
@@ -674,13 +545,14 @@ export default function LpkClassPage() {
         `Nilai manual (${rounded}/100 · ${manualExamMode}) berhasil disimpan & masuk ke Rapor Digital!`
       );
     } catch {
-      setStatusMsg(`Nilai manual (${rounded}/100) tersimpan lokal.`);
+      setStatusMsg("Nilai manual belum tersimpan. Periksa data siswa.");
     } finally {
       setSavingId(null);
     }
   };
 
   const handleExportCsv = () => {
+    if(!reportReady) {setStatusMsg("Tunggu laporan lengkap sebelum ekspor.");return;}
     const headers = ["Nama Siswa", "Email", "Tipe", "ID Tugas/Ujian", "Nilai", "Feedback Sensei", "Update"];
     const rows = senseiList.map((r) => [
       r.studentName,
@@ -688,11 +560,11 @@ export default function LpkClassPage() {
       r.itemType,
       r.itemId,
       r.score ?? "",
-      (r.feedbackSensei ?? "").replace(/"/g, '""'),
+      r.feedbackSensei ?? "",
       r.updatedAt,
     ]);
     const csv = [headers, ...rows]
-      .map((line) => line.map((v) => `"${String(v)}"`).join(","))
+      .map((line) => line.map(csvCell).join(","))
       .join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
@@ -744,6 +616,7 @@ export default function LpkClassPage() {
               { id: "sertifikat", label: "4. Rapor & Sertifikat Digital", icon: Award },
             ] as const
           ).map((t) => {
+            if(t.id==="sensei" && !teacher) return null;
             const Icon = t.icon;
             return (
               <button
@@ -1210,7 +1083,7 @@ export default function LpkClassPage() {
             {!quizSubmitted && (
               <button
                 type="button"
-                onClick={() => void handleSubmitQuiz()}
+                disabled={savingId==="quiz"} onClick={() => void handleSubmitQuiz()}
                 className="w-full rounded-2xl bg-[#08665B] py-3 text-sm font-bold text-white shadow-xs hover:bg-[#065249]"
               >
                 Kumpulkan &amp; Simpan Nilai ke Rapor LPK
@@ -1222,7 +1095,7 @@ export default function LpkClassPage() {
       )}
 
       {/* TAB 3: PANEL PENILAIAN & FEEDBACK SENSEI + INPUT NILAI MANUAL */}
-      {tab === "sensei" && (
+      {tab === "sensei" && teacher && (
         <div className="space-y-4">
           {/* Manual Score Input Form (for Paper / Offline / Kaiwa Exams & Custom Manual PR) */}
           <form
@@ -1232,6 +1105,11 @@ export default function LpkClassPage() {
             <h2 className="text-base font-bold text-[#141413]">
               Input Nilai Manual (Ujian Kertas PDF, PR Manual di Luar Alur, &amp; Praktik)
             </h2>
+            <label className="mt-3 block text-sm">Peserta
+              <select className="block w-full rounded-xl border bg-white p-3" value={manualTarget || user?.id} onChange={e=>setManualTarget(e.target.value)}>
+                {orgStudents.map(s=><option value={s.clerkUserId} key={s.clerkUserId}>{s.studentName} · {s.studentEmail}</option>)}
+              </select>
+            </label>
             <p className="mt-1 text-xs text-[#192741]/75">
               Sensei dapat langsung memasukkan nilai dari <strong>ujian kertas cetak PDF</strong>,{" "}
               <strong>PR kertas / buku tulis</strong>, maupun{" "}
@@ -1472,6 +1350,7 @@ export default function LpkClassPage() {
           records={certStudentRecords}
           certificate={certificateRecord}
           canManageCertificate={canManageCertificate}
+          canPublish={teacher}
           orgStudents={orgStudents}
           onSelectTargetUserId={(id) => setCertTargetUserId(id)}
           onSaveCertificate={handleSaveCertificate}

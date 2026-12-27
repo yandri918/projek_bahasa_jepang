@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Award,
@@ -14,7 +15,6 @@ import {
   Volume2,
   XCircle,
 } from "lucide-react";
-import { addUserXpCloud } from "@/lib/accountSync";
 import {
   formatOfficialTimer,
   scoreOfficialTryout,
@@ -22,11 +22,7 @@ import {
   type OfficialTryoutSectionId,
 } from "@/lib/jlptOfficialScoring";
 import { recordMistake } from "@/lib/mistakeNotebook";
-import {
-  loadCloudProgress,
-  mergeNumericBestScore,
-  saveCloudProgress,
-} from "@/lib/progressCloudSync";
+import { mergeNumericBestScore } from "@/lib/progressCloudSync";
 
 type Phase = "intro" | "active" | "result";
 
@@ -40,6 +36,7 @@ function speakJa(text: string) {
 }
 
 export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConfig }) {
+  const learning = useLearning();
   const [phase, setPhase] = useState<Phase>("intro");
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -63,7 +60,7 @@ export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConf
 
     let localVal: number | null = null;
     try {
-      const raw = window.localStorage.getItem(config.storageKey);
+      const raw = learning.getItem(config.storageKey);
       if (raw) {
         const parsed = Number(raw);
         if (Number.isFinite(parsed) && parsed > 0) {
@@ -80,13 +77,13 @@ export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConf
     }
 
     let cancelled = false;
-    void loadCloudProgress<{ bestScore: number }>(config.storageKey).then((cloud) => {
+    void learning.loadCloudProgress<{ bestScore: number }>(config.storageKey).then((cloud) => {
       if (cancelled || !cloud || typeof cloud.bestScore !== "number") return;
       const merged = mergeNumericBestScore(localVal, cloud.bestScore);
       if (merged !== null) {
         setBestScore(merged);
         try {
-          window.localStorage.setItem(config.storageKey, String(merged));
+          learning.setItem(config.storageKey, String(merged));
         } catch {
           // ignore
         }
@@ -109,7 +106,7 @@ export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConf
     for (const q of config.questions) {
       const picked = curAns[q.id];
       if (picked !== q.correctAnswer) {
-        recordMistake({
+        recordMistake(learning, {
           id: `jlpt-n${config.level}-tryout-${q.id}`,
           source: "simulasi",
           jlptLevel: config.level,
@@ -126,15 +123,15 @@ export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConf
     setBestScore((prev) => {
       const next = prev !== null ? Math.max(prev, result.totalScore) : result.totalScore;
       try {
-        window.localStorage.setItem(config.storageKey, String(next));
+        learning.setItem(config.storageKey, String(next));
       } catch {
         // ignore
       }
-      void saveCloudProgress(config.storageKey, { bestScore: next });
+      void learning.saveCloudProgress(config.storageKey, { bestScore: next });
       return next;
     });
 
-    void addUserXpCloud(result.passed ? 80 : 50);
+    learning.addXp(result.passed ? 80 : 50);
   }, [config]);
 
   useEffect(() => {

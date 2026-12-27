@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -39,6 +40,7 @@ function pointsToPath(pts: Point[]): string {
 }
 
 export function KanaCanvasStudio() {
+  const learning = useLearning();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const [script, setScript] = useState<KanaScript>("hiragana");
   const [group, setGroup] = useState<KanaGroup>("basic");
@@ -54,7 +56,7 @@ export function KanaCanvasStudio() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = learning.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -117,7 +119,7 @@ export function KanaCanvasStudio() {
       : [...masteredKeys, currentKey];
     setMasteredKeys(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      learning.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
       // ignore
     }

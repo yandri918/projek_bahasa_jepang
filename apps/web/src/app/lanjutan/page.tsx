@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -19,6 +20,7 @@ import type { LanjutanModuleGroup } from "@/types/pemula";
 const STORAGE_KEY = "ai_sensei_lanjutan_completed_v1";
 
 export default function PaketLanjutanPage() {
+  const learning = useLearning();
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(26);
   const [mobileView, setMobileView] = useState<"list" | "detail">("list");
   const [groupFilter, setGroupFilter] = useState<"ALL" | LanjutanModuleGroup>("ALL");
@@ -27,7 +29,7 @@ export default function PaketLanjutanPage() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
+      const raw = learning.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -42,7 +44,7 @@ export default function PaketLanjutanPage() {
   const persistCompleted = (next: number[]) => {
     setCompletedChapters(next);
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      learning.setItem(STORAGE_KEY, JSON.stringify(next));
     } catch {
       // ignore storage errors
     }

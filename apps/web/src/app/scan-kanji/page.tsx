@@ -1,5 +1,6 @@
 "use client";
 
+import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useRef, useState } from "react";
 import {
   BookOpen,
@@ -83,6 +84,7 @@ async function compressImageFile(file: File): Promise<{ base64: string; previewU
 }
 
 export default function ScanKanjiPage() {
+  const learning = useLearning();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -98,7 +100,7 @@ export default function ScanKanjiPage() {
 
   useEffect(() => {
     try {
-      const raw = window.localStorage.getItem(HISTORY_KEY);
+      const raw = learning.getItem(HISTORY_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
@@ -201,7 +203,7 @@ export default function ScanKanjiPage() {
       const nextHistory = [entry, ...history].slice(0, 10);
       setHistory(nextHistory);
       try {
-        window.localStorage.setItem(HISTORY_KEY, JSON.stringify(nextHistory));
+        learning.setItem(HISTORY_KEY, JSON.stringify(nextHistory));
       } catch {
         // ignore
       }
