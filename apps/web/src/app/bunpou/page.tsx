@@ -16,7 +16,8 @@ import {
   XCircle,
 } from "lucide-react";
 import { AiDeepExplainPanel } from "@/components/AiDeepExplainPanel";
-import { BUNPOU_LEVEL_TOTALS } from "@/data/jlptCounts";
+import { BUNPOU_LEVEL_TOTALS, BUNPOU_TOTAL } from "@/data/jlptCounts";
+import { filterBunpou, mergeBunpou } from "@/lib/bunpouCatalog";
 import { BUNPOU_STARTER_DATA } from "@/data/bunpouStarter";
 import { getSupabaseClient } from "@/lib/supabase";
 import type { GrammarExample, GrammarPoint, SenseiStructuredResponse } from "@/types/learning";
@@ -49,13 +50,8 @@ const BASE_LEVEL_TOTALS: Record<JlptLevel, number> = BUNPOU_LEVEL_TOTALS;
 
 const bunpouCache = new Map<JlptLevel, GrammarPoint[]>();
 
-function normalizePatternKey(p: string): string {
-  return p
-    .replace(/[〜~・\s()（）/／]/g, "")
-    .toLowerCase();
-}
-
 export default function BunpouPage() {
+  const [bookOnly, setBookOnly] = useState(false);
   const [level, setLevel] = useState<JlptLevel>(5);
   const [searchQuery, setSearchQuery] = useState("");
   const [grammarList, setGrammarList] = useState<GrammarPoint[]>(
@@ -93,6 +89,7 @@ export default function BunpouPage() {
     async function loadLevel(targetLevel: JlptLevel) {
       if (bunpouCache.has(targetLevel)) {
         const cached = bunpouCache.get(targetLevel)!;
+        setLoadingLevel(false);
         setGrammarList(cached);
         setSelectedId((prev) =>
           cached.some((g) => g.external_id === prev) ? prev : cached[0]?.external_id ?? ""
@@ -190,28 +187,11 @@ export default function BunpouPage() {
           // ignore CMS fetch fallback
         }
 
-        // 2. Load complete OpenJLPT N5-N1 grammar bundle
+        // 2. Load local lessons, including the N2 book index.
         const res = await fetch(`/data/bunpou-n${targetLevel}.json`);
         const openList: GrammarPoint[] = res.ok ? ((await res.json()) as GrammarPoint[]) : [];
 
-        // Merge with Admin CMS entries first, then curated Supabase, then OpenJLPT
-        const seen = new Set<string>();
-        const combined: GrammarPoint[] = [];
-
-        for (const item of [...cmsList, ...sbList]) {
-          const key = normalizePatternKey(item.pattern);
-          if (!seen.has(key)) {
-            seen.add(key);
-            combined.push(item);
-          }
-        }
-        for (const item of openList) {
-          const key = normalizePatternKey(item.pattern);
-          if (!seen.has(key)) {
-            seen.add(key);
-            combined.push(item);
-          }
-        }
+        const combined = mergeBunpou(cmsList, sbList, openList);
 
         if (!active) return;
         const finalRows =
@@ -223,13 +203,7 @@ export default function BunpouPage() {
         setGrammarList(finalRows);
         setSelectedId(finalRows[0]?.external_id ?? "");
         setDataSourceLabel(
-          `JLPT N${targetLevel} · ${finalRows.length} pola (${
-            cmsList.length > 0
-              ? `+${cmsList.length} Admin CMS · OpenJLPT`
-              : sbList.length > 0
-                ? "Supabase ID + OpenJLPT"
-                : "OpenJLPT Lengkap"
-          })`
+          `JLPT N${targetLevel} · ${finalRows.length} pola bunpou`
         );
       } catch {
         if (!active) return;
@@ -248,17 +222,11 @@ export default function BunpouPage() {
     };
   }, [level]);
 
-  const filteredList = useMemo(() => {
-    if (!searchQuery.trim()) return grammarList;
-    const q = searchQuery.toLowerCase();
-    return grammarList.filter(
-      (g) =>
-        g.pattern.toLowerCase().includes(q) ||
-        g.meaning_id.toLowerCase().includes(q) ||
-        g.meaning_en.toLowerCase().includes(q) ||
-        g.explanation_id.toLowerCase().includes(q)
-    );
-  }, [grammarList, searchQuery]);
+  const bookCount = grammarList.filter(g => g.gakushudo).length;
+  const filteredList = useMemo(
+    () => filterBunpou(grammarList, searchQuery, bookOnly),
+    [grammarList, searchQuery, bookOnly]
+  );
 
   const activeGrammar =
     filteredList.find((g) => g.external_id === selectedId) ??
@@ -330,7 +298,7 @@ export default function BunpouPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
             <BookMarked className="h-6 w-6 text-[#08665B]" />
-            Bunpou / Tata Bahasa Lengkap (526+ Pola · JLPT N5–N1)
+            Bunpou / Tata Bahasa Lengkap ({BUNPOU_TOTAL}+ Pola · JLPT N5–N1)
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
             Katalog tata bahasa lengkap JLPT N5–N1 dengan rumus sambungan, contoh ber-furigana,
@@ -368,6 +336,7 @@ export default function BunpouPage() {
               type="button"
               onClick={() => {
                 setLevel(lvl);
+                setBookOnly(false);
                 setSearchQuery("");
                 setMobileShowDetail(false);
               }}
@@ -380,6 +349,22 @@ export default function BunpouPage() {
               N{lvl} ({bunpouCache.get(lvl)?.length ?? `${BASE_LEVEL_TOTALS[lvl]}+`})
             </button>
           ))}
+          {level === 2 && bookCount > 0 && (
+            <button
+              type="button"
+              aria-pressed={bookOnly}
+              onClick={() => {
+                setBookOnly(!bookOnly);
+                setSelectedId("");
+                setSearchQuery("");
+                setMobileShowDetail(false);
+              }}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${bookOnly
+                ? "bg-[#08665B] text-white" : "bg-[#FAF8F3] text-[#08665B]"}`}
+            >
+              Urutan Gakushudo ({bookCount})
+            </button>
+          )}
         </div>
 
         <div className="relative w-full sm:w-64">
@@ -391,7 +376,7 @@ export default function BunpouPage() {
               setSearchQuery(e.target.value);
               setMobileShowDetail(false);
             }}
-            placeholder={`Cari di ${grammarList.length} pola N${level}...`}
+            placeholder={level === 2 ? "Cari pola, arti, atau nomor buku" : `Cari di ${grammarList.length} pola N${level}...`}
             className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] py-2 pr-3 pl-9 text-xs text-[#192741] outline-none focus:border-[#08665B]"
           />
         </div>
@@ -447,6 +432,9 @@ export default function BunpouPage() {
             mobileShowDetail ? "hidden" : "flex"
           }`}
         >
+          {filteredList.length === 0 && !loadingLevel && (
+            <p role="status" className="p-3 text-sm">Pola tidak ditemukan. Coba kata kunci lain.</p>
+          )}
           {filteredList.map((g) => {
             const isSelected = g.external_id === activeGrammar.external_id;
             const isCuratedId = !g.external_id.startsWith("openjlpt-");
@@ -471,7 +459,7 @@ export default function BunpouPage() {
                           : "bg-[#FAF8F3] text-[#192741]/70"
                     }`}
                   >
-                    N{g.jlpt_level} {isCuratedId ? "· ID Kurasi" : ""}
+                    N{g.jlpt_level} {g.gakushudo ? `· Gakushudo #${g.gakushudo.number}` : isCuratedId ? "· ID Kurasi" : ""}
                   </span>
                   <span
                     className={`text-[10px] ${
@@ -495,12 +483,18 @@ export default function BunpouPage() {
         </div>
 
         {/* Right Detail Card */}
+        {filteredList.length > 0 && (
         <div className={`min-w-0 space-y-5 lg:block ${mobileShowDetail ? "block" : "hidden"}`}>
           <div className="rounded-3xl border border-[#192741]/12 bg-white p-4 shadow-sm sm:p-6">
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-full bg-[#08665B]/12 px-3 py-0.5 text-xs font-bold text-[#08665B]">
                 JLPT N{activeGrammar.jlpt_level}
               </span>
+              {activeGrammar.gakushudo && (
+                <span className="text-xs font-medium text-[#08665B]">
+                  Gakushudo #{activeGrammar.gakushudo.number} · PDF hlm. {activeGrammar.gakushudo.page}
+                </span>
+              )}
               <span className="rounded-full bg-[#FAF8F3] px-3 py-0.5 text-xs font-medium text-[#192741]/70">
                 {POLITENESS_LABEL[activeGrammar.politeness_level]}
               </span>
@@ -701,6 +695,7 @@ export default function BunpouPage() {
             )}
           </div>
         </div>
+        )}
       </div>
     </div>
   );

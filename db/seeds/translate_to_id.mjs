@@ -121,6 +121,7 @@ async function processBunpou() {
   const strings = new Set();
   for (const list of datasets) {
     for (const item of list) {
+      if (item.gakushudo) continue;
       if (item.meaning_en) strings.add(item.meaning_en);
       if (Array.isArray(item.examples)) {
         for (const ex of item.examples) {
@@ -135,6 +136,7 @@ async function processBunpou() {
   datasets.forEach((list, idx) => {
     const level = [5, 4, 3, 2, 1][idx];
     const updated = list.map((item) => {
+      if (item.gakushudo) return item;
       const meaningId = (item.meaning_en && cache[item.meaning_en]) || item.meaning_id;
       const examples = Array.isArray(item.examples)
         ? item.examples.map((ex) => ({

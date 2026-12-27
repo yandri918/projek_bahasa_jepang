@@ -25,7 +25,7 @@ export const BUNPOU_LEVEL_TOTALS: Record<JlptLevelNum, number> = {
   5: 81,
   4: 98,
   3: 101,
-  2: 123,
+  2: 209,
   1: 123,
 };
 

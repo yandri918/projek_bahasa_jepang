@@ -1,6 +1,7 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/AppShell";
+import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
@@ -32,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Sensei — Belajar Bahasa Jepang & Kanji Canvas (JLPT N5–N1)",
     description:
-      "Platform belajar bahasa Jepang lengkap: 2.384 Kanji, 10.031 Kotoba, 526 Bunpou, simulasi JLPT & JFT-Basic, AI Sensei tutor, dan alat karier Jepang.",
+      `Platform belajar bahasa Jepang lengkap: 2.384 Kanji, 10.031 Kotoba, ${BUNPOU_TOTAL} Bunpou, simulasi JLPT & JFT-Basic, AI Sensei tutor, dan alat karier Jepang.`,
     url: "/",
     siteName: SITE_NAME,
     locale: "id_ID",

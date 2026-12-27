@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import Link from "next/link";
 import { SignInButton, SignUpButton } from "@clerk/nextjs";
 import {
@@ -43,7 +44,7 @@ const PRICING_PLANS = [
     period: "/ bulan (atau Rp 129rb / 3 bln)",
     desc: "Paket lengkap untuk pelajar otodidak & mahasiswa yang mengejar sertifikat JLPT N5–N1.",
     features: [
-      "2.384 Kanji Canvas · 10.031 Kotoba FSRS · 526 Bunpou",
+      `2.384 Kanji Canvas · 10.031 Kotoba FSRS · ${BUNPOU_TOTAL} Bunpou`,
       "Minna I & II lengkap (Bab 1–50 · 8 Paket Fukushuu)",
       "Tryout Resmi JLPT N5, N4, N3, N2, N1 (Skor 180 + LJD)",
       "289 Bank Soal + Mistake Notebook + Cloud Sync",
@@ -269,7 +270,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                     3. Jalur JLPT N5 sampai N1
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#192741]/75">
-                    Kurikulum Minna I–II (Bab 1–50 · 8 Paket Fukushuu 160 soal), 526 Bunpou, 289
+                    Kurikulum Minna I–II (Bab 1–50 · 8 Paket Fukushuu 160 soal), {BUNPOU_TOTAL} Bunpou, 289
                     Bank Soal, serta <strong>Tryout Resmi JLPT N5, N4, N3, N2, N1 (Skor 180)</strong>.
                   </p>
                 </div>

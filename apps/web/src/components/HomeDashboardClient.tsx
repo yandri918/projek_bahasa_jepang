@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import {
   ArrowRight,
   BookMarked,
@@ -387,7 +388,7 @@ export function HomeDashboardClient() {
               <BookMarked className="h-5 w-5" />
             </div>
             <span className="rounded-full bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#192741]/70">
-              526+ Pola
+              {BUNPOU_TOTAL}+ Pola
             </span>
           </div>
           <h2 className="mt-3.5 text-base font-bold text-[#192741] group-hover:text-[#08665B]">

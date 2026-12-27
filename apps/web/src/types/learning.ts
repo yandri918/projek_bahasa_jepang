@@ -70,6 +70,7 @@ export interface GrammarExample {
 }
 
 export interface GrammarPoint {
+  gakushudo?: { number: number; page: number };
   id: number;
   external_id: string;
   jlpt_level: 1 | 2 | 3 | 4 | 5;
