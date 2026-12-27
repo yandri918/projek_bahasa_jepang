@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "IM Japan — Pendaftaran, Seleksi Daerah dan Kyoukasho",
   description:
-    "Cek alur pendaftaran, persyaratan, jadwal dan lokasi seleksi daerah IM Japan. Pelajari Kyoukasho bab 1–25, K3, Horenso dan latihan Fukushuu.",
+    "Cek jadwal dan syarat IM Japan. Coba simulasi matematika, soal bahasa Jepang dasar dan kalkulator target fisik. Pelajari Kyoukasho bab 1–25, K3 dan Horenso.",
   path: "/im-japan",
   keywords: [
     "IM Japan",

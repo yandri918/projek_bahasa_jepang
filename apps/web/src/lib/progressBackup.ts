@@ -1,6 +1,7 @@
 import type { LearningStore } from "./learningStore";
 export const BACKUP_STORAGE_KEYS = [
   "ai_sensei_im_japan_completed_chapters_v1","im-japan-checklist-v1",
+  "ai_sensei_im_japan_math_tryout_best_v1","ai_sensei_im_japan_japanese_tryout_best_v1",
   "ssw-tg2-lessons-v1-agriculture","ssw-tg2-lessons-v1-livestock",
   ...["agri","livestock","food","restaurant","hotel","kaigo_ch1"].flatMap(name=>{
     const key="ai_sensei_ssw_"+name+"_done_v1";

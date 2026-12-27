@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
+  ListChecks,
   BookOpen,
   CheckCircle2,
   ClipboardCheck,
@@ -28,11 +29,13 @@ import {
 } from "@/data/imJapanCurriculum";
 import { QwenSvgSceneGallery } from "@/components/QwenSvgSceneGallery";
 import { ImJapanSelection } from "@/components/ImJapanSelection";
+import { ImJapanPractice } from "@/components/ImJapanPractice";
+import type { Subject } from "@/lib/imJapanPractice";
 import { useLearning } from "@/components/LearningProvider";
 import { recordMistake } from "@/lib/mistakeNotebook";
 import type { ImPhaseGroup } from "@/types/imJapan";
 
-type ActiveTab = "seleksi" | "kyoukasho" | "aisatsu" | "k3_horenso" | "evaluasi";
+type ActiveTab = "seleksi" | "latihan" | "kyoukasho" | "aisatsu" | "k3_horenso" | "evaluasi";
 
 const COMPLETED_KEY = "ai_sensei_im_japan_completed_chapters_v1";
 
@@ -49,6 +52,14 @@ function speakJa(text: string) {
 export default function ImJapanPage() {
   const learning = useLearning();
   const [tab, setTab] = useState<ActiveTab>("seleksi");
+  const [subject, setSubject] = useState<Subject>("math");
+  const [inExam, setInExam] = useState(false);
+  function changeTab(next: ActiveTab) {
+    if (next === tab) return;
+    if (inExam && !window.confirm("Keluar dari latihan? Jawaban sesi ini akan hilang.")) return;
+    setInExam(false);
+    setTab(next);
+  }
   const [selectedPhase, setSelectedPhase] = useState<ImPhaseGroup>(IM_PHASE_GROUPS[0]);
   const [chapterNum, setChapterNum] = useState<number>(1);
   const [completedChapters, setCompletedChapters] = useState<number[]>([]);
@@ -175,11 +186,12 @@ export default function ImJapanPage() {
               Program Pemagangan IM Japan
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-[#141413] sm:text-3xl">
-              {tab === "seleksi" ? "Pendaftaran dan seleksi IM Japan" : "Kyoukasho Bahasa Jepang Dasar — Siap Berangkat"}
+              {tab === "seleksi" ? "Pendaftaran dan seleksi IM Japan" : tab === "latihan" ? "Latihan seleksi IM Japan" : "Kyoukasho Bahasa Jepang Dasar — Siap Berangkat"}
             </h1>
             <p className="text-sm leading-relaxed text-[#3D3D3A]">
               {tab === "seleksi"
                 ? "Cek jadwal daerah, siapkan berkas dan pelajari tahapan tes. Pendaftaran dilakukan melalui portal IM Japan dan kanal yang ditunjuk panitia daerah."
+                : tab === "latihan" ? "Kerjakan contoh soal, pelajari pembahasan dan bandingkan hasil latihan fisik dengan target."
                 : "Pelajari bab 1–25, aisatsu, pola kalimat kerja, K3, 5S dan laporan Horenso. Uji pemahaman melalui evaluasi Fukushuu."}
             </p>
           </div>
@@ -208,6 +220,7 @@ export default function ImJapanPage() {
           {(
             [
               { id: "seleksi", label: "Pendaftaran & Seleksi", icon: ClipboardCheck },
+              { id: "latihan", label: "Latihan Seleksi", icon: ListChecks },
               { id: "kyoukasho", label: "Kyoukasho Bab 1–25", icon: BookOpen },
               { id: "aisatsu", label: `Aisatsu & Etika (${IM_AISATSU_LIST.length})`, icon: MessageSquareText },
               { id: "k3_horenso", label: "K3, 5S & Horenso", icon: HardHat },
@@ -221,7 +234,7 @@ export default function ImJapanPage() {
                 key={t.id}
                 aria-pressed={active}
                 type="button"
-                onClick={() => setTab(t.id)}
+                onClick={() => changeTab(t.id)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
                   active
                     ? "bg-[#CC785C] text-white shadow-xs"
@@ -237,11 +250,16 @@ export default function ImJapanPage() {
       </section>
 
       {/* QWEN-SVG ANIMATED SITUATION SCENES (Visible outside evaluation test) */}
-      {tab === "seleksi" && <ImJapanSelection onStudy={() => {
+      {tab === "latihan" && <ImJapanPractice subject={subject} onSubject={setSubject} onExam={setInExam} inExam={inExam} />}
+      {tab === "seleksi" && <ImJapanSelection onPractice={chosen=>{
+        setSubject(chosen);
+        setTab("latihan");
+        document.getElementById("im-japan-menu")?.scrollIntoView();
+      }} onStudy={() => {
         setTab("kyoukasho");
         document.getElementById("im-japan-menu")?.scrollIntoView();
       }} />}
-      {tab !== "evaluasi" && tab !== "seleksi" && <QwenSvgSceneGallery category="im_japan" />}
+      {tab !== "evaluasi" && tab !== "seleksi" && tab !== "latihan" && <QwenSvgSceneGallery category="im_japan" />}
 
       {/* TAB 1: KYOUKASHO BAB 1–25 */}
       {tab === "kyoukasho" && (

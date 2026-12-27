@@ -130,7 +130,10 @@ function Requirements() {
   </section>;
 }
 
-export function ImJapanSelection({onStudy}:{onStudy:()=>void}) {
+export function ImJapanSelection({onStudy,onPractice}:{
+  onStudy:()=>void;
+  onPractice:(subject:import("@/lib/imJapanPractice").Subject)=>void;
+}) {
   const [tab,setTab] = useState(0);
   return <div className="space-y-4 text-sm leading-relaxed text-[#3D3D3A]">
     <ScheduleStatus/>
@@ -147,7 +150,12 @@ export function ImJapanSelection({onStudy}:{onStudy:()=>void}) {
           <div><h3 className="font-bold">{title}</h3><p className="mt-1">{description}</p>
             {i===0 && <button type="button" className={link} onClick={()=>setTab(2)}>Lihat jadwal dan lokasi</button>}
             {i===1 && <button type="button" className={link} onClick={()=>setTab(1)}>Buka checklist</button>}
-            {i===6 && <button type="button" className={link} onClick={onStudy}>Buka Kyoukasho</button>}
+            {i===3 && <button type="button" className={link} onClick={()=>onPractice("math")}>Coba soal matematika</button>}
+            {i===4 && <button type="button" className={link} onClick={()=>onPractice("fitness")}>Cek target latihan fisik</button>}
+            {i===6 && <div className="flex flex-wrap gap-x-4">
+              <button type="button" className={link} onClick={()=>onPractice("japanese")}>Coba soal bahasa Jepang</button>
+              <button type="button" className={link} onClick={onStudy}>Buka Kyoukasho</button>
+            </div>}
           </div>
         </li>)}
       </ol>
