@@ -53,6 +53,30 @@ export async function ensureClerkProgressSchema(pool: Pool): Promise<void> {
         );
       `);
       await pool.query(`
+        CREATE TABLE IF NOT EXISTS payment_transactions (
+          id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          order_id TEXT NOT NULL UNIQUE,
+          clerk_user_id TEXT NOT NULL,
+          plan_id TEXT NOT NULL,
+          plan_tier TEXT NOT NULL,
+          duration_days INTEGER NOT NULL DEFAULT 30,
+          gross_amount INTEGER NOT NULL,
+          status TEXT NOT NULL DEFAULT 'pending',
+          midtrans_transaction_id TEXT,
+          payment_type TEXT,
+          snap_token TEXT,
+          snap_redirect_url TEXT,
+          raw_notification JSONB,
+          paid_at TIMESTAMPTZ,
+          created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+        );
+      `);
+      await pool.query(`
+        CREATE INDEX IF NOT EXISTS idx_payment_transactions_user
+        ON payment_transactions (clerk_user_id, created_at DESC);
+      `);
+      await pool.query(`
         CREATE TABLE IF NOT EXISTS lpk_student_records (
           id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
           clerk_user_id TEXT NOT NULL,

@@ -26,6 +26,10 @@ import {
   UserCircle2,
 } from "lucide-react";
 import { ProgressBackupCard } from "@/components/ProgressBackupCard";
+import {
+  SubscriptionBillingCard,
+  type SubscriptionSummary,
+} from "@/components/SubscriptionBillingCard";
 import { useLearning, useLearningStatus } from "@/components/LearningProvider";
 import type { GroupRecommendation } from "@/data/placementTest";
 
@@ -58,6 +62,7 @@ export default function AkunPage() {
   const learning=useLearning();
   const { user, isLoaded } = useUser();
   const [placementLocal, setPlacementLocal] = useState<GroupRecommendation[] | null>(null);
+  const [activeSub, setActiveSub] = useState<SubscriptionSummary | null>(null);
   const {state:cloudStatus,label}=useLearningStatus();
   const [stats, setStats] = useState<LocalScoreboard>({
     kanjiAttempts: 0,
@@ -108,7 +113,11 @@ export default function AkunPage() {
   }, [learning,cloudStatus]);
 
   const planTier =
-    typeof user?.publicMetadata?.plan === "string" ? user.publicMetadata.plan : "Gratis";
+    activeSub?.isActive
+      ? activeSub.planLabel
+      : typeof user?.publicMetadata?.plan === "string"
+        ? user.publicMetadata.plan
+        : "Gratis";
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
@@ -200,7 +209,9 @@ export default function AkunPage() {
                     <ShieldCheck className="h-4 w-4" /> {planTier.toUpperCase()}
                   </p>
                   <p className="text-[11px] text-[#192741]/60">
-                    Siap upgrade Pro via QRIS / VA Midtrans
+                    {activeSub?.isActive && activeSub.expiresAt
+                      ? `Aktif s/d ${new Date(activeSub.expiresAt).toLocaleDateString("id-ID")}`
+                      : "Upgrade otomatis via QRIS / VA Midtrans di bawah"}
                   </p>
                 </div>
                 <div className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
@@ -220,6 +231,11 @@ export default function AkunPage() {
           </>
         )}
       </div>
+
+      {/* Langganan & Pembayaran Midtrans */}
+      <Show when="signed-in">
+        <SubscriptionBillingCard onSubscriptionLoaded={setActiveSub} />
+      </Show>
 
       {/* Rapor Skor Terpadu */}
       <section className="rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">

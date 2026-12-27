@@ -4,8 +4,11 @@ import { NextResponse } from "next/server";
 const PUBLIC_EXACT_PATHS = new Set([
   "/",
   "/harga",
+  "/syarat-ketentuan",
+  "/kebijakan-privasi",
   "/api/health",
   "/api/admin/content",
+  "/api/payments/midtrans/webhook",
   "/robots.txt",
   "/sitemap.xml",
   "/manifest.json",

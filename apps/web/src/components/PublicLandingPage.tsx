@@ -1,9 +1,10 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import Link from "next/link";
-import { SignInButton, SignUpButton } from "@clerk/nextjs";
+import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
+import { MidtransCheckoutButton } from "@/components/MidtransCheckoutButton";
 import {
   Award,
   BookOpen,
@@ -35,6 +36,9 @@ const PRICING_PLANS = [
       "Sampel soal JFT-Basic & 3× AI Sensei / hari",
     ],
     cta: "Mulai Gratis",
+    checkoutPlanId: null,
+    altCheckoutPlanId: null,
+    altCheckoutLabel: null,
     highlight: false,
   },
   {
@@ -51,6 +55,9 @@ const PRICING_PLANS = [
       "AI Sensei & Scan Kanji hingga 40× / hari",
     ],
     cta: "Daftar & Pilih Pro JLPT",
+    checkoutPlanId: "pro_jlpt_monthly",
+    altCheckoutPlanId: "pro_jlpt_quarterly",
+    altCheckoutLabel: "Hemat 3 Bln · Rp 129rb",
     highlight: false,
   },
   {
@@ -61,13 +68,16 @@ const PRICING_PLANS = [
     desc: "Khusus calon pekerja Tokutei Ginou (SSW) & peserta IM Japan yang target lulus cepat.",
     features: [
       "Semua fitur Pro JLPT (N5–N1) tanpa batas",
-      "Bank 1.400 Soal JFT-Basic A2 + Pembahasan Indonesia",
-      "Simulasi CBT JFT-Basic Unlimited (Skor Simulasi + LJD)",
+      "6 Bidang SSW 1 + SSW 2 (TG2) · 1.000+ Soal CBT Bilingual & 20 Kalkulator",
+      "Bank 1.400 Soal JFT-Basic A2 + Simulasi CBT 250 Poin",
       "36 Bab Irodori A2 · 310 Kanji Challenge · 494 Marugoto",
-      "Kyoukasho IM Japan (25 Bab + Aisatsu + K3/5S + Horenso)",
-      "Alat Karier & Dokumen Resmi Jepang",
+      "Kyoukasho IM Japan (25 Bab + Seleksi Fisik/Matematika/Psikotes)",
+      "Alat Karier & Generator Dokumen Resmi Jepang",
     ],
     cta: "Daftar Paket Siap Kerja",
+    checkoutPlanId: "siap_kerja_monthly",
+    altCheckoutPlanId: "siap_kerja_4m",
+    altCheckoutLabel: "Paket Lulus 4 Bln · Rp 249rb",
     highlight: true,
   },
   {
@@ -84,6 +94,9 @@ const PRICING_PLANS = [
       "Manajemen multi-siswa per LPK (Clerk Org) & Simulasi CBT 250 Poin",
     ],
     cta: "Daftar Akun LPK",
+    checkoutPlanId: "lpk_monthly",
+    altCheckoutPlanId: null,
+    altCheckoutLabel: null,
     highlight: false,
   },
 ] as const;
@@ -108,6 +121,11 @@ const FAQ_ITEMS = [
 ] as const;
 
 export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boolean }) {
+  const [checkoutNotice, setCheckoutNotice] = useState<{
+    type: "success" | "info" | "error";
+    text: string;
+  } | null>(null);
+
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#141413]">
       {/* Public Top Navigation */}
@@ -353,6 +371,23 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
             </p>
           </div>
 
+          {checkoutNotice && (
+            <div
+              className={`rounded-2xl border px-4 py-3 text-xs font-semibold ${
+                checkoutNotice.type === "success"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  : checkoutNotice.type === "error"
+                    ? "border-red-200 bg-red-50 text-red-700"
+                    : "border-amber-200 bg-amber-50 text-amber-800"
+              }`}
+            >
+              {checkoutNotice.text}{" "}
+              <Link href="/akun" className="underline">
+                Lihat status di Akun →
+              </Link>
+            </div>
+          )}
+
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {PRICING_PLANS.map((plan) => (
               <div
@@ -392,19 +427,66 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                   </ul>
                 </div>
 
-                <div className="mt-6">
-                  <SignUpButton mode="modal">
-                    <button
-                      type="button"
-                      className={`w-full rounded-xl px-4 py-2.5 text-xs font-bold transition ${
-                        plan.highlight
-                          ? "bg-[#CC785C] text-white hover:bg-[#A9583E]"
-                          : "bg-[#08665B] text-white hover:bg-[#065249]"
-                      }`}
-                    >
-                      {plan.cta}
-                    </button>
-                  </SignUpButton>
+                <div className="mt-6 space-y-2">
+                  {plan.checkoutPlanId ? (
+                    <>
+                      <Show when="signed-in">
+                        <MidtransCheckoutButton
+                          planId={plan.checkoutPlanId}
+                          label={`Bayar ${plan.price}`}
+                          onStatusMessage={setCheckoutNotice}
+                          className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-white transition disabled:opacity-60 ${
+                            plan.highlight
+                              ? "bg-[#CC785C] hover:bg-[#A9583E]"
+                              : "bg-[#08665B] hover:bg-[#065249]"
+                          }`}
+                        />
+                        {plan.altCheckoutPlanId && plan.altCheckoutLabel && (
+                          <MidtransCheckoutButton
+                            planId={plan.altCheckoutPlanId}
+                            label={plan.altCheckoutLabel}
+                            onStatusMessage={setCheckoutNotice}
+                            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#08665B]/30 bg-[#FAF9F5] px-3 py-2 text-[11px] font-bold text-[#08665B] transition hover:bg-[#08665B]/5 disabled:opacity-60"
+                          />
+                        )}
+                      </Show>
+                      <Show when="signed-out">
+                        <SignUpButton mode="modal">
+                          <button
+                            type="button"
+                            className={`w-full rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                              plan.highlight
+                                ? "bg-[#CC785C] text-white hover:bg-[#A9583E]"
+                                : "bg-[#08665B] text-white hover:bg-[#065249]"
+                            }`}
+                          >
+                            {plan.cta}
+                          </button>
+                        </SignUpButton>
+                      </Show>
+                    </>
+                  ) : (
+                    <>
+                      <Show when="signed-in">
+                        <Link
+                          href="/belajar"
+                          className="block w-full rounded-xl bg-[#08665B] px-4 py-2.5 text-center text-xs font-bold text-white transition hover:bg-[#065249]"
+                        >
+                          Lanjut Belajar →
+                        </Link>
+                      </Show>
+                      <Show when="signed-out">
+                        <SignUpButton mode="modal">
+                          <button
+                            type="button"
+                            className="w-full rounded-xl bg-[#08665B] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#065249]"
+                          >
+                            {plan.cta}
+                          </button>
+                        </SignUpButton>
+                      </Show>
+                    </>
+                  )}
                 </div>
               </div>
             ))}
@@ -459,8 +541,19 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
       </main>
 
       <footer className="border-t border-[#E6DFD8] py-6 text-center text-xs text-[#192741]/55">
-        © {new Date().getFullYear()} AI Sensei — Platform Belajar Bahasa Jepang (JLPT N5–N1 ·
-        JFT-Basic · IM Japan).
+        <p>
+          © {new Date().getFullYear()} AI Sensei — Platform Belajar Bahasa Jepang (JLPT N5–N1 ·
+          JFT-Basic · SSW · IM Japan).
+        </p>
+        <div className="mt-2 flex items-center justify-center gap-4 font-semibold text-[#08665B]">
+          <Link href="/syarat-ketentuan" className="hover:underline">
+            Syarat &amp; Ketentuan
+          </Link>
+          <span>·</span>
+          <Link href="/kebijakan-privasi" className="hover:underline">
+            Kebijakan Privasi
+          </Link>
+        </div>
       </footer>
     </div>
   );
