@@ -222,7 +222,7 @@ export default function BunpouPage() {
     };
   }, [level]);
 
-  const bookCount = grammarList.filter(g => g.gakushudo).length;
+  const bookCount = grammarList.filter(g => level === 2 ? Boolean(g.gakushudo) : level === 3 ? Boolean(g.n3Bab) : false).length;
   const filteredList = useMemo(
     () => filterBunpou(grammarList, searchQuery, bookOnly),
     [grammarList, searchQuery, bookOnly]
@@ -349,7 +349,7 @@ export default function BunpouPage() {
               N{lvl} ({bunpouCache.get(lvl)?.length ?? `${BASE_LEVEL_TOTALS[lvl]}+`})
             </button>
           ))}
-          {level === 2 && bookCount > 0 && (
+          {(level === 2 || level === 3) && bookCount > 0 && (
             <button
               type="button"
               aria-pressed={bookOnly}
@@ -362,7 +362,7 @@ export default function BunpouPage() {
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${bookOnly
                 ? "bg-[#08665B] text-white" : "bg-[#FAF8F3] text-[#08665B]"}`}
             >
-              Urutan Gakushudo ({bookCount})
+              {level === 2 ? `Urutan Gakushudo (${bookCount})` : `Urutan Bab 1–12 (${bookCount})`}
             </button>
           )}
         </div>
@@ -376,7 +376,13 @@ export default function BunpouPage() {
               setSearchQuery(e.target.value);
               setMobileShowDetail(false);
             }}
-            placeholder={level === 2 ? "Cari pola, arti, atau nomor buku" : `Cari di ${grammarList.length} pola N${level}...`}
+            placeholder={
+              level === 2
+                ? "Cari pola, arti, atau nomor buku"
+                : level === 3
+                  ? "Cari pola, arti, #nomor, atau bab 1-12"
+                  : `Cari di ${grammarList.length} pola N${level}...`
+            }
             className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] py-2 pr-3 pl-9 text-xs text-[#192741] outline-none focus:border-[#08665B]"
           />
         </div>
@@ -459,7 +465,7 @@ export default function BunpouPage() {
                           : "bg-[#FAF8F3] text-[#192741]/70"
                     }`}
                   >
-                    N{g.jlpt_level} {g.gakushudo ? `· Gakushudo #${g.gakushudo.number}` : isCuratedId ? "· ID Kurasi" : ""}
+                    N{g.jlpt_level} {g.gakushudo ? `· Gakushudo #${g.gakushudo.number}` : g.n3Bab ? `· Bab ${g.n3Bab.bab} #${g.n3Bab.number}` : isCuratedId ? "· ID Kurasi" : ""}
                   </span>
                   <span
                     className={`text-[10px] ${
@@ -493,6 +499,11 @@ export default function BunpouPage() {
               {activeGrammar.gakushudo && (
                 <span className="text-xs font-medium text-[#08665B]">
                   Gakushudo #{activeGrammar.gakushudo.number} · PDF hlm. {activeGrammar.gakushudo.page}
+                </span>
+              )}
+              {activeGrammar.n3Bab && (
+                <span className="text-xs font-medium text-[#08665B]">
+                  Modul N3 Bab {activeGrammar.n3Bab.bab} (#{activeGrammar.n3Bab.number}) · PDF hlm. {activeGrammar.n3Bab.page}
                 </span>
               )}
               <span className="rounded-full bg-[#FAF8F3] px-3 py-0.5 text-xs font-medium text-[#192741]/70">

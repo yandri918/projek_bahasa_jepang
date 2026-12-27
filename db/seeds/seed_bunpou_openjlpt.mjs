@@ -92,8 +92,8 @@ async function main() {
     const bundlePath = path.join(outDir, `bunpou-n${level}.json`);
     // The SQL seed is OpenJLPT only. Preserve separately authored lessons in the web bundle.
     let bundle = mapped;
-    if (level === 2 && fs.existsSync(bundlePath)) {
-      const lessons = JSON.parse(fs.readFileSync(bundlePath, "utf8")).filter(g => g.gakushudo);
+    if ((level === 2 || level === 3) && fs.existsSync(bundlePath)) {
+      const lessons = JSON.parse(fs.readFileSync(bundlePath, "utf8")).filter(g => g.gakushudo || g.n3Bab);
       const byId = new Map(lessons.map(g => [g.external_id, g]));
       bundle = mapped.map(g => {
         const lesson = byId.get(g.external_id);

@@ -24,7 +24,7 @@ export const KOTOBA_LEVEL_TOTALS: Record<JlptLevelNum, number> = {
 export const BUNPOU_LEVEL_TOTALS: Record<JlptLevelNum, number> = {
   5: 81,
   4: 98,
-  3: 101,
+  3: 172,
   2: 209,
   1: 123,
 };
