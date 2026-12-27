@@ -84,10 +84,14 @@ describe("Midtrans payment utilities", () => {
 
   it("resolves billing plans and generates Midtrans-safe order IDs", () => {
     expect(BILLING_PLANS.length).toBeGreaterThanOrEqual(5);
+    const pro = getBillingPlanById("pro_jlpt_monthly");
+    expect(pro?.amountIdr).toBe(99_000);
     const plan = getBillingPlanById("siap_kerja_monthly");
     expect(plan).not.toBeNull();
-    expect(plan?.amountIdr).toBe(79_000);
+    expect(plan?.amountIdr).toBe(149_000);
     expect(plan?.durationDays).toBe(30);
+    const lpk = getBillingPlanById("lpk_monthly");
+    expect(lpk?.amountIdr).toBe(1_490_000);
     expect(getBillingPlanById("unknown_plan")).toBeNull();
 
     const orderId = generateMidtransOrderId("siap_kerja_monthly");
