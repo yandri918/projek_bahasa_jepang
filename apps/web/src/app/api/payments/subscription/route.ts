@@ -2,6 +2,8 @@ import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { getMidtransConfig, getPlanTierLabel } from "@/lib/midtrans";
+import { resolveUserEntitlement } from "@/lib/aiQuota";
+import { getAiDailyLimit } from "@/lib/entitlements";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,18 +16,22 @@ export async function GET() {
     }
 
     const cfg = getMidtransConfig();
+    const entitlement = await resolveUserEntitlement(userId);
+    const aiLimit = getAiDailyLimit(entitlement);
     const pool = getPostgresPool();
     if (!pool) {
       return NextResponse.json(
         {
           subscription: {
-            plan: "free",
-            planLabel: getPlanTierLabel("free"),
-            status: "inactive",
-            isActive: false,
-            expiresAt: null,
+            plan: entitlement.plan,
+            planLabel: entitlement.isAdmin ? "Admin / Owner (Akses Penuh)" : getPlanTierLabel(entitlement.plan),
+            status: entitlement.isActive || entitlement.isAdmin ? "active" : "inactive",
+            isActive: entitlement.isActive,
+            isAdmin: entitlement.isAdmin,
+            expiresAt: entitlement.expiresAt,
             provider: null,
           },
+          aiQuota: { used: 0, limit: aiLimit },
           transactions: [],
           midtransConfigured: cfg.configured,
           isProduction: cfg.isProduction,
@@ -36,7 +42,9 @@ export async function GET() {
 
     await ensureClerkProgressSchema(pool);
 
-    const [subRes, txRes] = await Promise.all([
+    const todayWib = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    const [subRes, txRes, usageRes] = await Promise.all([
       pool.query<{
         plan: string;
         status: string;
@@ -66,24 +74,38 @@ export async function GET() {
          LIMIT 10`,
         [userId]
       ),
+      pool.query<{ used_count: number }>(
+        `SELECT used_count
+         FROM clerk_ai_daily_usage
+         WHERE clerk_user_id = $1 AND usage_date = $2`,
+        [userId, todayWib]
+      ),
     ]);
 
     const sub = subRes.rows[0];
-    const now = Date.now();
-    const expiresMs = sub?.expires_at ? new Date(sub.expires_at).getTime() : 0;
-    const isActive = Boolean(sub && sub.status === "active" && (!sub.expires_at || expiresMs > now));
-    const effectivePlan = isActive && sub ? sub.plan : "free";
+    const aiUsed = usageRes.rows[0]?.used_count ?? 0;
 
     return NextResponse.json(
       {
         subscription: {
-          plan: effectivePlan,
-          planLabel: getPlanTierLabel(effectivePlan),
-          status: isActive ? "active" : sub?.status === "active" ? "expired" : sub?.status ?? "inactive",
-          isActive,
-          expiresAt: sub?.expires_at ? new Date(sub.expires_at).toISOString() : null,
+          plan: entitlement.plan,
+          planLabel: entitlement.isAdmin
+            ? "Admin / Owner (Akses Penuh)"
+            : getPlanTierLabel(entitlement.plan),
+          status: entitlement.isActive
+            ? "active"
+            : sub?.status === "active"
+              ? "expired"
+              : sub?.status ?? "inactive",
+          isActive: entitlement.isActive,
+          isAdmin: entitlement.isAdmin,
+          expiresAt: entitlement.expiresAt,
           provider: sub?.provider ?? null,
           orderId: sub?.provider_order_id ?? null,
+        },
+        aiQuota: {
+          used: Math.min(aiUsed, aiLimit),
+          limit: aiLimit,
         },
         transactions: txRes.rows.map((r) => ({
           orderId: r.order_id,

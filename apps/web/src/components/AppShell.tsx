@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 import { LearningProvider } from "./LearningProvider";
+import { SubscriptionProvider } from "./SubscriptionProvider";
+import { RoutePaywallGuard } from "./RoutePaywallGuard";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Show, SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs";
@@ -446,7 +448,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <main className="min-w-0 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10 md:pl-60 print:pb-0 print:pl-0">
         <div className="mx-auto max-w-5xl px-3 py-3.5 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0">
-          <LearningProvider>{children}</LearningProvider>
+          <LearningProvider>
+            <SubscriptionProvider>
+              <RoutePaywallGuard>{children}</RoutePaywallGuard>
+            </SubscriptionProvider>
+          </LearningProvider>
         </div>
       </main>
 

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { retrieveCurriculumContext } from "@/lib/ragRetriever";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { consumeAiDailyQuota } from "@/lib/aiQuota";
 import type { RagSourceCard } from "@/types/learning";
 
 export interface ScannedWordItem {
@@ -61,6 +62,16 @@ export async function POST(req: Request) {
     return NextResponse.json(
       { error: `Batas pemindaian sementara tercapai. Coba lagi dalam ${rl.retryAfterSec} detik.` },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+  const quota = await consumeAiDailyQuota();
+  if (!quota.allowed) {
+    return NextResponse.json(
+      {
+        error: `Kuota Scan Kanji & AI harianmu sudah habis (${quota.used}/${quota.limit} untuk paket ${quota.plan.toUpperCase()}). Upgrade paket di halaman Akun untuk kuota lebih besar.`,
+        code: "AI_QUOTA_EXCEEDED",
+      },
+      { status: 429 }
     );
   }
   try {

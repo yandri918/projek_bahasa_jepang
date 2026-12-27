@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { CheckCircle2, Clock, CreditCard, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { BILLING_PLANS } from "@/lib/billingPlans";
 import { MidtransCheckoutButton } from "@/components/MidtransCheckoutButton";
+import { useSubscription } from "@/components/SubscriptionProvider";
 
 export interface SubscriptionSummary {
   plan: string;
@@ -48,7 +49,9 @@ export function SubscriptionBillingCard({
 }: {
   onSubscriptionLoaded?: (sub: SubscriptionSummary) => void;
 }) {
+  const { refresh: refreshGlobalSub } = useSubscription();
   const [subscription, setSubscription] = useState<SubscriptionSummary | null>(null);
+  const [aiQuota, setAiQuota] = useState<{ used: number; limit: number } | null>(null);
   const [transactions, setTransactions] = useState<TransactionItem[]>([]);
   const [midtransConfigured, setMidtransConfigured] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -64,10 +67,12 @@ export function SubscriptionBillingCard({
       if (!res.ok) return;
       const data = (await res.json()) as {
         subscription: SubscriptionSummary;
+        aiQuota?: { used: number; limit: number };
         transactions: TransactionItem[];
         midtransConfigured: boolean;
       };
       setSubscription(data.subscription);
+      if (data.aiQuota) setAiQuota(data.aiQuota);
       setTransactions(data.transactions || []);
       setMidtransConfigured(Boolean(data.midtransConfigured));
       onSubscriptionLoaded?.(data.subscription);
@@ -122,6 +127,7 @@ export function SubscriptionBillingCard({
         });
       }
       await loadSubscription();
+      void refreshGlobalSub();
     } finally {
       setCheckingOrderId(null);
     }
@@ -136,6 +142,11 @@ export function SubscriptionBillingCard({
           </h2>
           <p className="mt-0.5 text-xs text-[#192741]/65">
             Aktif otomatis via QRIS, Virtual Account (BCA/BRI/BNI/Mandiri), GoPay, ShopeePay &amp; OVO.
+            {aiQuota && (
+              <span className="ml-1.5 font-semibold text-[#08665B]">
+                · Kuota AI hari ini: {aiQuota.used}/{aiQuota.limit}
+              </span>
+            )}
           </p>
         </div>
 
@@ -212,7 +223,10 @@ export function SubscriptionBillingCard({
                   planId={plan.id}
                   label={subscription?.isActive ? "Perpanjang / Upgrade" : "Bayar Sekarang"}
                   onStatusMessage={setStatusMsg}
-                  onPaymentVerified={() => void loadSubscription()}
+                  onPaymentVerified={() => {
+                    void loadSubscription();
+                    void refreshGlobalSub();
+                  }}
                   className={
                     isPopular
                       ? "inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#CC785C] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#A9583E] disabled:opacity-60"

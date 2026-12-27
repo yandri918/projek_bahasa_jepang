@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { retrieveCurriculumContext } from "@/lib/ragRetriever";
 import { checkRateLimit } from "@/lib/rateLimit";
+import { consumeAiDailyQuota } from "@/lib/aiQuota";
 import { tutorContext, tutorPrompt } from "@/lib/jftTutor";
 import { interviewContext } from "@/data/imJapanInterview";
 import type {
@@ -272,6 +273,16 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { error: `Terlalu banyak permintaan ke AI Sensei. Coba lagi dalam ${rl.retryAfterSec} detik.` },
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
+    );
+  }
+  const quota = await consumeAiDailyQuota();
+  if (!quota.allowed) {
+    return NextResponse.json(
+      {
+        error: `Kuota AI Sensei harianmu sudah habis (${quota.used}/${quota.limit} untuk paket ${quota.plan.toUpperCase()}). Upgrade ke Pro JLPT (40×/hari) atau Siap Kerja Jepang (150×/hari) di halaman Akun.`,
+        code: "AI_QUOTA_EXCEEDED",
+      },
+      { status: 429 }
     );
   }
   try {

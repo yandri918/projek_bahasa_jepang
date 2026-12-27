@@ -77,6 +77,16 @@ export async function ensureClerkProgressSchema(pool: Pool): Promise<void> {
         ON payment_transactions (clerk_user_id, created_at DESC);
       `);
       await pool.query(`
+        CREATE TABLE IF NOT EXISTS clerk_ai_daily_usage (
+          id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+          clerk_user_id TEXT NOT NULL,
+          usage_date TEXT NOT NULL,
+          used_count INTEGER NOT NULL DEFAULT 0,
+          updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+          CONSTRAINT clerk_ai_daily_usage_user_date_unique UNIQUE (clerk_user_id, usage_date)
+        );
+      `);
+      await pool.query(`
         CREATE TABLE IF NOT EXISTS lpk_student_records (
           id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
           clerk_user_id TEXT NOT NULL,
