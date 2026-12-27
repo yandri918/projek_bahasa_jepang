@@ -5,6 +5,7 @@ import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import Link from "next/link";
 import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
 import { MidtransCheckoutButton } from "@/components/MidtransCheckoutButton";
+import { isPaywallEnabled } from "@/lib/entitlements";
 import {
   Award,
   BookOpen,
@@ -428,7 +429,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                 </div>
 
                 <div className="mt-6 space-y-2">
-                  {plan.checkoutPlanId ? (
+                  {plan.checkoutPlanId && isPaywallEnabled() ? (
                     <>
                       <Show when="signed-in">
                         <MidtransCheckoutButton

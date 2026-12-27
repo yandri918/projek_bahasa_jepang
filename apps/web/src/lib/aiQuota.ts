@@ -2,6 +2,7 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import { ensureClerkProgressSchema, getPostgresPool } from "./postgres";
 import {
   getAiDailyLimit,
+  isPaywallEnabled,
   normalizePlanTier,
   type UserEntitlement,
 } from "./entitlements";
@@ -79,8 +80,8 @@ export interface AiQuotaCheckResult {
  * Fails open if DATABASE_URL is not configured in local dev.
  */
 export async function consumeAiDailyQuota(): Promise<AiQuotaCheckResult> {
-  if (process.env.VITEST) {
-    return { allowed: true, used: 0, limit: 150, plan: "free" };
+  if (process.env.VITEST || !isPaywallEnabled()) {
+    return { allowed: true, used: 0, limit: 500, plan: "free" };
   }
 
   const pool = getPostgresPool();

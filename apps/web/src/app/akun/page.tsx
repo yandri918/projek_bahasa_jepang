@@ -30,6 +30,7 @@ import {
   SubscriptionBillingCard,
   type SubscriptionSummary,
 } from "@/components/SubscriptionBillingCard";
+import { isPaywallEnabled } from "@/lib/entitlements";
 import { useLearning, useLearningStatus } from "@/components/LearningProvider";
 import type { GroupRecommendation } from "@/data/placementTest";
 
@@ -112,8 +113,10 @@ export default function AkunPage() {
     } catch { /* Abaikan data perangkat yang tidak terbaca. */ }
   }, [learning,cloudStatus]);
 
-  const planTier =
-    activeSub?.isActive
+  const paywallEnabled = isPaywallEnabled();
+  const planTier = !paywallEnabled
+    ? "Gratis (Akses Penuh)"
+    : activeSub?.isActive
       ? activeSub.planLabel
       : typeof user?.publicMetadata?.plan === "string"
         ? user.publicMetadata.plan
@@ -209,9 +212,11 @@ export default function AkunPage() {
                     <ShieldCheck className="h-4 w-4" /> {planTier.toUpperCase()}
                   </p>
                   <p className="text-[11px] text-[#192741]/60">
-                    {activeSub?.isActive && activeSub.expiresAt
-                      ? `Aktif s/d ${new Date(activeSub.expiresAt).toLocaleDateString("id-ID")}`
-                      : "Upgrade otomatis via QRIS / VA Midtrans di bawah"}
+                    {!paywallEnabled
+                      ? "Seluruh fitur belajar terbuka gratis selama masa peluncuran awal."
+                      : activeSub?.isActive && activeSub.expiresAt
+                        ? `Aktif s/d ${new Date(activeSub.expiresAt).toLocaleDateString("id-ID")}`
+                        : "Upgrade otomatis via QRIS / VA Midtrans di bawah"}
                   </p>
                 </div>
                 <div className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
@@ -232,10 +237,12 @@ export default function AkunPage() {
         )}
       </div>
 
-      {/* Langganan & Pembayaran Midtrans */}
-      <Show when="signed-in">
-        <SubscriptionBillingCard onSubscriptionLoaded={setActiveSub} />
-      </Show>
+      {/* Langganan & Pembayaran Midtrans (aktif saat paywall dinyalakan) */}
+      {paywallEnabled && (
+        <Show when="signed-in">
+          <SubscriptionBillingCard onSubscriptionLoaded={setActiveSub} />
+        </Show>
+      )}
 
       {/* Rapor Skor Terpadu */}
       <section className="rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs">

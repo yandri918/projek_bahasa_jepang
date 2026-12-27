@@ -1,5 +1,9 @@
 import type { PlanTier } from "./billingPlans";
 
+export function isPaywallEnabled(): boolean {
+  return process.env.NEXT_PUBLIC_PAYWALL_ENABLED?.trim().toLowerCase() === "true";
+}
+
 export const TIER_RANK: Record<PlanTier, number> = {
   free: 0,
   pro_jlpt: 1,

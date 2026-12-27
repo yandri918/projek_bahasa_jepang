@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CheckCircle2, Crown, Loader2, Lock, ShieldCheck } from "lucide-react";
-import { getRoutePaywallRule } from "@/lib/entitlements";
+import { getRoutePaywallRule, isPaywallEnabled } from "@/lib/entitlements";
 import { getPlanTierLabel } from "@/lib/billingPlans";
 import { useSubscription } from "@/components/SubscriptionProvider";
 import { MidtransCheckoutButton } from "@/components/MidtransCheckoutButton";
@@ -16,6 +16,10 @@ export function RoutePaywallGuard({ children }: { children: React.ReactNode }) {
     type: "success" | "info" | "error";
     text: string;
   } | null>(null);
+
+  if (!isPaywallEnabled()) {
+    return <>{children}</>;
+  }
 
   const rule = getRoutePaywallRule(pathname);
 
