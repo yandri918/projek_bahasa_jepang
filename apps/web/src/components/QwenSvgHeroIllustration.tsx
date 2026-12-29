@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Sparkles, Volume2 } from "lucide-react";
+import { Music, Pause, Sparkles, Volume2 } from "lucide-react";
 import { playQwenMdctChime } from "@/lib/qwenSvgBuilder";
+import { miraiBacksound } from "@/lib/miraiBacksound";
 
 type SceneThemeId = "dawn" | "day" | "sunset" | "night";
 
@@ -170,6 +171,7 @@ export function QwenSvgHeroIllustration({
 }) {
   const [themeId, setThemeId] = useState<SceneThemeId>("dawn");
   const [chimePlayed, setChimePlayed] = useState(false);
+  const [bgmPlaying, setBgmPlaying] = useState(false);
   const [burstCount, setBurstCount] = useState(0);
   const [proverbIdx, setProverbIdx] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
@@ -181,7 +183,20 @@ export function QwenSvgHeroIllustration({
     const timer = window.setInterval(() => {
       setProverbIdx((prev) => (prev + 1) % PROVERBS.length);
     }, 5200);
-    return () => window.clearInterval(timer);
+    return () => {
+      window.clearInterval(timer);
+      miraiBacksound.stop();
+    };
+  }, []);
+
+  const toggleBacksound = useCallback(() => {
+    if (miraiBacksound.isPlaying()) {
+      miraiBacksound.stop();
+      setBgmPlaying(false);
+    } else {
+      const started = miraiBacksound.start();
+      setBgmPlaying(started);
+    }
   }, []);
 
   const handleInteract = useCallback(() => {
@@ -359,15 +374,37 @@ export function QwenSvgHeroIllustration({
             className="flex flex-wrap items-center justify-between gap-2"
             onClick={(e) => e.stopPropagation()}
           >
-            <div
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold backdrop-blur ${
-                isDarkTheme
-                  ? "border-white/20 bg-white/10 text-white"
-                  : "border-[#E6DFD8] bg-white/85 text-[#141413]"
-              }`}
-            >
-              <Volume2 className="h-3.5 w-3.5 text-[#CC785C]" />
-              {chimePlayed ? "Sakura & Chime Aktif ♪" : "Klik latar Fuji untuk Chime & Sakura"}
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={toggleBacksound}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold backdrop-blur transition ${
+                  bgmPlaying
+                    ? "border-[#CC785C] bg-[#CC785C] text-white shadow-xs"
+                    : isDarkTheme
+                      ? "border-white/25 bg-white/12 text-white hover:bg-white/20"
+                      : "border-[#E6DFD8] bg-white/90 text-[#141413] hover:border-[#CC785C]"
+                }`}
+                aria-pressed={bgmPlaying}
+              >
+                {bgmPlaying ? (
+                  <Pause className="h-3.5 w-3.5" />
+                ) : (
+                  <Music className="h-3.5 w-3.5 text-[#CC785C]" />
+                )}
+                {bgmPlaying ? "Mirai (Orgel) · Jeda" : "Putar Backsound: Mirai ♪"}
+              </button>
+
+              <div
+                className={`hidden items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold backdrop-blur sm:inline-flex ${
+                  isDarkTheme
+                    ? "border-white/20 bg-white/10 text-white"
+                    : "border-[#E6DFD8] bg-white/85 text-[#141413]"
+                }`}
+              >
+                <Volume2 className="h-3.5 w-3.5 text-[#08665B]" />
+                {chimePlayed ? "Sakura & Chime Aktif ♪" : "Klik latar: Chime + Sakura"}
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Pilih suasana waktu Jepang">
