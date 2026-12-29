@@ -209,7 +209,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
               </SignUpButton>
               <Link
                 href="/#harga"
-                className="inline-flex items-center gap-2 rounded-2xl border border-[#E6DFD8] bg-white/90 px-5 py-3.5 text-sm font-bold text-[#141413] shadow-xs backdrop-blur transition hover:border-[#CC785C]"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white/65 bg-white/55 px-5 py-3.5 text-sm font-bold text-[#141413] shadow-xs backdrop-blur-sm transition hover:border-[#CC785C] hover:bg-white/75"
               >
                 Lihat Paket &amp; Harga
               </Link>
@@ -225,7 +225,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
               ].map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-2xl border border-[#E6DFD8]/80 bg-white/88 p-3 shadow-xs backdrop-blur"
+                  className="rounded-2xl border border-white/60 bg-white/55 p-3 shadow-xs backdrop-blur-sm"
                 >
                   <div className="text-base font-black text-[#08665B] sm:text-lg">{s.val}</div>
                   <div className="mt-0.5 text-[10.5px] font-semibold text-[#192741]/75">

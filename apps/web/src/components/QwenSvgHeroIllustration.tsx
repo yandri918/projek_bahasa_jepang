@@ -396,7 +396,7 @@ export function QwenSvgHeroIllustration({
           {/* Center-Left Editorial Hero Content Slot */}
           <div
             onClick={(e) => e.stopPropagation()}
-            className="my-auto max-w-2xl rounded-3xl border border-white/70 bg-[#FAF9F5]/88 p-5 shadow-lg backdrop-blur-md sm:p-8"
+            className="my-auto max-w-2xl rounded-3xl border border-white/45 bg-[#FAF9F5]/38 p-5 shadow-lg backdrop-blur-[4px] transition-all sm:p-8"
           >
             {children}
           </div>
