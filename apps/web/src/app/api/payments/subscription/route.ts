@@ -2,8 +2,8 @@ import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { ensureClerkProgressSchema, getPostgresPool } from "@/lib/postgres";
 import { getMidtransConfig, getPlanTierLabel } from "@/lib/midtrans";
-import { resolveUserEntitlement } from "@/lib/aiQuota";
-import { getAiDailyLimit } from "@/lib/entitlements";
+import { BETA_AI_LIMIT, resolveUserEntitlement } from "@/lib/aiQuota";
+import { isPaywallEnabled, getAiDailyLimit } from "@/lib/entitlements";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export async function GET() {
 
     const cfg = getMidtransConfig();
     const entitlement = await resolveUserEntitlement(userId);
-    const aiLimit = getAiDailyLimit(entitlement);
+    const aiLimit = isPaywallEnabled() ? getAiDailyLimit(entitlement) : BETA_AI_LIMIT;
     const pool = getPostgresPool();
     if (!pool) {
       return NextResponse.json(

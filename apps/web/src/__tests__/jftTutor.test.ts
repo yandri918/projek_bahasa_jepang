@@ -47,3 +47,5 @@ it("falls back when the provider fails",async()=>{
   vi.stubGlobal("fetch",vi.fn().mockRejectedValue(new Error("offline")));
   expect((await (await POST(request(wrong))).json()).mode).toBe("bank");
 });
+
+vi.mock("@/lib/aiQuota",()=>({checkAiBudget:async()=>null}));

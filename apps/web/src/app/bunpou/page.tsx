@@ -1,4 +1,5 @@
 "use client";
+import { contrasts } from "@/data/grammarContrasts";
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -233,6 +234,7 @@ export default function BunpouPage() {
     filteredList[0] ??
     BUNPOU_STARTER_DATA[0];
 
+  const contrast = contrasts.find(([a,b])=>a===activeGrammar.pattern || b===activeGrammar.pattern);
   const activeIndex = filteredList.findIndex(
     (g) => g.external_id === activeGrammar.external_id
   );
@@ -531,9 +533,17 @@ export default function BunpouPage() {
             )}
 
             {/* Penjelasan */}
-            <p className="mt-4 text-sm leading-relaxed text-[#192741]/90">
+            {contrast ? <section className="mt-4 space-y-3 rounded-2xl bg-teal-50 p-4 text-sm leading-relaxed">
+              <h3 className="font-bold text-teal-900">Bedakan dua pola ini</h3>
+              {[0,1].map(i=><div key={i} className="rounded-xl bg-white p-3">
+                <strong>{contrast[i].split("（")[0]}</strong>
+                <p>{contrast[i+2]}</p>
+              </div>)}
+              <p><strong>Hindari kekeliruan</strong> · {contrast[4]}</p>
+              <details><summary className="cursor-pointer font-bold">Penjelasan tambahan</summary>{activeGrammar.explanation_id}</details>
+            </section> : <p className="mt-4 text-sm leading-relaxed text-[#192741]/90">
               {activeGrammar.explanation_id}
-            </p>
+            </p>}
 
             {/* Contoh Kalimat */}
             {activeGrammar.examples.length > 0 && (

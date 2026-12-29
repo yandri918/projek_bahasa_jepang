@@ -14,9 +14,9 @@ it("connects the new translations to the correct bank",()=>{
   expect(questionJaById["lv-150"]).toContain("見回り");
 });
 
-it.each(SSW_SECTORS)("checks $id practice",sector=>{
+it.each(SSW_SECTORS)("checks $id practice",async sector=>{
   expect(sector.status).toBe("active");
-  const items=practiceFor(sector.id);
+  const items=await practiceFor(sector.id);
   console.log(sector.id,items.length,items.filter(i=>i.mode==="Hitungan").length);
   expect(new Set(items.map(i=>i.mode+i.prompt)).size).toBe(items.length);
   for(const q of items) {

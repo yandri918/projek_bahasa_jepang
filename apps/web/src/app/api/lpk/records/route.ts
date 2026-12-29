@@ -47,7 +47,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Terlalu banyak permintaan." }, { status: 429 });
   }
 
-  const session = await lpkSession(request);
+  const session = await lpkSession(request,{skipProfile:true});
   if (!session) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -66,8 +66,10 @@ export async function GET(request: Request) {
     const cursor=url.searchParams.get("before");
     if(cursor && !/^\d{1,19}$/.test(cursor)) return NextResponse.json({error:"Halaman tidak valid."},{status:400});
     const { rows } = await pool.query<DbRow & {id:string}>(
-      "SELECT * FROM lpk_student_records WHERE clerk_org_id IS NOT DISTINCT FROM $1 AND ($2::boolean OR clerk_user_id=$3) AND ($4::bigint IS NULL OR id<$4) ORDER BY id DESC LIMIT 201",
-      [session.orgId,org,session.userId,cursor]);
+      org && session.orgId
+        ? "SELECT * FROM lpk_student_records WHERE clerk_org_id=$1 AND ($2::bigint IS NULL OR id<$2) ORDER BY id DESC LIMIT 201"
+        : "SELECT * FROM lpk_student_records WHERE clerk_org_id IS NOT DISTINCT FROM $1 AND ($2::bigint IS NULL OR id<$2) AND clerk_user_id=$3 ORDER BY id DESC LIMIT 201",
+      org && session.orgId ? [session.orgId,cursor] : [session.orgId,cursor,session.userId]);
     return NextResponse.json({configured:true,isSenseiOrAdmin:session.isSenseiOrAdmin,
       records:rows.slice(0,200).map(mapRow), next:rows.length>200 ? String(rows[199].id) : null});
   } catch {

@@ -1,4 +1,5 @@
 "use client";
+import { KanaGuide, KanaReading } from "./KanaPractice";
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -277,11 +278,13 @@ export function KanaCanvasStudio() {
         </div>
       </section>
 
+      <KanaReading key={script+groupItems[0].id} script={script} items={groupItems} />
       {/* Main Split: Left Canvas & Details | Right 5-Column Kana Table */}
       <div className="grid gap-5 lg:grid-cols-12">
         {/* Left: Interactive Drawing Canvas + Mnemonic + Example */}
         <div className="space-y-4 lg:col-span-6">
           <div className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
+            <KanaGuide key={activeGlyph} glyph={activeGlyph} />
             {/* Character Header */}
             <div className="flex items-start justify-between gap-3">
               <div>

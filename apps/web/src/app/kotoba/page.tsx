@@ -1,4 +1,5 @@
 "use client";
+import { reviewQueue, withContext } from "@/lib/vocabPractice";
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
@@ -201,15 +202,37 @@ export default function KotobaPage() {
     return counts;
   }, [vocabList, serverPosCounts]);
 
-  const filteredVocab = vocabList;
+  const filteredVocab = useMemo(()=>vocabList.map(withContext),[vocabList]);
+  const [bundle,setBundle]=useState<VocabEntry[]>([]);
+  const hasReviews=Object.keys(cardMap).length>0;
+  useEffect(()=>{
+    if(!hasReviews) return;
+    const controller=new AbortController();
+    fetch("/data/vocab-n"+level+".json",{signal:controller.signal})
+      .then(r=>r.ok?r.json():[]).then(setBundle).catch(()=>{});
+    return ()=>controller.abort();
+  },[level,hasReviews]);
+  const reviewWords=useMemo(()=>{
+    if(debouncedQuery || posFilter!=="all") return filteredVocab;
+    const visible=new Set(filteredVocab.map(v=>v.external_id));
+    const prior=bundle.filter(v=>v.jlpt_level===level && cardMap[v.external_id]?.reps && !visible.has(v.external_id));
+    return [...filteredVocab,...prior.map(withContext)];
+  },[filteredVocab,level,bundle,cardMap,debouncedQuery,posFilter]);
+  const [tick,setTick]=useState(0);
+  useEffect(()=>{
+    const id=window.setInterval(()=>setTick(n=>n+1),15000);
+    return ()=>window.clearInterval(id);
+  },[]);
 
   const dueQueue = useMemo(() => {
-    const now = new Date();
-    return filteredVocab.filter((v) => isCardDue(getCardState(v.external_id), now));
-  }, [filteredVocab, getCardState]);
+    return reviewQueue(reviewWords,cardMap,Date.now());
+  }, [reviewWords, cardMap,tick]);
 
   const currentVocab = dueQueue[0] ?? null;
   const currentCard = currentVocab ? getCardState(currentVocab.external_id) : null;
+  useEffect(()=>setFlipped(false),[currentVocab?.external_id]);
+  const context = currentVocab?.word.length > 1 && currentVocab.example_ja?.includes(currentVocab.word)
+    ? currentVocab.example_ja.replaceAll(currentVocab.word,"（　）") : "";
   const visibleBank = filteredVocab;
   const totalFilteredCount = serverTotal ?? filteredVocab.length;
 
@@ -232,6 +255,7 @@ export default function KotobaPage() {
   };
 
   const handleResetDemoQueue = () => {
+    if(!window.confirm("Hapus seluruh jadwal ulasan kosakata di semua level?")) return;
     setCardMap({});
     setReviewedToday(0);
     setFlipped(false);
@@ -382,12 +406,16 @@ export default function KotobaPage() {
                   })()}
                 </div>
                 <span className="text-[#192741]/60">
-                  Jatuh tempo: <strong>{dueQueue.length}</strong> · Diulas:{" "}
+                  {currentCard.reps ? "Ulasan terjadwal" : "Kata baru"} · Diulas:{" "}
                   <strong>{reviewedToday}</strong>
                 </span>
               </div>
 
               <div className="my-8 text-center">
+                {!flipped && context && <div className="mb-4 rounded-xl bg-teal-50 p-3 text-sm">
+                  <p>Coba ucapkan kalimat ini dengan kata di bawah.</p>
+                  <p lang="ja" className="mt-1 text-lg font-bold">{context}</p>
+                </div>}
                 <div className="text-4xl font-bold tracking-wide text-[#192741] sm:text-5xl">
                   {currentVocab.word}
                 </div>
@@ -504,8 +532,10 @@ export default function KotobaPage() {
                 <CheckCircle2 className="h-8 w-8" />
               </div>
               <h2 className="mt-4 text-xl font-bold text-[#192741]">
-                Semua kartu jatuh tempo selesai diulas!
+                {hasMore?"Kartu di bagian ini selesai":"Semua kartu yang jatuh tempo di pilihan ini selesai diulas!"}
               </h2>
+              {hasMore && <button className="mt-3 rounded-xl bg-teal-800 p-3 text-white" disabled={loadingLevel}
+                onClick={()=>setPage(p=>p+1)}>Lanjut ke kartu berikutnya</button>}
               <button
                 type="button"
                 onClick={handleResetDemoQueue}

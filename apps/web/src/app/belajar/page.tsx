@@ -1,4 +1,5 @@
 "use client";
+import { ReadingPractice } from "@/components/ReadingPractice";
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
@@ -292,6 +293,7 @@ export default function BelajarMultiLevelPage() {
           </button>
         </div>
 
+        <ReadingPractice key={level} level={level}/>
         {/* 4 Unified Material Tabs inside Selected Level */}
         <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#192741]/10 pt-3 sm:grid-cols-4">
           {(

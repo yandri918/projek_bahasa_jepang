@@ -1,4 +1,5 @@
 "use client";
+import { KanjiFocus } from "@/components/KanjiFocus";
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useState } from "react";
@@ -234,6 +235,7 @@ export default function KanjiPage() {
 
       {/* Qwen-SVG Kakijun Animated Stroke-Order Player (CodeLanguage + CodeVideo) */}
       <QwenSvgKakijunPlayer kanji={activeKanji} />
+      <KanjiFocus kanji={activeKanji} />
 
       {/* Interactive Canvas */}
       <KanjiCanvas kanji={activeKanji} onAttemptComplete={handleAttemptComplete} />

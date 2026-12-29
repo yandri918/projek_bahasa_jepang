@@ -2,12 +2,12 @@ import { auth, currentUser } from "@clerk/nextjs/server";
 import type { Pool } from "pg";
 import { LPK_QUIZ_PACKS, type LpkQuizPack } from "@/data/lpkCurriculumData";
 
-export async function lpkSession(request:Request) {
+export async function lpkSession(request:Request, options?:{skipProfile?:boolean}) {
   try {
     const s=await auth();
     if (!s.userId || request.headers.get("x-lpk-user")!==s.userId ||
         request.headers.get("x-lpk-org")!==(s.orgId ?? "solo")) return null;
-    const u=await currentUser();
+    const u=options?.skipProfile ? null : await currentUser();
     const email=u?.primaryEmailAddress?.emailAddress ?? "";
     const name=u?.fullName || u?.username || email || "Siswa LPK";
     const isSenseiOrAdmin=Boolean(s.orgId && (s.orgRole==="org:admin" || s.orgRole==="org:sensei"));

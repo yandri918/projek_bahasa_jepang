@@ -9,6 +9,10 @@ interface CorpusCache {
   bunpou: GrammarPoint[];
   vocab: VocabEntry[];
   kanji: KanjiEntry[];
+  grammarText: string[];
+  patterns: string[];
+  kanjiText: string[];
+  vocabText: string[];
 }
 
 let cachedCorpus: CorpusCache | null = null;
@@ -40,7 +44,13 @@ function getCorpus(): CorpusCache {
     kanji.push(...readJsonSafe<KanjiEntry>(path.join(dataDir, `kanji-n${lvl}.json`)));
   }
 
-  cachedCorpus = { bunpou, vocab, kanji };
+  cachedCorpus = {
+    bunpou, vocab, kanji,
+    patterns: bunpou.map(b=>b.pattern.replace(/[〜~・()（）]/g, "").trim()),
+    grammarText: bunpou.map(b=>`${b.pattern} ${b.meaning_id} ${b.meaning_en} ${b.formation}`.toLowerCase()),
+    kanjiText: kanji.map(k=>`${k.meanings_id.join(" ")} ${k.onyomi.join(" ")} ${k.kunyomi.join(" ")}`.toLowerCase()),
+    vocabText: vocab.map(v=>`${v.word} ${v.reading} ${v.romaji} ${v.meanings_id.join(" ")}`.toLowerCase()),
+  };
   return cachedCorpus;
 }
 
@@ -106,13 +116,14 @@ export function retrieveCurriculumContext(
   const scored: Array<{ score: number; card: RagSourceCard }> = [];
 
   // 1. Score Bunpou (Grammar)
-  for (const b of corpus.bunpou) {
+  for (let i=0;i<corpus.bunpou.length;i++) {
+    const b=corpus.bunpou[i];
     let score = 0;
-    const patClean = b.pattern.replace(/[〜~・()（）]/g, "").trim();
+    const patClean = corpus.patterns[i];
     if (patClean.length >= 1 && query.includes(patClean)) {
       score += patClean.length >= 2 ? 16 : 6;
     }
-    const hay = `${b.pattern} ${b.meaning_id} ${b.meaning_en} ${b.formation}`.toLowerCase();
+    const hay = corpus.grammarText[i];
     for (const tok of tokens) {
       if (hay.includes(tok)) score += 4;
     }
@@ -135,12 +146,13 @@ export function retrieveCurriculumContext(
   }
 
   // 2. Score Kanji
-  for (const k of corpus.kanji) {
+  for (let i=0;i<corpus.kanji.length;i++) {
+    const k=corpus.kanji[i];
     let score = 0;
     if (kanjiChars.includes(k.character)) {
       score += 18;
     } else {
-      const hay = `${k.meanings_id.join(" ")} ${k.onyomi.join(" ")} ${k.kunyomi.join(" ")}`.toLowerCase();
+      const hay = corpus.kanjiText[i];
       for (const tok of tokens) {
         if (hay.includes(tok)) score += 3;
       }
@@ -162,14 +174,15 @@ export function retrieveCurriculumContext(
   }
 
   // 3. Score Kotoba (Vocab)
-  for (const v of corpus.vocab) {
+  for (let i=0;i<corpus.vocab.length;i++) {
+    const v=corpus.vocab[i];
     let score = 0;
     if (v.word.length >= 2 && query.includes(v.word)) {
       score += 15;
     } else if (v.reading.length >= 2 && query.includes(v.reading)) {
       score += 10;
     } else {
-      const hay = `${v.word} ${v.reading} ${v.romaji} ${v.meanings_id.join(" ")}`.toLowerCase();
+      const hay = corpus.vocabText[i];
       for (const tok of tokens) {
         if (hay.includes(tok)) score += 3;
       }

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "build:lite-data": "node scripts/generate-lite-datasets.mjs",
-    "verify:reliability": "node scripts/verify-reliability.mjs"
+    "verify:reliability": "node scripts/verify-reliability.mjs",
+    "verify:http": "node scripts/verify-http.mjs"
   },
   "dependencies": {
     "@clerk/nextjs": "^7.15.3",

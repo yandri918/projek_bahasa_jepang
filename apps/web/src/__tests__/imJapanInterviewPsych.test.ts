@@ -66,3 +66,5 @@ describe("latihan psikotes",()=>{
     expect(questions.every(q=>q.correct===null && q.options.length===2)).toBe(true);
   });
 });
+
+vi.mock("@/lib/aiQuota",()=>({checkAiBudget:async()=>null}));

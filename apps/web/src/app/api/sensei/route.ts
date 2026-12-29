@@ -1,7 +1,7 @@
+import { checkAiBudget } from "@/lib/aiQuota";
 import { NextResponse } from "next/server";
 import { retrieveCurriculumContext } from "@/lib/ragRetriever";
 import { checkRateLimit } from "@/lib/rateLimit";
-import { consumeAiDailyQuota } from "@/lib/aiQuota";
 import { tutorContext, tutorPrompt } from "@/lib/jftTutor";
 import { interviewContext } from "@/data/imJapanInterview";
 import type {
@@ -275,22 +275,19 @@ export async function POST(request: Request) {
       { status: 429, headers: { "Retry-After": String(rl.retryAfterSec) } }
     );
   }
-  const quota = await consumeAiDailyQuota();
-  if (!quota.allowed) {
-    return NextResponse.json(
-      {
-        error: `Kuota AI Sensei harianmu sudah habis (${quota.used}/${quota.limit} untuk paket ${quota.plan.toUpperCase()}). Upgrade ke Pro JLPT (40×/hari) atau Siap Kerja Jepang (150×/hari) di halaman Akun.`,
-        code: "AI_QUOTA_EXCEEDED",
-      },
-      { status: 429 }
-    );
-  }
   try {
     const body = (await request.json()) as SenseiRequestBody;
     if (!body?.prompt || typeof body.prompt !== "string" || body.prompt.trim().length === 0) {
       return NextResponse.json({ error: "Prompt tidak boleh kosong." }, { status: 422 });
     }
 
+    if (body.prompt.length > 8000 || JSON.stringify(body).length > 32000) {
+      return NextResponse.json({error:"Pesan atau konteks terlalu panjang."},{status:413});
+    }
+    if (body.history !== undefined && (!Array.isArray(body.history) ||
+        body.history.some(h=>!h || typeof h.text!=="string" || !["user","assistant"].includes(h.role)))) {
+      return NextResponse.json({error:"Riwayat percakapan tidak valid."},{status:400});
+    }
     const jft = body.contextType === "jft_review" ? tutorContext(body.questionId, body.picked) : null;
     if (body.contextType === "jft_review" && (!jft || body.prompt.length > 400)) {
       return NextResponse.json({ error: "Soal, jawaban, atau pertanyaan tidak valid." }, { status: 422 });
@@ -317,6 +314,8 @@ export async function POST(request: Request) {
     if (!apiKey) {
       return fallback();
     }
+    const denied = await checkAiBudget();
+    if (denied) return denied;
 
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 15000);

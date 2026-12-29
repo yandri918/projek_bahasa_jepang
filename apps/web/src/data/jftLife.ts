@@ -1,6 +1,7 @@
 import type { JftQuestion, JftSectionId } from "./jftBasicData";
 import type { Skill } from "./jftCompetencies";
-import {words,dialogs,audio,texts} from "./jftLife.json";
+import life from "./jftLife.json";
+const {words,dialogs,audio,texts}=life;
 
 type Ask = [string,string,Skill];
 const bank:JftQuestion[] = [];

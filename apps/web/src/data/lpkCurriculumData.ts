@@ -1,6 +1,7 @@
 import { PEMULA_FUKUSHUU_EXAMS, type FukushuuQuestion } from "@/data/pemulaFukushuuData";
 import { PEMULA_FUKUSHUU_BOOK2_EXAMS } from "@/data/pemulaFukushuu2Data";
-import { JFT_PRACTICE_QUESTIONS } from "@/data/jftBasicData";
+import { coreQuestions } from "./jftCoreQuestions";
+import { japaneseQuestion } from "./jftJapanese";
 
 export interface LpkQuizQuestion {
   id: string;
@@ -114,7 +115,7 @@ const fuk9To17 = PEMULA_FUKUSHUU_EXAMS.find((e) => e.id === "fuk-9-17")?.questio
 const fuk18To25 = PEMULA_FUKUSHUU_EXAMS.find((e) => e.id === "fuk-18-25")?.questions ?? [];
 const fuk2Final = PEMULA_FUKUSHUU_BOOK2_EXAMS.find((e) => e.id === "fuk2-26-50")?.questions ?? [];
 
-const jftExtra15: LpkQuizQuestion[] = JFT_PRACTICE_QUESTIONS.filter(
+const jftExtra15: LpkQuizQuestion[] = coreQuestions.map(japaneseQuestion).filter(
   (q) =>
     q.section !== "choukai" &&
     q.options.length === 4 &&

@@ -29,7 +29,46 @@ it("keeps each student's Kanban separate after switching accounts",()=>{
   expect(readPath(account("B").getItem(PATH_KEY))?.states).toEqual({});
 });
 
+it("combines independent mistakes and preserves newer attempts after offline mastery",()=>{
+  const entry=(wrongCount:number,lastWrongAt:string)=>({id:"q",wrongCount,lastWrongAt});
+  const before=JSON.stringify([entry(1,"2026-12-20")]);
+  const remote=JSON.stringify([entry(2,"2026-12-22")]);
+  const merge=(current:string,after:string)=>mergeLearning(current,{
+    id:"op",key:"ai_sensei_mistake_notebook_v1",before,after
+  });
+  const local=JSON.stringify([entry(2,"2026-12-21")]);
+  const expected=JSON.stringify([entry(3,"2026-12-22")]);
+  expect(merge(remote,local)).toBe(expected);
+  expect(merge(local,remote)).toBe(expected);
+  expect(merge(remote,"[]")).toBe(remote);
+  expect(merge(before,"[]")).toBe("[]");
+  expect(merge("[]",before)).toBe("[]");
+});
+
 describe("account storage",()=>{
+  it("keeps a confirmed change when an older initial read arrives late",async()=>{
+    browser();
+    let release!:()=>void;
+    const waiting=new Promise<void>(resolve=>{release=resolve;});
+    let started!:()=>void;
+    const reading=new Promise<void>(resolve=>{started=resolve;});
+    vi.stubGlobal("fetch",async (_url:string,options:RequestInit)=>{
+      if(options.method==="POST") return Response.json({saved:true,items:{[IM_KEY]:"[1,2]"}});
+      started();
+      await waiting;
+      return Response.json({synced:true,owner:"A",items:{[IM_KEY]:{raw:"[1]"},[XP_KEY]:{raw:"10"}}});
+    });
+    const store=new LearningStore("A",null,()=>{});
+    const initial=store.start();
+    await reading;
+    store.setItem(IM_KEY,"[1,2]");
+    await store.flush();
+    release();
+    await initial;
+    store.stop();
+    expect(store.getItem(IM_KEY)).toBe("[1,2]");
+    expect(store.getItem(XP_KEY)).toBe("10");
+  });
   it("backs up restaurant progress and indicates the last server confirmation while offline",async()=>{
     const localStorage=browser();
     vi.stubGlobal("window",{localStorage});

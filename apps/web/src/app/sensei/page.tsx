@@ -276,8 +276,9 @@ export default function SenseiPage() {
       role: "user",
       text: trimmed,
     };
-    const nextHistory = [...messages, userMsg]
-      .slice(-6)
+    // The current message is already sent in prompt.
+    const nextHistory = messages
+      .slice(-5)
       .map((m) => ({ role: m.role, text: m.roleplayReplyJa || m.text }));
 
     setMessages((prev) => [...prev, userMsg]);

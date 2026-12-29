@@ -1,15 +1,25 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { practiceFor, references, shuffled, type PracticeItem } from "@/data/sswPractice";
 import type { SswSectorId } from "@/data/sswKaigoData";
 
 const button = "rounded-xl border border-[#08665B]/30 px-4 py-2 text-sm font-bold hover:bg-[#08665B]/10";
 export function SswPractice({sector}:{sector:SswSectorId}) {
-  const items = useMemo(()=>practiceFor(sector),[sector]);
+  const [items,setItems] = useState<PracticeItem[]>();
+  const [failed,setFailed] = useState(false);
+  useEffect(()=>{
+    if (failed) return;
+    let active=true;
+    practiceFor(sector).then(data=>{ if(active) setItems(data); })
+      .catch(()=>{ if(active) setFailed(true); });
+    return ()=>{ active=false; };
+  },[sector,failed]);
   const [round,setRound] = useState<PracticeItem[]>([]);
   const [answers,setAnswers] = useState<string[]>([]);
   const [index,setIndex] = useState(0);
+  if(failed) return <button className={button} onClick={()=>setFailed(false)}>Latihan gagal dimuat. Coba lagi</button>;
+  if(!items) return <p role="status">Memuat latihan tambahan…</p>;
   const q = round[index];
   const selected = answers[index];
   const misses = round.filter((item,i)=>answers[i] && answers[i]!==item.answer);

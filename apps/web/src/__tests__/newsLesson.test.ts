@@ -52,3 +52,5 @@ if (process.env.NEWS_LIVE_TEST==="1") {
     expect(rss.source).toBe("live_rss");
   },50000);
 }
+
+vi.mock("@/lib/aiQuota",()=>({checkAiBudget:async()=>null}));

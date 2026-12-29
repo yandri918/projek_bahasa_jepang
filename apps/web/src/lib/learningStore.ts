@@ -14,6 +14,8 @@ export class LearningStore implements LearningStorage {
   private active=false;
   private failedStorage=false;
   private connected=false;
+  private revision=0;
+  private confirmedRevision=new Map<string,number>();
   private awards = new Set<number>();
 
   constructor(readonly user:string, readonly org:string|null, private notify:(state:SyncState)=>void) {
@@ -110,12 +112,14 @@ export class LearningStore implements LearningStorage {
     try {
       await this.flush();
       if(!this.active) return;
+      const readRevision=this.revision;
       const response=await fetch("/api/user/progress",{cache:"no-store",signal:AbortSignal.timeout(6000)});
       const data=await response.json();
       if(!this.active || !response.ok || !data.synced || data.owner!==this.user) throw Error();
       const dirty=new Set(this.queue().map(c=>c.key));
       for(const [key,payload] of Object.entries(data.items)) {
-        if(syncable(key) && !dirty.has(key)) {
+        // A POST can finish and leave the queue while this GET is in flight.
+        if(syncable(key) && !dirty.has(key) && (this.confirmedRevision.get(key)??0)<=readRevision) {
           this.write(this.scoped(key),unpack(key,payload));
           this.rememberSaved(key,data.updated?.[key]);
         }
@@ -160,7 +164,10 @@ export class LearningStore implements LearningStorage {
           this.rememberSaved(key,result.updated?.[key]);
           if(!newer.has(key) && (typeof value==="string" || value===null)) this.write(this.scoped(key),value);
         }
-        for(const op of batch) this.write(this.pending+op.id,null);
+        for(const op of batch) {
+          this.confirmedRevision.set(op.key,++this.revision);
+          this.write(this.pending+op.id,null);
+        }
         this.connected=true;
       }
     } catch { this.report("offline"); }

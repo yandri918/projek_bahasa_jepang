@@ -1,4 +1,8 @@
 "use client";
+import dynamic from "next/dynamic";
+function LoadingPanel() {
+  return <p role="status" className="p-4">Memuat materi sektor…</p>;
+}
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
@@ -48,17 +52,16 @@ import {
   KAIGO_NIHONGO_TOTAL_WORDS,
   KAIGO_NIHONGO_UNITS,
 } from "@/data/sswKaigoNihongoData";
-import { SswAgricultureWorkspace } from "@/components/SswAgricultureWorkspace";
-import { SswLivestockWorkspace } from "@/components/SswLivestockWorkspace";
-import { SswFoodWorkspace } from "@/components/SswFoodWorkspace";
-import { SswRestaurantWorkspace } from "@/components/SswRestaurantWorkspace";
-import { SswHotelWorkspace } from "@/components/SswHotelWorkspace";
+const SswAgricultureWorkspace = dynamic(() => import("@/components/SswAgricultureWorkspace").then(m => m.SswAgricultureWorkspace), { loading: LoadingPanel });
+const SswLivestockWorkspace = dynamic(() => import("@/components/SswLivestockWorkspace").then(m => m.SswLivestockWorkspace), { loading: LoadingPanel });
+const SswFoodWorkspace = dynamic(() => import("@/components/SswFoodWorkspace").then(m => m.SswFoodWorkspace), { loading: LoadingPanel });
+const SswRestaurantWorkspace = dynamic(() => import("@/components/SswRestaurantWorkspace").then(m => m.SswRestaurantWorkspace), { loading: LoadingPanel });
+const SswHotelWorkspace = dynamic(() => import("@/components/SswHotelWorkspace").then(m => m.SswHotelWorkspace), { loading: LoadingPanel });
 import { SswChapterStepper } from "@/components/SswChapterStepper";
 import { SswPractice } from "@/components/SswPractice";
 import { appliedKaigo } from "@/data/sswKaigoApplied";
-import { SswHotelGuide } from "@/components/SswHotelGuide";
-import dynamic from "next/dynamic";
-const SswTg2 = dynamic(() => import("@/components/SswTg2").then(m => m.SswTg2));
+const SswHotelGuide = dynamic(() => import("@/components/SswHotelGuide").then(m => m.SswHotelGuide), { loading: LoadingPanel });
+const SswTg2 = dynamic(() => import("@/components/SswTg2").then(m => m.SswTg2), { loading: LoadingPanel });
 
 type KaigoTab = "materi" | "kosakata" | "kaiwa" | "cbt" | "nihongo";
 type VocabCategory = "all" | KaigoVocabItem["category"];

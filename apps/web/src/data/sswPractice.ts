@@ -1,20 +1,25 @@
-import { AGRI_VOCAB_LIST } from "./sswAgricultureData";
-import { LIVESTOCK_VOCAB_LIST } from "./sswLivestockData";
-import { FOOD_VOCAB_LIST } from "./sswFoodData";
-import { RESTAURANT_VOCAB_LIST } from "./sswRestaurantData";
-import { KAIGO_CHAPTER_1_VOCAB, type SswSectorId } from "./sswKaigoData";
-import { KAIGO_NIHONGO_UNITS } from "./sswKaigoNihongoData";
-import { hotelRows } from "./sswHotel";
+import type { SswSectorId } from "./sswKaigoData";
 import { cases } from "./sswCases";
 
 type Word = { ja: string; reading: string; meaningId: string; sentence?: string; translation?: string };
-const glossary: Record<SswSectorId, readonly Word[]> = {
-  agriculture: AGRI_VOCAB_LIST, livestock: LIVESTOCK_VOCAB_LIST,
-  restaurant: RESTAURANT_VOCAB_LIST, food: FOOD_VOCAB_LIST,
-  kaigo: [...KAIGO_CHAPTER_1_VOCAB.map(w => ({...w, ja: w.kanji})),
-    ...KAIGO_NIHONGO_UNITS.flatMap(u => u.words.map(w => ({...w, meaningId:w.id})))],
-  hotel: hotelRows.map(([ja,reading,meaningId,sentence,translation]) => ({ja,reading,meaningId,sentence,translation})),
-};
+async function glossary(sector:SswSectorId): Promise<readonly Word[]> {
+  switch (sector) {
+    case "agriculture": return (await import("./sswAgricultureData")).AGRI_VOCAB_LIST;
+    case "livestock": return (await import("./sswLivestockData")).LIVESTOCK_VOCAB_LIST;
+    case "restaurant": return (await import("./sswRestaurantData")).RESTAURANT_VOCAB_LIST;
+    case "food": return (await import("./sswFoodData")).FOOD_VOCAB_LIST;
+    case "hotel": return (await import("./sswHotel")).hotelRows.map(
+      ([ja,reading,meaningId,sentence,translation]) => ({ja,reading,meaningId,sentence,translation})
+    );
+    case "kaigo": {
+      const [chapter, nihongo] = await Promise.all([import("./sswKaigoData"), import("./sswKaigoNihongoData")]);
+      return [
+        ...chapter.KAIGO_CHAPTER_1_VOCAB.map(w => ({...w, ja:w.kanji})),
+        ...nihongo.KAIGO_NIHONGO_UNITS.flatMap(u => u.words.map(w => ({...w, meaningId:w.id}))),
+      ];
+    }
+  }
+}
 
 export const references = {
   agriculture: "https://asat-nca.jp/id/images/outline_of_the_asat_ca2_id.pdf",
@@ -38,9 +43,9 @@ export function shuffled<T>(items: readonly T[]) {
   return copy;
 }
 
-function languageItems(sector: SswSectorId) {
+function languageItems(glossary: readonly Word[]) {
   const seen = new Set<string>();
-  const words = glossary[sector].filter(w => {
+  const words = glossary.filter(w => {
     if (!w.ja.trim() || !w.meaningId.trim() || seen.has(w.ja) || seen.has(w.meaningId.toLowerCase())) return false;
     seen.add(w.ja);
     seen.add(w.meaningId.toLowerCase());
@@ -134,11 +139,11 @@ function calculation([jp,id,unit,op]:Pattern, variant:number): PracticeItem {
 }
 
 const variants = { agriculture:16, livestock:56, food:56, restaurant:56, kaigo:16, hotel:56 };
-export function practiceFor(sector:SswSectorId) {
+export async function practiceFor(sector:SswSectorId) {
   const items: PracticeItem[] = cases[sector].map(([prompt,hint,answer,b,c,d,explanation])=>({
     mode:"Studi kasus",prompt,hint,answer,choices:[answer,b,c,d],explanation
   }));
-  items.push(...languageItems(sector));
+  items.push(...languageItems(await glossary(sector)));
   const pool = patterns[sector];
   for(let n=0; n<pool.length*variants[sector]; n++){
     items.push(calculation(pool[n%pool.length],Math.floor(n/pool.length)));

@@ -18,12 +18,19 @@ export async function allRecords(send:ReturnType<typeof classClient>,scope:"me"|
   const rows:LpkStudentRecord[]=[];
   let cursor:string|null=null;
   const seen=new Set<string>();
+  const identities=new Set<string>();
   let teacher=false;
   do {
     const response=await send("/api/lpk/records?scope="+scope+(cursor?"&before="+encodeURIComponent(cursor):""),{cache:"no-store"});
     const page=await response.json();
     if(!response.ok || !page.configured || !Array.isArray(page.records)) throw Error("Laporan belum lengkap");
-    rows.push(...page.records);
+    if(scope==="org" && page.isSenseiOrAdmin!==true) throw Error("Akses laporan kelas berubah");
+    for(const row of page.records) {
+      const identity=JSON.stringify([row.clerkUserId,row.itemId]);
+      if(identities.has(identity)) throw Error("Data laporan berulang");
+      identities.add(identity);
+      rows.push(row);
+    }
     teacher=page.isSenseiOrAdmin===true;
     cursor=page.next;
     if(cursor && seen.has(cursor)) throw Error("Halaman berulang");
@@ -36,4 +43,10 @@ export function csvCell(value:unknown) {
   const s=String(value??"");
   const safe=/^\s*[=+@-]/.test(s) ? "'"+s : s;
   return '"'+safe.replace(/"/g,'""')+'"';
+}
+
+export function reportCsv(records:LpkStudentRecord[]) {
+  const headers=["Nama Siswa","Email","Tipe","ID Tugas/Ujian","Nilai","Feedback Sensei","Update"];
+  const rows=records.map(r=>[r.studentName,r.studentEmail,r.itemType,r.itemId,r.score,r.feedbackSensei,r.updatedAt]);
+  return [headers,...rows].map(line=>line.map(csvCell).join(",")).join("\n");
 }

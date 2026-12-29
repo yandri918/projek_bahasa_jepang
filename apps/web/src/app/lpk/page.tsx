@@ -50,7 +50,7 @@ import {
 } from "@/lib/lpkQuizGenerator";
 
 const LOCAL_LPK_KEY = "ai_sensei_lpk_records_v1";
-import { classClient, allRecords, csvCell } from "@/lib/lpkClient";
+import { classClient, allRecords, reportCsv } from "@/lib/lpkClient";
 const NEW_CUSTOM_PR_OPTION = "__NEW_CUSTOM_PR__";
 
 type LpkTab = "alur" | "ulangan" | "sensei" | "sertifikat";
@@ -553,19 +553,7 @@ export default function LpkClassPage() {
 
   const handleExportCsv = () => {
     if(!reportReady) {setStatusMsg("Tunggu laporan lengkap sebelum ekspor.");return;}
-    const headers = ["Nama Siswa", "Email", "Tipe", "ID Tugas/Ujian", "Nilai", "Feedback Sensei", "Update"];
-    const rows = senseiList.map((r) => [
-      r.studentName,
-      r.studentEmail,
-      r.itemType,
-      r.itemId,
-      r.score ?? "",
-      r.feedbackSensei ?? "",
-      r.updatedAt,
-    ]);
-    const csv = [headers, ...rows]
-      .map((line) => line.map(csvCell).join(","))
-      .join("\n");
+    const csv = reportCsv(senseiList);
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

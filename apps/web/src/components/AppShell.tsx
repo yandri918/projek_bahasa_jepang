@@ -148,7 +148,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isAuthPage =
     pathname?.startsWith("/sign-in") || pathname?.startsWith("/sign-up");
   const isPublicMarketingView =
-    pathname === "/harga" || (pathname === "/" && !isSignedIn);
+    pathname === "/harga" ||
+    pathname === "/kebijakan-privasi" ||
+    pathname === "/syarat-ketentuan" ||
+    (pathname === "/" && !isSignedIn);
 
   if (isAuthPage || isPublicMarketingView) {
     return (

@@ -10,16 +10,19 @@ import {
   RotateCcw,
   XCircle,
 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { BankSoalResmiWorkspace } from "@/components/BankSoalResmiWorkspace";
-import { ChoukaiWorkspace } from "@/components/ChoukaiWorkspace";
-import { JlptDriveArchivePanel } from "@/components/JlptDriveArchivePanel";
-import { JlptN2TryoutPanel } from "@/components/JlptN2TryoutPanel";
-import { JlptN4TryoutPanel } from "@/components/JlptN4TryoutPanel";
-import { JlptOfficialTryoutPanel } from "@/components/JlptOfficialTryoutPanel";
-import { MistakeNotebookPanel } from "@/components/MistakeNotebookPanel";
-import { JLPT_N1_TRYOUT_CONFIG } from "@/data/jlptN1TryoutData";
-import { JLPT_N3_TRYOUT_CONFIG } from "@/data/jlptN3TryoutData";
-import { JLPT_N5_TRYOUT_CONFIG } from "@/data/jlptN5TryoutData";
+function LoadingPanel() {
+  return <p role="status" className="p-4">Memuat latihan JLPT…</p>;
+}
+const ChoukaiWorkspace = dynamic(() => import("@/components/ChoukaiWorkspace").then(m => m.ChoukaiWorkspace), { loading: LoadingPanel });
+const JlptDriveArchivePanel = dynamic(() => import("@/components/JlptDriveArchivePanel").then(m => m.JlptDriveArchivePanel), { loading: LoadingPanel });
+const JlptN2TryoutPanel = dynamic(() => import("@/components/JlptN2TryoutPanel").then(m => m.JlptN2TryoutPanel), { loading: LoadingPanel });
+const JlptN4TryoutPanel = dynamic(() => import("@/components/JlptN4TryoutPanel").then(m => m.JlptN4TryoutPanel), { loading: LoadingPanel });
+const MistakeNotebookPanel = dynamic(() => import("@/components/MistakeNotebookPanel").then(m => m.MistakeNotebookPanel), { loading: LoadingPanel });
+const JlptN1Tryout = dynamic(() => import("./JlptN1Tryout"), { loading: LoadingPanel });
+const JlptN3Tryout = dynamic(() => import("./JlptN3Tryout"), { loading: LoadingPanel });
+const JlptN5Tryout = dynamic(() => import("./JlptN5Tryout"), { loading: LoadingPanel });
 import { loadMistakes, recordMistake } from "@/lib/mistakeNotebook";
 import {
   generateJlptMockExam,
@@ -65,6 +68,7 @@ export default function SimulasiJlptPage() {
 
   const [phase, setPhase] = useState<"setup" | "running" | "result">("setup");
   const [loading, setLoading] = useState(false);
+  const [examError,setExamError]=useState("");
   const [questions, setQuestions] = useState<SimulasiQuestion[]>([]);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
@@ -76,6 +80,8 @@ export default function SimulasiJlptPage() {
     try {
       const params = new URLSearchParams(window.location.search);
       const tabParam = params.get("tab");
+      const n=Number(params.get("level"));
+      if(Number.isInteger(n)&&n>=1&&n<=5)setLevel(n as JlptLevel);
       if (
         tabParam === "official" ||
         tabParam === "n5_tryout" ||
@@ -157,6 +163,7 @@ export default function SimulasiJlptPage() {
   }, [phase, secondsLeft, finishExam, questions, answers, level]);
 
   const handleStartExam = async () => {
+    setExamError("");
     const preset = EXAM_PRESETS[presetIdx];
     setLoading(true);
     try {
@@ -167,6 +174,8 @@ export default function SimulasiJlptPage() {
       setSecondsLeft(preset.minutes * 60);
       setOnlyWrongReview(false);
       setPhase("running");
+    } catch {
+      setExamError("Paket soal belum lengkap atau gagal dimuat. Periksa koneksi dan buat paket baru.");
     } finally {
       setLoading(false);
     }
@@ -183,6 +192,7 @@ export default function SimulasiJlptPage() {
       { id: "moji", label: "Moji (Bacaan Kanji)" },
       { id: "goi", label: "Goi (Kosakata)" },
       { id: "bunpou", label: "Bunpou (Tata Bahasa)" },
+      { id: "dokkai", label: "Dokkai (Pemahaman bacaan)" },
     ];
     return sections.map((sec) => {
       const qs = questions.filter((q) => q.section === sec.id);
@@ -332,15 +342,15 @@ export default function SimulasiJlptPage() {
         {sourceTab === "official" ? (
           <BankSoalResmiWorkspace />
         ) : sourceTab === "n5_tryout" ? (
-          <JlptOfficialTryoutPanel config={JLPT_N5_TRYOUT_CONFIG} />
+          <JlptN5Tryout />
         ) : sourceTab === "n4_tryout" ? (
           <JlptN4TryoutPanel />
         ) : sourceTab === "n3_tryout" ? (
-          <JlptOfficialTryoutPanel config={JLPT_N3_TRYOUT_CONFIG} />
+          <JlptN3Tryout />
         ) : sourceTab === "n2_tryout" ? (
           <JlptN2TryoutPanel />
         ) : sourceTab === "n1_tryout" ? (
-          <JlptOfficialTryoutPanel config={JLPT_N1_TRYOUT_CONFIG} />
+          <JlptN1Tryout />
         ) : sourceTab === "choukai" ? (
           <ChoukaiWorkspace />
         ) : sourceTab === "mistakes" ? (
@@ -395,6 +405,7 @@ export default function SimulasiJlptPage() {
             </div>
           </div>
 
+          {examError && <p role="alert" className="text-sm text-red-800">{examError}</p>}
           <button
             type="button"
             disabled={loading}

@@ -1,3 +1,4 @@
+import { checkAiBudget } from "@/lib/aiQuota";
 import { NextResponse } from "next/server";
 import { lpkSession } from "@/lib/lpkServer";
 import { getPostgresPool, ensureClerkProgressSchema } from "@/lib/postgres";
@@ -121,6 +122,8 @@ export async function POST(request: Request) {
     });
   }
 
+  const denied = await checkAiBudget();
+  if (denied) return denied;
   const packCode = `AI-${quizId.replace("lpk-", "").toUpperCase()}-${Date.now().toString(36).toUpperCase().slice(-4)}`;
   const systemPrompt = [
     `Kamu adalah Sensei Bahasa Jepang profesional untuk program LPK (Minna no Nihongo I-II -> JFT-Basic A2).`,

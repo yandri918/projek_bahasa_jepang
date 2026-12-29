@@ -77,25 +77,18 @@ export interface AiQuotaCheckResult {
 
 /**
  * Checks and atomically increments the user's daily AI quota (Jakarta UTC+7 day boundary).
- * Fails open if DATABASE_URL is not configured in local dev.
+ * Paid calls require persistent accounting, including during beta.
  */
 export async function consumeAiDailyQuota(): Promise<AiQuotaCheckResult> {
-  if (process.env.VITEST || !isPaywallEnabled()) {
-    return { allowed: true, used: 0, limit: 500, plan: "free" };
-  }
-
-  const pool = getPostgresPool();
-  if (!pool) {
-    return { allowed: true, used: 0, limit: 40, plan: "free" };
-  }
-
   const { userId } = await auth();
   if (!userId) {
     return { allowed: false, used: 0, limit: 0, plan: "free" };
   }
 
-  const entitlement = await resolveUserEntitlement(userId);
-  const limit = getAiDailyLimit(entitlement);
+  const pool = getPostgresPool();
+  if (!pool) throw Error("AI quota storage unavailable");
+  const entitlement = isPaywallEnabled() ? await resolveUserEntitlement(userId) : null;
+  const limit = entitlement ? getAiDailyLimit(entitlement) : BETA_AI_LIMIT;
 
   await ensureClerkProgressSchema(pool);
 
@@ -122,6 +115,22 @@ export async function consumeAiDailyQuota(): Promise<AiQuotaCheckResult> {
     allowed,
     used: Math.min(used, limit),
     limit,
-    plan: entitlement.plan,
+    plan: entitlement?.plan ?? "free",
   };
+}
+
+export const BETA_AI_LIMIT = 500;
+
+export async function checkAiBudget(): Promise<Response | null> {
+  try {
+    const quota = await consumeAiDailyQuota();
+    if (quota.allowed) return null;
+    if (!quota.limit) return Response.json({error:"Silakan masuk kembali."},{status:401});
+    return Response.json({
+      code:"AI_QUOTA_EXCEEDED",
+      error:`Kuota AI harian habis (${quota.limit} permintaan). Coba lagi setelah pukul 00.00 WIB.`
+    },{status:429});
+  } catch {
+    return Response.json({error:"Kuota AI belum dapat diperiksa. Coba lagi nanti."},{status:503});
+  }
 }

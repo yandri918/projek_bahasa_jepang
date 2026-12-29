@@ -1,4 +1,5 @@
 "use client";
+import { SpeechPractice } from "./SpeechPractice";
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -24,7 +25,9 @@ export function ChoukaiWorkspace() {
   const learning = useLearning();
   const [level, setLevel] = useState<JlptLevel>(5);
   const [idx, setIdx] = useState(0);
-  const [rate, setRate] = useState<number>(0.92);
+  const [rate, setRate] = useState<number>(1);
+  const [audioError,setAudioError]=useState("");
+  const [pause,setPause]=useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [activeLineIdx, setActiveLineIdx] = useState<number>(-1);
   const [showTranscript, setShowTranscript] = useState(false);
@@ -32,7 +35,8 @@ export function ChoukaiWorkspace() {
   const [checked, setChecked] = useState(false);
   const [score, setScore] = useState(0);
 
-  const cancelledRef = useRef(false);
+  const playback = useRef(0);
+  const solved = useRef(new Set<string>());
 
   const levelQuestions = useMemo(
     () => CHOUKAI_QUESTIONS.filter((q) => q.jlptLevel === level),
@@ -41,7 +45,7 @@ export function ChoukaiWorkspace() {
   const current: ChoukaiQuestion | undefined = levelQuestions[idx];
 
   const stopAudio = () => {
-    cancelledRef.current = true;
+    playback.current++;
     if (typeof window !== "undefined" && "speechSynthesis" in window) {
       window.speechSynthesis.cancel();
     }
@@ -50,6 +54,8 @@ export function ChoukaiWorkspace() {
   };
 
   useEffect(() => {
+    const n=Number(new URLSearchParams(window.location.search).get("level"));
+    if(Number.isInteger(n)&&n>=1&&n<=5)setLevel(n as JlptLevel);
     return () => {
       stopAudio();
     };
@@ -61,7 +67,7 @@ export function ChoukaiWorkspace() {
     setPicked(null);
     setChecked(false);
     setShowTranscript(false);
-    setScore(0);
+    setScore(levelQuestions.filter(q=>solved.current.has(q.id)).length);
   }, [level]);
 
   const speakUtterance = (
@@ -79,35 +85,45 @@ export function ChoukaiWorkspace() {
       u.rate = playbackRate;
       u.pitch = pitch;
       u.onend = () => resolve();
-      u.onerror = () => resolve();
+      u.onerror = e => {
+        if(e.error!=="canceled" && e.error!=="interrupted") {
+          setAudioError("Audio gagal diputar. Periksa suara bahasa Jepang pada perangkat atau buka transkrip.");
+          stopAudio();
+        }
+        resolve();
+      };
       window.speechSynthesis.speak(u);
     });
 
   const playFullChoukai = async (q: ChoukaiQuestion) => {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    if (!("speechSynthesis" in window)) {setAudioError("Audio tidak tersedia. Buka transkrip untuk berlatih.");return;}
     stopAudio();
-    cancelledRef.current = false;
+    setAudioError("");
+    const session=playback.current;
     setIsPlaying(true);
 
     // 1. Opening question (like real JLPT Choukai)
     await speakUtterance(q.questionJa, rate, 1.0);
-    if (cancelledRef.current) return;
+    if (session!==playback.current) return;
 
     // 2. Multi-speaker dialogue / monologue
     for (let i = 0; i < q.scriptLines.length; i++) {
-      if (cancelledRef.current) return;
+      if (session!==playback.current) return;
       setActiveLineIdx(i);
       const line = q.scriptLines[i];
       const pitch =
         line.voiceRole === "female" ? 1.14 : line.voiceRole === "male" ? 0.86 : 1.0;
       await speakUtterance(line.ja, rate, pitch);
+      if (pause && session===playback.current) {
+        await new Promise(resolve=>setTimeout(resolve,Math.max(2500,line.ja.length*180/rate)));
+      }
     }
-    if (cancelledRef.current) return;
+    if (session!==playback.current) return;
 
     // 3. Closing question repeat
     setActiveLineIdx(-1);
     await speakUtterance(q.questionJa, rate, 1.0);
-    if (!cancelledRef.current) {
+    if (session===playback.current) {
       setIsPlaying(false);
     }
   };
@@ -118,6 +134,8 @@ export function ChoukaiWorkspace() {
     setChecked(true);
     setShowTranscript(true);
     if (optIdx === current.correctIndex) {
+      if(solved.current.has(current.id)) return;
+      solved.current.add(current.id);
       setScore((s) => s + 1);
       learning.addXp(15);
     } else {
@@ -233,17 +251,17 @@ export function ChoukaiWorkspace() {
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 text-[11px] font-bold">
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
             <span className="text-white/70">Kecepatan:</span>
             {[
               { label: "0.75x", val: 0.75 },
-              { label: "0.95x", val: 0.92 },
-              { label: "1.15x", val: 1.12 },
+              { label: "1×", val: 1 },
+              { label: "1.15×", val: 1.15 },
             ].map((sp) => (
               <button
                 key={sp.label}
                 type="button"
-                onClick={() => setRate(sp.val)}
+                onClick={() => {stopAudio();setRate(sp.val);}}
                 className={`rounded-lg px-2 py-1 transition ${
                   rate === sp.val
                     ? "bg-white text-[#192741]"
@@ -253,6 +271,11 @@ export function ChoukaiWorkspace() {
                 {sp.label}
               </button>
             ))}
+            <label className="flex items-center gap-1 p-2">
+              <input type="checkbox" checked={pause} onChange={e=>{stopAudio();setPause(e.target.checked);}}/>
+              Jeda untuk menirukan
+            </label>
+            {audioError && <p role="alert">{audioError}</p>}
           </div>
         </div>
 
@@ -328,6 +351,8 @@ export function ChoukaiWorkspace() {
                     {checked && (
                       <div className="mt-0.5 font-medium text-[#08665B]">{line.id}</div>
                     )}
+                    {i===0 && <p className="mt-2 text-xs">Dengarkan lalu tirukan. Browser bisa mengirim audio ke layanan pengenalan suara. Aplikasi tidak menyimpan rekaman. Hasil membandingkan transkrip, termasuk perbedaan ejaan, tanpa menilai aksen atau intonasi.</p>}
+                    <SpeechPractice key={current.id+i} text={line.ja} stop={stopAudio}/>
                   </div>
                   <button
                     type="button"

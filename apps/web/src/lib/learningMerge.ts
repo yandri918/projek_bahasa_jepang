@@ -86,14 +86,22 @@ export function mergeLearning(current:string|null, change:Change): string|null {
     return JSON.stringify([...list(saved),...entries.slice(overlap)].slice(-500));
   }
   if (key.includes("mistake_notebook")) {
-    const ids=new Set(list(next).map(v=>object(v).id));
-    const removed=new Set(list(base).map(v=>object(v).id).filter(id=>!ids.has(id)));
-    const items=new Map();
-    for(const item of [...list(saved),...list(next)]) {
-      const {id,lastWrongAt}=object(item);
-      if (!removed.has(id) && (!items.has(id) || items.get(id).lastWrongAt < String(lastWrongAt))) items.set(id,item);
+    const byId=(value:unknown)=>new Map(list(value).map(object).map(entry=>[entry.id,entry] as const));
+    const original=byId(base), incoming=byId(next), items=byId(saved);
+    for(const [id,prior] of original) {
+      const remote=items.get(id);
+      if(!incoming.has(id) && remote?.lastWrongAt===prior.lastWrongAt &&
+        remote?.wrongCount===prior.wrongCount) items.delete(id);
     }
-    return JSON.stringify([...items.values()].sort((a,b)=>b.lastWrongAt.localeCompare(a.lastWrongAt)).slice(0,120));
+    for(const [id,entry] of incoming) {
+      const prior=original.get(id), remote=items.get(id);
+      // Only add mistakes made since this device's last snapshot.
+      const delta=Number(entry.wrongCount)-Number(prior?.wrongCount??0);
+      if(prior && delta===0 && entry.lastWrongAt===prior.lastWrongAt) continue;
+      const latest=remote && String(remote.lastWrongAt)>String(entry.lastWrongAt) ? remote : entry;
+      items.set(id,{...latest,wrongCount:Number(remote?.wrongCount??0)+Math.max(0,delta)});
+    }
+    return JSON.stringify([...items.values()].sort((a,b)=>String(b.lastWrongAt).localeCompare(String(a.lastWrongAt))).slice(0,120));
   }
   if (key.endsWith("kanji_history") || key.endsWith("simulasi_history_v1")) {
     const fresh=list(next).filter(v=>!list(base).some(old=>JSON.stringify(old)===JSON.stringify(v)));
