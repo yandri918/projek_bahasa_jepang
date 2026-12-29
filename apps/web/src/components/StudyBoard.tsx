@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { useLearning } from "./LearningProvider";
 import {
-  defaults, goals, PATH_KEY, readPath, schedule, target, UNIT_KEY,
+  defaults, goals, PATH_KEY, readPath, schedule, target, UNIT_KEY, CHAPTER_KEY, chapterProgress,
   type Goal, type Path, type Preferences,
 } from "@/lib/studyPath";
 
@@ -74,6 +74,12 @@ export function StudyBoard({compact=false}:{compact?:boolean}) {
       return new Set<string>(Array.isArray(list)?list:[]);
     } catch { return new Set<string>(); }
   });
+  const [chapters]=useState(()=>{
+    try {
+      const list=JSON.parse(store.getItem(CHAPTER_KEY) ?? "[]");
+      return new Set<number>(Array.isArray(list)?list:[]);
+    } catch { return new Set<number>(); }
+  });
   function persist(next:Path) {
     store.setItem(PATH_KEY,JSON.stringify(next));
     setPlan(next);
@@ -92,9 +98,11 @@ export function StudyBoard({compact=false}:{compact?:boolean}) {
   const {cards,weeks}=schedule(plan);
   const week=Math.floor((Date.parse(today())-Date.parse(plan.date))/604800000)+1;
   const items=cards.map(c=>{
-    const auto=!!c.unit && completed.has(c.unit);
+    const progress=c.chapters && chapterProgress(c.chapters,chapters);
+    const auto=progress?.done ?? (!!c.unit && completed.has(c.unit));
     const saved=plan.states[c.id];
-    return {...c,auto,status:auto?2:saved===1 || saved===2?saved:0};
+    return {...c,auto,progress,href:progress?"/pemula?bab="+progress.next:c.href,
+      status:auto?2:saved===1 || saved===2?saved:progress?.count?1:0};
   });
   const done=items.filter(c=>c.status===2).length;
   const pct=Math.round(done/items.length*100);
@@ -129,9 +137,10 @@ export function StudyBoard({compact=false}:{compact?:boolean}) {
               {group.map(c=><article key={c.id} className="rounded-xl bg-white p-3 shadow-sm">
                 <p className="text-xs font-semibold text-slate-600">{c.level} · Minggu {c.from}{c.until>c.from?"–"+c.until:""}</p>
                 {week>c.until && i!==2 && <p className="text-xs text-amber-800">Lewat jadwal</p>}
+                {c.progress && <p className="mt-1 text-xs text-teal-800">{c.progress.count}/5 bab tuntas · Buka bab {c.progress.next}</p>}
                 <Link className="my-2 block text-sm font-bold text-teal-800 hover:underline" href={c.href}
                   onClick={()=>{if (!i) move(c.id,1);}}>{c.title} →</Link>
-                {c.auto?<span className="text-xs text-teal-800">✓ Tuntas di Belajar</span>:
+                {c.auto?<span className="text-xs text-teal-800">✓ Materi tuntas</span>:
                   <select aria-label={"Status "+c.title} className="w-full rounded-lg border border-slate-200 p-2 text-xs"
                     value={i} onChange={e=>move(c.id,Number(e.target.value))}>
                     {labels.map((l,index)=><option key={l} value={index}>{l}</option>)}

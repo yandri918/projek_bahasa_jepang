@@ -32,6 +32,13 @@ export default function PaketPemulaPage() {
   const [completedChapters, setCompletedChapters] = useState<number[]>([]);
 
   useEffect(() => {
+    const chapter = Number(new URLSearchParams(window.location.search).get("bab"));
+    if (PEMULA_CHAPTERS.some(c=>c.chapter===chapter)) {
+      setActiveSection("chapters");
+      setSelectedChapterNum(chapter);
+      setMobileView("detail");
+      requestAnimationFrame(()=>document.getElementById("materi-bab")?.scrollIntoView());
+    }
     try {
       const raw = learning.getItem(STORAGE_KEY);
       if (raw) {
@@ -91,6 +98,7 @@ export default function PaketPemulaPage() {
     PEMULA_CHAPTERS.find((c) => c.chapter === selectedChapterNum) ?? PEMULA_CHAPTERS[0];
 
   const completionPct = Math.round((completedChapters.length / PEMULA_CHAPTERS.length) * 100);
+  const nextChapter = PEMULA_CHAPTERS.find(c=>!completedChapters.includes(c.chapter));
 
   const handleSelectChapter = (num: number) => {
     setSelectedChapterNum(num);
@@ -108,11 +116,11 @@ export default function PaketPemulaPage() {
               Paket Belajar Pemula · Kurikulum Shokyuu 1 (Bab 1–25)
             </div>
             <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Jalur Nol sampai JLPT N5
+              Bahasa Jepang dari nol
             </h1>
             <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
-              Kurikulum terstruktur 25 bab mengikuti alur standar buku <strong>Minna no Nihongo Shokyuu 1</strong>:
-              kosakata inti + audio, pola kalimat bertahap, mini-dialog kehidupan nyata, latihan evaluasi, dan penjelasan luas AI Sensei (RAG).
+              Mulai dengan hiragana dan katakana. Di setiap bab, dengarkan contoh,
+              tirukan dialognya, lalu coba gunakan pola kalimat dalam kuis.
             </p>
           </div>
 
@@ -265,6 +273,20 @@ export default function PaketPemulaPage() {
         </button>
       </section>
 
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 text-sm">
+        <div>
+          <p className="font-bold text-teal-800">Urutan belajar pemula</p>
+          <p>Kenali huruf kana → pelajari contoh tiap bab → kerjakan kuis → ulangi soal yang salah.</p>
+        </div>
+        {nextChapter ? <button type="button" className="rounded-xl bg-teal-800 px-4 py-3 font-bold text-white"
+          onClick={()=>{
+            setActiveSection("chapters");
+            handleSelectChapter(nextChapter.chapter);
+            requestAnimationFrame(()=>document.getElementById("materi-bab")?.scrollIntoView());
+          }}>Lanjut bab {nextChapter.chapter} · {nextChapter.titleId} →</button> :
+          <Link className="font-bold text-teal-800" href="/belajar?level=5">Latihan N5 →</Link>}
+        <Link href="/progres" className="font-bold text-teal-800 underline">Lihat Kanban</Link>
+      </div>
       {activeSection === "kana" ? (
         <KanaCanvasStudio />
       ) : activeSection === "fukushuu" ? (
@@ -402,7 +424,9 @@ export default function PaketPemulaPage() {
             mobileView === "list" ? "hidden lg:block" : "block"
           }`}
         >
+          <div id="materi-bab" className="scroll-mt-20" />
           <PemulaChapterWorkspace
+            key={activeChapter.chapter}
             chapter={activeChapter}
             isCompleted={completedChapters.includes(activeChapter.chapter)}
             onToggleComplete={toggleComplete}

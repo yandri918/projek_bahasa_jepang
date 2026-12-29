@@ -58,47 +58,36 @@ export default function BelajarMultiLevelPage() {
   const [quickMode, setQuickMode] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [mistakes, setMistakes] = useState<Record<string,string>>({});
 
   useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const lvlParam = Number(params.get("level"));
-      if (lvlParam >= 1 && lvlParam <= 5) {
-        const parsedLvl = lvlParam as JlptLevel;
-        setLevel(parsedLvl);
-        const first = BELAJAR_UNITS.find((u) => u.jlptLevel === parsedLvl);
-        const requested = BELAJAR_UNITS.find(
-          (u) => u.jlptLevel === parsedLvl && u.id === params.get("unit")
-        );
-        if (first) setSelectedUnitId(requested?.id ?? first.id);
-      }
-      const tabParam = params.get("tab");
-      if (
-        tabParam === "units" ||
-        tabParam === "kotoba" ||
-        tabParam === "bunpou" ||
-        tabParam === "kanji"
-      ) {
-        setActiveTab(tabParam);
-      }
-      if (params.get("mode") === "5min") {
-        setQuickMode(true);
-        setShowCheatSheet(false);
-      }
-    } catch {
-      // ignore URL parsing errors
+    const params = new URLSearchParams(window.location.search);
+    const levelParam = Number(params.get("level"));
+    const tab = params.get("tab");
+    if (tab === "kotoba" || tab === "bunpou" || tab === "kanji") setActiveTab(tab);
+    if (params.get("mode") === "5min") {
+      setQuickMode(true);
+      setShowCheatSheet(false);
     }
 
+    let done: string[] = [];
     try {
-      const raw = learning.getItem(COMPLETED_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          setCompletedUnits(parsed.filter((s) => typeof s === "string"));
-        }
+      const saved = JSON.parse(learning.getItem(COMPLETED_STORAGE_KEY) ?? "[]");
+      if (Array.isArray(saved)) {
+        done = BELAJAR_UNITS.filter(u => saved.includes(u.id)).map(u => u.id);
+        setCompletedUnits(done);
       }
     } catch {
-      // ignore storage errors
+      // Keep explicit lesson links usable even with a damaged local snapshot.
+    }
+    const inLevel = BELAJAR_UNITS.filter(u => u.jlptLevel === levelParam);
+    const pool = inLevel.length ? inLevel : BELAJAR_UNITS;
+    const requested = pool.find(u => u.id === params.get("unit"));
+    const resume = requested ?? pool.find(u => !done.includes(u.id)) ?? pool[0];
+    setLevel(resume.jlptLevel);
+    setSelectedUnitId(resume.id);
+    if (requested && !tab) {
+      requestAnimationFrame(() => document.getElementById("materi-unit")?.scrollIntoView());
     }
   }, []);
 
@@ -114,6 +103,7 @@ export default function BelajarMultiLevelPage() {
   const isCorrect = submitted && selected === exercise.correctAnswer;
 
   const resetSession = () => {
+    setMistakes({});
     setIndex(0);
     setSelected(null);
     setSubmitted(false);
@@ -124,12 +114,15 @@ export default function BelajarMultiLevelPage() {
 
   const handleSelectLevel = (lvl: JlptLevel) => {
     setLevel(lvl);
-    const first = BELAJAR_UNITS.find((u) => u.jlptLevel === lvl);
+    const units = BELAJAR_UNITS.filter(u=>u.jlptLevel===lvl);
+    const first = units.find(u=>!completedUnits.includes(u.id)) ?? units[0];
     if (first) setSelectedUnitId(first.id);
     resetSession();
   };
 
   const handleSelectUnit = (unitId: string) => {
+    requestAnimationFrame(()=>document.getElementById("materi-unit")?.scrollIntoView());
+    if (unitId === activeUnit.id) return;
     setSelectedUnitId(unitId);
     resetSession();
   };
@@ -151,6 +144,7 @@ export default function BelajarMultiLevelPage() {
     if (selected === exercise.correctAnswer) {
       setCorrectCount((prev) => prev + 1);
     } else {
+      setMistakes(prev=>({...prev,[exercise.id]:selected}));
       recordMistake(learning, {
         id: `belajar:${exercise.id}`,
         source: "belajar",
@@ -199,7 +193,10 @@ export default function BelajarMultiLevelPage() {
   const totalExercises = BELAJAR_UNITS.reduce((acc, u) => acc + u.exercises.length, 0);
   const overallPct = Math.round((completedUnits.length / BELAJAR_UNITS.length) * 100);
   const levelMeta = BELAJAR_LEVEL_META[level];
-  const nextUnitInLevel = unitsInLevel[activeUnitIdx + 1] ?? null;
+  const nextUnitInLevel = [...unitsInLevel.slice(activeUnitIdx+1),...unitsInLevel.slice(0,activeUnitIdx)]
+    .find(u=>!completedUnits.includes(u.id));
+  const minimum = Math.ceil(activeUnit.exercises.length * 0.5);
+  const passed = correctCount >= minimum;
 
   return (
     <div className="space-y-5">
@@ -372,7 +369,7 @@ export default function BelajarMultiLevelPage() {
       ) : (
         <>
           {/* Mini-Cheat Sheet (Ringkasan Materi Unit) */}
-      <section className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
+      <section id="materi-unit" className="scroll-mt-20 rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
         <div className="flex items-center justify-between gap-2">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wide text-[#08665B]">
@@ -490,7 +487,7 @@ export default function BelajarMultiLevelPage() {
             <CheckCircle2 className="h-8 w-8" />
           </div>
           <h2 className="mt-4 text-2xl font-bold text-[#192741]">
-            {activeUnit.code} Selesai!
+            {activeUnit.code} · {passed ? "Tuntas" : "Perlu latihan lagi"}
           </h2>
           <p className="mt-2 text-sm text-[#192741]/75">
             Kamu menjawab benar <strong>{correctCount}</strong> dari{" "}
@@ -499,7 +496,17 @@ export default function BelajarMultiLevelPage() {
             <strong className="text-[#08665B]">+{correctCount * 15} XP</strong>.
           </p>
 
+          {!passed && <p className="mt-2 text-sm text-amber-900">Untuk menuntaskan unit ini, jawab minimal {minimum} soal dengan benar dalam satu sesi.</p>}
+          {activeUnit.exercises.filter(q=>mistakes[q.id]).map(q=>(
+            <article key={q.id} className="mt-3 space-y-1 rounded-xl bg-slate-50 p-4 text-left text-sm">
+              <p lang="ja" className="font-bold">{q.promptJa}</p>
+              <p>{q.promptId}</p>
+              <p>Jawabanmu <strong>{mistakes[q.id]}</strong> · Jawaban benar <strong className="text-teal-800">{q.correctAnswer}</strong></p>
+              <p>{q.explanationId}</p>
+            </article>
+          ))}
           <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link className="self-center text-sm font-bold text-teal-800 underline" href="/progres">Lihat Kanban</Link>
             <button
               type="button"
               onClick={resetSession}
@@ -507,7 +514,7 @@ export default function BelajarMultiLevelPage() {
             >
               <RotateCcw className="h-4 w-4" /> Ulangi Unit
             </button>
-            {nextUnitInLevel ? (
+            {passed && (nextUnitInLevel ? (
               <button
                 type="button"
                 onClick={() => handleSelectUnit(nextUnitInLevel.id)}
@@ -517,12 +524,12 @@ export default function BelajarMultiLevelPage() {
               </button>
             ) : (
               <Link
-                href="/simulasi"
+                href={`/simulasi?tab=n${level}_tryout`}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#065249]"
               >
                 Uji di Simulasi JLPT <ArrowRight className="h-4 w-4" />
               </Link>
-            )}
+            ))}
           </div>
         </div>
       ) : (

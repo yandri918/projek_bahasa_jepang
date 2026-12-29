@@ -1,4 +1,11 @@
 import { BELAJAR_UNITS } from "@/data/belajarCurriculum";
+import { PEMULA_MODULE_GROUPS } from "@/data/pemulaGroups";
+
+export const CHAPTER_KEY = "ai_sensei_pemula_completed_v1";
+export function chapterProgress(chapters: number[], completed: Set<number>) {
+  const left = chapters.filter(n => !completed.has(n));
+  return { count: chapters.length-left.length, next: left[0] ?? chapters[0], done: !left.length };
+}
 
 export const PATH_KEY = "ai_sensei_study_path_v1";
 export const UNIT_KEY = "ai_sensei_belajar_completed_units_v1";
@@ -27,7 +34,7 @@ export function readPath(raw: string | null): Path | null {
   return null;
 }
 export function schedule(p: Preferences) {
-  const tasks: {id:string; title:string; href:string; level:string; hours:number; unit?:string}[] = [];
+  const tasks: {id:string; title:string; href:string; level:string; hours:number; unit?:string; chapters?:number[]}[] = [];
   const hours = [0,700,500,350,200,150];
   const jft = p.goal === "JFT-A2";
   for (let n = p.start || 5; n >= target(p.goal); n--) {
@@ -35,17 +42,27 @@ export function schedule(p: Preferences) {
     const level = "N" + n;
     const budget = jft ? (n === 5 ? 120 : 100) : hours[n];
     const kana = !p.start && n === 5 ? 10 : 0;
-    if (kana) tasks.push({id:"kana",title:"Baca dan tulis hiragana serta katakana",level,href:"/pemula",hours:kana});
+    const foundation = kana ? 50 : 0;
+    if (kana) {
+      tasks.push({id:"kana",title:"Baca dan tulis hiragana serta katakana",level,href:"/pemula",hours:kana});
+      PEMULA_MODULE_GROUPS.forEach((group,i)=>{
+        const chapters = Array.from({length:5},(_,j)=>5*i+j+1);
+        tasks.push({
+          id:"chapters-"+chapters[0], title:group.description, chapters, level,
+          href:"/pemula?bab="+chapters[0], hours:foundation/PEMULA_MODULE_GROUPS.length,
+        });
+      });
+    }
     for (const u of units) tasks.push({
       id:"unit-" + u.id, unit:u.id, title:u.titleId, level,
       href:"/belajar?level=" + n + "&unit=" + encodeURIComponent(u.id),
-      hours:(budget * 0.8 - kana) / units.length,
+      hours:(budget * 0.8 - kana - foundation) / units.length,
     });
-    tasks.push({id:"review-"+level,level,title:"Ulangi kosakata dan catat kata yang masih sulit",href:"/kotoba",hours:budget * 0.1});
+    tasks.push({id:"review-"+level,level,title:"Ulangi kosakata dan catat kata yang masih sulit",href:"/kotoba?level="+n,hours:budget * 0.1});
     if (jft && n === 4) {
       tasks.push({id:"jft-dialog",level:"JFT-A2",title:"Latih percakapan sehari-hari dan pemahaman lisan",href:"/jft-basic",hours:5},
         {id:"jft-test",level:"JFT-A2",title:"Kerjakan simulasi JFT-Basic dan tinjau kesalahan",href:"/jft-basic",hours:5});
-    } else tasks.push({id:"test-"+level,level,title:"Simulasi " + level + " dan pembahasan jawaban salah",href:"/simulasi",hours:budget * 0.1});
+    } else tasks.push({id:"test-"+level,level,title:"Simulasi " + level + " dan pembahasan jawaban salah",href:"/simulasi?tab=n"+n+"_tryout",hours:budget * 0.1});
   }
   const total = Math.round(tasks.reduce((sum,t) => sum+t.hours,0));
   const recommended = Math.ceil(total*60/(p.minutes*p.days));

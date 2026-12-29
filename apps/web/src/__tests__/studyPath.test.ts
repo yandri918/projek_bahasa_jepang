@@ -20,7 +20,7 @@ describe("Kurikulum pribadi", () => {
       expect(cards.some(c=>c.unit && c.level==="N"+n && c.href.includes("unit="+c.unit))).toBe(true);
     }
     expect(cards.every(c=>c.from>=1 && c.until>=c.from && c.until<=12)).toBe(true);
-    expect(cards.at(-1)?.href).toBe(goal==="JFT-A2"?"/jft-basic":"/simulasi");
+    expect(cards.at(-1)?.href).toBe(goal==="JFT-A2"?"/jft-basic":"/simulasi?tab=n"+target(goal)+"_tryout");
   });
   it("skips earlier levels and rejects invalid saved settings",()=>{
     expect(schedule({...plan,start:3,goal:"N2"}).cards[0].level).toBe("N3");

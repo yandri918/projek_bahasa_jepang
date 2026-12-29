@@ -38,13 +38,25 @@ export const BELAJAR_UNITS_N5_N3: BelajarUnit[] = [
     id: "n5-u1",
     jlptLevel: 5,
     code: "N5 · Unit 01",
-    titleId: "Partikel Inti: に vs で vs を",
+    titleId: "Memilih partikel に, で, dan を",
     titleJa: "助詞（に・で・を）",
-    summaryId: "Kuasai perbedaan lokasi aktivitas (で), arah/tujuan & keberadaan (に), serta objek langsung (を).",
+    summaryId: "Baca kata kerja di akhir kalimat. Apakah seseorang pergi ke suatu tempat, melakukan kegiatan di sana, atau menyebut benda yang dikenai tindakan?",
     keyPoints: [
-      "で = tempat berlangsungnya aksi aktif (図書館で勉強します).",
-      "に = tujuan perpindahan (学校に行きます), lokasi keberadaan (部屋にいます), waktu spesifik (7時に).",
-      "を = objek langsung kata kerja transitif (本を読みます).",
+      "に menandai tujuan. 学校に行きます berarti saya pergi ke sekolah. に juga bisa menandai keberadaan (学校にいます) dan waktu (七時に).",
+      "で menandai tempat kegiatan. 学校で勉強します berarti saya belajar di sekolah.",
+      "を dibaca ‘o’ dan menandai objek. 本を読みます berarti saya membaca buku.",
+    ],
+    miniDialogue: {
+      title: "Sepulang sekolah",
+      lines: [
+        { speaker:"Rina", ja:"どこに行きますか。", furigana:"どこに いきますか。", id:"Kamu mau pergi ke mana?" },
+        { speaker:"Yuki", ja:"図書館に行きます。", furigana:"としょかんに いきます。", id:"Saya mau ke perpustakaan." },
+        { speaker:"Rina", ja:"図書館で何をしますか。", furigana:"としょかんで なにを しますか。", id:"Apa yang akan kamu lakukan di perpustakaan?" },
+        { speaker:"Yuki", ja:"日本語の本を読みます。", furigana:"にほんごの ほんを よみます。", id:"Saya akan membaca buku bahasa Jepang." },
+      ],
+    },
+    commonMistakes: [
+      "Kata ‘di’ bisa menjadi に atau で. Bandingkan 図書館にいます (ada di perpustakaan) dengan 図書館で読みます (membaca di perpustakaan).",
     ],
     exercises: UNIT_04_EXERCISES,
   },
@@ -54,12 +66,20 @@ export const BELAJAR_UNITS_N5_N3: BelajarUnit[] = [
     code: "N5 · Unit 02",
     titleId: "Konjugasi Kata Kerja (ます・て・ない・た)",
     titleJa: "動詞の活用（て形・ない形・た形）",
-    summaryId: "Latih perubahan kata kerja dasar N5 untuk meminta tolong, larangan halus, kewajiban, dan pengalaman.",
+    summaryId: "Mulai dari satu kata kerja, lalu ubah bentuknya sesuai tujuan. Perhatikan bagaimana 書きます (menulis) berubah saat kita meminta, melarang, atau menceritakan pengalaman.",
     keyPoints: [
-      "Vて ください = tolong lakukan V (行きます → 行って, 待ちます → 待って).",
-      "Vない でください = tolong jangan V (買います → 買わない, 来ます → 来ない).",
-      "Vた ことがあります = pernah melakukan V (飲みます → 飲んだ).",
+      "Bentuk て + ください untuk meminta. 名前を書いてください。Tolong tulis nama Anda.",
+      "Bentuk ない + でください untuk meminta seseorang tidak melakukan sesuatu. ここに書かないでください。Tolong jangan menulis di sini.",
+      "Bentuk た + ことがあります untuk pengalaman. 漢字を書いたことがあります。Saya pernah menulis kanji.",
     ],
+    miniDialogue: {
+      title: "Mengisi formulir",
+      lines: [
+        { speaker:"Petugas", ja:"ここに名前を書いてください。", furigana:"ここに なまえを かいてください。", id:"Tolong tulis nama Anda di sini." },
+        { speaker:"Rina", ja:"漢字で書きますか。", furigana:"かんじで かきますか。", id:"Apakah saya menulisnya dengan kanji?" },
+        { speaker:"Petugas", ja:"いいえ、ひらがなで書いてください。", furigana:"いいえ、ひらがなで かいてください。", id:"Tidak, tolong tulis dengan hiragana." },
+      ],
+    },
     exercises: [
       {
         id: "n5-u2-q1",
