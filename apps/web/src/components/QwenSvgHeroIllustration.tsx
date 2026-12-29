@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Music, Pause, Sparkles, Volume2 } from "lucide-react";
 import { playQwenMdctChime } from "@/lib/qwenSvgBuilder";
 import { miraiBacksound } from "@/lib/miraiBacksound";
@@ -175,6 +175,7 @@ export function QwenSvgHeroIllustration({
   const [burstCount, setBurstCount] = useState(0);
   const [proverbIdx, setProverbIdx] = useState(0);
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const theme = SCENE_THEMES[themeId];
   const proverb = PROVERBS[proverbIdx];
@@ -185,19 +186,39 @@ export function QwenSvgHeroIllustration({
     }, 5200);
     return () => {
       window.clearInterval(timer);
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
       miraiBacksound.stop();
     };
   }, []);
 
-  const toggleBacksound = useCallback(() => {
-    if (miraiBacksound.isPlaying()) {
+  const toggleBacksound = useCallback(async () => {
+    if (bgmPlaying) {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
       miraiBacksound.stop();
       setBgmPlaying(false);
-    } else {
+      return;
+    }
+
+    try {
+      if (!audioRef.current) {
+        const audio = new Audio("/audio/mirai-e.mp3");
+        audio.loop = true;
+        audio.volume = 0.4;
+        audio.addEventListener("ended", () => setBgmPlaying(false));
+        audioRef.current = audio;
+      }
+      await audioRef.current.play();
+      setBgmPlaying(true);
+    } catch {
       const started = miraiBacksound.start();
       setBgmPlaying(started);
     }
-  }, []);
+  }, [bgmPlaying]);
 
   const handleInteract = useCallback(() => {
     playQwenMdctChime("chime");
@@ -392,7 +413,7 @@ export function QwenSvgHeroIllustration({
                 ) : (
                   <Music className="h-3.5 w-3.5 text-[#CC785C]" />
                 )}
-                {bgmPlaying ? "Mirai (Orgel) · Jeda" : "Putar Backsound: Mirai ♪"}
+                {bgmPlaying ? "Mirai e · Jeda" : "Putar Backsound: Mirai e ♪"}
               </button>
 
               <div
