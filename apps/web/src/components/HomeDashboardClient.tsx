@@ -20,6 +20,7 @@ import {
 import { BELAJAR_UNITS } from "@/data/belajarCurriculum";
 import { useUser } from "@clerk/nextjs";
 import { useLearning } from "./LearningProvider";
+import { StudyBoard } from "./StudyBoard";
 import { isCardDue } from "@/lib/fsrs";
 import { loadMistakes } from "@/lib/mistakeNotebook";
 
@@ -233,6 +234,7 @@ export function HomeDashboardClient() {
         </div>
       </section>
 
+      <StudyBoard compact />
       {/* 4 Real-Time Progress Stat Cards */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Link

@@ -44,6 +44,18 @@ export function mergeLearning(current:string|null, change:Change): string|null {
   if (after === null && key !== "ai_sensei_fsrs_vocab_v1") return current === before ? null : current;
   if (isBest(key)) return String(Math.max(Number(current),Number(after)));
   const base = parse(before), next = parse(after), saved = parse(current);
+  if (key === "ai_sensei_study_path_v1") {
+    const original = object(base), incoming = object(next), remote = object(saved);
+    const result = { ...remote };
+    for (const [field,value] of Object.entries(incoming)) {
+      if (field !== "states" && (value !== original[field] || !(field in remote))) result[field] = value;
+    }
+    const states = {...object(remote.states)};
+    for (const [id,status] of Object.entries(object(incoming.states))) {
+      if (status !== object(original.states)[id] || !(id in states)) states[id] = status;
+    }
+    return JSON.stringify({...result,states});
+  }
   if(key===IM_KEY) return JSON.stringify(Array.from(new Set([...list(saved),...list(next)])));
   if (key.startsWith("ssw-tg2-lessons-")) {
     const a=object(base), b=object(next), s=object(saved);

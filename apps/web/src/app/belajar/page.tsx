@@ -67,7 +67,10 @@ export default function BelajarMultiLevelPage() {
         const parsedLvl = lvlParam as JlptLevel;
         setLevel(parsedLvl);
         const first = BELAJAR_UNITS.find((u) => u.jlptLevel === parsedLvl);
-        if (first) setSelectedUnitId(first.id);
+        const requested = BELAJAR_UNITS.find(
+          (u) => u.jlptLevel === parsedLvl && u.id === params.get("unit")
+        );
+        if (first) setSelectedUnitId(requested?.id ?? first.id);
       }
       const tabParam = params.get("tab");
       if (

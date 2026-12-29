@@ -3,6 +3,7 @@
 import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useState } from "react";
 import { StudyPlanner } from "@/components/StudyPlanner";
+import { StudyBoard } from "@/components/StudyBoard";
 import {
   LearningAnalytics,
   type KanjiHistoryItem,
@@ -44,11 +45,10 @@ export default function ProgresPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-[#192741]">
-            Perencanaan &amp; Analisis Pembelajaran
+            Progres belajar
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
-            Atur target ujian JLPT / JFT-Basic, pantau peta aktivitas 14 hari, dan dapatkan
-            diagnosa AI Sensei.
+            Susun kurikulum, atur tugas mingguan, dan pantau hasil latihan.
           </p>
         </div>
 
@@ -79,10 +79,16 @@ export default function ProgresPage() {
       </div>
 
       {tab === "planner" ? (
+        <div className="space-y-4">
+        <StudyBoard />
+        <details className="rounded-2xl bg-white p-4">
+        <summary className="cursor-pointer font-bold">Kalkulator ujian dan checklist lama (terpisah dari Kanban)</summary>
         <StudyPlanner
           passedKanjiCount={passedKanjiCount}
           vocabReviewedCount={vocabReviewedCount}
         />
+        </details>
+        </div>
       ) : (
         <LearningAnalytics
           kanjiHistory={kanjiHistory}

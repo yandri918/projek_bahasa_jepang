@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, afterEach } from "vitest";
 import { IM_KEY, mergeLearning, pack, XP_KEY, type Change } from "@/lib/learningMerge";
 import { LearningStore } from "@/lib/learningStore";
+import { defaults, PATH_KEY, readPath } from "@/lib/studyPath";
 import { buildProgressBackup } from "@/lib/progressBackup";
 
 function browser(){
@@ -16,6 +17,17 @@ function browser(){
   return storage;
 }
 afterEach(()=>vi.unstubAllGlobals());
+
+it("keeps each student's Kanban separate after switching accounts",()=>{
+  browser();
+  const account=(id:string)=>new LearningStore(id,null,()=>{});
+  const plan={...defaults,date:"2026-12-29",states:{kana:2}};
+  account("A").setItem(PATH_KEY,JSON.stringify(plan));
+  expect(account("B").getItem(PATH_KEY)).toBeNull();
+  account("B").setItem(PATH_KEY,JSON.stringify({...plan,goal:"N4",states:{}}));
+  expect(readPath(account("A").getItem(PATH_KEY))).toEqual(plan);
+  expect(readPath(account("B").getItem(PATH_KEY))?.states).toEqual({});
+});
 
 describe("account storage",()=>{
   it("backs up restaurant progress and indicates the last server confirmation while offline",async()=>{
