@@ -180,67 +180,67 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
         </div>
       </header>
 
+      {!pricingOnly && (
+        <QwenSvgHeroIllustration fullBleed>
+          <div>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3.5 py-1 text-xs font-bold text-[#A9583E] backdrop-blur">
+              <Sparkles className="h-3.5 w-3.5" /> Platform Belajar Bahasa Jepang Lengkap · Berbahasa Indonesia
+            </span>
+            <h1 className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-[#141413] drop-shadow-xs sm:text-5xl">
+              Belajar dari Nol sampai Lulus{" "}
+              <span className="text-[#08665B]">JLPT N5–N1</span>,{" "}
+              <span className="text-[#CC785C]">JFT-Basic SSW</span> &amp;{" "}
+              <span className="text-[#08665B]">IM Japan</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#192741]/85 sm:text-base">
+              Semua kurikulum, bank soal interaktif, Simulasi CBT 250 poin, Tryout Resmi JLPT 180
+              poin, Kanji Canvas, audio Choukai, hingga AI Sensei dalam satu aplikasi web cepat —
+              siap diakses dari HP maupun Laptop.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <SignUpButton mode="modal">
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-2 rounded-2xl bg-[#08665B] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#065249]"
+                >
+                  Daftar Gratis Sekarang →
+                </button>
+              </SignUpButton>
+              <Link
+                href="/#harga"
+                className="inline-flex items-center gap-2 rounded-2xl border border-[#E6DFD8] bg-white/90 px-5 py-3.5 text-sm font-bold text-[#141413] shadow-xs backdrop-blur transition hover:border-[#CC785C]"
+              >
+                Lihat Paket &amp; Harga
+              </Link>
+            </div>
+
+            {/* Verified Stats Strip */}
+            <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {[
+                { val: "2.384", label: "Kanji N5–N1 + Kakijun" },
+                { val: "10.031", label: "Kosakata FSRS + Audio" },
+                { val: "1.400 Soal", label: "JFT-Basic + CBT 250pt" },
+                { val: "6 Bidang", label: "SSW 1 & TG2 Resmi" },
+              ].map((s) => (
+                <div
+                  key={s.label}
+                  className="rounded-2xl border border-[#E6DFD8]/80 bg-white/88 p-3 shadow-xs backdrop-blur"
+                >
+                  <div className="text-base font-black text-[#08665B] sm:text-lg">{s.val}</div>
+                  <div className="mt-0.5 text-[10.5px] font-semibold text-[#192741]/75">
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </QwenSvgHeroIllustration>
+      )}
+
       <main className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
         {!pricingOnly && (
           <>
-            {/* HERO */}
-            <section className="rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs sm:p-10">
-              <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_0.85fr]">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3.5 py-1 text-xs font-bold text-[#A9583E]">
-                    <Sparkles className="h-3.5 w-3.5" /> Platform Belajar Bahasa Jepang Lengkap · Berbahasa Indonesia
-                  </span>
-                  <h1 className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-[#141413] sm:text-5xl">
-                    Belajar dari Nol sampai Lulus{" "}
-                    <span className="text-[#08665B]">JLPT N5–N1</span>,{" "}
-                    <span className="text-[#CC785C]">JFT-Basic SSW</span> &amp;{" "}
-                    <span className="text-[#08665B]">IM Japan</span>
-                  </h1>
-                  <p className="mt-4 text-sm leading-relaxed text-[#192741]/75 sm:text-base">
-                    Semua kurikulum, bank soal interaktif, Simulasi CBT 250 poin, Tryout Resmi JLPT
-                    180 poin, Kanji Canvas, audio Choukai, hingga AI Sensei dalam satu aplikasi web
-                    cepat — siap diakses dari HP maupun Laptop.
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <SignUpButton mode="modal">
-                      <button
-                        type="button"
-                        className="inline-flex items-center gap-2 rounded-2xl bg-[#08665B] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#065249]"
-                      >
-                        Daftar Gratis Sekarang →
-                      </button>
-                    </SignUpButton>
-                    <Link
-                      href="/#harga"
-                      className="inline-flex items-center gap-2 rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] px-5 py-3.5 text-sm font-bold text-[#141413] transition hover:border-[#CC785C]"
-                    >
-                      Lihat Paket &amp; Harga
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Qwen-SVG Animated Interactive Hero Illustration */}
-                <QwenSvgHeroIllustration />
-              </div>
-
-              {/* Verified Stats Strip */}
-              <div className="mt-8 grid grid-cols-2 gap-3 border-t border-[#E6DFD8] pt-6 sm:grid-cols-4">
-                {[
-                  { val: "2.384", label: "Kanji N5–N1 + Kakijun SVG" },
-                  { val: "10.031", label: "Kosakata FSRS + Audio" },
-                  { val: "1.400 Soal", label: "Bank JFT-Basic + CBT 250pt" },
-                  { val: "5 Level", label: "Tryout Resmi JLPT N5–N1" },
-                ].map((s) => (
-                  <div key={s.label} className="rounded-2xl bg-[#FAF9F5] p-3.5">
-                    <div className="text-lg font-black text-[#08665B] sm:text-xl">{s.val}</div>
-                    <div className="mt-0.5 text-[11px] font-semibold text-[#192741]/70">
-                      {s.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </section>
 
             {/* 3 JALUR BELAJAR */}
             <section id="jalur" className="space-y-5">
