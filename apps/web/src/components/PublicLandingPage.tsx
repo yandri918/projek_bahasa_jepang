@@ -448,23 +448,23 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                   {[
                     {
                       icon: Plane,
-                      title: "IM Japan & Tokutei Ginou 2",
-                      desc: "3 tahun magang manufaktur IM Japan + operasional greenhouse di Tahara, Aichi (2023–sekarang, jalur JLPT N2).",
+                      title: "Alumni IM Japan & Tokutei Ginou 2",
+                      desc: "3 tahun magang di Jepang dan saat ini berkarier sebagai pemegang TG2 di Aichi, Jepang.",
                     },
                     {
                       icon: Cpu,
                       title: "B.Sc. Computer Engineering",
-                      desc: "Lulusan Teknik Komputer Utel University (2026) dengan IPK sempurna 10.0 / 10.0 & sertifikasi Software Testing.",
+                      desc: "Lulusan Teknik Komputer (Utel University) dengan fokus arsitektur web dan penjaminan kualitas sistem.",
                     },
                     {
                       icon: GraduationCap,
                       title: "S1 Ekonomi Pembangunan (UT)",
-                      desc: "Universitas Terbuka (2026, IPK 3.33) dengan riset empiris adopsi pembayaran digital QRIS UMKM (nilai 98,3/100).",
+                      desc: "Lulusan Ekonomi Pembangunan (Universitas Terbuka) dengan fokus pada ekosistem digital yang terjangkau.",
                     },
                     {
                       icon: Sparkles,
-                      title: "Applied AI & System Architect",
-                      desc: "AI Model Evaluator (Mercor) serta arsitek ekosistem AgriSensa (106 modul) dan KikuLog (Fine-tuned Llama-3.2).",
+                      title: "Praktisi Applied AI",
+                      desc: "Berpengalaman mengevaluasi dan membangun sistem AI terapan (AgriSensa & KikuLog) untuk kebutuhan belajar dan kerja nyata.",
                     },
                   ].map((cred) => {
                     const CredIcon = cred.icon;
