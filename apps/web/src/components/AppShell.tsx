@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { LearningProvider } from "./LearningProvider";
-import { SubscriptionProvider } from "./SubscriptionProvider";
+import { SubscriptionProvider, useSubscription } from "./SubscriptionProvider";
 import { RoutePaywallGuard } from "./RoutePaywallGuard";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -100,6 +100,8 @@ const MOBILE_PRIMARY_TABS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { isSignedIn } = useAuth();
+  const { entitlement } = useSubscription();
+  const isAdmin = entitlement.isAdmin;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerQuery, setDrawerQuery] = useState("");
   const [darkMode, setDarkMode] = useState(false);
@@ -276,7 +278,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     ? group.items.filter((i) => [i.label, i.href.slice(1), MENU_ALIASES[i.href] ?? ""].some((term) => term.toLowerCase().includes(q)))
                     : group.items,
                 })).filter((g) => g.items.length > 0);
-                const showAdmin = !q || "admin cms (no-code)".includes(q);
+                const showAdmin = isAdmin && (!q || "admin cms (no-code)".includes(q));
 
                 if (filteredGroups.length === 0 && !showAdmin) {
                   return (
@@ -438,16 +440,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <span className="text-[10px] opacity-65">{darkMode ? "Dark" : "Light"}</span>
           </button>
-          <Link
-            href="/admin"
-            className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
-              pathname === "/admin"
-                ? "border-[#08665B] bg-[#08665B] text-white"
-                : "border-[#192741]/12 bg-[#FAF8F3] text-[#192741]/80 hover:border-[#08665B]/40"
-            }`}
-          >
-            <ShieldCheck className="h-4 w-4" /> Admin CMS (No-Code)
-          </Link>
+          {isAdmin && (
+            <Link
+              href="/admin"
+              className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+                pathname === "/admin"
+                  ? "border-[#08665B] bg-[#08665B] text-white"
+                  : "border-[#192741]/12 bg-[#FAF8F3] text-[#192741]/80 hover:border-[#08665B]/40"
+              }`}
+            >
+              <ShieldCheck className="h-4 w-4" /> Admin CMS (No-Code)
+            </Link>
+          )}
           <div className="rounded-xl bg-[#FAF8F3] p-3 text-xs text-[#192741]/75">
             <div className="font-semibold text-[#192741]">AI Sensei</div>
             <p className="mt-1 leading-relaxed">

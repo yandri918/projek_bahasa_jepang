@@ -19,9 +19,11 @@ import {
   ShieldCheck,
   Trash2,
   Upload,
+  Users,
 } from "lucide-react";
+import { AdminSubscribersPanel } from "@/components/AdminSubscribersPanel";
 
-type AdminTab = "bunpou" | "kotoba" | "kanji" | "katalog";
+type AdminTab = "bunpou" | "kotoba" | "kanji" | "katalog" | "pelanggan";
 
 interface CmsCatalogItem {
   external_id: string;
@@ -567,7 +569,7 @@ export default function AdminCmsPage() {
           </div>
         )}
 
-        {/* 4 Clean Tabs */}
+        {/* 5 Clean Tabs */}
         <div className="mt-5 flex flex-wrap gap-1.5 rounded-xl bg-white p-1.5 text-xs font-bold">
           {(
             [
@@ -575,6 +577,7 @@ export default function AdminCmsPage() {
               { id: "kotoba", label: "2. Impor Kotoba (CSV)", icon: FileSpreadsheet },
               { id: "kanji", label: "3. Kurasi Kanji", icon: PenTool },
               { id: "katalog", label: `4. Katalog Tersimpan (${catalogItems.length})`, icon: Layers },
+              { id: "pelanggan", label: "5. Pelanggan & Langganan", icon: Users },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -1020,6 +1023,8 @@ export default function AdminCmsPage() {
           )}
         </div>
       )}
+
+      {tab === "pelanggan" && <AdminSubscribersPanel />}
     </div>
   );
 }
