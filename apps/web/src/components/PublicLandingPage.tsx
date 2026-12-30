@@ -42,18 +42,18 @@ function AnimeHero({ children }: { children: React.ReactNode }) {
 
   return (
     <section className="relative overflow-hidden bg-[#FAF9F5]">
-      <div className="relative aspect-[4/3] sm:aspect-video bg-cover bg-center lg:absolute lg:inset-0 lg:aspect-auto" style={{ backgroundImage: "url(/ai-sensei-anime.jpg)" }}>
+      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(/ai-sensei-anime.jpg)" }}>
         <video ref={video} muted loop playsInline preload="none" aria-hidden="true"
           poster="/ai-sensei-anime.jpg" src="/ai-sensei-anime.mp4"
           className="absolute inset-0 size-full object-cover"
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onError={() => setFailed(true)} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAF9F5] to-transparent to-35% sm:to-20% lg:bg-[linear-gradient(90deg,rgba(250,249,245,0.9),rgba(250,249,245,0.78)_43%,transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF9F5]/85 via-[#FAF9F5]/75 to-[#FAF9F5] lg:bg-[linear-gradient(90deg,rgba(250,249,245,0.9),rgba(250,249,245,0.78)_43%,transparent_70%)]" />
         <audio ref={music} src="/audio/mirai-e.mp3" loop preload="none"
           onPlaying={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
         <button type="button" aria-pressed={musicPlaying}
           aria-label={musicPlaying ? "Jeda lagu Mirai E oleh Kiroro" : "Putar lagu Mirai E oleh Kiroro"}
-          className="absolute right-3 top-3 z-10 flex min-h-11 min-w-11 justify-center sm:right-4 sm:top-4 items-center gap-2 rounded-full bg-black/65 sm:px-4 text-xs font-semibold text-white backdrop-blur-sm hover:bg-black/80"
+          className="absolute right-3 top-3 z-10 flex min-h-9 min-w-9 justify-center sm:right-4 sm:top-4 items-center gap-2 rounded-full bg-black/55 px-3 py-1.5 sm:px-4 text-xs font-semibold text-white backdrop-blur-sm hover:bg-black/75"
           onClick={async () => {
             const audio = music.current;
             if (!audio) return;
@@ -66,18 +66,18 @@ function AnimeHero({ children }: { children: React.ReactNode }) {
               setMusicError(true);
             }
           }}>
-          {musicPlaying ? <Pause size={16} /> : <Music size={16} />}
-          <span className={musicError ? "pr-3" : "hidden sm:inline"}>{musicError ? "Coba putar lagi" : "Mirai E · Kiroro"}</span>
+          {musicPlaying ? <Pause size={15} /> : <Music size={15} />}
+          <span className={musicError ? "pr-1" : "hidden sm:inline"}>{musicError ? "Coba putar lagi" : "Mirai E · Kiroro"}</span>
         </button>
         {!failed && (
           <button type="button" aria-label={playing ? "Jeda video" : "Putar video"}
-            className="absolute right-3 bottom-8 sm:right-4 sm:bottom-4 z-10 grid size-11 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80"
+            className="absolute right-3 bottom-3 sm:right-4 sm:bottom-4 z-10 grid size-8 place-items-center rounded-full bg-black/35 text-white/85 backdrop-blur-sm hover:bg-black/60"
             onClick={() => playing ? video.current?.pause() : void video.current?.play().catch(() => {})}>
-            {playing ? <Pause size={18} /> : <Play size={18} />}
+            {playing ? <Pause size={14} /> : <Play size={14} />}
           </button>
         )}
       </div>
-      <div className="relative mx-auto max-w-7xl -mt-4 px-5 pb-6 sm:mt-0 sm:py-6 sm:px-8 lg:py-16">
+      <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-8 sm:py-10 sm:px-8 lg:py-16">
         <div className="max-w-2xl lg:w-[52%]">{children}</div>
       </div>
     </section>
