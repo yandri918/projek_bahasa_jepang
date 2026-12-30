@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Sensei — Belajar Bahasa Jepang & Latihan Menulis Kanji (JLPT N5–N1)",
     description:
-      `Platform belajar bahasa Jepang lengkap: 2.384 Kanji, 10.031 Kosakata, ${BUNPOU_TOTAL} Tata Bahasa, simulasi JLPT & JFT-Basic, AI Sensei tutor, dan alat karier Jepang.`,
+      `Platform belajar bahasa Jepang lengkap: 2.384 Kanji, 8.999 Kosakata, ${BUNPOU_TOTAL} Tata Bahasa, simulasi JLPT & JFT-Basic, AI Sensei tutor, dan alat karier Jepang.`,
     url: "/",
     siteName: SITE_NAME,
     locale: "id_ID",

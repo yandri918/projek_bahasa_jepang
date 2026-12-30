@@ -111,7 +111,7 @@ const PRICING_PLANS = [
     desc: "Paket lengkap untuk pemula otodidak & mahasiswa yang mengejar sertifikat JLPT N5–N1.",
     features: [
       `Latihan menulis 2.384 kanji dan ${BUNPOU_TOTAL} pola tata bahasa`,
-      "Hafalkan 10.031 kosakata dengan jadwal pengulangan yang menyesuaikan kemajuanmu",
+      "Hafalkan 8.999 kosakata dengan jadwal pengulangan yang menyesuaikan kemajuanmu",
       "Minna I & II (bab 1–50) dan 8 paket latihan ulang",
       "Simulasi JLPT Sesuai Format Ujian N5–N1 dengan lembar jawaban digital (maksimal 180 poin)",
       "289 bank soal, catatan kesalahan, dan progres yang tersimpan otomatis",
@@ -280,7 +280,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
             <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {[
                 { val: "2.384", label: "Kanji dan urutan goresan" },
-                { val: "10.031", label: "Kosakata dengan audio" },
+                { val: "8.999", label: "Kosakata dengan audio" },
                 { val: "1.400 Soal", label: "Latihan JFT-Basic" },
                 { val: "6 Bidang", label: "Persiapan Ujian SSW 1 & TG2" },
               ].map((s) => (

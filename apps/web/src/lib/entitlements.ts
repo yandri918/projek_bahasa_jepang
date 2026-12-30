@@ -38,7 +38,7 @@ export const ROUTE_PAYWALL_RULES: readonly RoutePaywallRule[] = [
     highlights: [
       "25 Bab Minna no Nihongo II lengkap dengan penjelasan bahasa Indonesia",
       "Paket Ujian Fukushuu + audio & pembahasan rinci",
-      "Termasuk latihan menulis 2.384 kanji, pengulangan 10.031 kosakata, dan simulasi JLPT N5–N1",
+      "Termasuk latihan menulis 2.384 kanji, pengulangan 8.999 kosakata, dan simulasi JLPT N5–N1",
     ],
     primaryPlanId: "pro_jlpt_monthly",
     primaryLabel: "Aktifkan Pro JLPT · Rp 99.000/bln",
