@@ -51,7 +51,7 @@ export function SswPractice({sector}:{sector:SswSectorId}) {
           </div>
         </aside>
       )}
-      <p className="text-sm">Pilih sesi berisi maksimal 10 soal acak. Jumlah mencakup beberapa cara menguji istilah yang sama dan variasi angka. Latihan mandiri ini terpisah dari simulasi CBT.</p>
+      <p className="text-sm">Pilih sesi berisi maksimal 10 soal acak. Jumlah mencakup beberapa cara menguji istilah yang sama dan variasi angka. Latihan mandiri ini terpisah dari simulasi ujian berbasis komputer.</p>
       <div className="flex flex-wrap gap-2">
         {Array.from(new Set(items.map(item=>item.mode))).map(mode=>{
           const pool=items.filter(item=>item.mode===mode);

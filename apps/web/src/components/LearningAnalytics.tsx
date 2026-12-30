@@ -115,8 +115,8 @@ export function LearningAnalytics({
     try {
       const weakKanjiList = stats.weakKanji.map((k) => `${k.character}(${k.accuracy}%)`).join(", ");
       const prompt = `Analisis data pembelajaran bahasa Jepang saya dan berikan diagnosa singkat (Kekuatan, Titik Lemah, dan 3 Aksi Minggu Ini):
-- Kotoba FSRS diulas: ${stats.reviewedVocabCount} (dikuasai: ${stats.masteredVocabCount}, jatuh tempo: ${stats.dueVocabCount}, kartu sulit: ${stats.hardVocab.length})
-- Kanji Canvas lulus: ${stats.passedKanjiCount} (rata-rata akurasi goresan: ${stats.avgKanjiAcc}%, kanji perlu diulang: ${weakKanjiList || "belum ada"})
+- Kosakata diulas: ${stats.reviewedVocabCount} (dikuasai: ${stats.masteredVocabCount}, jatuh tempo: ${stats.dueVocabCount}, kartu sulit: ${stats.hardVocab.length})
+- Latihan Menulis Kanji lulus: ${stats.passedKanjiCount} (rata-rata akurasi goresan: ${stats.avgKanjiAcc}%, kanji perlu diulang: ${weakKanjiList || "belum ada"})
 - Unit 04 terakhir: ${u04Last ? `${u04Last.correct}/${u04Last.total} benar (${u04Last.xp} XP)` : "belum dikerjakan"}`;
 
       const res = await fetch("/api/sensei", {
@@ -143,7 +143,7 @@ export function LearningAnalytics({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#08665B]">
-            <CheckCircle2 className="h-4 w-4" /> Kotoba FSRS
+            <CheckCircle2 className="h-4 w-4" /> Kosakata
           </div>
           <div className="mt-2 text-2xl font-bold text-[#192741]">
             {stats.masteredVocabCount}{" "}
@@ -158,7 +158,7 @@ export function LearningAnalytics({
 
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-sm">
           <div className="flex items-center gap-2 text-xs font-semibold text-[#E77960]">
-            <PenTool className="h-4 w-4" /> Kanji Canvas
+            <PenTool className="h-4 w-4" /> Latihan Menulis Kanji
           </div>
           <div className="mt-2 text-2xl font-bold text-[#192741]">
             {stats.passedKanjiCount} lulus
@@ -188,7 +188,7 @@ export function LearningAnalytics({
             {stats.hardVocab.length + stats.weakKanji.length} item
           </div>
           <div className="mt-1 text-xs text-[#192741]/60">
-            {stats.hardVocab.length} Kotoba · {stats.weakKanji.length} Kanji perlu review
+            {stats.hardVocab.length} Kosakata · {stats.weakKanji.length} Kanji perlu review
           </div>
         </div>
       </div>
@@ -200,7 +200,7 @@ export function LearningAnalytics({
             <BarChart3 className="h-4 w-4 text-[#08665B]" /> Aktivitas Belajar 14 Hari Terakhir
           </div>
           <p className="mt-0.5 text-xs text-[#192741]/60">
-            Gabungan jumlah kartu Kotoba FSRS &amp; latihan goresan Kanji Canvas per hari.
+            Gabungan jumlah kartu Kosakata &amp; latihan goresan Latihan Menulis Kanji per hari.
           </p>
 
           <div className="mt-5 flex h-36 items-end gap-1.5">
@@ -232,7 +232,7 @@ export function LearningAnalytics({
               <Sparkles className="h-4 w-4 text-[#E77960]" /> Diagnosa AI Learning Coach (Gemini)
             </div>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/75">
-              Biarkan AI Sensei menganalisis data FSRS Kotoba, akurasi Kanji Canvas, dan progres
+              Biarkan AI Sensei menganalisis data kosakata, akurasi Latihan Menulis Kanji, dan progres
               latihanmu untuk memberikan saran perbaikan personal minggu ini.
             </p>
 
@@ -293,19 +293,19 @@ export function LearningAnalytics({
         <div className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-bold text-[#192741]">
-              Kartu Kotoba FSRS Tersulit (Sering Lupa)
+              Kosakata Tersulit (Sering Lupa)
             </h3>
             <Link
               href="/kotoba"
               className="inline-flex items-center gap-1 text-xs font-bold text-[#08665B] hover:underline"
             >
-              Ulas FSRS <ArrowRight className="h-3.5 w-3.5" />
+              Ulangi Kosakata <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           {stats.hardVocab.length === 0 ? (
             <p className="mt-3 text-xs text-[#192741]/60">
-              Belum ada kartu Kotoba bermasalah. Lanjutkan ulasan harian di menu{" "}
-              <strong>Kotoba</strong>.
+              Belum ada kartu Kosakata bermasalah. Lanjutkan ulasan harian di menu{" "}
+              <strong>Kosakata</strong>.
             </p>
           ) : (
             <div className="mt-3 space-y-1.5">
@@ -327,7 +327,7 @@ export function LearningAnalytics({
 
       {/* Recent Kanji Attempts Log */}
       <div className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-sm">
-        <h3 className="text-sm font-bold text-[#192741]">Riwayat Latihan Kanji Canvas Terbaru</h3>
+        <h3 className="text-sm font-bold text-[#192741]">Riwayat Latihan Menulis Kanji</h3>
         {kanjiHistory.length === 0 ? (
           <p className="mt-2 text-xs text-[#192741]/60">
             Belum ada riwayat. Tulis 1 kanji di tab <strong>Kanji</strong> lalu klik{" "}

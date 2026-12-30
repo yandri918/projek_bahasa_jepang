@@ -13,7 +13,7 @@ export default function SignUpPage() {
         </h1>
         <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/70">
           Buat akun gratis untuk membuka seluruh materi belajar bahasa Jepang (JLPT N5–N1,
-          JFT-Basic A2, IM Japan, &amp; Tryout Resmi).
+          JFT-Basic A2, IM Japan, &amp; Simulasi Ujian).
         </p>
       </div>
       <Suspense>

@@ -48,7 +48,7 @@ function buildQuestions(rows: CompactQ[]): FukushuuQuestion[] {
 export const PEMULA_FUKUSHUU_EXAMS: FukushuuExam[] = [
   {
     id: "fuk-1-8",
-    title: "Fukushuu 1 (Bab 1–8)",
+    title: "Pengulangan 1 (Bab 1–8)",
     jpTitle: "復習テスト（第1〜8課）",
     rangeLabel: "Bab 1–8 · 100 Poin",
     descriptionId:
@@ -79,7 +79,7 @@ export const PEMULA_FUKUSHUU_EXAMS: FukushuuExam[] = [
   },
   {
     id: "fuk-9-17",
-    title: "Fukushuu 2 (Bab 9–17)",
+    title: "Pengulangan 2 (Bab 9–17)",
     jpTitle: "復習テスト（第9〜17課）",
     rangeLabel: "Bab 9–17 · 100 Poin",
     descriptionId:
@@ -110,7 +110,7 @@ export const PEMULA_FUKUSHUU_EXAMS: FukushuuExam[] = [
   },
   {
     id: "fuk-18-25",
-    title: "Fukushuu 3 (Bab 18–25)",
+    title: "Pengulangan 3 (Bab 18–25)",
     jpTitle: "復習テスト（第18〜25課）",
     rangeLabel: "Bab 18–25 · 100 Poin",
     descriptionId:

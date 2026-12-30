@@ -115,7 +115,7 @@ export default function TesAwalPage() {
                 href="/kanji"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-[#08665B] px-4 py-2.5 text-sm font-bold text-[#08665B] hover:bg-[#08665B]/10"
               >
-                Buka Kanji Canvas
+                Buka Latihan Menulis Kanji
               </Link>
             </div>
           </div>

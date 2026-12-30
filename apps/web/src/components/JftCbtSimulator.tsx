@@ -136,7 +136,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
           id: `jft-cbt-${q.id}`,
           source: "simulasi",
           jlptLevel: 4,
-          categoryLabel: `JFT-Basic CBT · ${q.situation}`,
+          categoryLabel: `JFT-Basic · ${q.situation}`,
           promptJa: [q.contextJa ?? q.audioScriptJa ?? q.visualCaptionJa, q.promptJa].filter(Boolean).join("\n"),
           options: q.options,
           correctAnswer: q.correctAnswer,
@@ -373,7 +373,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
                 Skor internal = 10 + 240 × proporsi poin berbobot, dibulatkan. Target {JFT_SIMULATION_TARGET}/250. Hasil ini tidak menentukan kelulusan resmi.
               </p>
               <p>
-                <strong>Aturan Choukai:</strong> Transkrip audio disembunyikan saat ujian berlangsung dan otomatis dibuka pada layar pembahasan.
+                <strong>Aturan Menyimak:</strong> Transkrip audio disembunyikan saat ujian berlangsung dan otomatis dibuka pada layar pembahasan.
               </p>
             </div>
             <button
@@ -667,7 +667,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
           {/* Lembar Jawab Digital (LJD) 1–60 */}
           <aside className="rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 shadow-xs">
             <h3 className="text-xs font-bold tracking-wide text-[#141413] uppercase">
-              Lembar Jawab Digital (LJD)
+              Lembar Jawaban Digital
             </h3>
             <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-[#192741]/70">
               <span className="inline-flex items-center gap-1">
@@ -751,7 +751,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
                 Target internal AI Sensei {scoreResult.targetScore}/250. Skor latihan ini tidak menentukan kelulusan JFT-Basic.
                 <br />Benar <strong>{scoreResult.totalCorrect} / {scoreResult.totalQuestions} soal</strong>{" "}
                 · Kosong {questions.length - answeredCount} · Salah {answeredCount - scoreResult.totalCorrect} · Soal yang salah otomatis disimpan ke{" "}
-                <strong>Mistake Notebook</strong>.
+                <strong>Catatan Kesalahan</strong>.
               </p>
             </div>
 
@@ -798,10 +798,10 @@ function CbtSession({storageKey}: {storageKey: string}) {
               [
                 { id: "wrong", label: "Yang Salah / Kosong" },
                 { id: "all", label: "Semua (" + questions.length + ")" },
-                { id: "moji_goi", label: "Moji-Goi" },
-                { id: "kaiwa", label: "Kaiwa" },
-                { id: "choukai", label: "Choukai" },
-                { id: "dokkai", label: "Dokkai" },
+                { id: "moji_goi", label: "Huruf dan Kosakata" },
+                { id: "kaiwa", label: "Percakapan" },
+                { id: "choukai", label: "Menyimak" },
+                { id: "dokkai", label: "Membaca" },
               ] as const
             ).map((tab) => (
               <button
@@ -868,7 +868,7 @@ function CbtSession({storageKey}: {storageKey: string}) {
                     <div className="mt-2 rounded-xl bg-[#08665B]/5 p-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-bold text-[#08665B]">
-                          Transkrip Audio Choukai:
+                          Transkrip Audio Menyimak:
                         </span>
                         <button
                           type="button"

@@ -267,7 +267,7 @@ export default function ScanKanjiPage() {
       <section className="rounded-3xl bg-gradient-to-br from-[#08665B] via-[#0e5a63] to-[#192741] p-5 text-white shadow-sm sm:p-7">
         <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
           <Camera className="h-3.5 w-3.5 text-[#F6C48B]" />
-          AI Vision OCR · Gemini Live + Curriculum RAG
+          Kenali kanji dari foto dan pelajari artinya
         </div>
         <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
           Scan Kamera Kanji &amp; Teks Jepang
@@ -358,7 +358,7 @@ export default function ScanKanjiPage() {
                 onClick={handleCaptureFromCamera}
                 className="inline-flex items-center gap-2 rounded-2xl bg-[#08665B] px-6 py-3 text-sm font-extrabold text-white shadow-md transition hover:bg-[#065249]"
               >
-                <Sparkles className="h-4 w-4 text-[#F6C48B]" /> Jepret &amp; Scan Kanji Sekarang
+                <Sparkles className="h-4 w-4 text-[#F6C48B]" /> Jepret &amp; Pindai Kanji Sekarang
               </button>
             </div>
           </div>
@@ -465,7 +465,7 @@ export default function ScanKanjiPage() {
             </div>
           </section>
 
-          {/* 2. Word-by-Word Deep Explanation + AI RAG */}
+          {/* 2. Word-by-Word Deep Explanation + AI Sensei */}
           {result.words.length > 0 && (
             <section className="rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
               <h3 className="flex items-center gap-2 text-base font-extrabold text-[#192741]">
@@ -473,7 +473,7 @@ export default function ScanKanjiPage() {
                 Penjelasan Lanjutan per Kata ({result.words.length} kata)
               </h3>
               <p className="mt-0.5 text-xs text-[#192741]/65">
-                Klik tombol <strong>Jelaskan Versi Luas (AI + RAG)</strong> pada kata mana saja untuk mendalami nuansa, kolokasi, dan 3 contoh kalimat tambahan.
+                Klik tombol <strong>Jelaskan Lebih Lanjut</strong> pada kata mana saja untuk mendalami nuansa, kolokasi, dan 3 contoh kalimat tambahan.
               </p>
 
               <div className="mt-4 space-y-3">
@@ -586,7 +586,7 @@ export default function ScanKanjiPage() {
           {result.rag_sources.length > 0 && (
             <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-xs">
               <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#08665B]">
-                <Database className="h-3.5 w-3.5" /> Rujukan Database Kurikulum N5–N1 (RAG)
+                <Database className="h-3.5 w-3.5" /> Rujukan Database Kurikulum N5–N1
               </div>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {result.rag_sources.map((s) => (

@@ -141,14 +141,14 @@ export function SswFoodWorkspace() {
           <div className="text-[11px] text-[#192741]/60">HACCP, 5S, Alergen &amp; K3 Pabrik</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Kotoba Pabrik</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Kosakata Pabrik</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {FOOD_VOCAB_LIST.length} Kanji Wajib
           </div>
           <div className="text-[11px] text-[#192741]/60">Furigana + audio pelafalan ja-JP</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Aktif</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Skor latihan saat ini</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {checkedCount > 0
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
@@ -218,8 +218,8 @@ export function SswFoodWorkspace() {
         {(
           [
             { id: "materi", label: "1. Materi & Standar Suhu OTAFF (4 Bab)", icon: BookOpen },
-            { id: "kosakata", label: "2. Kotoba Pabrik Makanan (40 Kanji)", icon: ShieldCheck },
-            { id: "cbt", label: "3. Bank CBT OTAFF (600 Soal · 24 Paket)", icon: ClipboardCheck },
+            { id: "kosakata", label: "2. Kosakata Pabrik Makanan (40 Kanji)", icon: ShieldCheck },
+            { id: "cbt", label: "3. Simulasi Ujian OTAFF (600 Soal · 24 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -288,7 +288,7 @@ export function SswFoodWorkspace() {
                 sections: ch.sections,
                 examTipId: ch.examTipId,
                 extraContent: idx === 3 && <SswCalculator options={["ingredients","output","detergent"]} />,
-                practiceLabel: `Latihan CBT ${ch.code} (OTAFF)`,
+                practiceLabel: `Latihan Ujian ${ch.code} (OTAFF)`,
                 onPractice: () => {
                   setCbtPack(targetPack);
                   setTab("cbt");
@@ -373,7 +373,7 @@ export function SswFoodWorkspace() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-extrabold text-[#141413]">
-                  Pilih Paket Latihan CBT OTAFF Pengolahan Makanan (Total {FOOD_CBT_QUESTIONS.length}{" "}
+                  Pilih Paket Latihan OTAFF Pengolahan Makanan (Total {FOOD_CBT_QUESTIONS.length}{" "}
                   Soal · Bahasa Jepang + Furigana)
                 </div>
                 <p className="text-[11px] text-[#192741]/65">

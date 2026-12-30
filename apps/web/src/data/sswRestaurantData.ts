@@ -107,7 +107,7 @@ export const RESTAURANT_EXAM_PACKS: Array<{
   { id: "rp3", code: "Paket 3", group: "飲食物調理", label: "16 Teknik Potong Pisau (切り方)", desc: "輪切り, 半月切り, いちょう切り, 千切り, ささがき, かつらむき, 乱切り, dll." },
   { id: "rp4", code: "Paket 4", group: "衛生管理", label: "Higiene Dapur, Suhu & HACCP 3 Kelompok", desc: "Keracunan pangan, Norovirus, suhu simpan/masak, HACCP restoran & alergen" },
   { id: "rp5", code: "Paket 5", group: "接客全般", label: "Pelayanan (接客), Keigo, Meja & Komplain", desc: "7 ungkapan keigo, ojigi, tata meja Jepang, halal/alergi & penanganan komplain" },
-  { id: "rp6", code: "Paket 6", group: "K3 & Kotoba", label: "K3 Dapur Restoran & Kotoba OTAFF JP", desc: "Api minyak goreng, keselamatan pisau/gas & istilah Kanji ujian restoran" },
+  { id: "rp6", code: "Paket 6", group: "K3 & Kotoba", label: "K3 Dapur Restoran & Kosakata OTAFF JP", desc: "Api minyak goreng, keselamatan pisau/gas & istilah Kanji ujian restoran" },
   ...applied.packs,
 ];
 

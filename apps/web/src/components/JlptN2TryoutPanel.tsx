@@ -46,7 +46,7 @@ const SESSION_META: ReadonlyArray<{
 }> = [
   {
     id: "gengo",
-    title: "Sesi 1 · Moji・Goi & Bunpou",
+    title: "Sesi 1 · Huruf dan Kosakata & Tata Bahasa",
     shortTitle: "言語知識",
     jpTitle: "文字・語彙・文法",
     startIndex: 0,
@@ -54,7 +54,7 @@ const SESSION_META: ReadonlyArray<{
   },
   {
     id: "dokkai",
-    title: "Sesi 2 · Dokkai (Bacaan)",
+    title: "Sesi 2 · Membaca (Bacaan)",
     shortTitle: "読解",
     jpTitle: "短文・中文・統合・情報",
     startIndex: 25,
@@ -62,7 +62,7 @@ const SESSION_META: ReadonlyArray<{
   },
   {
     id: "choukai",
-    title: "Sesi 3 · Choukai (Audio)",
+    title: "Sesi 3 · Menyimak (Audio)",
     shortTitle: "聴解",
     jpTitle: "課題・ポイント・概要・即時",
     startIndex: 45,
@@ -229,11 +229,11 @@ export function JlptN2TryoutPanel() {
               Tryout JLPT N2 Lengkap (60 Soal · 3 Seksi × 60 Poin = 180)
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#192741]/75">
-              Mengikuti format penuh ujian <strong>JLPT N2</strong>: Moji-Goi (termasuk{" "}
-              <strong>語形成 / Pembentukan Kata</strong>), Bunpou (termasuk{" "}
-              <strong>★ Susun Kalimat</strong> &amp; Cloze), Dokkai (Tanbun, Chuubun,{" "}
+              Mengikuti format penuh ujian <strong>JLPT N2</strong>: Huruf dan Kosakata (termasuk{" "}
+              <strong>語形成 / Pembentukan Kata</strong>), Tata Bahasa (termasuk{" "}
+              <strong>★ Susun Kalimat</strong> &amp; Cloze), Membaca (Tanbun, Chuubun,{" "}
               <strong>Tougou Rikai A·B</strong>, &amp; Tabel Informasi), serta{" "}
-              <strong>Choukai Audio TTS</strong> (termasuk Gaiyou Rikai &amp; respons bisnis).
+              <strong>Menyimak Audio TTS</strong> (termasuk Gaiyou Rikai &amp; respons bisnis).
             </p>
           </div>
 
@@ -273,7 +273,7 @@ export function JlptN2TryoutPanel() {
               (言語知識, 読解, 聴解) masing-masing <strong>≥ {JLPT_N2_SECTION_PASS}/{JLPT_N2_SECTION_MAX}</strong>.
             </p>
             <p>
-              <strong>Waktu Acuan:</strong> 155 menit (105 mnt Gengo+Dokkai + 50 mnt Choukai) dengan LJD 1–60.
+              <strong>Waktu Acuan:</strong> 155 menit (105 mnt pengetahuan bahasa dan membaca + 50 mnt Menyimak) dengan lembar jawaban digital 1–60.
             </p>
           </div>
           <button
@@ -409,7 +409,7 @@ export function JlptN2TryoutPanel() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold text-[#08665B]">
-                      Audio Choukai JLPT N2 (ja-JP TTS)
+                      Audio Menyimak JLPT N2 (ja-JP TTS)
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#192741]/65">
                       Transkrip disembunyikan selama ujian dan dibuka di pembahasan.
@@ -596,7 +596,7 @@ export function JlptN2TryoutPanel() {
               </h2>
               <p className="mt-1 text-xs text-[#192741]/75">
                 Benar <strong>{scoreResult.totalCorrect} / {scoreResult.totalQuestions} soal</strong> ·
-                Soal salah otomatis masuk <strong>Mistake Notebook</strong>.
+                Soal salah otomatis masuk <strong>Catatan Kesalahan</strong>.
               </p>
             </div>
             <button

@@ -273,7 +273,7 @@ export const LPK_LEARNING_STAGES: readonly LpkLearningStage[] = [
       "Fondasi Minna I awal: Hiragana/Katakana, angka, jam, partikel dasar, kata sifat-i/na, dan perbandingan.",
     materialLinks: [
       { label: "Kurikulum Minna I (Bab 1–12)", href: "/pemula" },
-      { label: "Kanji Canvas N5", href: "/kanji" },
+      { label: "Latihan Menulis Kanji N5", href: "/kanji" },
     ],
     homeworkId: "lpk-pr-1",
     quizId: "lpk-uh-1",
@@ -286,8 +286,8 @@ export const LPK_LEARNING_STAGES: readonly LpkLearningStage[] = [
     summaryId:
       "Lanjutan Minna I: bentuk -te, izin/larangan, bentuk -nai, bentuk kamus, pengalaman (-ta koto), dan pengandaian (-tara).",
     materialLinks: [
-      { label: "Minna I Bab 13–25 & Fukushuu", href: "/pemula" },
-      { label: "Flashcard Kotoba FSRS", href: "/kotoba" },
+      { label: "Minna I Bab 13–25 & Pengulangan", href: "/pemula" },
+      { label: "Kartu Kosakata kartu hafalan", href: "/kotoba" },
     ],
     homeworkId: "lpk-pr-2",
     quizId: "lpk-uh-2",
@@ -300,8 +300,8 @@ export const LPK_LEARNING_STAGES: readonly LpkLearningStage[] = [
     summaryId:
       "Penguasaan Minna II (setara A2/N4): 〜んです, bentuk potensial, 〜てしまいます/おきます, saran 〜ほうがいい, pasif, kausatif, & keigo dasar.",
     materialLinks: [
-      { label: "Ujian Fukushuu Minna II (Bab 26–50)", href: "/pemula" },
-      { label: "Bank Bunpou N4", href: "/bunpou" },
+      { label: "Ujian Pengulangan Minna II (Bab 26–50)", href: "/pemula" },
+      { label: "Tata Bahasa N4", href: "/bunpou" },
     ],
     homeworkId: "lpk-pr-3",
     quizId: "lpk-uh-3",
@@ -314,8 +314,8 @@ export const LPK_LEARNING_STAGES: readonly LpkLearningStage[] = [
     summaryId:
       "Pemantapan penuh JFT-Basic A2: bank 1.400 soal, Irodori A2, Marugoto 494 Kanji, Ujian Akhir LPK, dan Simulasi CBT 250 Poin.",
     materialLinks: [
-      { label: "Bank 1.400 Soal & CBT JFT-Basic (250pt)", href: "/jft-basic" },
-      { label: "Tryout Resmi JLPT N4 (180pt)", href: "/simulasi?tab=n4_tryout" },
+      { label: "Bank 1.400 Soal & ujian berbasis komputer JFT-Basic (250pt)", href: "/jft-basic" },
+      { label: "Simulasi JLPT N4 Sesuai Format Ujian", href: "/simulasi?tab=n4_tryout" },
     ],
     homeworkId: "lpk-pr-4",
     quizId: "lpk-ujian-akhir",

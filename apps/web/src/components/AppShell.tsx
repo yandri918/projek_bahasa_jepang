@@ -40,7 +40,7 @@ const NAV_GROUPS = [
   {
     title: "Belajar Utama",
     items: [
-      { href: "/", label: "Hari Ini", icon: CalendarCheck },
+      { href: "/", label: "Beranda Belajar", icon: CalendarCheck },
       { href: "/belajar", label: "Belajar N5–N1", icon: BookOpen },
       { href: "/pemula", label: "Paket Pemula", icon: GraduationCap },
       { href: "/lanjutan", label: "Paket Lanjutan", icon: Award },
@@ -49,10 +49,10 @@ const NAV_GROUPS = [
   {
     title: "Latihan & Alat",
     items: [
-      { href: "/kotoba", label: "Flashcard Kotoba", icon: Layers },
-      { href: "/bunpou", label: "Bank Bunpou", icon: BookMarked },
-      { href: "/kanji", label: "Kanji Canvas", icon: PenTool },
-      { href: "/scan-kanji", label: "Scan Kanji", icon: Camera },
+      { href: "/kotoba", label: "Kartu Kosakata", icon: Layers },
+      { href: "/bunpou", label: "Tata Bahasa", icon: BookMarked },
+      { href: "/kanji", label: "Latihan Menulis Kanji", icon: PenTool },
+      { href: "/scan-kanji", label: "Pindai Kanji", icon: Camera },
       { href: "/simulasi", label: "Simulasi JLPT", icon: FileCheck2 },
       { href: "/sensei", label: "AI Sensei", icon: MessageCircle },
     ],
@@ -65,9 +65,9 @@ const NAV_GROUPS = [
       { href: "/jft-basic", label: "JFT-Basic", icon: Compass },
       { href: "/ssw", label: "Modul SSW", icon: HeartHandshake },
       { href: "/karier", label: "Karier", icon: Briefcase },
-      { href: "/kk-jepang", label: "Dokumen JP", icon: FileSpreadsheet },
+      { href: "/kk-jepang", label: "Dokumen Jepang", icon: FileSpreadsheet },
       { href: "/berita", label: "Berita Jepang", icon: Newspaper },
-      { href: "/sumber-belajar", label: "Sumber & YT", icon: Youtube },
+      { href: "/sumber-belajar", label: "Sumber Belajar", icon: Youtube },
     ],
   },
   {
@@ -78,6 +78,15 @@ const NAV_GROUPS = [
     ],
   },
 ];
+
+const MENU_ALIASES: Record<string, string> = {
+  "/kotoba": "flashcard kotoba fsrs kartu hafalan",
+  "/bunpou": "bank bunpou grammar",
+  "/kanji": "kanji canvas kakijun onyomi kunyomi",
+  "/simulasi": "tryout choukai dokkai menyimak membaca",
+  "/progres": "mistake notebook catatan kesalahan",
+  "/": "hari ini dashboard",
+};
 
 const NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
 
@@ -264,7 +273,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 const filteredGroups = NAV_GROUPS.map((group) => ({
                   ...group,
                   items: q
-                    ? group.items.filter((i) => i.label.toLowerCase().includes(q))
+                    ? group.items.filter((i) => [i.label, i.href.slice(1), MENU_ALIASES[i.href] ?? ""].some((term) => term.toLowerCase().includes(q)))
                     : group.items,
                 })).filter((g) => g.items.length > 0);
                 const showAdmin = !q || "admin cms (no-code)".includes(q);
@@ -440,9 +449,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <ShieldCheck className="h-4 w-4" /> Admin CMS (No-Code)
           </Link>
           <div className="rounded-xl bg-[#FAF8F3] p-3 text-xs text-[#192741]/75">
-            <div className="font-semibold text-[#192741]">AI Sensei · RAG Live</div>
+            <div className="font-semibold text-[#192741]">AI Sensei</div>
             <p className="mt-1 leading-relaxed">
-              Kanji Canvas lokal + Gemini RAG N5–N1 &amp; Dokumen Resmi Jepang.
+              Latih tulisan kanji dan tanyakan materi N5–N1.
             </p>
           </div>
         </div>

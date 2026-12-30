@@ -559,7 +559,7 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
   {
     id: "vid-choukai-nippontime",
     videoId: "7--yDgWK3-c",
-    title: "Latihan Choukai JLPT N4 Lengkap dengan Pembahasan",
+    title: "Latihan Menyimak JLPT N4 Lengkap dengan Pembahasan",
     channelName: "Nippon Time",
     channelHandle: "@nippontime6991",
     url: "https://www.youtube.com/watch?v=7--yDgWK3-c",
@@ -587,7 +587,7 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
   {
     id: "vid-n3-riki-maraton",
     videoId: "MCAMn98YyH0",
-    title: "JLPT N3 Bunpou Maraton Lengkap (Week 1–6) — 6 Jam Review Ujian",
+    title: "JLPT N3 Tata Bahasa Maraton Lengkap (Week 1–6) — 6 Jam Review Ujian",
     channelName: "Riki Bahasa Jepang (JLPT & JFT)",
     channelHandle: "@riki.bahasajepang",
     url: "https://www.youtube.com/watch?v=MCAMn98YyH0",
@@ -641,7 +641,7 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
   {
     id: "vid-kerja-kaigo",
     videoId: "rvraq-3oRKI",
-    title: "Kaiwa Kaigo — Percakapan Sehari-hari Perawatan Lansia di Jepang Ep. 1",
+    title: "Percakapan Kaigo — Percakapan Sehari-hari Perawatan Lansia di Jepang Ep. 1",
     channelName: "Kolaka Japan",
     channelHandle: "@KolakaJapan",
     url: "https://www.youtube.com/watch?v=rvraq-3oRKI",
@@ -947,7 +947,7 @@ export const CURATED_YOUTUBE_VIDEOS: CuratedYoutubeVideo[] = [
   {
     id: "vid-food-ringo",
     videoId: "BirWdM2eEkk",
-    title: "Latsol SSW Pengolahan Makanan (PM) + Hafalan Kotoba Terbaru",
+    title: "Latsol SSW Pengolahan Makanan (PM) + Hafalan Kosakata Terbaru",
     channelName: "Ringo Desu",
     channelHandle: "@RingoDesu1",
     url: "https://www.youtube.com/watch?v=BirWdM2eEkk",

@@ -189,10 +189,10 @@ export default function SimulasiJlptPage() {
 
   const sectionBreakdown = useMemo(() => {
     const sections: Array<{ id: ExamSection; label: string }> = [
-      { id: "moji", label: "Moji (Bacaan Kanji)" },
-      { id: "goi", label: "Goi (Kosakata)" },
-      { id: "bunpou", label: "Bunpou (Tata Bahasa)" },
-      { id: "dokkai", label: "Dokkai (Pemahaman bacaan)" },
+      { id: "moji", label: "Bacaan Kanji (Moji)" },
+      { id: "goi", label: "Kosakata (Goi)" },
+      { id: "bunpou", label: "Tata Bahasa (Bunpou)" },
+      { id: "dokkai", label: "Membaca (Pemahaman bacaan)" },
     ];
     return sections.map((sec) => {
       const qs = questions.filter((q) => q.section === sec.id);
@@ -216,8 +216,8 @@ export default function SimulasiJlptPage() {
             Simulasi &amp; Bank Soal Resmi JLPT (N5–N1)
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
-            Pilih <strong>Bank Soal Resmi (Arsip 2022–2023)</strong> dengan soal asli Moji, Goi,
-            Bunpou, &amp; Susun Bintang ★, atau gunakan <strong>Generator Simulasi Acak</strong>{" "}
+            Pilih <strong>Bank Soal Resmi (Arsip 2022–2023)</strong> dengan soal asli huruf, kosakata,
+            Tata Bahasa, &amp; Susun Bintang ★, atau gunakan <strong>Generator Simulasi Acak</strong>{" "}
             berbasis database lengkap.
           </p>
         </div>
@@ -299,7 +299,7 @@ export default function SimulasiJlptPage() {
                 : "text-[#192741]/75 hover:bg-[#FAF8F3]"
             }`}
           >
-            Choukai (Audio)
+            Menyimak (Audio)
           </button>
           <button
             type="button"

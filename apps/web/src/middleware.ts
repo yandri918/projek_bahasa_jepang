@@ -13,6 +13,7 @@ const PUBLIC_EXACT_PATHS = new Set([
   "/sitemap.xml",
   "/manifest.json",
   "/sw.js",
+  "/ai-sensei-anime.mp4",
 ]);
 
 function isPublicPath(pathname: string): boolean {

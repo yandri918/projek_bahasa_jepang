@@ -21,7 +21,68 @@ import {
   Sparkles,
   Volume2,
 } from "lucide-react";
-import { QwenSvgHeroIllustration } from "@/components/QwenSvgHeroIllustration";
+import { Music, Pause, Play } from "lucide-react";
+
+function AnimeHero({ children }: { children: React.ReactNode }) {
+  const video = React.useRef<HTMLVideoElement>(null);
+  const music = React.useRef<HTMLAudioElement>(null);
+  const [musicPlaying, setMusicPlaying] = useState(false);
+  const [musicError, setMusicError] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  React.useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const player = video.current;
+    if (!motion.matches) void player?.play().catch(() => {});
+    const stop = () => { if (motion.matches) player?.pause(); };
+    motion.addEventListener("change", stop);
+    return () => motion.removeEventListener("change", stop);
+  }, []);
+
+  return (
+    <section className="relative overflow-hidden bg-[#FAF9F5]">
+      <div className="relative aspect-[4/3] sm:aspect-video bg-cover bg-center lg:absolute lg:inset-0 lg:aspect-auto" style={{ backgroundImage: "url(/ai-sensei-anime.jpg)" }}>
+        <video ref={video} muted loop playsInline preload="none" aria-hidden="true"
+          poster="/ai-sensei-anime.jpg" src="/ai-sensei-anime.mp4"
+          className="absolute inset-0 size-full object-cover"
+          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
+          onError={() => setFailed(true)} />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAF9F5] to-transparent to-35% sm:to-20% lg:bg-[linear-gradient(90deg,rgba(250,249,245,0.9),rgba(250,249,245,0.78)_43%,transparent_70%)]" />
+        <audio ref={music} src="/audio/mirai-e.mp3" loop preload="none"
+          onPlaying={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
+        <button type="button" aria-pressed={musicPlaying}
+          aria-label={musicPlaying ? "Jeda lagu Mirai E oleh Kiroro" : "Putar lagu Mirai E oleh Kiroro"}
+          className="absolute right-3 top-3 z-10 flex min-h-11 min-w-11 justify-center sm:right-4 sm:top-4 items-center gap-2 rounded-full bg-black/65 sm:px-4 text-xs font-semibold text-white backdrop-blur-sm hover:bg-black/80"
+          onClick={async () => {
+            const audio = music.current;
+            if (!audio) return;
+            if (!audio.paused) return audio.pause();
+            setMusicError(false);
+            audio.volume = 0.4;
+            try {
+              await audio.play();
+            } catch {
+              setMusicError(true);
+            }
+          }}>
+          {musicPlaying ? <Pause size={16} /> : <Music size={16} />}
+          <span className={musicError ? "pr-3" : "hidden sm:inline"}>{musicError ? "Coba putar lagi" : "Mirai E · Kiroro"}</span>
+        </button>
+        {!failed && (
+          <button type="button" aria-label={playing ? "Jeda video" : "Putar video"}
+            className="absolute right-3 bottom-8 sm:right-4 sm:bottom-4 z-10 grid size-11 place-items-center rounded-full bg-black/60 text-white hover:bg-black/80"
+            onClick={() => playing ? video.current?.pause() : void video.current?.play().catch(() => {})}>
+            {playing ? <Pause size={18} /> : <Play size={18} />}
+          </button>
+        )}
+      </div>
+      <div className="relative mx-auto max-w-7xl -mt-4 px-5 pb-6 sm:mt-0 sm:py-6 sm:px-8 lg:py-16">
+        <div className="max-w-2xl lg:w-[52%]">{children}</div>
+      </div>
+    </section>
+  );
+}
 
 const PRICING_PLANS = [
   {
@@ -31,9 +92,9 @@ const PRICING_PLANS = [
     period: "selamanya",
     desc: "Cocok untuk mencoba kualitas materi, Hiragana/Katakana, dan tes penempatan awal.",
     features: [
-      "Hiragana & Katakana + Kanji Canvas N5",
-      "Kurikulum Pemula Bab 1–5 + 1 Paket Fukushuu",
-      "Placement Test & Berita NHK Reader",
+      "Belajar hiragana, katakana, dan menulis kanji N5",
+      "Bab 1–5 untuk pemula dan 1 paket latihan ulang",
+      "Tes kemampuan awal dan latihan membaca berita NHK",
       "Sampel soal JFT-Basic & 3× AI Sensei / hari",
     ],
     cta: "Mulai Gratis",
@@ -49,10 +110,11 @@ const PRICING_PLANS = [
     period: "/ bulan (atau Rp 249rb / 3 bln)",
     desc: "Paket lengkap untuk pemula otodidak & mahasiswa yang mengejar sertifikat JLPT N5–N1.",
     features: [
-      `2.384 Kanji Canvas · 10.031 Kotoba FSRS · ${BUNPOU_TOTAL} Bunpou`,
-      "Minna I & II lengkap (Bab 1–50 · 8 Paket Fukushuu)",
-      "Tryout Resmi JLPT N5, N4, N3, N2, N1 (Skor 180 + LJD)",
-      "289 Bank Soal + Mistake Notebook + Cloud Sync",
+      `Latihan menulis 2.384 kanji dan ${BUNPOU_TOTAL} pola tata bahasa`,
+      "Hafalkan 10.031 kosakata dengan jadwal pengulangan yang menyesuaikan kemajuanmu",
+      "Minna I & II (bab 1–50) dan 8 paket latihan ulang",
+      "Simulasi JLPT Sesuai Format Ujian N5–N1 dengan lembar jawaban digital (maksimal 180 poin)",
+      "289 bank soal, catatan kesalahan, dan progres yang tersimpan otomatis",
       "AI Sensei & Scan Kanji hingga 40× / hari",
     ],
     cta: "Daftar & Pilih Pro JLPT",
@@ -65,12 +127,12 @@ const PRICING_PLANS = [
     name: "Siap Kerja Jepang",
     badge: "Paling Populer · SSW & IM Japan",
     price: "Rp 149.000",
-    period: "/ bulan (Paket Lulus 4 Bln Rp 449rb)",
+    period: "/ bulan (Paket Intensif Persiapan Ujian 4 Bulan Rp 449rb)",
     desc: "Khusus calon pekerja Tokutei Ginou (SSW) & peserta IM Japan yang target lulus cepat.",
     features: [
       "Semua fitur Pro JLPT (N5–N1) + AI Sensei 150× / hari",
-      "6 Bidang SSW 1 + SSW 2 (TG2) · 1.000+ Soal CBT Bilingual & 20 Kalkulator",
-      "Bank 1.400 Soal JFT-Basic A2 + Simulasi CBT 250 Poin",
+      "6 bidang SSW 1 dan 2 (TG2), lebih dari 1.000 soal dalam dua bahasa, dan 20 kalkulator",
+      "1.400 soal JFT-Basic A2 dan simulasi ujian hingga 250 poin",
       "36 Bab Irodori A2 · 310 Kanji Challenge · 494 Marugoto",
       "Kyoukasho IM Japan (25 Bab + Seleksi Fisik/Matematika/Psikotes)",
       "Alat Karier & Generator Dokumen Resmi Jepang",
@@ -78,7 +140,7 @@ const PRICING_PLANS = [
     cta: "Daftar Paket Siap Kerja",
     checkoutPlanId: "siap_kerja_monthly",
     altCheckoutPlanId: "siap_kerja_4m",
-    altCheckoutLabel: "Paket Lulus 4 Bln · Rp 449rb",
+    altCheckoutLabel: "Paket Intensif Persiapan Ujian 4 Bulan · Rp 449rb",
     highlight: true,
   },
   {
@@ -92,7 +154,7 @@ const PRICING_PLANS = [
       "PR Siswa (Minna & Can-Do JFT) + Penilaian & Feedback Personal Sensei",
       "3 Ulangan Harian Minna I–II + Ujian Akhir Fokus JFT-Basic otomatis",
       "Rapor Resmi & Sertifikat Digital Siap Cetak PDF + Ekspor CSV",
-      "Manajemen multi-siswa per LPK (Clerk Org) & Simulasi CBT 250 Poin",
+      "Kelola siswa per LPK dan pantau latihan simulasi JFT-Basic",
     ],
     cta: "Daftar Akun LPK",
     checkoutPlanId: "lpk_monthly",
@@ -108,12 +170,12 @@ const FAQ_ITEMS = [
     a: "Tidak. Kamu bisa membuat akun gratis terlebih dahulu untuk mencoba platform dan melihat struktur materinya sebelum memutuskan upgrade.",
   },
   {
-    q: "Apakah materi JFT-Basic & Tryout JLPT dilengkapi audio Choukai?",
-    a: "Ya! Simulasi CBT JFT-Basic (50 atau 60 soal · Skor Simulasi) dan seluruh Tryout JLPT N5–N1 (Skor 180) dilengkapi audio Choukai ja-JP dan transkrip pada layar pembahasan.",
+    q: "Apakah simulasi JFT-Basic dan JLPT mencakup latihan menyimak?",
+    a: "Ya. Dengarkan rekaman bahasa Jepang saat mengerjakan soal. Setelah selesai, kamu bisa membaca teks percakapan di bagian pembahasan.",
   },
   {
     q: "Apakah bisa diakses dari HP Android maupun Laptop?",
-    a: "Bisa. Tampilan responsif untuk HP & desktop, dan progres belajarmu tersinkron otomatis ke database PostgreSQL per akun.",
+    a: "Bisa. Progres belajarmu tersimpan otomatis di akunmu. Masuk dengan akun yang sama untuk melanjutkan belajar di HP atau laptop.",
   },
   {
     q: "Metode pembayaran apa saja yang didukung untuk paket berbayar?",
@@ -131,14 +193,14 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
     <div className="min-h-screen bg-[#FAF9F5] text-[#141413]">
       {/* Public Top Navigation */}
       <header className="sticky top-0 z-40 border-b border-[#E6DFD8] bg-[#FAF9F5]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-1 px-3 py-2 sm:gap-4 sm:px-6 sm:py-3.5">
+          <Link href="/" className="flex items-center gap-1.5 whitespace-nowrap sm:gap-2.5">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#08665B] text-lg font-bold text-white shadow-xs">
               先
             </div>
             <div>
               <div className="text-base font-bold tracking-tight text-[#141413]">AI Sensei</div>
-              <div className="text-[11px] font-medium text-[#192741]/60">
+              <div className="hidden text-[11px] font-medium text-[#192741]/60 sm:block">
                 JLPT N5–N1 · JFT-Basic · IM Japan
               </div>
             </div>
@@ -163,7 +225,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
             <SignInButton mode="modal">
               <button
                 type="button"
-                className="rounded-xl border border-[#192741]/15 bg-white px-3.5 py-2 text-xs font-bold text-[#141413] transition hover:border-[#08665B]/40"
+                className="rounded-xl border border-[#192741]/15 bg-white px-2 py-2 sm:px-3.5 text-xs font-bold text-[#141413] transition hover:border-[#08665B]/40"
               >
                 Masuk
               </button>
@@ -171,7 +233,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
             <SignUpButton mode="modal">
               <button
                 type="button"
-                className="rounded-xl bg-[#08665B] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#065249]"
+                className="rounded-xl bg-[#08665B] px-2 sm:px-3.5 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[#065249]"
               >
                 Daftar Gratis
               </button>
@@ -181,35 +243,34 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
       </header>
 
       {!pricingOnly && (
-        <QwenSvgHeroIllustration fullBleed>
+        <AnimeHero>
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#CC785C]/15 px-3.5 py-1 text-xs font-bold text-[#A9583E] backdrop-blur">
-              <Sparkles className="h-3.5 w-3.5" /> Platform Belajar Bahasa Jepang Lengkap · Berbahasa Indonesia
+              <Sparkles className="h-3.5 w-3.5" /> <span><span className="hidden sm:inline">Platform </span>Belajar Bahasa Jepang<span className="hidden sm:inline"> Lengkap</span> · Berbahasa Indonesia</span>
             </span>
-            <h1 className="mt-4 text-3xl leading-tight font-extrabold tracking-tight text-[#141413] drop-shadow-xs sm:text-5xl">
+            <h1 className="mt-3 text-[clamp(1.5rem,7vw,1.875rem)] leading-tight sm:mt-4 font-extrabold tracking-tight text-[#141413] opacity-90 drop-shadow-xs sm:text-5xl">
               Belajar dari Nol sampai Lulus{" "}
               <span className="text-[#08665B]">JLPT N5–N1</span>,{" "}
-              <span className="text-[#CC785C]">JFT-Basic SSW</span> &amp;{" "}
+              <span className="text-[#CC785C]"><span className="max-sm:whitespace-nowrap">JFT-Basic</span> SSW</span> &amp;{" "}
               <span className="text-[#08665B]">IM Japan</span>
             </h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#192741]/85 sm:text-base">
-              Semua kurikulum, bank soal interaktif, Simulasi CBT 250 poin, Tryout Resmi JLPT 180
-              poin, Kanji Canvas, audio Choukai, hingga AI Sensei dalam satu aplikasi web cepat —
-              siap diakses dari HP maupun Laptop.
+              Belajar menulis kanji di layar HP, dengarkan percakapan bahasa Jepang, dan coba simulasi ujian.
+              Kalau ada yang belum kamu pahami, tanyakan langsung kepada AI Sensei.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-6">
               <SignUpButton mode="modal">
                 <button
                   type="button"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-[#08665B] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#065249]"
+                  className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-2xl bg-[#08665B] px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-[#065249]"
                 >
                   Daftar Gratis Sekarang →
                 </button>
               </SignUpButton>
               <Link
                 href="/#harga"
-                className="inline-flex items-center gap-2 rounded-2xl border border-white/65 bg-white/55 px-5 py-3.5 text-sm font-bold text-[#141413] shadow-xs backdrop-blur-sm transition hover:border-[#CC785C] hover:bg-white/75"
+                className="inline-flex w-full justify-center sm:w-auto items-center gap-2 rounded-2xl border border-white/65 bg-white/55 px-5 py-3.5 text-sm font-bold text-[#141413] shadow-xs backdrop-blur-sm transition hover:border-[#CC785C] hover:bg-white/75"
               >
                 Lihat Paket &amp; Harga
               </Link>
@@ -218,10 +279,10 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
             {/* Verified Stats Strip */}
             <div className="mt-7 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {[
-                { val: "2.384", label: "Kanji N5–N1 + Kakijun" },
-                { val: "10.031", label: "Kosakata FSRS + Audio" },
-                { val: "1.400 Soal", label: "JFT-Basic + CBT 250pt" },
-                { val: "6 Bidang", label: "SSW 1 & TG2 Resmi" },
+                { val: "2.384", label: "Kanji dan urutan goresan" },
+                { val: "10.031", label: "Kosakata dengan audio" },
+                { val: "1.400 Soal", label: "Latihan JFT-Basic" },
+                { val: "6 Bidang", label: "Persiapan Ujian SSW 1 & TG2" },
               ].map((s) => (
                 <div
                   key={s.label}
@@ -235,7 +296,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
               ))}
             </div>
           </div>
-        </QwenSvgHeroIllustration>
+        </AnimeHero>
       )}
 
       <main className="mx-auto max-w-6xl space-y-16 px-4 py-10 sm:px-6 sm:py-14">
@@ -263,7 +324,7 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#192741]/75">
                     36 Bab Irodori A2, 310 Kanji Nihongo Challenge, 494 Kata Marugoto, 1.400 soal
-                    pembahasan lengkap, dan <strong>Simulasi CBT 60 Menit (Skor Simulasi + LJD)</strong>.
+                    pembahasan lengkap, dan <strong>simulasi ujian 60 menit dengan lembar jawaban digital dan estimasi skor</strong>.
                   </p>
                 </div>
 
@@ -275,8 +336,8 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                     2. Jalur IM Japan (Pra-Keberangkatan)
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#192741]/75">
-                    Kyoukasho 25 Bab dasar, 16 Aisatsu harian, 24 kosakata keselamatan kerja{" "}
-                    <strong>K3 &amp; 5S pabrik</strong>, 8 skenario <strong>Horenso</strong>, dan
+                    25 bab dasar, 16 sapaan sehari-hari, 24 kosakata keselamatan kerja{" "}
+                    <strong>K3 &amp; 5S pabrik</strong>, 8 latihan melapor, memberi kabar, dan berkonsultasi di tempat kerja, dan
                     kuis evaluasi.
                   </p>
                 </div>
@@ -289,8 +350,8 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                     3. Jalur JLPT N5 sampai N1
                   </h3>
                   <p className="mt-2 text-xs leading-relaxed text-[#192741]/75">
-                    Kurikulum Minna I–II (Bab 1–50 · 8 Paket Fukushuu 160 soal), {BUNPOU_TOTAL} Bunpou, 289
-                    Bank Soal, serta <strong>Tryout Resmi JLPT N5, N4, N3, N2, N1 (Skor 180)</strong>.
+                    Minna I–II (bab 1–50), 8 paket latihan ulang berisi 160 soal, {BUNPOU_TOTAL} pola tata bahasa, 289
+                    Bank Soal, serta <strong>Simulasi JLPT Sesuai Format Ujian N5–N1 (Skor 180)</strong>.
                   </p>
                 </div>
               </div>
@@ -311,18 +372,18 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                 {[
                   {
                     icon: FileCheck2,
-                    title: "Simulasi CBT & LJD Realistis",
-                    desc: "Timer mundur, Lembar Jawab Digital 1–60, tombol Ragu-ragu, dan rumus skor resmi (250 untuk JFT, 180 untuk JLPT).",
+                    title: "Simulasi ujian dengan batas waktu",
+                    desc: "Isi lembar jawaban digital dan tandai soal yang masih membuatmu ragu. Estimasi skor simulasi mencapai 250 poin untuk JFT-Basic dan 180 poin untuk JLPT. Skor latihan ini bukan hasil ujian resmi.",
                   },
                   {
                     icon: Volume2,
-                    title: "Audio Choukai ja-JP + Transkrip",
-                    desc: "Latihan menyimak nyata dengan skrip tersembunyi selama ujian dan terbuka otomatis pada layar pembahasan.",
+                    title: "Latihan menyimak dengan teks percakapan",
+                    desc: "Dengarkan percakapan tanpa melihat teks saat ujian. Setelah selesai, baca teksnya untuk memeriksa bagian yang terlewat.",
                   },
                   {
                     icon: PenTool,
-                    title: "Kanji Canvas & Scan Kamera",
-                    desc: "Latihan menulis guratan 2.384 Kanji langsung di layar HP/tablet plus fitur scan kanji dari foto.",
+                    title: "Belajar menulis kanji langsung di layar HP",
+                    desc: "Ikuti urutan goresan untuk menulis 2.384 kanji di HP atau tablet. Kamu juga bisa memindai kanji dari foto.",
                   },
                   {
                     icon: Cpu,
@@ -331,8 +392,8 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                   },
                   {
                     icon: ShieldCheck,
-                    title: "Cloud Sync PostgreSQL + Mistake Notebook",
-                    desc: "Soal yang salah otomatis dicatat untuk diulang, dan skor terbaikmu sinkron antara HP & laptop.",
+                    title: "Pelajari kembali kesalahanmu",
+                    desc: "Soal yang kamu jawab salah otomatis masuk ke daftar latihan ulang. Progres dan skor terbaikmu tersimpan di akun yang sama di semua perangkat.",
                   },
                   {
                     icon: Building2,

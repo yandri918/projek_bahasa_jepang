@@ -232,7 +232,7 @@ export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConf
               <strong>Syarat Lulus Resmi JLPT N{config.level}:</strong> Skor total{" "}
               <strong>≥ {config.passTotal}/180</strong>{" "}
               {config.scoringMode === "two_bucket_120_60"
-                ? "+ Gengo·Dokkai ≥ 38/120 & Choukai ≥ 19/60."
+                ? "+ Pengetahuan Bahasa dan Membaca ≥ 38/120 & Menyimak ≥ 19/60."
                 : "+ ketiga seksi (言語知識, 読解, 聴解) masing-masing ≥ 19/60."}
             </p>
             <p>
@@ -384,7 +384,7 @@ export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConf
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold text-[#08665B]">
-                      Audio Choukai JLPT N{config.level} (ja-JP TTS)
+                      Audio Menyimak JLPT N{config.level} (ja-JP TTS)
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#192741]/65">
                       Transkrip disembunyikan selama ujian dan dibuka di pembahasan.
@@ -565,7 +565,7 @@ export function JlptOfficialTryoutPanel({ config }: { config: OfficialTryoutConf
               </h2>
               <p className="mt-1 text-xs text-[#192741]/75">
                 Benar <strong>{scoreResult.totalCorrect} / {scoreResult.totalQuestions} soal</strong> ·
-                Tersimpan otomatis ke Mistake Notebook &amp; Cloud.
+                Tersimpan otomatis ke Catatan Kesalahan &amp; Cloud.
               </p>
             </div>
             <button

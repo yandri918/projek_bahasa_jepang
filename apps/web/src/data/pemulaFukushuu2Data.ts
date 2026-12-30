@@ -18,7 +18,7 @@ export const PEMULA_FUKUSHUU_BOOK2_EXAMS: FukushuuExam[] = [
   {
     id: "fuk2-26-33",
     book: "II",
-    title: "Fukushuu 4 (Bab 26–33)",
+    title: "Pengulangan 4 (Bab 26–33)",
     jpTitle: "復習テスト（第26〜33課）",
     rangeLabel: "Bab 26–33 · 100 Poin",
     descriptionId:
@@ -50,7 +50,7 @@ export const PEMULA_FUKUSHUU_BOOK2_EXAMS: FukushuuExam[] = [
   {
     id: "fuk2-34-41",
     book: "II",
-    title: "Fukushuu 5 (Bab 34–41)",
+    title: "Pengulangan 5 (Bab 34–41)",
     jpTitle: "復習テスト（第34〜41課）",
     rangeLabel: "Bab 34–41 · 100 Poin",
     descriptionId:
@@ -82,7 +82,7 @@ export const PEMULA_FUKUSHUU_BOOK2_EXAMS: FukushuuExam[] = [
   {
     id: "fuk2-42-50",
     book: "II",
-    title: "Fukushuu 6 (Bab 42–50)",
+    title: "Pengulangan 6 (Bab 42–50)",
     jpTitle: "復習テスト（第42〜50課）",
     rangeLabel: "Bab 42–50 · 100 Poin",
     descriptionId:

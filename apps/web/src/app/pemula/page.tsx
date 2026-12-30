@@ -154,7 +154,7 @@ export default function PaketPemulaPage() {
             href="/kotoba"
             className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
           >
-            <BookOpen className="h-3.5 w-3.5" /> Bank Kotoba N5
+            <BookOpen className="h-3.5 w-3.5" /> Bank Kosakata N5
           </Link>
           <Link
             href="/lanjutan"
@@ -234,7 +234,7 @@ export default function PaketPemulaPage() {
                 activeSection === "chapters" ? "text-white/80" : "text-[#192741]/65"
               }`}
             >
-              Kosakata (325 kata), pola kalimat, jebakan umum, 75 Renshuu, 125 soal &amp; AI RAG.
+              Kosakata (325 kata), pola kalimat, jebakan umum, 75 Latihan, 125 soal &amp; AI Sensei.
             </p>
           </div>
         </button>
@@ -260,7 +260,7 @@ export default function PaketPemulaPage() {
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 text-sm font-extrabold">
               <ClipboardCheck className="h-4 w-4 shrink-0" />
-              Ujian Fukushuu (8 Paket)
+              Ujian Pengulangan (8 Paket)
             </div>
             <p
               className={`mt-0.5 text-xs ${

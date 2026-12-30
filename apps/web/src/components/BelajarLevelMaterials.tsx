@@ -158,7 +158,7 @@ export function BelajarLevelMaterials({
             <div>
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-[#192741]">
                 <Layers className="h-4 w-4 text-[#08665B]" />
-                Kotoba Lengkap JLPT N{level} ({filteredVocab.length} kata)
+                Kosakata (言葉・Kotoba) JLPT N{level} ({filteredVocab.length} kata)
               </h2>
               <p className="text-[11px] text-[#192741]/60">
                 Terbagi per kelas kata + audio pelafalan + penjelasan mendalam AI Sensei.
@@ -168,7 +168,7 @@ export function BelajarLevelMaterials({
               href={`/kotoba?level=${level}`}
               className="inline-flex items-center gap-1 rounded-xl bg-[#08665B]/10 px-3 py-1.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B] hover:text-white"
             >
-              Latih Flashcard FSRS <ArrowRight className="h-3.5 w-3.5" />
+              Latihan Kartu Kosakata <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
@@ -298,7 +298,7 @@ export function BelajarLevelMaterials({
             <div>
               <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-[#192741]">
                 <BookMarked className="h-4 w-4 text-[#08665B]" />
-                Tata Bahasa (Bunpou) Lengkap JLPT N{level} ({filteredBunpou.length} pola)
+                Tata Bahasa (文法・Bunpou) Lengkap JLPT N{level} ({filteredBunpou.length} pola)
               </h2>
               <p className="text-[11px] text-[#192741]/60">
                 Pola kalimat, rumus pembentukan, contoh audio, dan penjelasan luas AI Sensei.
@@ -336,7 +336,7 @@ export function BelajarLevelMaterials({
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full bg-[#08665B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
-                  JLPT N{level} · Bunpou
+                  JLPT N{level} · Tata Bahasa
                 </span>
                 {b.formation && (
                   <span className="rounded-lg bg-[#FAF8F3] px-2.5 py-0.5 text-[11px] font-semibold text-[#192741]/75">
@@ -395,7 +395,7 @@ export function BelajarLevelMaterials({
               onClick={() => setVisibleCount((c) => c + 25)}
               className="rounded-xl border border-[#08665B] px-5 py-2.5 text-xs font-bold text-[#08665B] hover:bg-[#08665B]/10"
             >
-              Muat 25 Pola Bunpou Lagi ({filteredBunpou.length - visibleCount} tersisa)
+              Muat 25 Pola Tata Bahasa Lagi ({filteredBunpou.length - visibleCount} tersisa)
             </button>
           </div>
         )}
@@ -436,7 +436,7 @@ export function BelajarLevelMaterials({
               href={`/kanji?level=${level}`}
               className="shrink-0 rounded-xl bg-[#08665B] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#065249]"
             >
-              Kanji Canvas
+              Latihan Menulis Kanji
             </Link>
           </div>
         </div>

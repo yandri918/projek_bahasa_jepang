@@ -143,7 +143,7 @@ export function ChoukaiWorkspace() {
         id: `choukai:${current.id}`,
         source: "simulasi",
         jlptLevel: current.jlptLevel,
-        categoryLabel: `Choukai N${current.jlptLevel} · ${current.categoryLabel}`,
+        categoryLabel: `Menyimak N${current.jlptLevel} · ${current.categoryLabel}`,
         promptJa: current.questionJa,
         promptSub: current.questionId,
         passageJa: current.scriptLines.map((l) => `${l.speaker}: ${l.ja}`).join("\n"),
@@ -173,7 +173,7 @@ export function ChoukaiWorkspace() {
           <div>
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#08665B]">
               <Headphones className="h-3.5 w-3.5" />
-              Choukai Interaktif JLPT N5–N1 · 25 Paket Audio Multi-Suara
+              Latihan Menyimak (聴解・Choukai) JLPT N5–N1 · 25 Paket Audio Multi-Suara
             </div>
             <h2 className="mt-1.5 text-lg font-extrabold text-[#192741]">
               Latihan Mendengar (聴解) dengan Audio TTS &amp; Transkrip
@@ -409,7 +409,7 @@ export function ChoukaiWorkspace() {
               compact
               itemKind="bunpou"
               itemKey={`choukai-${current.id}`}
-              title={`Choukai N${level}: ${current.situationId}`}
+              title={`Menyimak N${level}: ${current.situationId}`}
               reading={current.questionJa}
               meaningId={current.explanationId}
               jlptLevel={level}

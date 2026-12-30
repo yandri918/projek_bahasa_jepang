@@ -102,13 +102,13 @@ function defaultExamDate(): string {
 }
 
 const WEEK_DAYS = [
-  { key: "senin", label: "Senin", focus: "Kotoba FSRS + Bunpou Baru", href: "/kotoba" },
-  { key: "selasa", label: "Selasa", focus: "Kanji Canvas + Penjelasan AI RAG", href: "/kanji" },
-  { key: "rabu", label: "Rabu", focus: "Bunpou + Koreksi Sakubun AI Sensei", href: "/bunpou" },
-  { key: "kamis", label: "Kamis", focus: "Kotoba FSRS + Roleplay Kaiwa (Irodori)", href: "/sensei" },
-  { key: "jumat", label: "Jumat", focus: "Kanji Canvas + JFT-Basic / Latihan Unit", href: "/jft-basic" },
+  { key: "senin", label: "Senin", focus: "Kosakata + Tata Bahasa Baru", href: "/kotoba" },
+  { key: "selasa", label: "Selasa", focus: "Latihan Menulis Kanji + Penjelasan AI Sensei", href: "/kanji" },
+  { key: "rabu", label: "Rabu", focus: "Tata Bahasa + Koreksi Karangan AI Sensei", href: "/bunpou" },
+  { key: "kamis", label: "Kamis", focus: "Kosakata + Latihan Percakapan (Irodori)", href: "/sensei" },
+  { key: "jumat", label: "Jumat", focus: "Latihan Menulis Kanji + JFT-Basic / Latihan Unit", href: "/jft-basic" },
   { key: "sabtu", label: "Sabtu", focus: "Mini Simulasi JLPT / Soal Adaptif AI", href: "/simulasi" },
-  { key: "minggu", label: "Minggu", focus: "Review Ringan FSRS & Evaluasi Mingguan", href: "/kotoba" },
+  { key: "minggu", label: "Minggu", focus: "Ulangi Kosakata & Evaluasi Mingguan", href: "/kotoba" },
 ];
 
 export function StudyPlanner({
@@ -201,7 +201,7 @@ export function StudyPlanner({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          prompt: `Buatkan strategi belajar mingguan singkat (3 poin konkret) untuk target ${spec.label}, sisa ${metrics.daysLeft} hari menuju ujian, durasi ${dailyMinutes} menit/hari (${daysPerWeek} hari/minggu). Progres saat ini: ${vocabReviewedCount} kosakata FSRS diulas, ${passedKanjiCount} kanji lulus canvas. Kuota harian: ${metrics.vocabPerDay} kotoba, ${metrics.kanjiPerDay} kanji, ${metrics.bunpouPerDay} bunpou.`,
+          prompt: `Buatkan strategi belajar mingguan singkat (3 poin konkret) untuk target ${spec.label}, sisa ${metrics.daysLeft} hari menuju ujian, durasi ${dailyMinutes} menit/hari (${daysPerWeek} hari/minggu). Progres saat ini: ${vocabReviewedCount} kosakata diulas, ${passedKanjiCount} kanji lulus canvas. Kuota harian: ${metrics.vocabPerDay} kotoba, ${metrics.kanjiPerDay} kanji, ${metrics.bunpouPerDay} bunpou.`,
           contextType: "tutor",
           targetLevel: spec.jlptLevel,
         }),
@@ -228,8 +228,8 @@ export function StudyPlanner({
               Atur Target Ujian &amp; Kuota Belajar Harian
             </h2>
             <p className="mt-1 text-xs text-[#192741]/65">
-              Rencana tersimpan otomatis di perangkat Anda dan menyesuaikan jumlah Kotoba, Kanji,
-              serta Bunpou yang perlu dikuasai sebelum hari ujian.
+              Rencana tersimpan otomatis di perangkat Anda dan menyesuaikan jumlah Kosakata, Kanji,
+              serta Tata Bahasa yang perlu dikuasai sebelum hari ujian.
             </p>
           </div>
           <button
@@ -307,7 +307,7 @@ export function StudyPlanner({
         </div>
 
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-sm">
-          <div className="text-xs font-semibold text-[#08665B]">Kuota Kotoba / Hari</div>
+          <div className="text-xs font-semibold text-[#08665B]">Kuota Kosakata / Hari</div>
           <div className="mt-2 text-2xl font-bold text-[#192741]">
             {metrics.vocabPerDay} kata
           </div>
@@ -317,9 +317,9 @@ export function StudyPlanner({
         </div>
 
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-sm">
-          <div className="text-xs font-semibold text-[#E77960]">Kuota Kanji &amp; Bunpou</div>
+          <div className="text-xs font-semibold text-[#E77960]">Kuota Kanji &amp; Tata Bahasa</div>
           <div className="mt-2 text-2xl font-bold text-[#192741]">
-            {metrics.kanjiPerDay} Kanji · {metrics.bunpouPerDay} Bunpou
+            {metrics.kanjiPerDay} Kanji · {metrics.bunpouPerDay} Tata Bahasa
           </div>
           <div className="mt-0.5 text-[11px] text-[#192741]/60">
             Per sesi belajar ({dailyMinutes} menit)
@@ -386,7 +386,6 @@ export function StudyPlanner({
           <div className="mt-4 rounded-2xl border border-[#08665B]/25 bg-[#08665B]/5 p-4 text-xs leading-relaxed text-[#192741]">
             <div className="mb-1 flex items-center gap-1.5 font-bold text-[#08665B]">
               <Sparkles className="h-3.5 w-3.5 text-[#E77960]" /> Rekomendasi Strategi AI Sensei
-              (Gemini + RAG)
             </div>
             <p className="whitespace-pre-line">{aiAdvice}</p>
           </div>
@@ -425,7 +424,7 @@ export function StudyPlanner({
                       {day.label} · {dailyMinutes} menit
                     </div>
                     <div className="text-xs text-[#192741]/70">
-                      {day.focus} ({metrics.vocabPerDay} Kotoba, {metrics.kanjiPerDay} Kanji)
+                      {day.focus} ({metrics.vocabPerDay} Kosakata, {metrics.kanjiPerDay} Kanji)
                     </div>
                   </div>
                 </button>

@@ -45,11 +45,11 @@ const SESSION_META: Record<JlptLevel, { session: string; count: number }> = {
 
 const SECTION_LABELS: Record<"all" | BankSoalSection, string> = {
   all: "Semua Bagian",
-  moji: "Moji (Kanji)",
-  goi: "Goi (Kosakata)",
-  bunpou: "Bunpou",
+  moji: "Huruf (Kanji)",
+  goi: "Kosakata (Goi)",
+  bunpou: "Tata Bahasa (Bunpou)",
   star: "Bintang ★",
-  dokkai: "Dokkai & Wacana",
+  dokkai: "Membaca (Dokkai)",
 };
 
 const bankCache = new Map<JlptLevel, BankSoalItem[]>();
@@ -211,7 +211,7 @@ export function BankSoalResmiWorkspace() {
               Bank Soal Resmi JLPT · 289 Soal Terverifikasi (2022–2023)
             </div>
             <h2 className="mt-1.5 text-lg font-extrabold text-[#192741]">
-              Arsip Soal Asli JLPT N5–N1 (Moji · Goi · Bunpou · Bintang ★ · Dokkai)
+              Arsip Soal Asli JLPT N5–N1 (Huruf · Kosakata · Tata Bahasa · Bintang ★ · Membaca)
             </h2>
           </div>
 

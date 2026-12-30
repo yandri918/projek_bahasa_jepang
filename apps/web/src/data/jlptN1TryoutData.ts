@@ -127,7 +127,7 @@ export const JLPT_N1_TRYOUT_CONFIG: OfficialTryoutConfig = {
   level: 1,
   title: "Tryout JLPT N1 Lengkap (60 Soal · 3 Seksi × 60 = 180)",
   subtitle:
-    "Format resmi JLPT N1 (100% soal orisinal tingkat lanjut): 25 soal Gengo Chishiki (Kanji, Konteks, Sinonim, Pemakaian, Bunpou N1, ★ Susun Kalimat, Cloze), 20 soal Dokkai (Tanbun, Chuubun, Tougou Rikai A·B, Shuchou Rikai, Tabel Beasiswa), dan 15 soal Choukai Audio TTS ja-JP.",
+    "Simulasi JLPT N1 (100% soal orisinal tingkat lanjut): 25 soal Pengetahuan Bahasa (Kanji, Konteks, Sinonim, Pemakaian, Tata Bahasa N1, ★ Susun Kalimat, Cloze), 20 soal Membaca (Tanbun, Chuubun, Tougou Rikai A·B, Shuchou Rikai, Tabel Beasiswa), dan 15 soal Menyimak Audio TTS ja-JP.",
   storageKey: "ai_sensei_jlpt_n1_tryout_best_v1",
   durationMinutes: 165,
   passTotal: 100,
@@ -141,9 +141,9 @@ export const JLPT_N1_TRYOUT_CONFIG: OfficialTryoutConfig = {
     { col1: "④ 短期学会派遣助成", col2: "給付・最大15万円（一時金）", col3: "修士・博士課程", col4: "不問", col5: "国際学会での発表採択通知が必要。" },
   ],
   sessions: [
-    { id: "gengo", title: "Sesi 1 · Moji・Goi & Bunpou", shortTitle: "言語知識", jpTitle: "文字・語彙・文法", startIndex: 0, count: 25 },
-    { id: "dokkai", title: "Sesi 2 · Dokkai (Bacaan N1)", shortTitle: "読解", jpTitle: "短文・中文・統合・主張・情報", startIndex: 25, count: 20 },
-    { id: "choukai", title: "Sesi 3 · Choukai (Audio N1)", shortTitle: "聴解", jpTitle: "課題・ポイント・概要・即時", startIndex: 45, count: 15 },
+    { id: "gengo", title: "Sesi 1 · Huruf dan Kosakata & Tata Bahasa", shortTitle: "言語知識", jpTitle: "文字・語彙・文法", startIndex: 0, count: 25 },
+    { id: "dokkai", title: "Sesi 2 · Membaca (Bacaan N1)", shortTitle: "読解", jpTitle: "短文・中文・統合・主張・情報", startIndex: 25, count: 20 },
+    { id: "choukai", title: "Sesi 3 · Menyimak (Audio N1)", shortTitle: "聴解", jpTitle: "課題・ポイント・概要・即時", startIndex: 45, count: 15 },
   ],
   questions: N1_QUESTIONS,
 };

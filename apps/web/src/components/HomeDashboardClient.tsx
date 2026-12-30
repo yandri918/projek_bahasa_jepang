@@ -177,7 +177,7 @@ export function HomeDashboardClient() {
               <strong className="text-[#F6C48B]">
                 {nextUnit.code} — {nextUnit.titleId}
               </strong>
-              . Semua progres unit, kartu FSRS, Kanji Canvas, dan Bank Soal 289 soal tersimpan
+              . Semua progres unit, kartu kosakata, latihan menulis kanji, dan hasil latihan soal tersimpan
               otomatis.
             </p>
           </div>
@@ -261,14 +261,14 @@ export function HomeDashboardClient() {
           className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs transition hover:border-[#08665B]/50"
         >
           <div className="flex items-center justify-between text-xs font-bold text-[#192741]/60">
-            <span>FSRS Jatuh Tempo</span>
+            <span>Kartu untuk Diulang</span>
             <Layers className="h-4 w-4 text-[#E77960]" />
           </div>
           <div className="mt-2 text-2xl font-extrabold text-[#192741]">{dueCount}</div>
           <div className="mt-1 text-[11px] font-semibold text-[#192741]/60">
             {reviewedVocabCount > 0
               ? `${reviewedVocabCount} kata pernah diulas`
-              : "Mulai ulas Kotoba"}
+              : "Mulai ulas Kosakata"}
           </div>
         </Link>
 
@@ -284,7 +284,7 @@ export function HomeDashboardClient() {
           <div className="mt-1 text-[11px] font-semibold text-[#192741]/60">
             {kanjiHistory.length > 0
               ? `Terakhir: ${kanjiHistory[0].character} (${kanjiHistory[0].accuracy}%)`
-              : "Latih di Kanji Canvas"}
+              : "Latih Tulisan Kanji"}
           </div>
         </Link>
 
@@ -346,7 +346,7 @@ export function HomeDashboardClient() {
             {
               done: doneSimToday,
               title: "Uji Bank Soal Resmi JLPT",
-              sub: "289 soal Moji, Goi, Bunpou & Dokkai",
+              sub: "289 soal huruf, kosakata, tata bahasa, dan membaca",
               href: "/simulasi",
               cta: "Mulai Uji",
             },
@@ -394,7 +394,7 @@ export function HomeDashboardClient() {
             </span>
           </div>
           <h2 className="mt-3.5 text-base font-bold text-[#192741] group-hover:text-[#08665B]">
-            Bank Bunpou N5–N1
+            Tata Bahasa N5–N1
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[#192741]/70">
             Rumus sambungan, contoh ber-furigana, pola pembanding, dan koreksi kalimat AI Sensei.
@@ -414,7 +414,7 @@ export function HomeDashboardClient() {
             </span>
           </div>
           <h2 className="mt-3.5 text-base font-bold text-[#192741] group-hover:text-[#08665B]">
-            Scan Kanji &amp; Foto Teks
+            Pindai Kanji &amp; Foto Teks
           </h2>
           <p className="mt-1 text-xs leading-relaxed text-[#192741]/70">
             Arahkan kamera ke papan, kemasan, atau dokumen Jepang untuk baca furigana &amp; arti

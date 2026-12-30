@@ -94,7 +94,7 @@ export const ARCHIVE_DIRECT_PDFS: ArchivePdfItem[] = [
   },
   {
     id: "script-n2",
-    title: "Kompilasi Script Choukai N2 (2010–2022)",
+    title: "Kompilasi Script Menyimak N2 (2010–2022)",
     levelLabel: "N2",
     levelKey: "n2",
     category: "script_choukai",
@@ -103,7 +103,7 @@ export const ARCHIVE_DIRECT_PDFS: ArchivePdfItem[] = [
   },
   {
     id: "script-n1",
-    title: "Kompilasi Script Choukai N1 (2010–2022)",
+    title: "Kompilasi Script Menyimak N1 (2010–2022)",
     levelLabel: "N1",
     levelKey: "n1",
     category: "script_choukai",

@@ -104,14 +104,14 @@ export function SswHotelWorkspace() {
           <div className="text-[11px] text-[#192741]/60">Front · Humas · Sekkyaku · F&amp;B · K3</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Bank CBT CAIPT</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Simulasi Ujian CAIPT</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
-            {HOTEL_CBT_QUESTIONS.length} Soal CBT
+            {HOTEL_CBT_QUESTIONS.length} Soal ujian berbasis komputer
           </div>
           <div className="text-[11px] text-[#192741]/60">{HOTEL_EXAM_PACKS.length} Paket × 25 Soal (JP + ID)</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Aktif</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Skor latihan saat ini</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {checkedCount > 0
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
@@ -127,7 +127,7 @@ export function SswHotelWorkspace() {
           [
             {
               id: "cbt",
-              label: `1. Latihan CBT Hotel (${HOTEL_CBT_QUESTIONS.length} Soal · ${HOTEL_EXAM_PACKS.length} Paket)`,
+              label: `1. Simulasi Ujian Perhotelan (${HOTEL_CBT_QUESTIONS.length} Soal · ${HOTEL_EXAM_PACKS.length} Paket)`,
               icon: ClipboardCheck,
             },
             {
@@ -224,7 +224,7 @@ export function SswHotelWorkspace() {
                 titleJa: part.titleJa,
                 summaryId: part.summaryId,
                 sections: part.sections,
-                practiceLabel: `Latihan CBT Terkait (${part.partLabel})`,
+                practiceLabel: `Latihan Ujian Terkait (${part.partLabel})`,
                 onPractice: () => {
                   setCbtPack(targetPack);
                   setTab("cbt");
@@ -355,7 +355,7 @@ export function SswHotelWorkspace() {
         </div>
       )}
 
-      {/* Latihan CBT Hotel */}
+      {/* Latihan Ujian Hotel */}
       {tab === "cbt" && (
         <div className="space-y-4">
           {/* Exam Language Mode Switcher */}
@@ -363,7 +363,7 @@ export function SswHotelWorkspace() {
             <div className="flex items-center gap-2">
               <BedDouble className="h-4 w-4 shrink-0 text-[#08665B]" />
               <div className="text-xs text-[#192741]">
-                <strong>Format Ujian Resmi CAIPT Perhotelan:</strong> Latihan soal CBT berbahasa{" "}
+                <strong>Format Ujian Resmi CAIPT Perhotelan:</strong> Latihan soal ujian berbasis komputer berbahasa{" "}
                 <strong>Jepang (Kanji + Furigana)</strong> dengan opsi terjemahan Indonesia.
               </div>
             </div>

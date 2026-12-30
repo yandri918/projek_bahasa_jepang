@@ -203,11 +203,11 @@ export default function SswModulePage() {
               <HeartHandshake className="h-3.5 w-3.5" /> Modul Tokutei Ginou (特定技能 · SSW)
             </span>
             <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#141413] sm:text-2xl">
-              Persiapan Ujian Keterampilan SSW — 6 Bidang Aktif · 3.600 Soal CBT + 1.000 Latihan TG2
+              Persiapan Ujian Keterampilan SSW — 6 Bidang Aktif · 3.600 soal latihan + 1.000 Latihan TG2
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
               Ekosistem terpadu setelah lulus <strong>JFT-Basic A2</strong>: pelajari materi resmi
-              bidang kerja Jepang, glosarium istilah profesi, dialog kerja nyata, dan simulasi CBT
+              bidang kerja Jepang, glosarium istilah profesi, dialog kerja nyata, dan simulasi ujian berbasis komputer
               berstandar Prometric.
             </p>
           </div>
@@ -276,7 +276,7 @@ export default function SswModulePage() {
 
       {(selectedSector === "agriculture" || selectedSector === "livestock") && (
         <div className="flex gap-2 rounded-2xl bg-stone-100 p-2 text-sm font-bold">
-          {["TG1 · Materi & CBT", "TG2 · Materi & 500 soal"].map((label,i)=>(
+          {["TG1 · Materi & ujian berbasis komputer", "TG2 · Materi & 500 soal"].map((label,i)=>(
             <button key={label} type="button" aria-pressed={tg2 === !!i}
               onClick={()=>setTg2(!!i)}
               className={"flex-1 rounded-xl p-3 "+(tg2 === !!i ? "bg-[#08665B] text-white":"text-[#192741]")}>{label}</button>
@@ -319,12 +319,12 @@ export default function SswModulePage() {
             <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
               <div className="text-[11px] font-semibold text-[#192741]/60">Istilah &amp; Dialog</div>
               <div className="mt-1 text-base font-extrabold text-[#192741]">
-                {KAIGO_CHAPTER_1_VOCAB.length} Istilah · {KAIGO_CHAPTER_1_DIALOGUES.length} Kaiwa
+                {KAIGO_CHAPTER_1_VOCAB.length} Istilah · {KAIGO_CHAPTER_1_DIALOGUES.length} Percakapan
               </div>
               <div className="text-[11px] text-[#192741]/60">Lengkap audio pelafalan ja-JP</div>
             </div>
             <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-                <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT terpilih</div>
+                <div className="text-[11px] font-semibold text-[#192741]/60">Skor ujian berbasis komputer terpilih</div>
               <div className="mt-1 text-base font-extrabold text-[#192741]">
                 {checkedCount > 0 ? `${scorePct}% (${correctCount}/${filteredQuestions.length})` : "Belum dikerjakan"}
               </div>
@@ -392,8 +392,8 @@ export default function SswModulePage() {
               [
                 { id: "materi", label: "1. Materi Lengkap Bab 1–4", icon: BookOpen },
                 { id: "kosakata", label: "2. Glosarium Kaigo (24)", icon: Sparkles },
-                { id: "kaiwa", label: "3. Kaiwa Panti Lansia", icon: MessageSquare },
-                { id: "cbt", label: `4. Bank CBT Kaigo (${allKaigoQuestions.length} Soal)`, icon: ClipboardCheck },
+                { id: "kaiwa", label: "3. Percakapan Panti Lansia", icon: MessageSquare },
+                { id: "cbt", label: `4. Simulasi Ujian Kaigo (${allKaigoQuestions.length} Soal)`, icon: ClipboardCheck },
                 {
                   id: "nihongo",
                   label: `5. Bahasa Jepang Kaigo N4 (${KAIGO_NIHONGO_TOTAL_WORDS} Kata)`,
@@ -442,7 +442,7 @@ export default function SswModulePage() {
                       },
                     ],
                     examTipId: sub.examTipId,
-                    practiceLabel: "Latihan CBT Bab 1 (Dasar Kaigo)",
+                    practiceLabel: "Latihan Ujian Bab 1 (Dasar Kaigo)",
                     onPractice: () => {
                       setCbtPack("bab1");
                       setTab("cbt");
@@ -461,7 +461,7 @@ export default function SswModulePage() {
                       titleId: mod.titleId,
                       titleJa: mod.titleJa,
                       sections: mod.sections,
-                      practiceLabel: `Latihan CBT ${mod.chapterCode}`,
+                      practiceLabel: `Latihan Ujian ${mod.chapterCode}`,
                       onPractice: () => {
                         setCbtPack(packId);
                         setTab("cbt");
@@ -695,11 +695,11 @@ export default function SswModulePage() {
             </div>
           )}
 
-          {/* Latihan CBT Kaigo */}
+          {/* Latihan Ujian Kaigo */}
           {tab === "cbt" && (
             <div className="space-y-4">
               <section id="kaigo-packs" className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4 text-sm">
-                <label className="block font-bold">Pilih paket CBT Kaigo
+                <label className="block font-bold">Pilih paket ujian berbasis komputer Kaigo
                   <select value={cbtPack} className="mt-2 block w-full rounded-xl border bg-white p-3"
                     onChange={e=>{setCbtPack(e.target.value as KaigoPackId | "all"); setKaigoPage(0);}}>
                     {KAIGO_EXAM_PACKS.map(pk=><option key={pk.id} value={pk.id}>{pk.titleId}</option>)}

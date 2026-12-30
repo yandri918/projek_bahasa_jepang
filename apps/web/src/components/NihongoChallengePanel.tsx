@@ -307,7 +307,7 @@ export function NihongoChallengePanel() {
                   href={`/kanji?level=${activeLesson.part === "N5" ? 5 : 4}`}
                   className="inline-flex items-center gap-1.5 rounded-xl border border-[#192741]/15 bg-[#FAF8F3] px-3 py-2 text-xs font-bold text-[#192741] hover:border-[#08665B]"
                 >
-                  <PenTool className="h-3.5 w-3.5 text-[#08665B]" /> Latih Tulis di Kanji Canvas
+                  <PenTool className="h-3.5 w-3.5 text-[#08665B]" /> Latih Tulis di Latihan Menulis Kanji
                 </Link>
               </div>
             </div>

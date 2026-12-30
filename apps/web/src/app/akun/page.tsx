@@ -227,7 +227,7 @@ export default function AkunPage() {
                   </p>
                   <p className="text-[11px] text-[#192741]/60">
                     {cloudStatus === "saved"
-                      ? "Tersimpan otomatis di Railway PostgreSQL lintas perangkat"
+                      ? "Progres tersimpan otomatis dan bisa dibuka di perangkat lain dengan akun yang sama"
                       : "Periksa status sinkronisasi di bagian atas halaman."}
                   </p>
                 </div>
@@ -255,7 +255,7 @@ export default function AkunPage() {
             className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 transition hover:border-[#08665B]/40"
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#A9583E]">
-              <Compass className="h-3.5 w-3.5" /> Skor Simulasi Terbaik · JFT-Basic CBT
+              <Compass className="h-3.5 w-3.5" /> Skor Simulasi Terbaik · JFT-Basic
             </div>
             <p className="mt-1.5 text-xl font-black text-[#141413]">
               {stats.jftCbtBest !== null ? `${stats.jftCbtBest} / 250` : "Belum ujian"}
@@ -268,7 +268,7 @@ export default function AkunPage() {
             className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 transition hover:border-[#08665B]/40"
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#08665B]">
-              <ClipboardCheck className="h-3.5 w-3.5" /> Fukushuu Minna I–II
+              <ClipboardCheck className="h-3.5 w-3.5" /> Pengulangan Minna I–II
             </div>
             <p className="mt-1.5 text-xl font-black text-[#141413]">{stats.fukushuuDone} / 8 Paket</p>
             <p className="text-[11px] text-[#192741]/60">Bab 1–50 (160 soal)</p>
@@ -290,10 +290,10 @@ export default function AkunPage() {
             className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4 transition hover:border-[#08665B]/40"
           >
             <div className="flex items-center gap-1.5 text-xs font-bold text-[#08665B]">
-              <PenTool className="h-3.5 w-3.5" /> Kanji &amp; Kotoba
+              <PenTool className="h-3.5 w-3.5" /> Kanji &amp; Kosakata
             </div>
             <p className="mt-1.5 text-xl font-black text-[#141413]">
-              {stats.kanjiPassed} Kanji · {stats.fsrsCards} FSRS
+              {stats.kanjiPassed} Kanji · {stats.fsrsCards} kartu hafalan
             </p>
             <p className="text-[11px] text-[#192741]/60">{stats.kanjiAttempts} latihan kanvas</p>
           </Link>
@@ -302,7 +302,7 @@ export default function AkunPage() {
         {/* Tryout JLPT N5-N1 Row */}
         <div className="mt-4">
           <p className="mb-2 text-xs font-bold text-[#192741]/65 uppercase">
-            Skor Terbaik Tryout Resmi JLPT (180 Poin)
+            Estimasi Skor Terbaik Simulasi JLPT (maks. 180 poin)
           </p>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {(
@@ -332,7 +332,7 @@ export default function AkunPage() {
         {placementLocal && placementLocal.length > 0 && (
           <div className="mt-4 rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4">
             <p className="flex items-center gap-1.5 text-xs font-bold text-[#141413]">
-              <Layers className="h-3.5 w-3.5 text-[#08665B]" /> Hasil Placement Test Terakhir
+              <Layers className="h-3.5 w-3.5 text-[#08665B]" /> Hasil Tes Kemampuan Awal Terakhir
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {placementLocal.map((rec) => (

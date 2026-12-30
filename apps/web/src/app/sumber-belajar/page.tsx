@@ -124,7 +124,7 @@ export default function SumberBelajarPage() {
         <div className="mt-4 rounded-2xl border border-[#08665B]/20 bg-[#FAF8F3] p-4">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#08665B]">
             <Sparkles className="h-3.5 w-3.5 text-[#E77960]" /> Nemu Frasa Baru di YouTube? Bedah
-            Langsung dengan AI Sensei (RAG)
+            Langsung dengan AI Sensei
           </div>
           <form
             onSubmit={handleAnalyzePhrase}

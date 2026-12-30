@@ -12,8 +12,8 @@ export default function SignInPage() {
           Masuk ke AI Sensei
         </h1>
         <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/70">
-          Daftar atau masuk terlebih dahulu untuk mengakses kurikulum JLPT N5–N1, Simulasi CBT
-          JFT-Basic, Kyoukasho IM Japan, Kanji Canvas, dan AI Sensei.
+          Daftar atau masuk terlebih dahulu untuk mengakses kurikulum JLPT N5–N1, Simulasi Ujian
+          JFT-Basic, Kyoukasho IM Japan, Latihan Menulis Kanji, dan AI Sensei.
         </p>
       </div>
       <Suspense>

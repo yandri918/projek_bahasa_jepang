@@ -92,7 +92,7 @@ export default function KanjiPage() {
           setHasMore(data.hasMore);
           setDataSourceLabel(
             `JLPT N${level} · ${data.total.toLocaleString("id-ID")} kanji (${
-              data.source === "postgres" ? "PostgreSQL + Cache" : "Server Cache"
+              data.source === "postgres" ? "Materi online" : "Salinan materi online"
             }${data.cmsCount > 0 ? " · +CMS" : ""})`
           );
           return;
@@ -240,10 +240,10 @@ export default function KanjiPage() {
       {/* Interactive Canvas */}
       <KanjiCanvas kanji={activeKanji} onAttemptComplete={handleAttemptComplete} />
 
-      {/* AI + RAG Deep-Dive Explanation for Active Kanji */}
+      {/* AI Sensei Deep-Dive Explanation for Active Kanji */}
       <div className="rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-sm">
         <div className="text-sm font-bold text-[#192741]">
-          Penjelasan Luas Kanji「{activeKanji.character}」(N{activeKanji.jlpt_level}) · AI + RAG
+          Penjelasan Luas Kanji「{activeKanji.character}」(N{activeKanji.jlpt_level}) · AI Sensei
         </div>
         <p className="mt-0.5 text-xs text-[#192741]/65">
           Dapatkan bedah radikal, cerita mnemonik, kata majemuk (jukugo), kanji mirip, dan 3 contoh

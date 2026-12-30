@@ -253,7 +253,7 @@ export function PemulaFukushuuPanel() {
                 <p className="text-xs text-[#3D3D3A]">
                   {totalScore >= exam.passingScore
                     ? "Lulus evaluasi! (+40 XP) Kamu siap melanjutkan ke tahap berikutnya."
-                    : `Target kelulusan ${exam.passingScore} poin. Soal yang salah sudah dicatat otomatis ke Mistake Notebook.`}
+                    : `Target kelulusan ${exam.passingScore} poin. Soal yang salah sudah dicatat otomatis ke Catatan Kesalahan.`}
                 </p>
               </div>
             </div>

@@ -68,7 +68,7 @@ describe("Original JLPT N4 Tryout (60 questions · 180-point scoring)", () => {
   });
 
   it("formats timer cleanly", () => {
-    expect(formatN4Timer(125 * 60)).toBe("125:00");
+    expect(formatN4Timer(115 * 60)).toBe("115:00");
     expect(formatN4Timer(9)).toBe("00:09");
   });
 });

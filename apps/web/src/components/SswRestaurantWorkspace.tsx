@@ -138,14 +138,14 @@ export function SswRestaurantWorkspace() {
           <div className="text-[11px] text-[#192741]/60">3 Pilar JF + K3 Dapur</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Kotoba &amp; Bank CBT</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Kosakata &amp; Simulasi Ujian</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {RESTAURANT_VOCAB_LIST.length} Istilah · {RESTAURANT_CBT_QUESTIONS.length} Soal
           </div>
           <div className="text-[11px] text-[#192741]/60">24 Paket × 25 Soal (Full JP + ID)</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Aktif</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Skor latihan saat ini</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {checkedCount > 0
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
@@ -208,12 +208,12 @@ export function SswRestaurantWorkspace() {
             { id: "materi", label: "1. Materi 3 Pilar & Tabel Cepat (Bab 1–4)", icon: BookOpen },
             {
               id: "kosakata",
-              label: `2. Kotoba Restoran (${RESTAURANT_VOCAB_LIST.length} Istilah JP)`,
+              label: `2. Kosakata Restoran (${RESTAURANT_VOCAB_LIST.length} Istilah JP)`,
               icon: Sparkles,
             },
             {
               id: "cbt",
-              label: `3. Bank CBT OTAFF (${RESTAURANT_CBT_QUESTIONS.length} Soal · 24 Paket)`,
+              label: `3. Simulasi Ujian OTAFF (${RESTAURANT_CBT_QUESTIONS.length} Soal · 24 Paket)`,
               icon: ClipboardCheck,
             },
           ] as const
@@ -254,7 +254,7 @@ export function SswRestaurantWorkspace() {
                 summaryId: ch.summaryId,
                 sections: ch.sections,
                 examTipId: ch.examTipId,
-                practiceLabel: `Latihan CBT ${ch.code} (OTAFF)`,
+                practiceLabel: `Latihan Ujian ${ch.code} (OTAFF)`,
                 onPractice: () => {
                   setCbtPack(targetPack);
                   setTab("cbt");

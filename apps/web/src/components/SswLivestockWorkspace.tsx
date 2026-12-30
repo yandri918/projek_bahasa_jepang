@@ -135,14 +135,14 @@ export function SswLivestockWorkspace() {
           <div className="text-[11px] text-[#192741]/60">Termasuk tabel angka wajib ASAT</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Kotoba Peternakan</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Kosakata Peternakan</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {LIVESTOCK_VOCAB_LIST.length} Istilah Wajib
           </div>
           <div className="text-[11px] text-[#192741]/60">Furigana + audio pelafalan ja-JP</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Aktif</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Skor latihan saat ini</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {checkedCount > 0
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
@@ -212,8 +212,8 @@ export function SswLivestockWorkspace() {
         {(
           [
             { id: "materi", label: "1. Materi & Angka Wajib (4 Bab)", icon: BookOpen },
-            { id: "kosakata", label: "2. Kotoba Peternakan (36 Istilah)", icon: Table2 },
-            { id: "cbt", label: "3. Bank CBT Peternakan (500 Soal · 20 Paket)", icon: ClipboardCheck },
+            { id: "kosakata", label: "2. Kosakata Peternakan (36 Istilah)", icon: Table2 },
+            { id: "cbt", label: "3. Simulasi Ujian Peternakan (500 Soal · 20 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -284,7 +284,7 @@ export function SswLivestockWorkspace() {
                 sections: ch.sections,
                 examTipId: ch.examTipId,
                 extraContent: <SswCalculator options={idx === 0 ? ["milk","dry"] : idx === 1 ? ["gain","feed"] : idx === 2 ? ["wean","gain"] : ["eggs","feed"]} />,
-                practiceLabel: `Latihan CBT ${ch.code} (Paket ${idx + 1})`,
+                practiceLabel: `Latihan Ujian ${ch.code} (Paket ${idx + 1})`,
                 onPractice: () => {
                   setCbtPack(targetPack);
                   setTab("cbt");
@@ -369,7 +369,7 @@ export function SswLivestockWorkspace() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-extrabold text-[#141413]">
-                  Pilih Paket Latihan CBT ASAT Peternakan (Total {LIVESTOCK_CBT_QUESTIONS.length} Soal)
+                  Pilih Paket Latihan ASAT Peternakan (Total {LIVESTOCK_CBT_QUESTIONS.length} Soal)
                 </div>
                 <p className="text-[11px] text-[#192741]/65">
                   Pilih jawaban lalu klik &quot;Cek Jawaban&quot; untuk melihat pembahasan lengkap.

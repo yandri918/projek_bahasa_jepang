@@ -120,7 +120,7 @@ export const JLPT_N3_TRYOUT_CONFIG: OfficialTryoutConfig = {
   level: 3,
   title: "Tryout JLPT N3 Lengkap (60 Soal · 3 Seksi × 60 = 180)",
   subtitle:
-    "Format resmi JLPT N3 (100% soal orisinal): 25 soal Gengo Chishiki (Moji-Goi & Bunpou ★), 20 soal Dokkai (Tanbun, Chuubun, Choubun, Tabel Info), dan 15 soal Choukai Audio TTS ja-JP.",
+    "Simulasi JLPT N3 (100% soal orisinal): 25 soal Pengetahuan Bahasa (Huruf dan Kosakata & Tata Bahasa ★), 20 soal Membaca (Tanbun, Chuubun, Choubun, Tabel Info), dan 15 soal Menyimak Audio TTS ja-JP.",
   storageKey: "ai_sensei_jlpt_n3_tryout_best_v1",
   durationMinutes: 140,
   passTotal: 95,
@@ -134,9 +134,9 @@ export const JLPT_N3_TRYOUT_CONFIG: OfficialTryoutConfig = {
     { col1: "④ ボランティア清掃", col2: "第2日曜 09:00〜10:30", col3: "川沿い広場", col4: "無料", col5: "軍手・ごみ袋は貸し出しあり" },
   ],
   sessions: [
-    { id: "gengo", title: "Sesi 1 · Moji・Goi & Bunpou", shortTitle: "言語知識", jpTitle: "文字・語彙・文法", startIndex: 0, count: 25 },
-    { id: "dokkai", title: "Sesi 2 · Dokkai (Bacaan)", shortTitle: "読解", jpTitle: "短文・中文・長文・情報", startIndex: 25, count: 20 },
-    { id: "choukai", title: "Sesi 3 · Choukai (Audio)", shortTitle: "聴解", jpTitle: "課題・ポイント・概要・即時", startIndex: 45, count: 15 },
+    { id: "gengo", title: "Sesi 1 · Huruf dan Kosakata & Tata Bahasa", shortTitle: "言語知識", jpTitle: "文字・語彙・文法", startIndex: 0, count: 25 },
+    { id: "dokkai", title: "Sesi 2 · Membaca (Bacaan)", shortTitle: "読解", jpTitle: "短文・中文・長文・情報", startIndex: 25, count: 20 },
+    { id: "choukai", title: "Sesi 3 · Menyimak (Audio)", shortTitle: "聴解", jpTitle: "課題・ポイント・概要・即時", startIndex: 45, count: 15 },
   ],
   questions: N3_QUESTIONS_CLEAN,
 };

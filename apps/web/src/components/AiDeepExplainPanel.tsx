@@ -126,12 +126,12 @@ export function AiDeepExplainPanel({
       >
         <Sparkles className="h-3.5 w-3.5 text-[#E77960]" />
         {loading
-          ? "Menyusun Penjelasan Luas (Gemini + RAG)..."
+          ? "Menyusun Penjelasan Luas..."
           : result
             ? open
-              ? "Tutup Penjelasan AI (RAG)"
-              : "Buka Penjelasan Luas AI (RAG)"
-            : "Jelaskan Versi Luas (AI + RAG)"}
+              ? "Tutup Penjelasan AI"
+              : "Buka Penjelasan Luas AI"
+            : "Jelaskan Lebih Lanjut"}
         {result &&
           (open ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />)}
       </button>
@@ -140,7 +140,7 @@ export function AiDeepExplainPanel({
         <div className="mt-3 rounded-2xl border border-[#08665B]/25 bg-[#FAF8F3] p-4 text-xs text-[#192741]">
           {loading && (
             <div className="py-3 text-center text-[#192741]/65">
-              Mengambil referensi terkait dari database N5–N1 (RAG) &amp; menyusun penjelasan
+              Mengambil referensi terkait dari database N5–N1 &amp; menyusun penjelasan
               mendalam dengan Gemini...
             </div>
           )}
@@ -152,7 +152,7 @@ export function AiDeepExplainPanel({
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#192741]/10 pb-2">
                 <span className="inline-flex items-center gap-1 font-bold text-[#08665B]">
                   <Sparkles className="h-3.5 w-3.5 text-[#E77960]" /> Penjelasan Mendalam AI Sensei
-                  ({result.mode === "gemini" ? "Gemini Live + RAG" : "RAG Lokal"})
+                  ({result.mode === "gemini" ? "Jawaban AI" : "Materi tersimpan"})
                 </span>
                 <span className="text-[10.5px] text-[#192741]/60">
                   {result.ragSources.length} sumber kurikulum terverifikasi

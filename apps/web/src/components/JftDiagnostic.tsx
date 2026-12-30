@@ -112,7 +112,7 @@ function Session({ storageKey, practice, doneLessons, study, adaptive }: Props &
         </div>
       </>}
       {test?.done && <>
-        <p className="text-sm">{priorities.length ? "Prioritas latihan berikutnya — " + priorities.map(s => names[s.id]).join(", ") : "Semua jawaban benar. Lanjutkan dengan latihan atau simulasi CBT."} Hasil ini hanya menggambarkan sampel soal latihan dan tidak menentukan kelulusan.</p>
+        <p className="text-sm">{priorities.length ? "Prioritas latihan berikutnya — " + priorities.map(s => names[s.id]).join(", ") : "Semua jawaban benar. Lanjutkan dengan latihan atau simulasi ujian berbasis komputer."} Hasil ini hanya menggambarkan sampel soal latihan dan tidak menentukan kelulusan.</p>
         {recommendations.length > 0 && (
           <section className="space-y-3 rounded-2xl bg-[#F1F7F5] p-4">
             <h3 className="text-lg font-bold text-[#08665B]">Rekomendasi Irodori A2</h3>

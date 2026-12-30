@@ -856,7 +856,7 @@ export function QwenSvgHeroIllustration({
                 JFT &amp; SSW 6 Bidang
               </text>
               <text x="56" y="192" fontSize="9.8" fontWeight="700" fill="#08665B">
-                1.000+ CBT Bilingual
+                Lebih dari 1.000 soal dalam dua bahasa
               </text>
             </g>
 

@@ -68,7 +68,7 @@ export function JlptDriveArchivePanel() {
               Arsip PDF Mandiri · 70+ Paket Ujian JLPT (2010–2023)
             </div>
             <h2 className="mt-1.5 text-lg font-extrabold text-[#192741]">
-              Unduh Mandiri Soal, Kunci Jawaban, Script Choukai &amp; Lembar Jawaban
+              Unduh Mandiri Soal, Kunci Jawaban, Script Menyimak &amp; Lembar Jawaban
             </h2>
             <p className="mt-0.5 text-xs text-[#192741]/65">
               Seluruh arsip tahun 2010–2023 tersusun rapi per level dan tahun terbaru agar mudah

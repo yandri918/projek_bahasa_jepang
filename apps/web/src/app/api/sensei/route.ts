@@ -394,7 +394,9 @@ export async function POST(request: Request) {
           headers: { "Content-Type": "application/json" },
           signal: controller.signal,
           body: JSON.stringify({
-            contents: [{ role: "user", parts: [{ text: fullPrompt }] }],
+            contents: [{ role: "user", parts: [{ text:
+              "Dalam penjelasan berbahasa Indonesia, gunakan bahasa sederhana sesuai tingkat siswa. Jelaskan istilah Jepang saat pertama muncul, misalnya tata bahasa (文法・Bunpou). Pertahankan nama Onyomi dan Kunyomi. Jangan ubah format jawaban yang diminta.\n" + fullPrompt
+            }] }],
             generationConfig: {
               temperature: 0.35,
               maxOutputTokens: body.contextType === "deep_explain" ? 1300 : 900,

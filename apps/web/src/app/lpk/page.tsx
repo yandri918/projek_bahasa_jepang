@@ -577,7 +577,7 @@ export default function LpkClassPage() {
             </h1>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/75 sm:text-sm">
               Alur belajar terstruktur 4 tahap berbasis <strong>Minna no Nihongo I &amp; II (Bab 1–50)</strong>{" "}
-              yang difokuskan untuk lulus <strong>JFT-Basic A2 (CBT 250 Poin)</strong>: dilengkapi{" "}
+              yang difokuskan untuk lulus <strong>JFT-Basic A2 (simulasi hingga 250 poin)</strong>: dilengkapi{" "}
               <strong>PR + Penilaian &amp; Feedback Sensei</strong>, <strong>3 Ulangan Harian</strong>,{" "}
               <strong>Ujian Akhir JFT</strong>, dan <strong>Rapor + Sertifikat Digital Resmi</strong>.
             </p>
@@ -792,7 +792,7 @@ export default function LpkClassPage() {
                   >
                     <option value="PR Kertas / Buku Tulis">PR Kertas / Buku Tulis (Serahkan ke Sensei)</option>
                     <option value="PR Teks / Catatan Online">PR Teks / Catatan Online</option>
-                    <option value="PR Praktik / Kaiwa / Audio">PR Praktik / Kaiwa / Audio</option>
+                    <option value="PR Praktik / Kaiwa / Audio">PR Praktik / Percakapan / Audio</option>
                     <option value="PR Lembar Kerja PDF">PR Lembar Kerja PDF / Fotokopi</option>
                   </select>
                 </div>
@@ -870,7 +870,7 @@ export default function LpkClassPage() {
                     : "bg-[#FAF9F5] text-[#192741]/75 hover:text-[#141413]"
                 }`}
               >
-                <Monitor className="h-3.5 w-3.5" /> Mode CBT (Ujian Online Otomatis)
+                <Monitor className="h-3.5 w-3.5" /> Ujian Online
               </button>
               <button
                 type="button"
@@ -885,7 +885,7 @@ export default function LpkClassPage() {
               </button>
             </div>
             <span className="px-2 text-[11px] font-semibold text-[#192741]/60">
-              Pilih ujian di bawah, lalu kerjakan CBT atau cetak lembar soal kertas
+              Pilih ujian di bawah, lalu kerjakan ujian berbasis komputer atau cetak lembar soal kertas
             </span>
           </div>
 
@@ -928,7 +928,7 @@ export default function LpkClassPage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-xs font-bold text-[#141413]">
-                  Generator Paket Soal Dinamis — Anti-Statis (CBT &amp; Kertas PDF A4)
+                  Buat Paket Soal untuk Ujian Online atau Cetak PDF
                 </p>
                 <p className="text-[11px] text-[#192741]/70">
                   Aktif sekarang:{" "}
@@ -1159,9 +1159,9 @@ export default function LpkClassPage() {
                 >
                   <option value="Ujian Kertas (Manual)">Ujian Kertas (Manual PDF)</option>
                   <option value="PR Kertas / Manual (Di Luar Alur)">PR Kertas / Manual (Buku Tulis)</option>
-                  <option value="PR Praktik / Kaiwa / Audio">PR Praktik / Kaiwa / Audio</option>
-                  <option value="Ujian CBT (Offline/Lab)">Ujian CBT (Lab LPK)</option>
-                  <option value="Ujian Praktik / Kaiwa">Ujian Praktik / Kaiwa</option>
+                  <option value="PR Praktik / Kaiwa / Audio">PR Praktik / Percakapan / Audio</option>
+                  <option value="Ujian CBT (Offline/Lab)">Ujian Komputer (Lab LPK)</option>
+                  <option value="Ujian Praktik / Kaiwa">Ujian Praktik / Percakapan</option>
                 </select>
               </div>
 

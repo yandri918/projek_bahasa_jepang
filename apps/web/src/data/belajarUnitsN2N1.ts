@@ -394,7 +394,7 @@ export const BELAJAR_UNITS_N2_N1: BelajarUnit[] = [
         options: ["べく", "ならでは", "極まりなく", "といえども"],
         correctAnswer: "べく",
         hintId: "Gaya tulis formal tingkat N1 dari ために ('demi mencapai ~').",
-        explanationId: "V辞書形 + べく (khusus する boleh なるべく / すべく / するべく) menyatakan tujuan penuh tekad dalam bahasa tulis.",
+        explanationId: "V辞書形 + べく (khusus する menjadi すべく / するべく) menyatakan tujuan penuh tekad dalam bahasa tulis. (Catatan: なるべく berarti \"sedapat mungkin\", bukan bentuk 〜べく.)",
         comparisonJa: "真相を解明すべく、調査チームが発足した。",
         comparisonId: "Sangat sering muncul di artikel koran & laporan resmi.",
       },

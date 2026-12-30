@@ -18,8 +18,8 @@ export const JFT_SIMULATION_TARGET = 200;
 export const JFT_CBT_SECTION_SPECS: readonly JftCbtSectionSpec[] = [
   {
     id: "moji_goi",
-    label: "1. Moji & Goi",
-    shortLabel: "Moji-Goi",
+    label: "1. Huruf dan Kosakata",
+    shortLabel: "Huruf dan Kosakata",
     jpLabel: "文字と語彙",
     questionCount: 15,
     pointsPerQuestion: 3,
@@ -27,8 +27,8 @@ export const JFT_CBT_SECTION_SPECS: readonly JftCbtSectionSpec[] = [
   },
   {
     id: "kaiwa",
-    label: "2. Kaiwa & Hyougen",
-    shortLabel: "Kaiwa",
+    label: "2. Percakapan dan Ungkapan",
+    shortLabel: "Percakapan",
     jpLabel: "会話と表現",
     questionCount: 15,
     pointsPerQuestion: 4,
@@ -36,8 +36,8 @@ export const JFT_CBT_SECTION_SPECS: readonly JftCbtSectionSpec[] = [
   },
   {
     id: "choukai",
-    label: "3. Choukai (Audio)",
-    shortLabel: "Choukai",
+    label: "3. Menyimak (Audio)",
+    shortLabel: "Menyimak",
     jpLabel: "聴解",
     questionCount: 15,
     pointsPerQuestion: 4,
@@ -45,8 +45,8 @@ export const JFT_CBT_SECTION_SPECS: readonly JftCbtSectionSpec[] = [
   },
   {
     id: "dokkai",
-    label: "4. Dokkai",
-    shortLabel: "Dokkai",
+    label: "4. Membaca",
+    shortLabel: "Membaca",
     jpLabel: "読解",
     questionCount: 15,
     pointsPerQuestion: 5,
@@ -66,7 +66,7 @@ function shuffleCopy<T>(items: readonly T[], rng: () => number): T[] {
 }
 
 /**
- * Builds a 60-question JFT-Basic CBT exam (15 Moji-Goi, 15 Kaiwa, 15 Choukai, 15 Dokkai)
+ * Builds a 60-question JFT-Basic CBT exam (15 Huruf dan Kosakata, 15 Kaiwa, 15 Choukai, 15 Dokkai)
  * ordered by official section sequence, without mutating the source pool.
  */
 export function buildJftCbtExam(

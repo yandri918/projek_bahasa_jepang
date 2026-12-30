@@ -19,10 +19,10 @@ const SECTIONS: ReadonlyArray<{
   label: string;
   range: string;
 }> = [
-  { id: "moji_goi", label: "1. Moji & Goi", range: "No. 1–15" },
-  { id: "kaiwa", label: "2. Kaiwa & Hyougen", range: "No. 16–30" },
-  { id: "choukai", label: "3. Choukai (Audio)", range: "No. 31–45" },
-  { id: "dokkai", label: "4. Dokkai (Bacaan)", range: "No. 46–60" },
+  { id: "moji_goi", label: "1. Huruf dan Kosakata", range: "No. 1–15" },
+  { id: "kaiwa", label: "2. Percakapan dan Ungkapan", range: "No. 16–30" },
+  { id: "choukai", label: "3. Menyimak (Audio)", range: "No. 31–45" },
+  { id: "dokkai", label: "4. Membaca (Bacaan)", range: "No. 46–60" },
 ];
 
 function speakJapanese(text: string) {
@@ -74,8 +74,8 @@ export function JftIrodoriTrialPanel() {
               JFT-Basic A2 — Trial Exam Lengkap (60 Soal · 4 Bagian)
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-[#192741]/75">
-              Paket ujian terpisah dari bank latihan umum agar fokus seperti ujian asli: 15 Moji-Goi,
-              15 Kaiwa, 15 Choukai (Audio TTS ja-JP), dan 15 Dokkai (poster, tabel, email). Target internal AI Sensei adalah {JFT_SIMULATION_TARGET}/250 poin. Skor Simulasi dihitung dari proporsi jawaban benar dikali 250.
+              Paket ujian terpisah dari bank latihan umum agar fokus seperti ujian asli: 15 Huruf dan Kosakata,
+              15 Percakapan, 15 Menyimak (Audio TTS ja-JP), dan 15 Membaca (poster, tabel, email). Target internal AI Sensei adalah {JFT_SIMULATION_TARGET}/250 poin. Skor Simulasi dihitung dari proporsi jawaban benar dikali 250.
             </p>
           </div>
 

@@ -26,7 +26,7 @@ export default function SyaratKetentuanPage() {
             <p className="mt-1">
               AI Sensei adalah platform pembelajaran bahasa Jepang berbasis web (JLPT N5–N1,
               JFT-Basic A2, SSW / Tokutei Ginou, IM Japan, dan modul kelas LPK). Seluruh materi,
-              simulasi CBT, dan alat belajar disediakan secara digital langsung melalui akun
+              simulasi ujian berbasis komputer, dan alat belajar disediakan secara digital langsung melalui akun
               pengguna.
             </p>
           </section>
@@ -63,7 +63,7 @@ export default function SyaratKetentuanPage() {
           <section>
             <h2 className="font-bold text-[#141413]">5. Sifat Simulasi Ujian</h2>
             <p className="mt-1">
-              Skor simulasi CBT JFT-Basic, Tryout JLPT, dan latihan SSW di AI Sensei merupakan alat
+              Skor simulasi ujian berbasis komputer JFT-Basic, Tryout JLPT, dan latihan SSW di AI Sensei merupakan alat
               ukur latihan mandiri dan bukan sertifikat kelulusan resmi dari Japan Foundation, JEES,
               maupun otoritas ujian Jepang.
             </p>

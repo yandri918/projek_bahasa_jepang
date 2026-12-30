@@ -24,7 +24,7 @@ export interface JlptN4Question {
   explanationId: string;
 }
 
-export const JLPT_N4_DURATION_SECONDS = 125 * 60; // 30 + 60 + 35 = 125 minutes
+export const JLPT_N4_DURATION_SECONDS = 115 * 60; // 25 + 55 + 35 = 115 minutes
 export const JLPT_N4_MAX_SCORE = 180;
 export const JLPT_N4_PASS_TOTAL = 90;
 export const JLPT_N4_MAX_GENGO_DOKKAI = 120;

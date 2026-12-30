@@ -137,14 +137,14 @@ export function SswAgricultureWorkspace() {
           <div className="text-[11px] text-[#192741]/60">Termasuk rumus NPK &amp; 1000×</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Kotoba Pertanian</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Kosakata Pertanian</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {AGRI_VOCAB_LIST.length} Kata Wajib
           </div>
           <div className="text-[11px] text-[#192741]/60">Lengkap audio pelafalan ja-JP</div>
         </div>
         <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-xs">
-          <div className="text-[11px] font-semibold text-[#192741]/60">Skor CBT Aktif</div>
+          <div className="text-[11px] font-semibold text-[#192741]/60">Skor latihan saat ini</div>
           <div className="mt-1 text-base font-extrabold text-[#192741]">
             {checkedCount > 0
               ? `${scorePct}% (${correctCount}/${filteredQuestions.length})`
@@ -215,8 +215,8 @@ export function SswAgricultureWorkspace() {
         {(
           [
             { id: "materi", label: "1. Materi Lengkap Buku Asli ASAT (8 Bab)", icon: BookOpen },
-            { id: "kosakata", label: "2. Kotoba Pertanian (136 Kata · 100 Kanji)", icon: Sprout },
-            { id: "cbt", label: "3. Bank CBT ASAT (600 Soal · 24 Paket)", icon: ClipboardCheck },
+            { id: "kosakata", label: "2. Kosakata Pertanian (136 Kata · 100 Kanji)", icon: Sprout },
+            { id: "cbt", label: "3. Simulasi Ujian ASAT (600 Soal · 24 Paket)", icon: ClipboardCheck },
           ] as const
         ).map((item) => {
           const Icon = item.icon;
@@ -278,7 +278,7 @@ export function SswAgricultureWorkspace() {
                 summaryId: ch.summaryId,
                 sections: ch.sections,
                 examTipId: ch.examTipId,
-                practiceLabel: `Latihan CBT ${ch.code} (ASAT)`,
+                practiceLabel: `Latihan Ujian ${ch.code} (ASAT)`,
                 onPractice: () => {
                   setCbtPack(targetPack);
                   setTab("cbt");
@@ -364,7 +364,7 @@ export function SswAgricultureWorkspace() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="text-xs font-extrabold text-[#141413]">
-                  Pilih Paket Latihan CBT ASAT Crop Farming (Total {AGRI_CBT_QUESTIONS.length} Soal)
+                  Pilih Paket Latihan ASAT Crop Farming (Total {AGRI_CBT_QUESTIONS.length} Soal)
                 </div>
                 <p className="text-[11px] text-[#192741]/65">
                   Pilih jawaban lalu klik &quot;Cek Jawaban&quot; untuk melihat pembahasan lengkap.

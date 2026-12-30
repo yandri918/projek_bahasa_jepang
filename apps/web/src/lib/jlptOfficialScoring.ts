@@ -105,7 +105,7 @@ export function scoreOfficialTryout(
             },
             {
               id: "choukai",
-              label: "聴解（Choukai）",
+              label: "聴解（Menyimak）",
               correct: ckCorrect,
               total: ckQs.length,
               score: ckScore,
@@ -118,8 +118,8 @@ export function scoreOfficialTryout(
       : (
           [
             { id: "gengo", label: "言語知識（文字・語彙・文法）" },
-            { id: "dokkai", label: "読解（Dokkai）" },
-            { id: "choukai", label: "聴解（Choukai）" },
+            { id: "dokkai", label: "読解（Membaca）" },
+            { id: "choukai", label: "聴解（Menyimak）" },
           ] as const
         ).map((spec) => {
           const secQs = qs.filter((q) => q.session === spec.id);

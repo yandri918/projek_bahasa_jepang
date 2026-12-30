@@ -60,8 +60,8 @@ export function scoreJlptN2Tryout(
 ): JlptN2ScoreResult {
   const specs: ReadonlyArray<{ id: JlptN2SessionId; label: string }> = [
     { id: "gengo", label: "言語知識（文字・語彙・文法）" },
-    { id: "dokkai", label: "読解（Dokkai）" },
-    { id: "choukai", label: "聴解（Choukai）" },
+    { id: "dokkai", label: "読解（Membaca）" },
+    { id: "choukai", label: "聴解（Menyimak）" },
   ];
 
   const sections: JlptN2SectionScore[] = specs.map((spec) => {

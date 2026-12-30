@@ -59,7 +59,7 @@ export const HOTEL_EXAM_PACKS: Array<{
   { id: "hp3", code: "Paket 3", group: "客室・施設", label: "Housekeeping, Washitsu & Onsen", desc: "Pembersihan kamar, bed making, barang tertinggal, etika onsen & fasilitas gedung" },
   { id: "hp4", code: "Paket 4", group: "レストラン", label: "Layanan Restoran & Banquet Hotel", desc: "Prasmanan sarapan, kaiseki ryokan, table setting Barat, minuman & alergi" },
   { id: "hp5", code: "Paket 5", group: "企画・広報", label: "Perencanaan, Promosi & KPI Hotel", desc: "Tingkat hunian (稼働率), ADR, RevPAR, paket musiman, OTA & ulasan tamu" },
-  { id: "hp6", code: "Paket 6", group: "安全・語彙", label: "Darurat, Hukum Penginapan & Kotoba JP", desc: "Evakuasi kebakaran/gempa, 旅館業法, privasi tamu & istilah Kanji CAIPT" },
+  { id: "hp6", code: "Paket 6", group: "安全・語彙", label: "Darurat, Hukum Penginapan & Kosakata JP", desc: "Evakuasi kebakaran/gempa, 旅館業法, privasi tamu & istilah Kanji CAIPT" },
   ...appliedPacks,
 ];
 

@@ -139,10 +139,10 @@ const ROLEPLAY_SCENARIOS: RoleplayScenarioConfig[] = [
 ];
 
 const AGENT_MODES: { id: AgentMode; label: string; desc: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: "tutor", label: "Tutor Kurikulum (RAG)", desc: "Tanya Bunpou, Kotoba & Kanji sesuai level JLPT", icon: BookOpen },
-  { id: "sakubun", label: "Koreksi Sakubun (作文)", desc: "Cek partikel, konjugasi & kealamian kalimatmu", icon: PenLine },
-  { id: "roleplay", label: "Roleplay Kaiwa + Suara", desc: "Simulasi bicara nyata di Jepang + Mikrofon ja-JP", icon: MessageSquare },
-  { id: "adaptive_quiz", label: "Generator Soal Adaptif", desc: "Buat 3 soal latihan instan dari kartu RAG", icon: ClipboardCheck },
+  { id: "tutor", label: "Tanya Materi", desc: "Tanya Tata Bahasa, Kosakata & Kanji sesuai level JLPT", icon: BookOpen },
+  { id: "sakubun", label: "Koreksi Karangan (作文)", desc: "Cek partikel, konjugasi & kealamian kalimatmu", icon: PenLine },
+  { id: "roleplay", label: "Latihan Percakapan + Suara", desc: "Simulasi bicara nyata di Jepang + Mikrofon ja-JP", icon: MessageSquare },
+  { id: "adaptive_quiz", label: "Buat Soal Latihan", desc: "Buat 3 soal dari materi belajar", icon: ClipboardCheck },
 ];
 
 const STARTER_PROMPTS: Record<AgentMode, string[]> = {
@@ -197,8 +197,8 @@ export default function SenseiPage() {
     {
       id: "welcome",
       role: "assistant",
-      correctedJa: "こんにちは！AI先生（RAG搭載）です。",
-      text: "Halo! Saya AI Sensei dengan Curriculum RAG (mengambil langsung data Bunpou, Kotoba, Kanji N5–N1, dan Irodori A2). Pilih mode di atas: Tutor, Koreksi Sakubun, Roleplay Kaiwa, atau Generator Soal Adaptif!",
+      correctedJa: "こんにちは！AI先生です。",
+      text: "Halo! Saya AI Sensei. Kamu bisa bertanya tentang materi, meminta koreksi tulisan, berlatih percakapan, atau membuat soal. Mau mulai dari mana?",
       sources: ["AI-Sensei-RAG-v2"],
     },
   ]);
@@ -215,7 +215,7 @@ export default function SenseiPage() {
         roleplayReplyJa: sc.openingJa,
         roleplayReplyId: sc.openingId,
         text: `Skenario dimulai: ${sc.label}. Balas dengan mengetik atau tekan tombol Mikrofon (ja-JP) untuk berbicara langsung!`,
-        sources: ["Kaiwa-Roleplay"],
+        sources: ["Percakapan-Roleplay"],
       },
     ]);
     if (autoSpeak) {
@@ -337,12 +337,12 @@ export default function SenseiPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
-              <Sparkles className="h-6 w-6 text-[#E77960]" /> AI Sensei · Gemini Agent + RAG
+              <Sparkles className="h-6 w-6 text-[#E77960]" /> AI Sensei · Tutor Bahasa Jepang
             </h1>
             <p className="mt-1 text-xs text-[#192741]/70">
-              Terhubung langsung ke <strong>2.211 Kanji</strong>, <strong>6.922 Kotoba</strong>,{" "}
-              <strong>Bunpou N5–N1</strong>, dan <strong>36 Bab Irodori A2</strong> sebagai sumber
-              RAG terverifikasi.
+              Terhubung langsung ke <strong>2.211 Kanji</strong>, <strong>6.922 Kosakata</strong>,{" "}
+              <strong>Tata Bahasa N5–N1</strong>, dan <strong>36 Bab Irodori A2</strong> sebagai sumber
+              referensi belajar.
             </p>
           </div>
 
@@ -398,7 +398,7 @@ export default function SenseiPage() {
           <div className="mt-3 space-y-3 rounded-2xl bg-[#FAF8F3] p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#08665B]">
-                <Headphones className="h-3.5 w-3.5" /> Studio Kaiwa Roleplay (8 Skenario Nyata)
+                <Headphones className="h-3.5 w-3.5" /> Studio Percakapan Roleplay (8 Skenario Nyata)
               </span>
               <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold">
                 <button
@@ -580,8 +580,8 @@ export default function SenseiPage() {
             {m.ragSources && m.ragSources.length > 0 && (
               <div className="mt-2.5 border-t border-[#192741]/10 pt-2">
                 <div className="flex items-center gap-1 text-[10px] font-bold uppercase text-[#08665B]">
-                  <Database className="h-3 w-3" /> Sumber RAG Terverifikasi ({m.ragSources.length})
-                  {m.mode === "gemini" ? " · Gemini Live + RAG" : " · RAG Lokal"}
+                  <Database className="h-3 w-3" /> Sumber Materi ({m.ragSources.length})
+                  {m.mode === "gemini" ? " · Jawaban AI" : " · Materi tersimpan"}
                 </div>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
                   {m.ragSources.map((src) => (
@@ -601,7 +601,7 @@ export default function SenseiPage() {
         ))}
         {loading && (
           <div className="self-start rounded-2xl bg-[#FAF8F3] px-4 py-2.5 text-xs text-[#192741]/60">
-            AI Sensei sedang mencari referensi kurikulum (RAG) &amp; menyusun jawaban...
+            AI Sensei sedang mencari referensi kurikulum &amp; menyusun jawaban...
           </div>
         )}
       </div>
@@ -656,7 +656,7 @@ export default function SenseiPage() {
                 ? "Balas percakapan dalam bahasa Jepang..."
                 : agentMode === "adaptive_quiz"
                   ? "Tulis topik soal yang ingin dilatih (mis. partikel に/で, bentuk て)..."
-                  : "Tanyakan Bunpou, Kanji, atau Kotoba JLPT N5–N1..."
+                  : "Tanyakan Tata Bahasa, Kanji, atau Kosakata JLPT N5–N1..."
           }
           className="flex-1 rounded-xl border border-[#192741]/15 bg-white px-4 py-3 text-sm text-[#192741] outline-none focus:border-[#08665B]"
         />

@@ -77,7 +77,7 @@ export const FOOD_EXAM_PACKS: Array<{
   { id: "fp3", code: "Paket 3", group: "HACCP & Mutu", label: "7 Prinsip HACCP, FIFO & Benda Asing", desc: "3 bahaya HACCP, CCP/CL, verifikasi, sampel arsip, FIFO & benda asing" },
   { id: "fp4", code: "Paket 4", group: "Alergen & Kimia", label: "Alergen, Kontaminasi Silang & Food Defense", desc: "8 alergen wajib, cegah kontaminasi silang, hipoklorit & Food Defense" },
   { id: "fp5", code: "Paket 5", group: "K3 & Hitungan", label: "Keselamatan Mesin, K3 & Hitung Resep", desc: "Kecelakaan terjepit/terpeleset, forklift, heatstroke & hitung bahan" },
-  { id: "fp6", code: "Paket 6", group: "Bahasa Jepang", label: "Kotoba & Kalimat Ujian OTAFF JP", desc: "25 soal istilah Kanji & situasi kerja berbahasa Jepang + audio" },
+  { id: "fp6", code: "Paket 6", group: "Bahasa Jepang", label: "Kosakata & Kalimat Ujian OTAFF JP", desc: "25 soal istilah Kanji & situasi kerja berbahasa Jepang + audio" },
   ...applied.packs,
 ];
 

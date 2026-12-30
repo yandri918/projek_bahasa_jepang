@@ -199,7 +199,7 @@ export default function ImJapanPage() {
               {tab === "seleksi"
                 ? "Cek jadwal daerah, siapkan berkas dan pelajari tahapan tes. Pendaftaran dilakukan melalui portal IM Japan dan kanal yang ditunjuk panitia daerah."
                 : tab === "latihan" ? "Coba soal matematika dan bahasa Jepang, cek target fisik, lalu berlatih wawancara dan psikotes."
-                : "Pelajari bab 1–25, aisatsu, pola kalimat kerja, K3, 5S dan laporan Horenso. Uji pemahaman melalui evaluasi Fukushuu."}
+                : "Pelajari bab 1–25, aisatsu, pola kalimat kerja, K3, 5S dan laporan Horenso. Uji pemahaman melalui evaluasi Pengulangan."}
             </p>
           </div>
 
@@ -229,7 +229,7 @@ export default function ImJapanPage() {
               { id: "seleksi", label: "Pendaftaran & Seleksi", icon: ClipboardCheck },
               { id: "latihan", label: "Latihan Seleksi", icon: ListChecks },
               { id: "kyoukasho", label: "Kyoukasho Bab 1–25", icon: BookOpen },
-              { id: "aisatsu", label: `Aisatsu & Etika (${IM_AISATSU_LIST.length})`, icon: MessageSquareText },
+              { id: "aisatsu", label: `Salam dan Sapaan & Etika (${IM_AISATSU_LIST.length})`, icon: MessageSquareText },
               { id: "k3_horenso", label: "K3, 5S & Horenso", icon: HardHat },
               { id: "evaluasi", label: `Tes Evaluasi (${IM_FUKUSHUU_QUIZ.length} Soal)`, icon: ClipboardCheck },
             ] as const
@@ -401,7 +401,7 @@ export default function ImJapanPage() {
             {/* Dialogue */}
             <div className="space-y-3">
               <h3 className="text-sm font-bold text-[#141413]">
-                Kaiwa Lapangan: {activeChapter.dialogueTitle}
+                Percakapan Lapangan: {activeChapter.dialogueTitle}
               </h3>
               <div className="space-y-2 rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4">
                 {activeChapter.dialogue.map((line, idx) => (
@@ -665,7 +665,7 @@ export default function ImJapanPage() {
               <p className="mx-auto max-w-md text-xs text-[#6C6A64]">
                 {evalScore / IM_FUKUSHUU_QUIZ.length >= 0.8
                   ? "Luar biasa! Kamu sudah mencapai standar kelulusan pra-pemberangkatan (≥ 80%). Lanjutkan latihan JFT-Basic atau wawancara di menu Karier."
-                  : "Terus ulangi Bab 1–25, Aisatsu, dan K3/Horenso. Kesalahanmu sudah dicatat otomatis ke Mistake Notebook di halaman Progres."}
+                  : "Terus ulangi Bab 1–25, Salam dan Sapaan, dan K3/Horenso. Kesalahanmu sudah dicatat otomatis ke Catatan Kesalahan di halaman Progres."}
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
                 <button
@@ -733,7 +733,7 @@ export default function ImJapanPage() {
                   )}
                   <div>
                     <p className="font-bold">
-                      {evalIsCorrect ? "Benar!" : "Kurang tepat — dicatat ke Mistake Notebook."}
+                      {evalIsCorrect ? "Benar!" : "Kurang tepat — dicatat ke Catatan Kesalahan."}
                     </p>
                     <p className="mt-1 text-[#3D3D3A]">{currentEvalQ.explanationId}</p>
                   </div>

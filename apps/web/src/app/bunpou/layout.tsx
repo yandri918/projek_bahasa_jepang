@@ -3,7 +3,7 @@ import { createPageMetadata } from "@/lib/seo";
 import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 
 export const metadata = createPageMetadata({
-  title: `Tata Bahasa Bunpou (${BUNPOU_TOTAL} Pola Kalimat N5–N1)`,
+  title: `Tata Bahasa (${BUNPOU_TOTAL} Pola Kalimat N5–N1)`,
   description:
     `Kuasai ${BUNPOU_TOTAL} pola tata bahasa (Bunpou) JLPT N5–N1 lengkap dengan rumus pembentukan, tingkat kesopanan, perbandingan pola mirip, dan contoh kalimat.`,
   path: "/bunpou",

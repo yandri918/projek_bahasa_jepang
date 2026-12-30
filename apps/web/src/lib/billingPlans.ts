@@ -41,7 +41,7 @@ export const BILLING_PLANS: readonly BillingPlan[] = [
   {
     id: "siap_kerja_4m",
     tier: "siap_kerja",
-    name: "Siap Kerja Jepang · Paket Lulus 4 Bulan",
+    name: "Paket Intensif Persiapan Ujian (4 Bulan)",
     shortLabel: "Siap Kerja 4 Bln (Hemat)",
     amountIdr: 449_000,
     durationDays: 120,

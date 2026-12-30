@@ -222,7 +222,7 @@ export default function BelajarMultiLevelPage() {
             <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
               {BELAJAR_UNITS.length} unit latihan tata bahasa &amp; nuansa mendalam dari{" "}
               <strong>N5 hingga N1</strong> ({totalExercises} soal interaktif), lengkap dengan
-              rumus, dialog audio, tab <strong>Kotoba, Bunpou, dan Kanji</strong> per level, serta
+              rumus, dialog audio, tab <strong>Kosakata, Tata Bahasa, dan Kanji</strong> per level, serta
               poin XP.
             </p>
           </div>
@@ -245,6 +245,39 @@ export default function BelajarMultiLevelPage() {
           </div>
         </div>
       </section>
+
+      <details className="rounded-2xl border border-[#08665B]/20 bg-white p-4 text-sm text-[#192741]">
+        <summary className="cursor-pointer font-bold text-[#08665B]">Panduan istilah bahasa Jepang</summary>
+        <dl className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            ["Kosakata", "言葉", "Kotoba"],
+            ["Tata bahasa", "文法", "Bunpou"],
+            ["Menyimak", "聴解", "Choukai"],
+            ["Membaca", "読解", "Dokkai"],
+            ["Percakapan", "会話", "Kaiwa"],
+            ["Latihan", "練習", "Renshuu"],
+            ["Pengulangan", "復習", "Fukushuu"],
+            ["Contoh kalimat", "例文", "Reibun"],
+            ["Penjelasan", "説明", "Setsumei"],
+            ["Urutan goresan", "書き順", "Kakijun"],
+            ["Soal", "問題", "Mondai"],
+            ["Salam dan sapaan", "挨拶", "Aisatsu"],
+          ].map(([meaning, japanese, reading]) => (
+            <div key={reading}>
+              <dt className="font-semibold">{meaning}</dt>
+              <dd><span lang="ja">{japanese}</span> · {reading}</dd>
+            </div>
+          ))}
+          <div>
+            <dt className="font-semibold">Onyomi <span lang="ja">（音読み）</span></dt>
+            <dd>Dalam <span lang="ja">富士山</span> (Fuji-san), kanji <span lang="ja">山</span> dibaca <strong>san</strong>.</dd>
+          </div>
+          <div>
+            <dt className="font-semibold">Kunyomi <span lang="ja">（訓読み）</span></dt>
+            <dd>Saat berdiri sendiri sebagai kata “gunung”, <span lang="ja">山</span> dibaca <strong>yama</strong>.</dd>
+          </div>
+        </dl>
+      </details>
 
       {/* Level Selector (N5 - N1) */}
       <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-xs">
@@ -299,8 +332,8 @@ export default function BelajarMultiLevelPage() {
           {(
             [
               { id: "units", label: `Latihan Unit (${unitsInLevel.length})`, icon: BookOpen },
-              { id: "kotoba", label: `Kotoba N${level} (${KOTOBA_LEVEL_TOTALS[level]})`, icon: Layers },
-              { id: "bunpou", label: `Bunpou N${level} (${BUNPOU_LEVEL_TOTALS[level]})`, icon: BookMarked },
+              { id: "kotoba", label: `Kosakata N${level} (${KOTOBA_LEVEL_TOTALS[level]})`, icon: Layers },
+              { id: "bunpou", label: `Tata Bahasa N${level} (${BUNPOU_LEVEL_TOTALS[level]})`, icon: BookMarked },
               { id: "kanji", label: `Kanji N${level} (${KANJI_LEVEL_TOTALS[level]})`, icon: PenTool },
             ] as const
           ).map((t) => {

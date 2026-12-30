@@ -122,7 +122,7 @@ export const JLPT_N5_TRYOUT_CONFIG: OfficialTryoutConfig = {
   level: 5,
   title: "Tryout JLPT N5 Lengkap (60 Soal · Skor 180)",
   subtitle:
-    "Format resmi JLPT N5 (100% soal orisinal): 20 soal Moji-Goi, 25 soal Bunpou & Dokkai (termasuk ★ Susun Kalimat & Tabel Menu), serta 15 soal Choukai Audio TTS ja-JP.",
+    "Simulasi JLPT N5 (100% soal orisinal): 20 soal Huruf dan Kosakata, 25 soal Tata Bahasa & Membaca (termasuk ★ Susun Kalimat & Tabel Menu), serta 15 soal Menyimak Audio TTS ja-JP.",
   storageKey: "ai_sensei_jlpt_n5_tryout_best_v1",
   durationMinutes: 90,
   passTotal: 80,
@@ -136,9 +136,9 @@ export const JLPT_N5_TRYOUT_CONFIG: OfficialTryoutConfig = {
     { col1: "④ ていしょく", col2: "11:30〜13:30", col3: "750円", col4: "2階", col5: "1日30食まで" },
   ],
   sessions: [
-    { id: "moji_goi", title: "Sesi 1 · Moji & Goi", shortTitle: "Moji・Goi", jpTitle: "文字・語彙", startIndex: 0, count: 20 },
-    { id: "bunpou_dokkai", title: "Sesi 2 · Bunpou & Dokkai", shortTitle: "Bunpou・Dokkai", jpTitle: "文法・読解", startIndex: 20, count: 25 },
-    { id: "choukai", title: "Sesi 3 · Choukai (Audio)", shortTitle: "Choukai", jpTitle: "聴解", startIndex: 45, count: 15 },
+    { id: "moji_goi", title: "Sesi 1 · Moji & Goi", shortTitle: "Huruf dan Kosakata", jpTitle: "文字・語彙", startIndex: 0, count: 20 },
+    { id: "bunpou_dokkai", title: "Sesi 2 · Tata Bahasa & Membaca", shortTitle: "Bunpou・Dokkai", jpTitle: "文法・読解", startIndex: 20, count: 25 },
+    { id: "choukai", title: "Sesi 3 · Menyimak (Audio)", shortTitle: "Choukai", jpTitle: "聴解", startIndex: 45, count: 15 },
   ],
   questions: N5_QUESTIONS,
 };

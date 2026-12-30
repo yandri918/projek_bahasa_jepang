@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Platform belajar bahasa Jepang personal berbasis AI Sensei, FSRS, Canvas Belajar Kanji, JFT-Basic, dan persiapan kerja Jepang (JLPT N5–N1).",
+    "Platform belajar bahasa Jepang personal berbasis AI Sensei, kartu hafalan, Canvas Belajar Kanji, JFT-Basic, dan persiapan kerja Jepang (JLPT N5–N1).",
   keywords: [
     "belajar bahasa jepang",
     "JLPT N5",
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     "JLPT N2",
     "JLPT N1",
     "JFT-Basic",
-    "Kanji Canvas",
+    "Latihan Menulis Kanji",
     "Tokutei Ginou",
     "AI Sensei",
   ],
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "AI Sensei — Belajar Bahasa Jepang & Kanji Canvas (JLPT N5–N1)",
+    title: "AI Sensei — Belajar Bahasa Jepang & Latihan Menulis Kanji (JLPT N5–N1)",
     description:
-      `Platform belajar bahasa Jepang lengkap: 2.384 Kanji, 10.031 Kotoba, ${BUNPOU_TOTAL} Bunpou, simulasi JLPT & JFT-Basic, AI Sensei tutor, dan alat karier Jepang.`,
+      `Platform belajar bahasa Jepang lengkap: 2.384 Kanji, 10.031 Kosakata, ${BUNPOU_TOTAL} Tata Bahasa, simulasi JLPT & JFT-Basic, AI Sensei tutor, dan alat karier Jepang.`,
     url: "/",
     siteName: SITE_NAME,
     locale: "id_ID",
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "AI Sensei — Belajar Bahasa Jepang & Kanji Canvas (JLPT N5–N1)",
+    title: "AI Sensei — Belajar Bahasa Jepang & Latihan Menulis Kanji (JLPT N5–N1)",
     description:
-      "Belajar bahasa Jepang JLPT N5–N1, JFT-Basic, Kanji Canvas, dan AI Sensei tutor dalam bahasa Indonesia.",
+      "Belajar bahasa Jepang JLPT N5–N1, JFT-Basic, Latihan Menulis Kanji, dan AI Sensei tutor dalam bahasa Indonesia.",
     images: ["/icon-512.png"],
   },
   icons: {

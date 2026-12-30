@@ -49,26 +49,26 @@ const SESSION_META: ReadonlyArray<{
 }> = [
   {
     id: "moji_goi",
-    title: "Sesi 1 · Moji & Goi",
-    shortTitle: "Moji・Goi",
+    title: "Sesi 1 · Huruf dan Kosakata",
+    shortTitle: "Huruf dan Kosakata",
     jpTitle: "文字・語彙",
-    minutes: 30,
+    minutes: 25,
     startIndex: 0,
     count: 20,
   },
   {
     id: "bunpou_dokkai",
-    title: "Sesi 2 · Bunpou & Dokkai",
-    shortTitle: "Bunpou・Dokkai",
+    title: "Sesi 2 · Tata Bahasa & Membaca",
+    shortTitle: "Tata Bahasa dan Membaca",
     jpTitle: "文法・読解",
-    minutes: 60,
+    minutes: 55,
     startIndex: 20,
     count: 25,
   },
   {
     id: "choukai",
-    title: "Sesi 3 · Choukai (Audio)",
-    shortTitle: "Choukai",
+    title: "Sesi 3 · Menyimak (Audio)",
+    shortTitle: "Menyimak",
     jpTitle: "聴解",
     minutes: 35,
     startIndex: 45,
@@ -232,12 +232,12 @@ export function JlptN4TryoutPanel() {
               <ShieldCheck className="h-3.5 w-3.5" /> Format Resmi JLPT N4 · 100% Soal Orisinal
             </span>
             <h2 className="mt-3 text-2xl font-bold text-[#141413]">
-              Tryout JLPT N4 Lengkap (60 Soal · 15 Tipe Mondai · Skor 180)
+              Tryout JLPT N4 Lengkap (60 Soal · 15 Tipe Soal · Skor 180)
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#192741]/75">
-              Mengikuti struktur resmi ujian <strong>JLPT N4</strong>: 5 tipe Moji-Goi, 6 tipe
-              Bunpou &amp; Dokkai (termasuk soal <strong>★ Susun Kalimat</strong>, Cloze, Bacaan
-              Pendek/Menengah, &amp; Tabel Informasi), serta 4 tipe <strong>Choukai Audio TTS</strong>.
+              Mengikuti struktur resmi ujian <strong>JLPT N4</strong>: 5 tipe Huruf dan Kosakata, 6 tipe
+              Tata Bahasa &amp; Membaca (termasuk soal <strong>★ Susun Kalimat</strong>, Cloze, Bacaan
+              Pendek/Menengah, &amp; Tabel Informasi), serta 4 tipe <strong>Menyimak Audio TTS</strong>.
             </p>
           </div>
 
@@ -273,12 +273,12 @@ export function JlptN4TryoutPanel() {
           <div className="space-y-1">
             <p>
               <strong>Syarat Lulus Resmi JLPT N4:</strong> Skor total{" "}
-              <strong>≥ {JLPT_N4_PASS_TOTAL}/{JLPT_N4_MAX_SCORE}</strong>, Gengo Chishiki + Dokkai{" "}
-              <strong>≥ {JLPT_N4_PASS_GENGO_DOKKAI}/{JLPT_N4_MAX_GENGO_DOKKAI}</strong>, dan Choukai{" "}
+              <strong>≥ {JLPT_N4_PASS_TOTAL}/{JLPT_N4_MAX_SCORE}</strong>, Pengetahuan Bahasa + Membaca{" "}
+              <strong>≥ {JLPT_N4_PASS_GENGO_DOKKAI}/{JLPT_N4_MAX_GENGO_DOKKAI}</strong>, dan Menyimak{" "}
               <strong>≥ {JLPT_N4_PASS_CHOUKAI}/{JLPT_N4_MAX_CHOUKAI}</strong>.
             </p>
             <p>
-              <strong>Waktu Total:</strong> 125 menit (30 + 60 + 35 menit) dengan Lembar Jawab Digital 1–60.
+              <strong>Waktu Total:</strong> 115 menit (25 + 55 + 35 menit) dengan Lembar Jawab Digital 1–60.
             </p>
           </div>
           <button
@@ -426,7 +426,7 @@ export function JlptN4TryoutPanel() {
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <p className="text-xs font-bold text-[#08665B]">
-                      Audio Choukai JLPT N4 (ja-JP TTS)
+                      Audio Menyimak JLPT N4 (ja-JP TTS)
                     </p>
                     <p className="mt-0.5 text-[11px] text-[#192741]/65">
                       Transkrip disembunyikan selama ujian dan dibuka di pembahasan.
@@ -612,8 +612,8 @@ export function JlptN4TryoutPanel() {
                 </span>
               </h2>
               <p className="mt-1 text-xs text-[#192741]/75">
-                Moji-Goi {scoreResult.mojiGoiCorrect}/{scoreResult.mojiGoiTotal} · Bunpou &amp; Dokkai{" "}
-                {scoreResult.bunpouDokkaiCorrect}/{scoreResult.bunpouDokkaiTotal} · Choukai{" "}
+                Huruf dan Kosakata {scoreResult.mojiGoiCorrect}/{scoreResult.mojiGoiTotal} · Tata Bahasa &amp; Membaca{" "}
+                {scoreResult.bunpouDokkaiCorrect}/{scoreResult.bunpouDokkaiTotal} · Menyimak{" "}
                 {scoreResult.choukaiCorrect}/{scoreResult.choukaiTotal}
               </p>
             </div>
@@ -629,7 +629,7 @@ export function JlptN4TryoutPanel() {
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             <div className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
               <p className="text-xs font-bold text-[#192741]/65">
-                Gengo Chishiki (Moji・Goi・Bunpou) + Dokkai
+                Pengetahuan Bahasa (Huruf, Kosakata, dan Tata Bahasa) + Membaca
               </p>
               <p className="mt-1 text-xl font-black text-[#141413]">
                 {scoreResult.gengoDokkaiScore} / {scoreResult.gengoDokkaiMax} pt
@@ -646,7 +646,7 @@ export function JlptN4TryoutPanel() {
             </div>
 
             <div className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
-              <p className="text-xs font-bold text-[#192741]/65">Choukai (聴解)</p>
+              <p className="text-xs font-bold text-[#192741]/65">Menyimak (聴解)</p>
               <p className="mt-1 text-xl font-black text-[#141413]">
                 {scoreResult.choukaiScore} / {scoreResult.choukaiMax} pt
               </p>
@@ -672,9 +672,9 @@ export function JlptN4TryoutPanel() {
               [
                 { id: "wrong", label: "Yang Salah" },
                 { id: "all", label: "Semua (60)" },
-                { id: "moji_goi", label: "Moji-Goi" },
-                { id: "bunpou_dokkai", label: "Bunpou & Dokkai" },
-                { id: "choukai", label: "Choukai" },
+                { id: "moji_goi", label: "Huruf dan Kosakata" },
+                { id: "bunpou_dokkai", label: "Tata Bahasa & Membaca" },
+                { id: "choukai", label: "Menyimak" },
               ] as const
             ).map((tab) => (
               <button

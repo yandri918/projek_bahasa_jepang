@@ -78,7 +78,7 @@ export const LIVESTOCK_EXAM_PACKS: Array<{
   { id: "lp3", code: "Paket 3", group: "Sapi Pedaging", label: "Wagyu, F1, Pedet & Penyakit", desc: "Wagyu, kastrasi Holstein, F1, potong tanduk, urutan pakan pedet & gejala sakit" },
   { id: "lp4", code: "Paket 4", group: "Peternakan Babi", label: "Babi: Manajemen, Reproduksi & K3", desc: "Duroc/Landrace/Yorkshire, 114 hari, estrus 21 hari, suhu & biosekuriti" },
   { id: "lp5", code: "Paket 5", group: "Unggas / Ayam", label: "Ayam Petelur, Broiler & Pakan", desc: "Siklus bertelur, bobot broiler, kandang terbuka/windowless, pencernaan & pakan" },
-  { id: "lp6", code: "Paket 6", group: "Unggas & Istilah", label: "Mutu Telur, Flu Burung & Kotoba", desc: "Standar telur baik, flu burung (AI), biosekuriti unggas & istilah JP peternakan" },
+  { id: "lp6", code: "Paket 6", group: "Unggas & Istilah", label: "Mutu Telur, Flu Burung & Kosakata", desc: "Standar telur baik, flu burung (AI), biosekuriti unggas & istilah JP peternakan" },
   ...applied.packs,
 ];
 

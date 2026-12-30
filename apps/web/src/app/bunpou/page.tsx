@@ -300,7 +300,7 @@ export default function BunpouPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
             <BookMarked className="h-6 w-6 text-[#08665B]" />
-            Bunpou / Tata Bahasa Lengkap ({BUNPOU_TOTAL}+ Pola · JLPT N5–N1)
+            Tata Bahasa (文法・Bunpou) ({BUNPOU_TOTAL}+ Pola · JLPT N5–N1)
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
             Katalog tata bahasa lengkap JLPT N5–N1 dengan rumus sambungan, contoh ber-furigana,
@@ -583,7 +583,7 @@ export default function BunpouPage() {
               </div>
             )}
 
-            {/* AI + RAG Deep-Dive Explanation for Active Bunpou */}
+            {/* AI Sensei Deep-Dive Explanation for Active Bunpou */}
             <AiDeepExplainPanel
               itemKind="bunpou"
               itemKey={activeGrammar.external_id}

@@ -136,7 +136,7 @@ export default function KotobaPage() {
           setServerPosCounts(data.posCounts);
           setDataSourceLabel(
             `JLPT N${level} · ${data.total.toLocaleString("id-ID")} kosakata (${
-              data.source === "postgres" ? "PostgreSQL + Cache" : "Server Cache"
+              data.source === "postgres" ? "Materi online" : "Salinan materi online"
             }${data.cmsCount > 0 ? ` · +${data.cmsCount} CMS` : ""})`
           );
           return;
@@ -273,10 +273,10 @@ export default function KotobaPage() {
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-bold text-[#192741]">
             <Layers className="h-6 w-6 text-[#08665B]" />
-            Kotoba ({KOTOBA_TOTAL.toLocaleString("id-ID")} Kosakata · JLPT N5–N1) &amp; FSRS
+            Kosakata (言葉・Kotoba) · {KOTOBA_TOTAL.toLocaleString("id-ID")} kata · JLPT N5–N1
           </h1>
           <p className="mt-1 text-sm text-[#192741]/70">
-            Ulas kartu kosakata dengan algoritma FSRS dan audio pelafalan Jepang.
+            Dengarkan pelafalan setiap kata. Jadwal pengulangan menyesuaikan seberapa mudah kamu mengingatnya.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -313,7 +313,7 @@ export default function KotobaPage() {
                 : "text-[#192741]/70 hover:text-[#192741]"
             }`}
           >
-            Kartu Ulasan FSRS ({dueQueue.length})
+            Kartu untuk Diulang ({dueQueue.length})
           </button>
           <button
             type="button"
@@ -498,7 +498,7 @@ export default function KotobaPage() {
 
                   <div>
                     <div className="mb-2 text-center text-xs font-medium text-[#192741]/60">
-                      Seberapa mudah kamu mengingat kata ini? (Jadwal FSRS)
+                      Seberapa mudah kamu mengingat kata ini?
                     </div>
                     <div className="grid grid-cols-4 gap-2">
                       {(

@@ -211,7 +211,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
                 Belajar bertahap dari kurikulum <strong>Irodori A2</strong>,{" "}
                 <strong>Kanji Challenge &amp; Marugoto</strong>, rangkuman Sesi 2,{" "}
                 <strong>{packCount} paket latihan (per 25 soal)</strong>, hingga{" "}
-                <strong>Trial Irodori &amp; Simulasi CBT</strong>.
+                <strong>Trial Irodori &amp; Simulasi Ujian</strong>.
               </p>
             </div>
 
@@ -322,7 +322,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
                       : "bg-[#CC785C]/12 text-[#A9583E] hover:bg-[#CC785C]/20"
                   }`}
                 >
-                  <Monitor className="h-3.5 w-3.5" /> Simulasi CBT
+                  <Monitor className="h-3.5 w-3.5" /> Simulasi Ujian
                 </button>
               </div>
             </div>
@@ -698,19 +698,19 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
                   { id: "all", label: `Semua (${packCount} Paket · ${questionCount})` },
                   {
                     id: "moji_goi",
-                    label: `1. Moji & Goi (${allPracticePacks.filter((p) => p.section === "moji_goi").length} Paket)`,
+                    label: `1. Huruf dan Kosakata (${allPracticePacks.filter((p) => p.section === "moji_goi").length} Paket)`,
                   },
                   {
                     id: "kaiwa",
-                    label: `2. Kaiwa (${allPracticePacks.filter((p) => p.section === "kaiwa").length} Paket)`,
+                    label: `2. Percakapan (${allPracticePacks.filter((p) => p.section === "kaiwa").length} Paket)`,
                   },
                   {
                     id: "choukai",
-                    label: `3. Choukai Audio (${allPracticePacks.filter((p) => p.section === "choukai").length} Paket)`,
+                    label: `3. Menyimak Audio (${allPracticePacks.filter((p) => p.section === "choukai").length} Paket)`,
                   },
                   {
                     id: "dokkai",
-                    label: `4. Dokkai (${allPracticePacks.filter((p) => p.section === "dokkai").length} Paket)`,
+                    label: `4. Membaca (${allPracticePacks.filter((p) => p.section === "dokkai").length} Paket)`,
                   },
                 ] as const
               ).map((f) => (
@@ -786,7 +786,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
                 <p className="text-sm font-bold text-[#141413]">{activePracticePack.title}</p>
                 {jftDataSource && (
                   <span className="rounded-full bg-[#08665B]/12 px-2 py-0.5 text-[10px] font-bold text-[#08665B]">
-                    {jftDataSource === "postgres" ? "PostgreSQL + Cache" : "Server Cache"}
+                    {jftDataSource === "postgres" ? "Materi online" : "Salinan materi online"}
                   </span>
                 )}
               </div>

@@ -225,7 +225,7 @@ function SceneArtwork({ scene }: { scene: QwenSvgSceneItem }) {
         <g id="g-sub">
           <rect x="32" y="206" width="448" height="40" rx="12" fill="#141413" fillOpacity="0.88" />
           <text x="256" y="231" textAnchor="middle" fontSize="14" fontWeight="700" fill="#FAF9F5">
-            Etika Aisatsu IM Japan · Punggung Lurus, Tahan 1 Detik (30°)
+            Etika Salam dan Sapaan IM Japan · Punggung Lurus, Tahan 1 Detik (30°)
           </text>
         </g>
       </>

@@ -79,7 +79,7 @@ export function QwenSvgKakijunPlayer({ kanji }: Props) {
     <div className="rounded-3xl border border-[#08665B]/25 bg-[#FAF9F5] p-5 shadow-xs">
       <div>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-0.5 text-[11px] font-bold text-[#08665B]">
-          <Sparkles className="h-3.5 w-3.5" /> Qwen-SVG · Animasi Urutan Guratan (Kakijun)
+          <Sparkles className="h-3.5 w-3.5" /> Urutan Goresan (書き順・Kakijun)
         </span>
         <h2 className="mt-1.5 text-base font-bold text-[#141413]">
           Kaligrafi Vektor Guratan demi Guratan —「{activeChar}」({strokes.length} goresan)
@@ -286,7 +286,7 @@ export function QwenSvgKakijunPlayer({ kanji }: Props) {
             onClick={handleDownloadSvg}
             className="inline-flex items-center gap-1.5 rounded-xl border border-[#CC785C]/40 bg-white px-3.5 py-2 text-xs font-bold text-[#A9583E] hover:bg-[#CC785C]/10"
           >
-            <Download className="h-3.5 w-3.5" /> Unduh Animasi Kakijun (.svg Mandiri)
+            <Download className="h-3.5 w-3.5" /> Unduh Animasi Urutan Goresan (.svg Mandiri)
           </button>
         </div>
       </div>
