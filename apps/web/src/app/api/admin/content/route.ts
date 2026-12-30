@@ -106,8 +106,12 @@ async function verifyAdminRequest(
         return { authorized: true, actor: clerkEmails[0] || clerkUser.id };
       }
       if (!hasSecretConfig && !hasEmailConfig) {
-        // Solo owner preview when Clerk is signed in but ADMIN_EMAILS isn't set yet
-        return { authorized: true, actor: clerkEmails[0] || clerkUser.id };
+        return {
+          authorized: false,
+          status: 503,
+          error:
+            "Autentikasi admin belum dikonfigurasi di server. Set ADMIN_EMAILS atau ADMIN_API_SECRET (minimal 16 karakter) di environment.",
+        };
       }
       return {
         authorized: false,
