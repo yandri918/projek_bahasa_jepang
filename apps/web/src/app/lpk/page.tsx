@@ -21,8 +21,10 @@ import {
   Send,
   Shuffle,
   Sparkles,
+  Video,
   XCircle,
 } from "lucide-react";
+import { LpkZoomClassesPanel } from "@/components/LpkZoomClassesPanel";
 import {
   LpkCertificateView,
   type LpkCertificateFormPayload,
@@ -53,7 +55,7 @@ const LOCAL_LPK_KEY = "ai_sensei_lpk_records_v1";
 import { classClient, allRecords, reportCsv } from "@/lib/lpkClient";
 const NEW_CUSTOM_PR_OPTION = "__NEW_CUSTOM_PR__";
 
-type LpkTab = "alur" | "ulangan" | "sensei" | "sertifikat";
+type LpkTab = "alur" | "ulangan" | "sensei" | "sertifikat" | "zoom";
 
 export default function LpkClassPage() {
   const learning = useLearning();
@@ -602,6 +604,7 @@ export default function LpkClassPage() {
               { id: "ulangan", label: "2. Ulangan Harian & Ujian Akhir", icon: ClipboardCheck },
               { id: "sensei", label: "3. Penilaian & Feedback Sensei", icon: MessageSquareText },
               { id: "sertifikat", label: "4. Rapor & Sertifikat Digital", icon: Award },
+              { id: "zoom", label: "5. Kelas Online (Zoom)", icon: Video },
             ] as const
           ).map((t) => {
             if(t.id==="sensei" && !teacher) return null;
@@ -1345,6 +1348,9 @@ export default function LpkClassPage() {
           savingCertificate={savingCertificate}
         />
       )}
+
+      {/* TAB 5: KELAS ONLINE ZOOM SISWA BINAAN */}
+      {tab === "zoom" && <LpkZoomClassesPanel />}
     </div>
   );
 }
