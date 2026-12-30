@@ -114,13 +114,15 @@ export default function AkunPage() {
   }, [learning,cloudStatus]);
 
   const paywallEnabled = isPaywallEnabled();
-  const planTier = !paywallEnabled
-    ? "Gratis (Akses Penuh)"
-    : activeSub?.isActive
-      ? activeSub.planLabel
-      : typeof user?.publicMetadata?.plan === "string"
-        ? user.publicMetadata.plan
-        : "Gratis";
+  const planTier = activeSub?.isAdmin
+    ? "Admin / Owner (Akses Penuh)"
+    : !paywallEnabled
+      ? "Gratis (Akses Penuh)"
+      : activeSub?.isActive
+        ? activeSub.planLabel
+        : typeof user?.publicMetadata?.plan === "string"
+          ? user.publicMetadata.plan
+          : "Gratis";
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">

@@ -26,11 +26,15 @@ export async function resolveUserEntitlement(
   try {
     const user = await currentUser();
     const email = user?.primaryEmailAddress?.emailAddress;
+    const allEmails = user?.emailAddresses?.map((e) => e.emailAddress) ?? [];
     const metaRole =
       typeof user?.publicMetadata?.role === "string"
         ? user.publicMetadata.role.toLowerCase()
         : "";
-    isAdmin = metaRole === "admin" || isAdminEmail(email);
+    isAdmin =
+      metaRole === "admin" ||
+      isAdminEmail(email) ||
+      allEmails.some((e) => isAdminEmail(e));
   } catch {
     isAdmin = false;
   }

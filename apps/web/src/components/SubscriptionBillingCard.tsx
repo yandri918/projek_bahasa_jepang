@@ -11,6 +11,7 @@ export interface SubscriptionSummary {
   planLabel: string;
   status: string;
   isActive: boolean;
+  isAdmin?: boolean;
   expiresAt: string | null;
   provider: string | null;
   orderId?: string | null;
