@@ -133,9 +133,9 @@
       "to except"
     ],
     "meanings_id": [
-      "untuk menghapus",
-      "untuk mengecualikan",
-      "untuk kecuali"
+      "menghapus",
+      "mengecualikan",
+      "kecuali"
     ],
     "example_ja": "医者は彼の苦痛を除いてやった。",
     "example_reading": "いしゃはかれのくつうをのぞいてやった。",
@@ -233,10 +233,10 @@
       "to install"
     ],
     "meanings_id": [
-      "untuk melengkapi",
-      "untuk menyediakan",
-      "untuk melengkapi",
-      "untuk menginstal"
+      "melengkapi",
+      "menyediakan",
+      "melengkapi",
+      "menginstal"
     ],
     "example_ja": "このビルは非常階段を備えている。",
     "example_reading": "このビルはひじょうかいだんをそなえている。",
@@ -353,8 +353,8 @@
       "to go away"
     ],
     "meanings_id": [
-      "untuk pergi",
-      "untuk pergi"
+      "pergi",
+      "pergi"
     ],
     "example_ja": "古き良き時代は去って、二度ともどってこない。",
     "example_reading": "ふるきよきじだいはさって、にどともどってこない。",
@@ -616,8 +616,8 @@
     ],
     "meanings_id": [
       "menggigil",
-      "untuk mengguncang",
-      "untuk gempa"
+      "mengguncang",
+      "gempa"
     ],
     "example_ja": "少年は物音に震えた。",
     "example_reading": "しょうねんはものおとにふるえた。",
@@ -819,9 +819,9 @@
       "to harvest"
     ],
     "meanings_id": [
-      "untuk memotong (rambut)",
-      "untuk memotong (rumput)",
-      "untuk memanen"
+      "memotong (rambut)",
+      "memotong (rumput)",
+      "memanen"
     ],
     "example_ja": "彼らはジャックの髪の刈り方をひやかした。",
     "example_reading": "かれらはジャックのかみのかりかたをひやかした。",
@@ -1151,9 +1151,9 @@
       "body height)"
     ],
     "meanings_id": [
-      "untuk meregangkan",
-      "untuk memperluas",
-      "untuk membuat kemajuan",
+      "meregangkan",
+      "memperluas",
+      "membuat kemajuan",
       "tumbuh (jenggot",
       "tinggi badan)"
     ],
@@ -1225,8 +1225,8 @@
     ],
     "meanings_id": [
       "(hon) untuk mengunjungi",
-      "untuk bertanya",
-      "untuk bertanya"
+      "bertanya",
+      "bertanya"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -1270,9 +1270,9 @@
       "to shower"
     ],
     "meanings_id": [
-      "untuk mandi",
-      "untuk berjemur di bawah sinar matahari",
-      "untuk mandi"
+      "mandi",
+      "berjemur di bawah sinar matahari",
+      "mandi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -1293,7 +1293,7 @@
       "to be sold"
     ],
     "meanings_id": [
-      "untuk dijual"
+      "dijual"
     ],
     "example_ja": "この本は最近よく売れている。",
     "example_reading": "このほんはさいきんよくうれている。",
@@ -1399,9 +1399,9 @@
       "to have enough"
     ],
     "meanings_id": [
-      "untuk bosan",
+      "bosan",
       "kehilangan minat",
-      "untuk merasa cukup"
+      "merasa cukup"
     ],
     "example_ja": "息子はハンバーガーにあきています。",
     "example_reading": "むすこはハンバーガーにあきています。",
@@ -1563,8 +1563,8 @@
       "to revolve"
     ],
     "meanings_id": [
-      "untuk berbalik",
-      "untuk berputar"
+      "berbalik",
+      "berputar"
     ],
     "example_ja": "トムさん，モーターを回してください。",
     "example_reading": "トムさん，モーターをまわしてください。",
@@ -2169,8 +2169,8 @@
       "to abandon"
     ],
     "meanings_id": [
-      "untuk menyerah",
-      "untuk meninggalkan"
+      "menyerah",
+      "meninggalkan"
     ],
     "example_ja": "その少年は死んだものとしてあきらめられた。",
     "example_reading": "そのしょうねんはしんだものとしてあきらめられた。",
@@ -2309,8 +2309,8 @@
       "to originate from"
     ],
     "meanings_id": [
-      "untuk dijadikan landasan",
-      "untuk didasarkan pada",
+      "dijadikan landasan",
+      "didasarkan pada",
       "karena",
       "berasal dari"
     ],
@@ -2602,10 +2602,10 @@
       "to defy"
     ],
     "meanings_id": [
-      "untuk melawan",
-      "untuk menentang",
-      "untuk tidak taat",
-      "untuk menentang"
+      "melawan",
+      "menentang",
+      "tidak taat",
+      "menentang"
     ],
     "example_ja": "彼は世の風潮に逆らう。",
     "example_reading": "かれはよのふうちょうにさからう。",
@@ -2857,9 +2857,9 @@
       "to play"
     ],
     "meanings_id": [
-      "untuk menunjuk",
-      "untuk memasang payung",
-      "untuk bermain"
+      "menunjuk",
+      "memasang payung",
+      "bermain"
     ],
     "example_ja": "＆という記号は、ａｎｄを指す。",
     "example_reading": "＆というきごうは、ａｎｄをさす。",
@@ -2909,9 +2909,9 @@
       "to link"
     ],
     "meanings_id": [
-      "untuk mengikat",
-      "untuk mengikat",
-      "untuk menghubungkan"
+      "mengikat",
+      "mengikat",
+      "menghubungkan"
     ],
     "example_ja": "この道路は二つの市を結んでいる。",
     "example_reading": "このどうろはふたつのしをむすんでいる。",
@@ -2983,10 +2983,10 @@
     ],
     "meanings_id": [
       "(1) terdiri",
-      "untuk memperhitungkan",
-      "untuk membuat (dari)",
-      "(2) untuk memegang",
-      "untuk menempati"
+      "memperhitungkan",
+      "membuat (dari)",
+      "memegang",
+      "menempati"
     ],
     "example_ja": "ギャンブルで味を占めるとなかなか止められない。",
     "example_reading": "ギャンブルであじをしめるとなかなかやめられない。",
@@ -3145,8 +3145,8 @@
       "to leave to"
     ],
     "meanings_id": [
-      "untuk mempercayakan kepada orang lain",
-      "untuk pergi ke"
+      "mempercayakan kepada orang lain",
+      "pergi ke"
     ],
     "example_ja": "ご想像にお任せします。",
     "example_reading": "ごそうぞうにおまかせします。",
@@ -3279,9 +3279,9 @@
       "to deposit"
     ],
     "meanings_id": [
-      "untuk menyerahkan ke dalam tahanan",
-      "untuk mempercayakan",
-      "untuk menyetor"
+      "menyerahkan ke dalam tahanan",
+      "mempercayakan",
+      "menyetor"
     ],
     "example_ja": "銀行にそのお金を預けてください。",
     "example_reading": "ぎんこうにそのおかねをあずけてください。",
@@ -3653,8 +3653,8 @@
       "to point"
     ],
     "meanings_id": [
-      "untuk berbalik ke arah",
-      "untuk menunjuk"
+      "berbalik ke arah",
+      "menunjuk"
     ],
     "example_ja": "今度の土曜日の朝、シカゴに向けて出発します。",
     "example_reading": "こんどのどようびのあさ、シカゴにむけてしゅっぱつします。",
@@ -3722,9 +3722,9 @@
       "to detain"
     ],
     "meanings_id": [
-      "untuk mengencangkan",
-      "untuk mematikan",
-      "untuk menahan"
+      "mengencangkan",
+      "mematikan",
+      "menahan"
     ],
     "example_ja": "木片は１本の留め木で留めてある。",
     "example_reading": "",
@@ -3966,7 +3966,7 @@
     "meanings_id": [
       "menjadi (bernyawa)",
       "menjadi",
-      "untuk ada"
+      "ada"
     ],
     "example_ja": "おかげで元気にしております。",
     "example_reading": "おかげでげんきにしております。",
@@ -4035,9 +4035,9 @@
       "to continue"
     ],
     "meanings_id": [
-      "untuk membiarkan lewat",
-      "untuk mengabaikan",
-      "untuk melanjutkan"
+      "membiarkan lewat",
+      "mengabaikan",
+      "melanjutkan"
     ],
     "example_ja": "彼はその訪問者を居間に通した。",
     "example_reading": "かれはそのほうもんしゃをいまにとおした。",
@@ -4167,10 +4167,10 @@
       "to be washed away"
     ],
     "meanings_id": [
-      "untuk mengalirkan",
+      "mengalirkan",
       "mengalir",
-      "untuk menjalankan (tinta)",
-      "untuk dihanyutkan"
+      "menjalankan (tinta)",
+      "dihanyutkan"
     ],
     "example_ja": "当時はきれいな水がこの川にも流れていた。",
     "example_reading": "とうじはきれいなみずがこのかわにもながれていた。",
@@ -4306,8 +4306,8 @@
     ],
     "meanings_id": [
       "(1) menghindari (kontak fisik)",
-      "(2) untuk menangkal",
-      "untuk menghindari"
+      "menangkal",
+      "menghindari"
     ],
     "example_ja": "あなたはいやな経験を避けるかもしれない。",
     "example_reading": "",
@@ -4798,9 +4798,9 @@
       "to be removed"
     ],
     "meanings_id": [
-      "untuk lepas",
-      "untuk dilepas",
-      "untuk dihapus"
+      "lepas",
+      "dilepas",
+      "dihapus"
     ],
     "example_ja": "オリーブの実から油が取れます。",
     "example_reading": "オリーブのみからあぶらがとれます。",
@@ -5109,9 +5109,9 @@
       "to mention"
     ],
     "meanings_id": [
-      "untuk menyatakan",
-      "untuk mengekspresikan",
-      "untuk disebutkan"
+      "menyatakan",
+      "mengekspresikan",
+      "disebutkan"
     ],
     "example_ja": "私は客に別れのあいさつを述べた。",
     "example_reading": "わたしはきゃくにわかれのあいさつをのべた。",
@@ -5233,9 +5233,9 @@
       "to debate"
     ],
     "meanings_id": [
-      "untuk berdebat",
-      "untuk berdiskusi",
-      "untuk berdebat"
+      "berdebat",
+      "berdiskusi",
+      "berdebat"
     ],
     "example_ja": "その問題を自由に論じた。",
     "example_reading": "そのもんだいをじゆうにろんじた。",
@@ -5350,9 +5350,9 @@
       "to feed"
     ],
     "meanings_id": [
-      "untuk menjaga",
-      "untuk meningkatkan",
-      "untuk memberi makan"
+      "menjaga",
+      "meningkatkan",
+      "memberi makan"
     ],
     "example_ja": "ナンシーは犬を飼いたがっていますか。",
     "example_reading": "ナンシーはいぬをかいたがっていますか。",
@@ -5375,7 +5375,7 @@
     ],
     "meanings_id": [
       "menjadi gila",
-      "untuk keluar dari urutan"
+      "keluar dari urutan"
     ],
     "example_ja": "あなたの時計、時間は狂いませんか。",
     "example_reading": "あなたのとけい、じかんはくるいませんか。",
@@ -6343,9 +6343,9 @@
       "to become aware of"
     ],
     "meanings_id": [
-      "untuk memperhatikan",
-      "untuk mengenali",
-      "untuk menyadari"
+      "memperhatikan",
+      "mengenali",
+      "menyadari"
     ],
     "example_ja": "彼は危険に気づいていなかった。",
     "example_reading": "",
@@ -6410,7 +6410,7 @@
       "to unfasten"
     ],
     "meanings_id": [
-      "untuk melepaskan"
+      "melepaskan"
     ],
     "example_ja": "彼は重責を解かれた。",
     "example_reading": "かれはじゅうせきをとかれた。",
@@ -7036,9 +7036,9 @@
       "to criticize"
     ],
     "meanings_id": [
-      "untuk mengutuk",
-      "untuk disalahkan",
-      "untuk mengkritik"
+      "mengutuk",
+      "disalahkan",
+      "mengkritik"
     ],
     "example_ja": "彼はうそをついたと彼女を責めた。",
     "example_reading": "かれはうそをついたとかのじょをせめた。",
@@ -7135,7 +7135,7 @@
       "to invite"
     ],
     "meanings_id": [
-      "untuk mengundang"
+      "mengundang"
     ],
     "example_ja": "私たちはジェーンとエレンを招くつもりだ。",
     "example_reading": "わたしたちはジェーンとエレンをまねくつもりだ。",
@@ -7183,7 +7183,7 @@
       "to be finished"
     ],
     "meanings_id": [
-      "untuk diselesaikan"
+      "diselesaikan"
     ],
     "example_ja": "私はまだ朝食を済ませていません。",
     "example_reading": "わたしはまだちょうしょくをすませていません。",
@@ -7294,8 +7294,8 @@
       "to do something over again"
     ],
     "meanings_id": [
-      "untuk mengulang",
-      "untuk melakukan sesuatu lagi"
+      "mengulang",
+      "melakukan sesuatu lagi"
     ],
     "example_ja": "「いいえ」とイギリス人は繰り返しました。",
     "example_reading": "「いいえ」とイギリスじんはくりかえしました。",
@@ -7420,8 +7420,8 @@
       "to get along"
     ],
     "meanings_id": [
-      "untuk hidup",
-      "untuk bergaul"
+      "hidup",
+      "bergaul"
     ],
     "example_ja": "彼女が一人で暮らすのはよくない。",
     "example_reading": "かのじょがひとりでくらすのはよくない。",
@@ -7577,9 +7577,9 @@
       "to drop"
     ],
     "meanings_id": [
-      "untuk mencatat",
-      "untuk meluncurkan",
-      "untuk menjatuhkan"
+      "mencatat",
+      "meluncurkan",
+      "menjatuhkan"
     ],
     "example_ja": "あの信号の手前で降ろしてください。",
     "example_reading": "あのしんごうのてまえでおろしてください。",
@@ -7792,11 +7792,11 @@
       "to cruise (e.g. taxi)"
     ],
     "meanings_id": [
-      "untuk mengeringkan",
-      "untuk mengapung",
+      "mengeringkan",
+      "mengapung",
       "menumpahkan (darah",
       "air mata)",
-      "untuk berlayar (misalnya taksi)"
+      "berlayar (misalnya taksi)"
     ],
     "example_ja": "あんな恐ろしい男のために流す涙はない。",
     "example_reading": "あんなおそろしいおとこのためにながすなみだはない。",
@@ -7843,10 +7843,10 @@
       "to replace"
     ],
     "meanings_id": [
-      "untuk bertukar",
-      "untuk bertukar",
-      "untuk menggantikan",
-      "untuk menggantikan"
+      "bertukar",
+      "bertukar",
+      "menggantikan",
+      "menggantikan"
     ],
     "example_ja": "銀行に行けばその５０ドルの小切手を現金に換えてくれる。",
     "example_reading": "",
@@ -8172,10 +8172,10 @@
       "to offer (wine)"
     ],
     "meanings_id": [
-      "untuk merekomendasikan",
-      "untuk menasihati",
-      "untuk mendorong",
-      "untuk menawarkan (anggur)"
+      "merekomendasikan",
+      "menasihati",
+      "mendorong",
+      "menawarkan (anggur)"
     ],
     "example_ja": "父は私にピアノを習うように勧めた。",
     "example_reading": "ちちはわたしにピアノをならうようにすすめた。",
@@ -8199,9 +8199,9 @@
       "to shut"
     ],
     "meanings_id": [
-      "untuk menutup (misalnya buku",
+      "menutup (misalnya buku",
       "mata)",
-      "untuk menutup"
+      "menutup"
     ],
     "example_ja": "彼は目を閉じて彼女にキスをした。",
     "example_reading": "かれはめをとじてかのじょにキスをした。",
@@ -8245,8 +8245,8 @@
       "to shift"
     ],
     "meanings_id": [
-      "untuk bergerak",
-      "untuk bergeser"
+      "bergerak",
+      "bergeser"
     ],
     "example_ja": "音楽は気持ちを動かします。",
     "example_reading": "おんがくはきもちをうごかします。",
@@ -8396,11 +8396,11 @@
       "to unplug"
     ],
     "meanings_id": [
-      "untuk mengekstrak",
-      "untuk menghilangkan",
-      "untuk melampaui",
-      "untuk menarik keluar",
-      "untuk mencabut"
+      "mengekstrak",
+      "menghilangkan",
+      "melampaui",
+      "menarik keluar",
+      "mencabut"
     ],
     "example_ja": "最後まで戦い抜こう。",
     "example_reading": "さいごまでたたかいぬこう。",
@@ -8443,8 +8443,8 @@
       "to happen to encounter"
     ],
     "meanings_id": [
-      "untuk bertemu secara kebetulan",
-      "untuk menemukan",
+      "bertemu secara kebetulan",
+      "menemukan",
       "terjadi untuk bertemu"
     ],
     "example_ja": "きのう旧友の一人に出会った。",
@@ -8616,7 +8616,7 @@
       "to count"
     ],
     "meanings_id": [
-      "untuk menghitung"
+      "menghitung"
     ],
     "example_ja": "あの子は２０まで数えられる。",
     "example_reading": "あのこは２０までかぞえられる。",
@@ -8685,9 +8685,9 @@
       "to mould sushi"
     ],
     "meanings_id": [
-      "untuk memahami",
-      "untuk merebut",
-      "untuk mencetak sushi"
+      "memahami",
+      "merebut",
+      "mencetak sushi"
     ],
     "example_ja": "彼らが眠っている間私がハンドルを握った。",
     "example_reading": "かれらがねむっているあいだわたしがハンドルをにぎった。",
@@ -9133,10 +9133,10 @@
       "to indicate"
     ],
     "meanings_id": [
-      "untuk menunjukkan",
-      "untuk menunjukkan",
-      "untuk menunjukkan",
-      "untuk menunjukkan"
+      "menunjukkan",
+      "menunjukkan",
+      "menunjukkan",
+      "menunjukkan"
     ],
     "example_ja": "その子は何の恐怖も示さなかった。",
     "example_reading": "そのこはなんのきょうふもしめさなかった。",
@@ -9224,8 +9224,8 @@
       "to run after"
     ],
     "meanings_id": [
-      "untuk mengejar",
-      "untuk mengejar"
+      "mengejar",
+      "mengejar"
     ],
     "example_ja": "今日は時間に追われていてね。",
     "example_reading": "",
@@ -9749,7 +9749,7 @@
     ],
     "meanings_id": [
       "menjadi menganggur",
-      "untuk mengabaikan"
+      "mengabaikan"
     ],
     "example_ja": "彼は勉強を怠けている。",
     "example_reading": "かれはべんきょうをなまけている。",
@@ -9791,9 +9791,9 @@
       "to be a long way off"
     ],
     "meanings_id": [
-      "untuk dipisahkan dari",
-      "untuk pergi",
-      "untuk pergi",
+      "dipisahkan dari",
+      "pergi",
+      "pergi",
       "menjadi jauh sekali"
     ],
     "example_ja": "彼女に愛着があって離れられない。",
@@ -10252,8 +10252,8 @@
       "to make use of"
     ],
     "meanings_id": [
-      "untuk menggunakan",
-      "untuk memanfaatkan"
+      "menggunakan",
+      "memanfaatkan"
     ],
     "example_ja": "この語は今では用いられない。",
     "example_reading": "このごはいまではもちいられない。",
@@ -10275,8 +10275,8 @@
       "to pass through"
     ],
     "meanings_id": [
-      "untuk lulus",
-      "untuk melewati"
+      "lulus",
+      "melewati"
     ],
     "example_ja": "私はその暗い道を通り過ぎた。",
     "example_reading": "わたしはそのくらいみちをとおりすぎた。",
@@ -10487,7 +10487,7 @@
     ],
     "meanings_id": [
       "takut",
-      "untuk ditakuti"
+      "ditakuti"
     ],
     "example_ja": "大人はしばしば変化を恐れる。",
     "example_reading": "おとなはしばしばへんかをおそれる。",
@@ -10551,9 +10551,9 @@
       "to disappear"
     ],
     "meanings_id": [
-      "untuk bersembunyi",
-      "untuk disembunyikan",
-      "untuk menyembunyikan diri",
+      "bersembunyi",
+      "disembunyikan",
+      "menyembunyikan diri",
       "menghilang"
     ],
     "example_ja": "太陽が雲のかげに隠れた。",
@@ -10745,11 +10745,11 @@
       "to be generated"
     ],
     "meanings_id": [
-      "untuk memproduksi",
-      "untuk menghasilkan",
+      "memproduksi",
+      "menghasilkan",
       "hasil dari",
-      "untuk bangkit",
-      "untuk dihasilkan"
+      "bangkit",
+      "dihasilkan"
     ],
     "example_ja": "事故は不注意から生じる。",
     "example_reading": "じこはふちゅういからしょうじる。",
@@ -10861,11 +10861,11 @@
       "to apply for"
     ],
     "meanings_id": [
-      "untuk merespons",
-      "untuk memuaskan",
-      "untuk menerima",
-      "untuk mematuhi",
-      "untuk melamar"
+      "merespons",
+      "memuaskan",
+      "menerima",
+      "mematuhi",
+      "melamar"
     ],
     "example_ja": "彼は収入に応じた生活をしている。",
     "example_reading": "かれはしゅうにゅうにおうじたせいかつをしている。",
@@ -11196,11 +11196,11 @@
       "(2) to pull the ball (baseball)"
     ],
     "meanings_id": [
-      "(1) untuk menarik",
+      "menarik",
       "menggambar",
-      "untuk meregangkan",
-      "untuk menyeret",
-      "(2) untuk menarik bola (bisbol)"
+      "meregangkan",
+      "menyeret",
+      "menarik bola (bisbol)"
     ],
     "example_ja": "この生地は引っ張るとすぐ伸びる。",
     "example_reading": "このきじはひっぱるとすぐのびる。",
@@ -11291,8 +11291,8 @@
       "to encircle"
     ],
     "meanings_id": [
-      "untuk mengelilingi",
-      "untuk mengelilingi"
+      "mengelilingi",
+      "mengelilingi"
     ],
     "example_ja": "庭は木のフェンスで囲まれていた。",
     "example_reading": "にわはきのフェンスでかこまれていた。",
@@ -11366,7 +11366,7 @@
       "to burn"
     ],
     "meanings_id": [
-      "untuk membakar"
+      "membakar"
     ],
     "example_ja": "火がぼんぼん燃えている。",
     "example_reading": "ひがぼんぼんもえている。",
@@ -11825,10 +11825,10 @@
       "to study (under teacher)"
     ],
     "meanings_id": [
-      "untuk menetap di (tempat)",
-      "untuk mengambil (kursi",
+      "menetap di (tempat)",
+      "mengambil (kursi",
       "posisi)",
-      "untuk belajar (di bawah guru)"
+      "belajar (di bawah guru)"
     ],
     "example_ja": "友人の好意で職に就くことができた。",
     "example_reading": "ゆうじんのこういでしょくにつくことができた。",
@@ -11944,7 +11944,7 @@
       "to be obstructed"
     ],
     "meanings_id": [
-      "untuk diblokir",
+      "diblokir",
       "tersedak",
       "menjadi terhambat"
     ],
@@ -12241,7 +12241,7 @@
       "to pile up"
     ],
     "meanings_id": [
-      "untuk menumpuk"
+      "menumpuk"
     ],
     "example_ja": "雪はあたり一面に積もっていた。",
     "example_reading": "ゆきはあたりいちめんにつもっていた。",
@@ -12712,7 +12712,7 @@
       "to love"
     ],
     "meanings_id": [
-      "untuk mencintai"
+      "mencintai"
     ],
     "example_ja": "ロメオはジュリエットが愛している男だ。",
     "example_reading": "",
@@ -12736,8 +12736,8 @@
     ],
     "meanings_id": [
       "menjadi sedih",
-      "untuk berduka",
-      "untuk menyesal"
+      "berduka",
+      "menyesal"
     ],
     "example_ja": "悲しんでいる彼女をそっとしておきなさい。",
     "example_reading": "かなしんでいるかのじょをそっとしておきなさい。",
@@ -12884,7 +12884,7 @@
       "to stand up"
     ],
     "meanings_id": [
-      "untuk berdiri"
+      "berdiri"
     ],
     "example_ja": "突然若い女性が立ち上がった。",
     "example_reading": "とつぜんわかいじょせいがたちあがった。",
@@ -13008,7 +13008,7 @@
     ],
     "meanings_id": [
       "menjadi perhatian",
-      "untuk menjadi terkait"
+      "menjadi terkait"
     ],
     "example_ja": "彼女は動物に関する本を書いた。",
     "example_reading": "かのじょはどうぶつにかんするほんをかいた。",
@@ -13210,14 +13210,14 @@
       "to hunt (a job)"
     ],
     "meanings_id": [
-      "untuk mencari",
-      "untuk meminta",
-      "untuk menuntut",
+      "mencari",
+      "meminta",
+      "menuntut",
       "ingin",
-      "untuk berharap",
-      "untuk mencari",
-      "untuk mengejar (kesenangan)",
-      "untuk berburu (pekerjaan)"
+      "berharap",
+      "mencari",
+      "mengejar (kesenangan)",
+      "berburu (pekerjaan)"
     ],
     "example_ja": "彼は職を求めて東京へやって来た。",
     "example_reading": "かれはしょくをもとめてとうきょうへやってきた。",
@@ -13240,9 +13240,9 @@
       "to double-cross"
     ],
     "meanings_id": [
-      "untuk mengkhianati",
-      "untuk mengubah pengkhianat",
-      "untuk melakukan persilangan ganda"
+      "mengkhianati",
+      "mengubah pengkhianat",
+      "melakukan persilangan ganda"
     ],
     "example_ja": "私が信じていた人が私を裏切った。",
     "example_reading": "わたしがしんじていたひとがわたしをうらぎった。",
@@ -13664,7 +13664,7 @@
       "to finish"
     ],
     "meanings_id": [
-      "untuk menyelesaikan"
+      "menyelesaikan"
     ],
     "example_ja": "その仕事をもう終えましたか。",
     "example_reading": "そのしごとをもうおえましたか。",
@@ -13972,11 +13972,11 @@
     ],
     "meanings_id": [
       "(1) melambai",
-      "untuk mengguncang",
-      "untuk berayun",
+      "mengguncang",
+      "berayun",
       "(2) memercikkan",
       "(3) menjadi pemeran (aktor)",
-      "untuk mengalokasikan (bekerja)"
+      "mengalokasikan (bekerja)"
     ],
     "example_ja": "私は頭を数回振った。",
     "example_reading": "",
@@ -14023,11 +14023,11 @@
       "to feed (e.g. a fire)"
     ],
     "meanings_id": [
-      "untuk menuangkan (ke dalam)",
-      "untuk mengairi",
-      "untuk membayar",
-      "untuk mengisi",
-      "untuk memberi makan (misalnya api)"
+      "menuangkan (ke dalam)",
+      "mengairi",
+      "membayar",
+      "mengisi",
+      "memberi makan (misalnya api)"
     ],
     "example_ja": "彼は友人を助けることに全力を注いだ。",
     "example_reading": "かれはゆうじんをたすけることにぜんりょくをそそいだ。",
@@ -14451,9 +14451,9 @@
       "to return"
     ],
     "meanings_id": [
-      "untuk memulihkan",
-      "untuk mengembalikan",
-      "untuk kembali"
+      "memulihkan",
+      "mengembalikan",
+      "kembali"
     ],
     "example_ja": "その本を棚に戻しておきなさい。",
     "example_reading": "そのほんをたなにもどしておきなさい。",
@@ -14540,7 +14540,7 @@
       "to hold or carry under or in the arms"
     ],
     "meanings_id": [
-      "untuk memegang atau membawa di bawah atau di lengan"
+      "memegang atau membawa di bawah atau di lengan"
     ],
     "example_ja": "彼は両手に大きな箱を抱えていた。",
     "example_reading": "かれはりょうてにおおきなはこをかかえていた。",
@@ -14606,9 +14606,9 @@
       "to oppose"
     ],
     "meanings_id": [
-      "untuk menghadapi",
-      "untuk menghadapi",
-      "untuk menentang"
+      "menghadapi",
+      "menghadapi",
+      "menentang"
     ],
     "example_ja": "原子力事故に対して最大限の努力を尽くしております。",
     "example_reading": "",
@@ -14720,8 +14720,8 @@
       "to separate"
     ],
     "meanings_id": [
-      "untuk membagi",
-      "untuk memisahkan"
+      "membagi",
+      "memisahkan"
     ],
     "example_ja": "君は夢と現実を分けることができないのか。",
     "example_reading": "きみはゆめとげんじつをわけることができないのか。",
@@ -14788,9 +14788,9 @@
       "to approve"
     ],
     "meanings_id": [
-      "untuk mengizinkan",
-      "untuk memungkinkan",
-      "untuk menyetujui"
+      "mengizinkan",
+      "memungkinkan",
+      "menyetujui"
     ],
     "example_ja": "二度とあなたの誤りを許しませぬ。",
     "example_reading": "にどとあなたのあやまりをゆるしませぬ。",
@@ -14854,7 +14854,7 @@
       "to be silent"
     ],
     "meanings_id": [
-      "untuk diam"
+      "diam"
     ],
     "example_ja": "もうこれ以上、黙ってられないわ。",
     "example_reading": "もうこれいじょう、だまってられないわ。",
@@ -15237,9 +15237,9 @@
       "to prevent"
     ],
     "meanings_id": [
-      "untuk membela (melawan)",
-      "untuk melindungi",
-      "untuk mencegah"
+      "membela (melawan)",
+      "melindungi",
+      "mencegah"
     ],
     "example_ja": "何としても戦争は防がねばならない。",
     "example_reading": "なんとしてもせんそうはふせがねばならない。",
@@ -15549,9 +15549,9 @@
       "to recite"
     ],
     "meanings_id": [
-      "untuk berbicara",
-      "untuk memberitahu",
-      "untuk membaca"
+      "berbicara",
+      "memberitahu",
+      "membaca"
     ],
     "example_ja": "行動は言葉よりも声高く語る。",
     "example_reading": "",
@@ -15716,14 +15716,14 @@
       "t"
     ],
     "meanings_id": [
-      "untuk menyentuh",
-      "untuk disentuh",
-      "untuk menyentuh suatu subjek",
+      "menyentuh",
+      "disentuh",
+      "menyentuh suatu subjek",
       "merasakan",
       "melanggar (hukum",
       "hak cipta",
       "dll.)",
-      "untuk memahami",
+      "memahami",
       "t"
     ],
     "example_ja": "何かが足に触れるのを感じた。",
@@ -15773,9 +15773,9 @@
       "to dismiss"
     ],
     "meanings_id": [
-      "untuk menolak",
-      "untuk menolak",
-      "untuk memberhentikan"
+      "menolak",
+      "menolak",
+      "memberhentikan"
     ],
     "example_ja": "なぜ彼の申し出を断ったのですか。",
     "example_reading": "なぜかれのもうしでをことわったのですか。",
@@ -15817,8 +15817,8 @@
       "to lapse"
     ],
     "meanings_id": [
-      "untuk lulus",
-      "untuk jatuh"
+      "lulus",
+      "jatuh"
     ],
     "example_ja": "時が経つうちに彼は心変わりした。",
     "example_reading": "ときがたつうちにかれはこころがわりした。",
@@ -15840,8 +15840,8 @@
       "to paste"
     ],
     "meanings_id": [
-      "untuk menempel",
-      "untuk menempel"
+      "menempel",
+      "menempel"
     ],
     "example_ja": "問題はどこにテントを張るかだった。",
     "example_reading": "もんだいはどこにテントをはるかだった。",
@@ -15969,8 +15969,8 @@
       "to occur"
     ],
     "meanings_id": [
-      "untuk bisa",
-      "untuk bersiap",
+      "bisa",
+      "bersiap",
       "terjadi"
     ],
     "example_ja": "",
@@ -16213,9 +16213,9 @@
       "to destroy"
     ],
     "meanings_id": [
-      "untuk menyerang",
-      "untuk mengalahkan",
-      "untuk menghancurkan"
+      "menyerang",
+      "mengalahkan",
+      "menghancurkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -16854,8 +16854,8 @@
       "to hire"
     ],
     "meanings_id": [
-      "untuk mempekerjakan",
-      "untuk menyewa"
+      "mempekerjakan",
+      "menyewa"
     ],
     "example_ja": "あの店は８人の店員を雇っている。",
     "example_reading": "",
@@ -16976,10 +16976,10 @@
     ],
     "meanings_id": [
       "(1) mengundang",
-      "untuk bertanya",
+      "bertanya",
       "(2) menggoda",
-      "untuk memikat",
-      "untuk menginduksi"
+      "memikat",
+      "menginduksi"
     ],
     "example_ja": "ウラウラとした日差しに誘われて、眠りに落ちた。",
     "example_reading": "ウラウラとしたひざしにさそわれて、ねむりにおちた。",
@@ -17081,10 +17081,10 @@
       "to gain in (influence)"
     ],
     "meanings_id": [
-      "untuk bergabung",
-      "untuk menyetujui",
-      "untuk meningkatkan",
-      "untuk mendapatkan (mempengaruhi)"
+      "bergabung",
+      "menyetujui",
+      "meningkatkan",
+      "mendapatkan (mempengaruhi)"
     ],
     "example_ja": "あなたはどちらのグループに加わりたいですか。",
     "example_reading": "あなたはどちらのグループにくわわりたいですか。",
@@ -17365,8 +17365,8 @@
       "to strike"
     ],
     "meanings_id": [
-      "untuk memukul",
-      "untuk menyerang"
+      "memukul",
+      "menyerang"
     ],
     "example_ja": "ぶたれて耳鳴りがした。",
     "example_reading": "ぶたれてみみなりがした。",
@@ -17681,8 +17681,8 @@
       "to be arrested"
     ],
     "meanings_id": [
-      "untuk ditangkap",
-      "untuk ditangkap"
+      "ditangkap",
+      "ditangkap"
     ],
     "example_ja": "ロープにしっかり捕まりなさい。",
     "example_reading": "ロープにしっかりつかまりなさい。",
@@ -17728,10 +17728,10 @@
       "to understand"
     ],
     "meanings_id": [
-      "untuk lari ke",
-      "untuk mengarah ke",
-      "untuk berkomunikasi",
-      "untuk memahami"
+      "lari ke",
+      "mengarah ke",
+      "berkomunikasi",
+      "memahami"
     ],
     "example_ja": "彼女は電話が通じるとすぐ話し始めた。",
     "example_reading": "かのじょはでんわがつうじるとすぐはなしはじめた。",
@@ -17756,7 +17756,7 @@
     ],
     "meanings_id": [
       "sesuai",
-      "untuk mencocokkan",
+      "mencocokkan",
       "menjadi",
       "menjadi seperti"
     ],
@@ -17975,7 +17975,7 @@
     ],
     "meanings_id": [
       "tertinggal",
-      "untuk menjadi lebih rendah dari"
+      "menjadi lebih rendah dari"
     ],
     "example_ja": "彼女は、彼より、数学において劣っている。",
     "example_reading": "かのじょは、かれより、すうがくにおいておとっている。",
@@ -18140,10 +18140,10 @@
       "to beat"
     ],
     "meanings_id": [
-      "untuk menyerang",
+      "menyerang",
       "bertepuk tangan",
       "menjadi debu",
-      "untuk mengalahkan"
+      "mengalahkan"
     ],
     "example_ja": "口答えしたら父は私を叩いた。",
     "example_reading": "くちごたえしたらちちはわたしをたたいた。",
@@ -18396,7 +18396,7 @@
     ],
     "meanings_id": [
       "pertama (dari semuanya)",
-      "untuk memulai",
+      "memulai",
       "tentang",
       "hampir",
       "hampir tidak (dengan kata kerja neg.)"
@@ -18454,8 +18454,8 @@
       "to watch"
     ],
     "meanings_id": [
-      "untuk melihat",
-      "untuk menonton"
+      "melihat",
+      "menonton"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -18681,9 +18681,9 @@
       "to win"
     ],
     "meanings_id": [
-      "untuk mendapatkan",
-      "untuk mendapatkan",
-      "untuk menang"
+      "mendapatkan",
+      "mendapatkan",
+      "menang"
     ],
     "example_ja": "１０チームが賞を得ようと争った。",
     "example_reading": "",
@@ -18705,8 +18705,8 @@
       "to get to"
     ],
     "meanings_id": [
-      "untuk mencapai",
-      "untuk sampai ke"
+      "mencapai",
+      "sampai ke"
     ],
     "example_ja": "彼らはそれで合意に達するだろう。",
     "example_reading": "かれらはそれでごういにたっするだろう。",
@@ -18899,9 +18899,9 @@
       "to chatter"
     ],
     "meanings_id": [
-      "untuk berbicara",
-      "untuk mengobrol",
-      "untuk mengobrol"
+      "berbicara",
+      "mengobrol",
+      "mengobrol"
     ],
     "example_ja": "つい彼が病気だということをしゃべってしまった。",
     "example_reading": "ついかれがびょうきだということをしゃべってしまった。",
@@ -19034,8 +19034,8 @@
       "to celebrate"
     ],
     "meanings_id": [
-      "untuk memberi selamat",
-      "untuk merayakan"
+      "memberi selamat",
+      "merayakan"
     ],
     "example_ja": "私たちは彼の試験合格を祝った。",
     "example_reading": "わたしたちはかれのしけんごうかくをいわった。",
@@ -19058,9 +19058,9 @@
       "to request"
     ],
     "meanings_id": [
-      "untuk menginginkan",
+      "menginginkan",
       "berharap",
-      "untuk meminta"
+      "meminta"
     ],
     "example_ja": "足元に御用心願います。",
     "example_reading": "あしもとにごようじんねがいます。",
@@ -19083,7 +19083,7 @@
     ],
     "meanings_id": [
       "jatuh",
-      "untuk terjatuh"
+      "terjatuh"
     ],
     "example_ja": "転んで手首を痛めました。",
     "example_reading": "ころんでてくびをいためました。",
@@ -19122,8 +19122,8 @@
       "to put on (lower body)"
     ],
     "meanings_id": [
-      "untuk memakai",
-      "untuk memakai (tubuh bagian bawah)"
+      "memakai",
+      "memakai (tubuh bagian bawah)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -19364,9 +19364,9 @@
       "to speak well"
     ],
     "meanings_id": [
-      "untuk memuji",
-      "untuk mengagumi",
-      "untuk berbicara dengan baik"
+      "memuji",
+      "mengagumi",
+      "berbicara dengan baik"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -19435,7 +19435,7 @@
       "to snatch away"
     ],
     "meanings_id": [
-      "untuk merebut"
+      "merebut"
     ],
     "example_ja": "彼女は若い男にバッグを奪われた。",
     "example_reading": "かのじょはわかいおとこにバッグをうばわれた。",
@@ -19596,8 +19596,8 @@
       "to remove"
     ],
     "meanings_id": [
-      "untuk membuka",
-      "untuk menghapus"
+      "membuka",
+      "menghapus"
     ],
     "example_ja": "私は野球チームから外された。",
     "example_reading": "わたしはやきゅうチームからはずされた。",
@@ -19643,9 +19643,9 @@
       "to grow (beard)"
     ],
     "meanings_id": [
-      "untuk memperpanjang",
-      "untuk meregangkan",
-      "untuk menjangkau",
+      "memperpanjang",
+      "meregangkan",
+      "menjangkau",
       "tumbuh (jenggot)"
     ],
     "example_ja": "右腕を伸ばせません。",
@@ -19669,9 +19669,9 @@
       "to excel"
     ],
     "meanings_id": [
-      "untuk melampaui",
-      "untuk melampaui",
-      "untuk unggul"
+      "melampaui",
+      "melampaui",
+      "unggul"
     ],
     "example_ja": "彼女は現代の最も優れた画家の一人である。",
     "example_reading": "",
@@ -19744,9 +19744,9 @@
       "to flatter"
     ],
     "meanings_id": [
-      "untuk meningkatkan",
-      "untuk mengangkat",
-      "untuk menyanjung"
+      "meningkatkan",
+      "mengangkat",
+      "menyanjung"
     ],
     "example_ja": "この石は重すぎて持ち上げられない。",
     "example_reading": "このいしはおもすぎてもちあげられない。",
@@ -19811,9 +19811,9 @@
       "to give a ride"
     ],
     "meanings_id": [
-      "untuk menempatkan (sesuatu)",
-      "untuk ikut serta",
-      "untuk memberi tumpangan"
+      "menempatkan (sesuatu)",
+      "ikut serta",
+      "memberi tumpangan"
     ],
     "example_ja": "車に乗せてください。",
     "example_reading": "くるまにのせてください。",
@@ -19857,10 +19857,10 @@
       "to tide over"
     ],
     "meanings_id": [
-      "untuk lulus",
-      "untuk menghabiskan",
-      "untuk melewati",
-      "untuk mengatasi"
+      "lulus",
+      "menghabiskan",
+      "melewati",
+      "mengatasi"
     ],
     "example_ja": "いいクリスマスを過ごしましたか。",
     "example_reading": "いいクリスマスをすごしましたか。",
@@ -20018,8 +20018,8 @@
     ],
     "meanings_id": [
       "berbeda",
-      "untuk memvariasikan",
-      "untuk tidak setuju"
+      "memvariasikan",
+      "tidak setuju"
     ],
     "example_ja": "彼らの意見は私のとは異なっている。",
     "example_reading": "",
@@ -20571,7 +20571,7 @@
       "to sparkle"
     ],
     "meanings_id": [
-      "untuk bersinar",
+      "bersinar",
       "berkilauan",
       "berkilau"
     ],
@@ -20718,9 +20718,9 @@
       "to go up"
     ],
     "meanings_id": [
-      "untuk bangkit",
-      "untuk naik",
-      "untuk naik"
+      "bangkit",
+      "naik",
+      "naik"
     ],
     "example_ja": "そのとき太陽がのぼるところだった。",
     "example_reading": "そのときたいようがのぼるところだった。",
@@ -21039,9 +21039,9 @@
       "to reveal"
     ],
     "meanings_id": [
-      "untuk mengekspresikan",
-      "untuk menunjukkan",
-      "untuk mengungkapkan"
+      "mengekspresikan",
+      "menunjukkan",
+      "mengungkapkan"
     ],
     "example_ja": "＆のマークはａｎｄの文字を表す。",
     "example_reading": "＆のマークはａｎｄのもじをあらわす。",
@@ -21088,7 +21088,7 @@
     ],
     "meanings_id": [
       "menyukai",
-      "untuk memilih"
+      "memilih"
     ],
     "example_ja": "彼は飛行機での海外旅行を好む。",
     "example_reading": "かれはひこうきでのかいがいりょこうをこのむ。",
@@ -21111,9 +21111,9 @@
       "to rescue"
     ],
     "meanings_id": [
-      "untuk membantu",
-      "untuk menyimpan",
-      "untuk menyelamatkan"
+      "membantu",
+      "menyimpan",
+      "menyelamatkan"
     ],
     "example_ja": "私は老婦人が通りを渡るのを助けた。",
     "example_reading": "わたしはろうふじんがとおりをわたるのをたすけた。",
@@ -21160,8 +21160,8 @@
       "to indulge in"
     ],
     "meanings_id": [
-      "untuk tenggelam",
-      "untuk menikmati"
+      "tenggelam",
+      "menikmati"
     ],
     "example_ja": "彼女は危うく溺れるところだった。",
     "example_reading": "かのじょはあやうくおぼれるところだった。",
@@ -21186,9 +21186,9 @@
     ],
     "meanings_id": [
       "(sl) untuk merangkul",
-      "untuk memeluk",
-      "untuk berlabuh",
-      "untuk menghibur"
+      "memeluk",
+      "berlabuh",
+      "menghibur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -21376,7 +21376,7 @@
       "(1) bernapas",
       "(2) menceritakan (berbohong)",
       "(3) muntah",
-      "untuk memuntahkan"
+      "memuntahkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -21507,11 +21507,11 @@
       "to disguise"
     ],
     "meanings_id": [
-      "untuk menutupi",
-      "untuk bersembunyi",
-      "untuk menyembunyikan",
-      "untuk membungkus",
-      "untuk menyamar"
+      "menutupi",
+      "bersembunyi",
+      "menyembunyikan",
+      "membungkus",
+      "menyamar"
     ],
     "example_ja": "机はほこりで覆われている。",
     "example_reading": "つくえはほこりでおおわれている。",
@@ -21646,7 +21646,7 @@
     ],
     "meanings_id": [
       "menggonggong",
-      "untuk teluk",
+      "teluk",
       "melolong",
       "ke bawah",
       "mengaum",
@@ -21928,8 +21928,8 @@
       "to bear in mind"
     ],
     "meanings_id": [
-      "untuk menahan di mulut",
-      "untuk diingat"
+      "menahan di mulut",
+      "diingat"
     ],
     "example_ja": "それには朝食は含まれていますか。",
     "example_reading": "それにはちょうしょくはふくまれていますか。",
@@ -22023,10 +22023,10 @@
       "to give up"
     ],
     "meanings_id": [
-      "untuk berhenti",
-      "untuk menghapuskan",
-      "untuk mengundurkan diri",
-      "untuk menyerah"
+      "berhenti",
+      "menghapuskan",
+      "mengundurkan diri",
+      "menyerah"
     ],
     "example_ja": "そんな難しい質問はよしてくれよ。",
     "example_reading": "そんなむずかしいしつもんはよしてくれよ。",
@@ -22160,9 +22160,9 @@
       "to exercise"
     ],
     "meanings_id": [
-      "untuk mengerahkan",
+      "mengerahkan",
       "menyebabkan",
-      "untuk berolahraga"
+      "berolahraga"
     ],
     "example_ja": "あなたに被害を及ぼそうなどとは夢にも思いませんでした。",
     "example_reading": "あなたにひがいをおよぼそうなどとはゆめにもおもいませんでした。",
@@ -22186,10 +22186,10 @@
       "to shorten"
     ],
     "meanings_id": [
-      "untuk mereda",
-      "untuk mengurangi",
-      "untuk mengurangi",
-      "untuk mempersingkat"
+      "mereda",
+      "mengurangi",
+      "mengurangi",
+      "mempersingkat"
     ],
     "example_ja": "ジョギングでもして体重を減らすようにしなさい。",
     "example_reading": "ジョギングでもしてたいじゅうをへらすようにしなさい。",
@@ -22274,7 +22274,7 @@
       "to retire"
     ],
     "meanings_id": [
-      "untuk pensiun"
+      "pensiun"
     ],
     "example_ja": "彼は首相を辞めざるを得なかった。",
     "example_reading": "かれはしゅしょうをやめざるをえなかった。",
@@ -22552,10 +22552,10 @@
     ],
     "meanings_id": [
       "menggambar",
-      "untuk melukis",
-      "untuk membuat sketsa",
-      "untuk menggambarkan",
-      "untuk menggambarkan"
+      "melukis",
+      "membuat sketsa",
+      "menggambarkan",
+      "menggambarkan"
     ],
     "example_ja": "やっと絵を描き終えた。",
     "example_reading": "やっとえをえがきおえた。",
@@ -22790,8 +22790,8 @@
       "to labor"
     ],
     "meanings_id": [
-      "untuk mendapatkan penghasilan",
-      "untuk bekerja"
+      "mendapatkan penghasilan",
+      "bekerja"
     ],
     "example_ja": "彼は使い切れない程のお金を稼ぐ。",
     "example_reading": "かれはつかいきれないほどのおかねをかせぐ。",
@@ -22865,7 +22865,7 @@
     ],
     "meanings_id": [
       "kalah",
-      "untuk berpisah"
+      "berpisah"
     ],
     "example_ja": "ミスで財産を失った。",
     "example_reading": "ミスでざいさんをうしなった。",
@@ -22975,10 +22975,10 @@
       "to confer on"
     ],
     "meanings_id": [
-      "untuk mengirim",
-      "untuk memberi kepada",
-      "untuk memberikan penghargaan kepada",
-      "untuk berunding"
+      "mengirim",
+      "memberi kepada",
+      "memberikan penghargaan kepada",
+      "berunding"
     ],
     "example_ja": "ドロシーは彼にすばらしい贈り物を贈った。",
     "example_reading": "ドロシーはかれにすばらしいおくりものをおくった。",
@@ -23571,9 +23571,9 @@
       "to halve"
     ],
     "meanings_id": [
-      "untuk membagi",
-      "untuk memotong",
-      "untuk memecahkan",
+      "membagi",
+      "memotong",
+      "memecahkan",
       "menjadi dua"
     ],
     "example_ja": "マイケルは皿を割ってしまった。",
@@ -23839,10 +23839,10 @@
       "to hang"
     ],
     "meanings_id": [
-      "untuk mengambil (misalnya waktu",
+      "mengambil (misalnya waktu",
       "uang",
       "dll)",
-      "untuk digantung"
+      "digantung"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -24048,10 +24048,10 @@
       "to transfer (phone call)"
     ],
     "meanings_id": [
-      "untuk mengikat",
-      "untuk mengencangkan",
-      "untuk menghubungkan",
-      "untuk mentransfer (panggilan telepon)"
+      "mengikat",
+      "mengencangkan",
+      "menghubungkan",
+      "mentransfer (panggilan telepon)"
     ],
     "example_ja": "スミスさんにつないで下さい。",
     "example_reading": "スミスさんにつないでください。",
@@ -24119,9 +24119,9 @@
       "to fly out"
     ],
     "meanings_id": [
-      "untuk melompat keluar",
-      "untuk bergegas keluar",
-      "untuk terbang keluar"
+      "melompat keluar",
+      "bergegas keluar",
+      "terbang keluar"
     ],
     "example_ja": "猫が部屋から飛び出した。",
     "example_reading": "ねこがへやからとびだした。",
@@ -24181,7 +24181,7 @@
     ],
     "meanings_id": [
       "menjadi",
-      "untuk memiliki"
+      "memiliki"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -24620,10 +24620,10 @@
       "to command (a view of)"
     ],
     "meanings_id": [
-      "untuk menginginkan",
-      "untuk berharap",
-      "untuk melihat",
-      "untuk memerintahkan (pandangan)"
+      "menginginkan",
+      "berharap",
+      "melihat",
+      "memerintahkan (pandangan)"
     ],
     "example_ja": "全国民が平和を望んでいる。",
     "example_reading": "ぜんこくみんがへいわをのぞんでいる。",
@@ -24714,9 +24714,9 @@
       "to appeal to"
     ],
     "meanings_id": [
-      "untuk menuntut (seseorang)",
-      "untuk menggunakan",
-      "untuk mengajukan banding"
+      "menuntut (seseorang)",
+      "menggunakan",
+      "mengajukan banding"
     ],
     "example_ja": "その患者はいつも頭が痛いと訴えている。",
     "example_reading": "そのかんじゃはいつもあたまがいたいとうったえている。",
@@ -25183,8 +25183,8 @@
       "to place trust in"
     ],
     "meanings_id": [
-      "untuk percaya",
-      "untuk menaruh kepercayaan"
+      "percaya",
+      "menaruh kepercayaan"
     ],
     "example_ja": "きっと彼はあなたを信じると思いますよ。",
     "example_reading": "きっとかれはあなたをしんじるとおもいますよ。",
@@ -25514,8 +25514,8 @@
       "to gaze at"
     ],
     "meanings_id": [
-      "untuk melihat",
-      "untuk menatap"
+      "melihat",
+      "menatap"
     ],
     "example_ja": "何時間も海を眺めた。",
     "example_reading": "なんじかんもうみをながめた。",
@@ -25648,9 +25648,9 @@
       "to add (up)"
     ],
     "meanings_id": [
-      "untuk menambahkan",
-      "untuk menyimpulkan",
-      "untuk menambahkan (naik)"
+      "menambahkan",
+      "menyimpulkan",
+      "menambahkan (naik)"
     ],
     "example_ja": "水を加えてペースト状になるまでかき回しなさい。",
     "example_reading": "みずをくわえてペーストじょうになるまでかきまわしなさい。",
@@ -25673,9 +25673,9 @@
       "to take lessons in"
     ],
     "meanings_id": [
-      "untuk belajar (mendalam)",
-      "untuk belajar",
-      "untuk mengambil pelajaran"
+      "belajar (mendalam)",
+      "belajar",
+      "mengambil pelajaran"
     ],
     "example_ja": "いくつになっても学ぶことはある。",
     "example_reading": "いくつになってもまなぶことはある。",
@@ -25717,8 +25717,8 @@
       "to catch up (with)"
     ],
     "meanings_id": [
-      "untuk menyalip",
-      "untuk mengejar (dengan)"
+      "menyalip",
+      "mengejar (dengan)"
     ],
     "example_ja": "トムに追いつくために走らなければならなかった。",
     "example_reading": "トムにおいつくためにはしらなければならなかった。",
@@ -25741,9 +25741,9 @@
       "to be equivalent to"
     ],
     "meanings_id": [
-      "untuk dipukul",
-      "untuk menjadi sukses",
-      "untuk menjadi setara dengan"
+      "dipukul",
+      "menjadi sukses",
+      "menjadi setara dengan"
     ],
     "example_ja": "私は顔に冷たい風が当たるのを感じた。",
     "example_reading": "わたしはかおにつめたいかぜがあたるのをかんじた。",
@@ -25834,7 +25834,7 @@
       "to scold"
     ],
     "meanings_id": [
-      "untuk memarahi"
+      "memarahi"
     ],
     "example_ja": "ママに叱られますよ。",
     "example_reading": "ママにしかられますよ。",
@@ -26525,8 +26525,8 @@
       "to wake up"
     ],
     "meanings_id": [
-      "untuk bangun",
-      "untuk bangun"
+      "bangun",
+      "bangun"
     ],
     "example_ja": "その音で彼女は眠りから覚めた。",
     "example_reading": "そのおとでかのじょはねむりからさめた。",
@@ -26687,9 +26687,9 @@
       "to grasp"
     ],
     "meanings_id": [
-      "untuk merebut",
-      "untuk menangkap",
-      "untuk memahami"
+      "merebut",
+      "menangkap",
+      "memahami"
     ],
     "example_ja": "ジムはジュリーの腕をぐいと掴んだ。",
     "example_reading": "ジムはジュリーのうでをぐいとつかんだ。",
@@ -26885,9 +26885,9 @@
       "to hand over"
     ],
     "meanings_id": [
-      "untuk membalikkan",
-      "untuk menugaskan",
-      "untuk menyerahkan"
+      "membalikkan",
+      "menugaskan",
+      "menyerahkan"
     ],
     "example_ja": "私はこの点については一歩も譲れません。",
     "example_reading": "わたしはこのてんについてはいっぽもゆずれません。",
@@ -26998,10 +26998,10 @@
       "to abide (by the rules)"
     ],
     "meanings_id": [
-      "untuk melindungi",
-      "untuk mematuhi",
-      "untuk menjaga",
-      "untuk mematuhi (menurut aturan)"
+      "melindungi",
+      "mematuhi",
+      "menjaga",
+      "mematuhi (menurut aturan)"
     ],
     "example_ja": "いったん約束したのであれば、守らなければならない。",
     "example_reading": "いったんやくそくしたのであれば、まもらなければならない。",
@@ -27208,9 +27208,9 @@
     ],
     "meanings_id": [
       "(1) tampil",
-      "untuk terlihat",
+      "terlihat",
       "menjadi terlihat",
-      "(2) untuk mengekspresikan diri"
+      "mengekspresikan diri"
     ],
     "example_ja": "２０人の警官が現場に現れた。",
     "example_reading": "",
@@ -27459,7 +27459,7 @@
       "to go over (e.g. with audience)"
     ],
     "meanings_id": [
-      "untuk pergi (misalnya dengan penonton)"
+      "pergi (misalnya dengan penonton)"
     ],
     "example_ja": "船は今夜赤道を越すだろう。",
     "example_reading": "",
@@ -27533,8 +27533,8 @@
       "to make an application"
     ],
     "meanings_id": [
-      "untuk melamar",
-      "untuk membuat aplikasi"
+      "melamar",
+      "membuat aplikasi"
     ],
     "example_ja": "あなたはあの勤め口に申し込むべきだ。",
     "example_reading": "あなたはあのつとめぐちにもうしこむべきだ。",
@@ -27846,10 +27846,10 @@
       "to append"
     ],
     "meanings_id": [
-      "untuk melampirkan",
-      "untuk bergabung",
-      "untuk menambahkan",
-      "untuk menambahkan"
+      "melampirkan",
+      "bergabung",
+      "menambahkan",
+      "menambahkan"
     ],
     "example_ja": "彼女は昔、日記を付けていたが今はつけていない。",
     "example_reading": "かのじょはむかし、にっきをつけていたがいまはつけていない。",
@@ -27984,8 +27984,8 @@
     ],
     "meanings_id": [
       "dalam pikiran",
-      "untuk peduli",
-      "untuk dikhawatirkan"
+      "peduli",
+      "dikhawatirkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -28082,9 +28082,9 @@
       "to hasten"
     ],
     "meanings_id": [
-      "untuk maju",
-      "untuk mempromosikan",
-      "untuk mempercepat"
+      "maju",
+      "mempromosikan",
+      "mempercepat"
     ],
     "example_ja": "その計画は進められている。",
     "example_reading": "そのけいかくはすすめられている。",
@@ -28157,8 +28157,8 @@
       "to traverse"
     ],
     "meanings_id": [
-      "untuk menyilangkan (misalnya lengan)",
-      "untuk melintasi"
+      "menyilangkan (misalnya lengan)",
+      "melintasi"
     ],
     "example_ja": "私は彼女が通りを横切るのを見た。",
     "example_reading": "わたしはかのじょがとおりをよこぎるのをみた。",
@@ -28838,7 +28838,7 @@
       "(2) to be less crowded"
     ],
     "meanings_id": [
-      "(1) untuk membuka",
+      "membuka",
       "menjadi kosong",
       "(2) menjadi kurang ramai"
     ],
@@ -28929,8 +28929,8 @@
     ],
     "meanings_id": [
       "merasakan",
-      "untuk merasakan",
-      "untuk mengalami"
+      "merasakan",
+      "mengalami"
     ],
     "example_ja": "私はときどき悲しく感じる。",
     "example_reading": "わたしはときどきかなしくかんじる。",
@@ -29254,7 +29254,7 @@
       "to suffer from"
     ],
     "meanings_id": [
-      "untuk menderita"
+      "menderita"
     ],
     "example_ja": "私はかつて大病にかかったことがあった。",
     "example_reading": "わたしはかつてたいびょうにかかったことがあった。",
@@ -29422,10 +29422,10 @@
       "to accompany"
     ],
     "meanings_id": [
-      "untuk mematuhi (menurut aturan)",
-      "untuk mematuhi",
-      "untuk mengikuti",
-      "untuk menemani"
+      "mematuhi (menurut aturan)",
+      "mematuhi",
+      "mengikuti",
+      "menemani"
     ],
     "example_ja": "本能に従うと道を誤ることが多い。",
     "example_reading": "ほんのうにしたがうとみちをあやまることがおおい。",
@@ -29634,9 +29634,9 @@
       "to infect"
     ],
     "meanings_id": [
-      "untuk menghapus",
-      "untuk mentransfer",
-      "untuk menginfeksi"
+      "menghapus",
+      "mentransfer",
+      "menginfeksi"
     ],
     "example_ja": "知っていることと行動に移すことは別だ。",
     "example_reading": "しっていることとこうどうにうつすことはべつだ。",
@@ -29756,9 +29756,9 @@
       "to do something completely"
     ],
     "meanings_id": [
-      "untuk menyelesaikan",
-      "untuk menutup",
-      "untuk melakukan sesuatu sepenuhnya"
+      "menyelesaikan",
+      "menutup",
+      "melakukan sesuatu sepenuhnya"
     ],
     "example_ja": "本とノートをしまいなさい。",
     "example_reading": "ほんとノートをしまいなさい。",
@@ -30173,8 +30173,8 @@
       "to penalize"
     ],
     "meanings_id": [
-      "untuk menghukum",
-      "untuk menghukum"
+      "menghukum",
+      "menghukum"
     ],
     "example_ja": "どうしてあなたは彼らを罰しているのですか。",
     "example_reading": "",
@@ -30247,8 +30247,8 @@
       "to knock someone down"
     ],
     "meanings_id": [
-      "untuk menabrak seseorang (dengan kendaraan)",
-      "untuk menjatuhkan seseorang"
+      "menabrak seseorang (dengan kendaraan)",
+      "menjatuhkan seseorang"
     ],
     "example_ja": "その犬は車にひかれた。",
     "example_reading": "そのいぬはくるまにひかれた。",
@@ -30392,9 +30392,9 @@
       "to award"
     ],
     "meanings_id": [
-      "untuk memberi",
-      "untuk menyajikan",
-      "untuk memberi penghargaan"
+      "memberi",
+      "menyajikan",
+      "memberi penghargaan"
     ],
     "example_ja": "彼は娘にたくさんのお金を与えた。",
     "example_reading": "かれはむすめにたくさんのおかねをあたえた。",
@@ -30662,11 +30662,11 @@
       "to deprive"
     ],
     "meanings_id": [
-      "untuk mengambil",
-      "untuk mengambil",
-      "untuk mendiskualifikasi",
-      "untuk menyita",
-      "untuk menghilangkan"
+      "mengambil",
+      "mengambil",
+      "mendiskualifikasi",
+      "menyita",
+      "menghilangkan"
     ],
     "example_ja": "彼女はガラスの花瓶を取り上げた。",
     "example_reading": "かのじょはガラスのかびんをとりあげた。",
@@ -30713,7 +30713,7 @@
     ],
     "meanings_id": [
       "akan datang",
-      "untuk tiba"
+      "tiba"
     ],
     "example_ja": "その語は広い意味を持つに至った。",
     "example_reading": "そのごはひろいいみをもつにいたった。",
@@ -30850,7 +30850,7 @@
       "to pay"
     ],
     "meanings_id": [
-      "untuk membayar"
+      "membayar"
     ],
     "example_ja": "私はその本に３ドル支払った。",
     "example_reading": "",
@@ -31094,10 +31094,10 @@
       "to replace"
     ],
     "meanings_id": [
-      "untuk bertukar",
-      "untuk bertukar",
-      "untuk menggantikan",
-      "untuk menggantikan"
+      "bertukar",
+      "bertukar",
+      "menggantikan",
+      "menggantikan"
     ],
     "example_ja": "お花の水を替えましょう。",
     "example_reading": "おはなのみずをかえましょう。",
@@ -31279,11 +31279,11 @@
       "to notice"
     ],
     "meanings_id": [
-      "untuk mengenali",
-      "untuk menghargai",
-      "untuk menyetujui",
-      "untuk mengakui",
-      "untuk memperhatikan"
+      "mengenali",
+      "menghargai",
+      "menyetujui",
+      "mengakui",
+      "memperhatikan"
     ],
     "example_ja": "このお願いをお認めいただけましたら幸いです。",
     "example_reading": "",
@@ -31470,9 +31470,9 @@
       "to confine"
     ],
     "meanings_id": [
-      "untuk membatasi",
-      "untuk membatasi",
-      "untuk membatasi"
+      "membatasi",
+      "membatasi",
+      "membatasi"
     ],
     "example_ja": "金持ちが必ずしも幸福とは限らない。",
     "example_reading": "かねもちがかならずしもこうふくとはかぎらない。",
@@ -31846,10 +31846,10 @@
       "to unite"
     ],
     "meanings_id": [
-      "untuk bergabung bersama",
+      "bergabung bersama",
       "menjadi sebaliknya",
-      "untuk menghadapi",
-      "untuk bersatu"
+      "menghadapi",
+      "bersatu"
     ],
     "example_ja": "あなたの計画を私に合わせなさい。",
     "example_reading": "あなたのけいかくをわたしにあわせなさい。",
@@ -31917,8 +31917,8 @@
       "to omit"
     ],
     "meanings_id": [
-      "untuk melewatkan",
-      "untuk menghilangkan"
+      "melewatkan",
+      "menghilangkan"
     ],
     "example_ja": "私たちはその鳥を飛ばした。",
     "example_reading": "わたしたちはそのとりをとばした。",
@@ -31986,8 +31986,8 @@
     ],
     "meanings_id": [
       "melebihi",
-      "untuk menyeberang",
-      "untuk menyeberang"
+      "menyeberang",
+      "menyeberang"
     ],
     "example_ja": "それは人知の限界を越えている。",
     "example_reading": "それはじんちのげんかいをこえている。",
@@ -32037,9 +32037,9 @@
       "to be omitted"
     ],
     "meanings_id": [
-      "untuk keluar",
+      "keluar",
       "rontok",
-      "untuk dihilangkan"
+      "dihilangkan"
     ],
     "example_ja": "歯が１本抜けた。",
     "example_reading": "",
@@ -32059,7 +32059,7 @@
     ],
     "meanings_id": [
       "(hon) untuk memberi",
-      "untuk berunding"
+      "berunding"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -32082,9 +32082,9 @@
       "to abate"
     ],
     "meanings_id": [
-      "untuk mengurangi (dalam ukuran atau jumlah)",
-      "untuk mengurangi",
-      "untuk mereda"
+      "mengurangi (dalam ukuran atau jumlah)",
+      "mengurangi",
+      "mereda"
     ],
     "example_ja": "会員は５人に減った。",
     "example_reading": "",
@@ -32474,8 +32474,8 @@
       "to grow"
     ],
     "meanings_id": [
-      "untuk meningkatkan",
-      "untuk tumbuh"
+      "meningkatkan",
+      "tumbuh"
     ],
     "example_ja": "その知らせで彼の不安が増した。",
     "example_reading": "そのしらせでかれのふあんがました。",
@@ -32615,10 +32615,10 @@
       "to take"
     ],
     "meanings_id": [
-      "untuk menerima",
-      "untuk mendapatkan",
-      "untuk menerima",
-      "untuk mengambil"
+      "menerima",
+      "mendapatkan",
+      "menerima",
+      "mengambil"
     ],
     "example_ja": "この贈り物は受け取れません。",
     "example_reading": "このおくりものはうけとれません。",
@@ -32643,11 +32643,11 @@
       "to accept"
     ],
     "meanings_id": [
-      "untuk mendapatkan",
-      "untuk menuai",
-      "untuk membayar",
-      "untuk memasok",
-      "untuk menerima"
+      "mendapatkan",
+      "menuai",
+      "membayar",
+      "memasok",
+      "menerima"
     ],
     "example_ja": "そのアメリカ映画は大成功を収めた。",
     "example_reading": "そのアメリカえいがはだいせいこうをおさめた。",
@@ -32800,7 +32800,7 @@
       "to become intoxicated"
     ],
     "meanings_id": [
-      "untuk mabuk",
+      "mabuk",
       "menjadi mabuk"
     ],
     "example_ja": "まるで酔っているようだ。",
@@ -32914,8 +32914,8 @@
       "to come apart"
     ],
     "meanings_id": [
-      "untuk melepaskan ikatannya",
-      "untuk berpisah"
+      "melepaskan ikatannya",
+      "berpisah"
     ],
     "example_ja": "彼も私もその数学の問題が解けた。",
     "example_reading": "かれもわたしもそのすうがくのもんだいがとけた。",
@@ -33181,7 +33181,7 @@
       "separate"
     ],
     "meanings_id": [
-      "untuk berpisah",
+      "berpisah",
       "membagi",
       "terpisah"
     ],
@@ -33604,8 +33604,8 @@
       "to let go down"
     ],
     "meanings_id": [
-      "untuk menurunkan",
-      "untuk melepaskannya"
+      "menurunkan",
+      "melepaskannya"
     ],
     "example_ja": "問題は誰が決定を下すかということだ。",
     "example_reading": "もんだいはだれがけっていをくだすかということだ。",
@@ -34138,7 +34138,7 @@
       "to smile"
     ],
     "meanings_id": [
-      "untuk tersenyum"
+      "tersenyum"
     ],
     "example_ja": "私は赤ちゃんを見ると微笑まずにはいられない。",
     "example_reading": "わたしはあかちゃんをみるとほほえまずにはいられない。",
@@ -34188,7 +34188,7 @@
       "to face"
     ],
     "meanings_id": [
-      "untuk menghadapi"
+      "menghadapi"
     ],
     "example_ja": "ついそちらに足が向いてしまう。",
     "example_reading": "ついそちらにあしがむいてしまう。",
@@ -34549,7 +34549,7 @@
       "to ascertain"
     ],
     "meanings_id": [
-      "untuk memastikan"
+      "memastikan"
     ],
     "example_ja": "窓が閉まっているか確かめとけ。",
     "example_reading": "まどがしまっているかたしかめとけ。",
@@ -34712,8 +34712,8 @@
       "to talk together"
     ],
     "meanings_id": [
-      "untuk berdiskusi",
-      "untuk berbicara bersama"
+      "berdiskusi",
+      "berbicara bersama"
     ],
     "example_ja": "ここでその問題について話し合いましょう。",
     "example_reading": "ここでそのもんだいについてはなしあいましょう。",
@@ -34833,11 +34833,11 @@
       "to reserve"
     ],
     "meanings_id": [
-      "untuk meninggalkan (dibelakang",
+      "meninggalkan (dibelakang",
       "berakhir)",
-      "untuk mewariskan",
-      "untuk menyimpan",
-      "untuk memesan"
+      "mewariskan",
+      "menyimpan",
+      "memesan"
     ],
     "example_ja": "これは父が私に残してくれたものが一つある。",
     "example_reading": "これはちちがわたしにのこしてくれたものがひとつある。",
@@ -34860,9 +34860,9 @@
       "to work out (details)"
     ],
     "meanings_id": [
-      "untuk berkemas",
-      "untuk mempersingkat",
-      "untuk berolahraga (detail)"
+      "berkemas",
+      "mempersingkat",
+      "berolahraga (detail)"
     ],
     "example_ja": "このブラウスをつめていただけますか。",
     "example_reading": "",
@@ -34911,11 +34911,11 @@
       "to destroy"
     ],
     "meanings_id": [
-      "untuk merobek",
+      "merobek",
       "melanggar",
-      "untuk mengalahkan",
-      "untuk menghancurkan",
-      "untuk menghancurkan"
+      "mengalahkan",
+      "menghancurkan",
+      "menghancurkan"
     ],
     "example_ja": "約束を破らないでよ。",
     "example_reading": "やくそくをやぶらないでよ。",
@@ -35105,8 +35105,8 @@
       "to apply a patch"
     ],
     "meanings_id": [
-      "untuk memukul",
-      "untuk menerapkan tambalan"
+      "memukul",
+      "menerapkan tambalan"
     ],
     "example_ja": "かろうじて車に当てられずにすんだ。",
     "example_reading": "かろうじてくるまにあてられずにすんだ。",
@@ -35171,8 +35171,8 @@
       "to conceal"
     ],
     "meanings_id": [
-      "untuk bersembunyi",
-      "untuk menyembunyikan"
+      "bersembunyi",
+      "menyembunyikan"
     ],
     "example_ja": "私は母がケーキを隠すのを見た。",
     "example_reading": "わたしはははがケーキをかくすのをみた。",
@@ -35592,11 +35592,11 @@
       "to get around"
     ],
     "meanings_id": [
-      "untuk menyebar (keluar)",
-      "untuk memperluas",
-      "untuk meregangkan",
-      "untuk mencapai",
-      "untuk berkeliling"
+      "menyebar (keluar)",
+      "memperluas",
+      "meregangkan",
+      "mencapai",
+      "berkeliling"
     ],
     "example_ja": "うわさは四方八方に広がった。",
     "example_reading": "うわさはしほうはっぽうにひろがった。",
@@ -35916,9 +35916,9 @@
       "to survey"
     ],
     "meanings_id": [
-      "untuk mengukur",
-      "untuk menimbang",
-      "untuk melakukan survei"
+      "mengukur",
+      "menimbang",
+      "melakukan survei"
     ],
     "example_ja": "さあ、あなたの体温を計りましょう。",
     "example_reading": "さあ、あなたのたいおんをはかりましょう。",
@@ -36246,9 +36246,9 @@
     ],
     "meanings_id": [
       "ragu",
-      "untuk tidak percaya",
-      "untuk curiga",
-      "untuk mencurigai"
+      "tidak percaya",
+      "curiga",
+      "mencurigai"
     ],
     "example_ja": "僕の言葉をまだ疑っているんですか。",
     "example_reading": "ぼくのことばをまだうたがっているんですか。",
@@ -36410,9 +36410,9 @@
       "to display"
     ],
     "meanings_id": [
-      "untuk menunjukkan",
-      "untuk menunjukkan",
-      "untuk ditampilkan"
+      "menunjukkan",
+      "menunjukkan",
+      "ditampilkan"
     ],
     "example_ja": "＆のマークはａｎｄの文字を表す。",
     "example_reading": "＆のマークはａｎｄのもじをあらわす。",
@@ -36604,8 +36604,8 @@
       "to help out of"
     ],
     "meanings_id": [
-      "untuk menyelamatkan dari",
-      "untuk membantu"
+      "menyelamatkan dari",
+      "membantu"
     ],
     "example_ja": "その犬は少女の命を救った。",
     "example_reading": "そのいぬはしょうじょのいのちをすくった。",
@@ -38047,8 +38047,8 @@
     ],
     "meanings_id": [
       "menjadi penuh",
-      "untuk naik (pasang)",
-      "untuk menjadi dewasa",
+      "naik (pasang)",
+      "menjadi dewasa",
       "akan kedaluwarsa"
     ],
     "example_ja": "若者はたいてい活気に満ちている。",
@@ -38258,7 +38258,7 @@
       "to suit"
     ],
     "meanings_id": [
-      "untuk merasa senang dengan",
+      "merasa senang dengan",
       "sesuai"
     ],
     "example_ja": "いくつかの点で私は彼女が気に入らない。",
@@ -38946,9 +38946,9 @@
       "to combat"
     ],
     "meanings_id": [
-      "untuk bertarung",
-      "untuk berperang",
-      "untuk bertarung"
+      "bertarung",
+      "berperang",
+      "bertarung"
     ],
     "example_ja": "おまえも決して戦う拳を忘れるな。",
     "example_reading": "おまえもけっしてたたかうこぶしをわすれるな。",
@@ -39483,7 +39483,7 @@
       "to put together"
     ],
     "meanings_id": [
-      "untuk disatukan"
+      "disatukan"
     ],
     "example_ja": "私は彼らが腕を組んで歩いているのを見た。",
     "example_reading": "わたしはかれらがうでをくんであるいているのをみた。",
@@ -39507,10 +39507,10 @@
       "to blow down"
     ],
     "meanings_id": [
-      "untuk melempar",
-      "untuk mengalahkan",
-      "untuk menjatuhkan",
-      "untuk meledakkan"
+      "melempar",
+      "mengalahkan",
+      "menjatuhkan",
+      "meledakkan"
     ],
     "example_ja": "シート横にあるノブを前に動かし、シートを倒します。",
     "example_reading": "シートよこにあるノブを#1392580にうごかし、シートをたおします。",
@@ -39643,7 +39643,7 @@
       "to awaken"
     ],
     "meanings_id": [
-      "untuk membangunkan"
+      "membangunkan"
     ],
     "example_ja": "その物音が私を眠りから覚まさせた。",
     "example_reading": "そのものおとがわたしをねむりからさまさせた。",
@@ -39750,7 +39750,7 @@
       "to kill"
     ],
     "meanings_id": [
-      "untuk membunuh"
+      "membunuh"
     ],
     "example_ja": "おまえはオレを殺そうとしている。",
     "example_reading": "おまえはオレをころそうとしている。",
@@ -40230,9 +40230,9 @@
       "to reach to"
     ],
     "meanings_id": [
-      "untuk mengubah",
-      "untuk berguna",
-      "untuk mencapai"
+      "mengubah",
+      "berguna",
+      "mencapai"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -40412,9 +40412,9 @@
       "to appoint"
     ],
     "meanings_id": [
-      "untuk memesan",
-      "untuk memerintahkan",
-      "untuk menunjuk"
+      "memesan",
+      "memerintahkan",
+      "menunjuk"
     ],
     "example_ja": "キャプテンは静かにするように命じた。",
     "example_reading": "キャプテンはしずかにするようにめいじた。",
@@ -40433,8 +40433,8 @@
       "to take food or drink (hum)"
     ],
     "meanings_id": [
-      "untuk menerima",
-      "untuk mengambil makanan atau minuman (bersenandung)"
+      "menerima",
+      "mengambil makanan atau minuman (bersenandung)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -40579,7 +40579,7 @@
       "to reach"
     ],
     "meanings_id": [
-      "untuk mencapai"
+      "mencapai"
     ],
     "example_ja": "私あての手紙は届いていますか？",
     "example_reading": "わたしあてのてがみはとどいていますか？",
@@ -40718,9 +40718,9 @@
       "to congeal"
     ],
     "meanings_id": [
-      "untuk membekukan",
-      "untuk dibekukan",
-      "untuk membeku"
+      "membekukan",
+      "dibekukan",
+      "membeku"
     ],
     "example_ja": "道が凍っているから気を付けなさい。",
     "example_reading": "",
@@ -40908,9 +40908,9 @@
       "to grow (up)"
     ],
     "meanings_id": [
-      "untuk membesarkan (anak)",
-      "untuk dibesarkan",
-      "untuk tumbuh (naik)"
+      "membesarkan (anak)",
+      "dibesarkan",
+      "tumbuh (naik)"
     ],
     "example_ja": "子供は放っておいても育つものだ。",
     "example_reading": "こどもはほうっておいてもそだつものだ。",
@@ -40978,7 +40978,7 @@
       "to say"
     ],
     "meanings_id": [
-      "untuk mengatakan"
+      "mengatakan"
     ],
     "example_ja": "この動物は日本語で何と言いますか。",
     "example_reading": "",
@@ -41104,7 +41104,7 @@
     "meanings_id": [
       "membenci",
       "tidak menyukai",
-      "untuk membenci"
+      "membenci"
     ],
     "example_ja": "彼女は人前で話をするのを嫌う。",
     "example_reading": "かのじょはひとまえではなしをするのをきらう。",
@@ -41151,8 +41151,8 @@
       "to set free"
     ],
     "meanings_id": [
-      "untuk memisahkan",
-      "untuk membebaskan"
+      "memisahkan",
+      "membebaskan"
     ],
     "example_ja": "その犬はボールを放そうとしなかった。",
     "example_reading": "そのいぬはボールをはなそうとしなかった。",
@@ -41197,9 +41197,9 @@
       "to treat"
     ],
     "meanings_id": [
-      "untuk menangani",
-      "untuk menangani",
-      "untuk mengobati"
+      "menangani",
+      "menangani",
+      "mengobati"
     ],
     "example_ja": "心理学は人間の感情を扱う。",
     "example_reading": "しんりがくはにんげんのかんじょうをあつかう。",
@@ -41247,10 +41247,10 @@
       "to economize"
     ],
     "meanings_id": [
-      "untuk menghilangkan",
-      "untuk menghilangkan",
-      "untuk membatasi",
-      "untuk menghemat"
+      "menghilangkan",
+      "menghilangkan",
+      "membatasi",
+      "menghemat"
     ],
     "example_ja": "細かい所は省いて構わない。",
     "example_reading": "こまかいところははぶいてかまわない。",
@@ -41272,8 +41272,8 @@
       "to test"
     ],
     "meanings_id": [
-      "untuk mencoba",
-      "untuk menguji"
+      "mencoba",
+      "menguji"
     ],
     "example_ja": "もう一度試したが失敗しただけだった。",
     "example_reading": "",
@@ -41428,7 +41428,7 @@
       "to receive"
     ],
     "meanings_id": [
-      "untuk menerima"
+      "menerima"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -41913,9 +41913,9 @@
       "to depend on"
     ],
     "meanings_id": [
-      "untuk diandalkan",
-      "untuk meminta bantuan",
-      "untuk diandalkan"
+      "diandalkan",
+      "meminta bantuan",
+      "diandalkan"
     ],
     "example_ja": "あまり人に頼ってはいけない。",
     "example_reading": "あまりひとにたよってはいけない。",
@@ -42195,8 +42195,8 @@
       "to let cool"
     ],
     "meanings_id": [
-      "untuk mendinginkan",
-      "untuk membiarkannya dingin"
+      "mendinginkan",
+      "membiarkannya dingin"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42216,7 +42216,7 @@
     ],
     "meanings_id": [
       "menjadi keren",
-      "untuk luntur"
+      "luntur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42660,7 +42660,7 @@
       "to become transparent"
     ],
     "meanings_id": [
-      "untuk membersihkan (misalnya",
+      "membersihkan (misalnya",
       "cuaca)",
       "menjadi transparan"
     ],
@@ -42682,7 +42682,7 @@
       "to become transparent"
     ],
     "meanings_id": [
-      "untuk membersihkan (misalnya",
+      "membersihkan (misalnya",
       "cuaca)",
       "menjadi transparan"
     ],
@@ -42702,7 +42702,7 @@
       "to print"
     ],
     "meanings_id": [
-      "untuk mencetak"
+      "mencetak"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42720,7 +42720,7 @@
       "to pass by one another"
     ],
     "meanings_id": [
-      "untuk melewati satu sama lain"
+      "melewati satu sama lain"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42857,8 +42857,8 @@
       "to encounter (undesirable nuance)"
     ],
     "meanings_id": [
-      "untuk bertemu",
-      "untuk ditemui (nuansa yang tidak diinginkan)"
+      "bertemu",
+      "ditemui (nuansa yang tidak diinginkan)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42877,8 +42877,8 @@
       "to fry"
     ],
     "meanings_id": [
-      "untuk mengangkat",
-      "untuk menggoreng"
+      "mengangkat",
+      "menggoreng"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42898,9 +42898,9 @@
       "to cite"
     ],
     "meanings_id": [
-      "untuk meningkatkan",
-      "untuk membuat daftar",
-      "untuk mengutip"
+      "meningkatkan",
+      "membuat daftar",
+      "mengutip"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42918,7 +42918,7 @@
       "to keep (something) for (someone)"
     ],
     "meanings_id": [
-      "untuk menyimpan (sesuatu) untuk (seseorang)"
+      "menyimpan (sesuatu) untuk (seseorang)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42954,7 +42954,7 @@
       "to warm up"
     ],
     "meanings_id": [
-      "untuk pemanasan"
+      "pemanasan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42973,8 +42973,8 @@
       "to get warm"
     ],
     "meanings_id": [
-      "untuk menghangatkan diri",
-      "untuk menjadi hangat"
+      "menghangatkan diri",
+      "menjadi hangat"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -42993,8 +42993,8 @@
       "to heat (up to someone/something)"
     ],
     "meanings_id": [
-      "untuk menghangatkan (hingga seseorang/sesuatu)",
-      "untuk memanaskan (terserah seseorang/sesuatu)"
+      "menghangatkan (hingga seseorang/sesuatu)",
+      "memanaskan (terserah seseorang/sesuatu)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43013,8 +43013,8 @@
       "to heat"
     ],
     "meanings_id": [
-      "untuk menghangatkan",
-      "untuk memanaskan"
+      "menghangatkan",
+      "memanaskan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43074,9 +43074,9 @@
       "to fight"
     ],
     "meanings_id": [
-      "untuk berselisih",
-      "untuk berdebat",
-      "untuk bertarung"
+      "berselisih",
+      "berdebat",
+      "bertarung"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43095,8 +43095,8 @@
       "to publish"
     ],
     "meanings_id": [
-      "untuk menulis",
-      "untuk mempublikasikan"
+      "menulis",
+      "mempublikasikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43116,9 +43116,9 @@
       "to exist"
     ],
     "meanings_id": [
-      "untuk hidup",
+      "hidup",
       "menjadi",
-      "untuk ada"
+      "ada"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43288,8 +43288,8 @@
       "to avenge"
     ],
     "meanings_id": [
-      "untuk menyerang",
-      "untuk membalas dendam"
+      "menyerang",
+      "membalas dendam"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43329,9 +43329,9 @@
       "to cast (shadow)"
     ],
     "meanings_id": [
-      "untuk memproyeksikan",
-      "untuk mencerminkan",
-      "untuk melemparkan (bayangan)"
+      "memproyeksikan",
+      "mencerminkan",
+      "melemparkan (bayangan)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43350,8 +43350,8 @@
       "to be projected"
     ],
     "meanings_id": [
-      "untuk difoto",
-      "untuk diproyeksikan"
+      "difoto",
+      "diproyeksikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43370,8 +43370,8 @@
       "to come out (photo)"
     ],
     "meanings_id": [
-      "untuk direfleksikan",
-      "untuk keluar (foto)"
+      "direfleksikan",
+      "keluar (foto)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43412,9 +43412,9 @@
       "a vacant position)"
     ],
     "meanings_id": [
-      "untuk mengubur",
-      "untuk mengisi",
-      "untuk mengisi (kursi",
+      "mengubur",
+      "mengisi",
+      "mengisi (kursi",
       "posisi kosong)"
     ],
     "example_ja": "",
@@ -43477,9 +43477,9 @@
       "to press down"
     ],
     "meanings_id": [
-      "untuk berhenti",
-      "untuk menahan",
-      "untuk menekan"
+      "berhenti",
+      "menahan",
+      "menekan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43498,8 +43498,8 @@
       "to supply"
     ],
     "meanings_id": [
-      "untuk menyimpan untuk membayar",
-      "untuk memasok"
+      "menyimpan untuk membayar",
+      "memasok"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43519,9 +43519,9 @@
       "to subdue"
     ],
     "meanings_id": [
-      "untuk memerintah",
-      "untuk mengelola",
-      "untuk menundukkan"
+      "memerintah",
+      "mengelola",
+      "menundukkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43615,7 +43615,7 @@
       "to be taught"
     ],
     "meanings_id": [
-      "untuk diajarkan"
+      "diajarkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43676,8 +43676,8 @@
       "to hit upon"
     ],
     "meanings_id": [
-      "untuk memikirkan",
-      "untuk menyerang"
+      "memikirkan",
+      "menyerang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43696,7 +43696,7 @@
       "grated (vegetables)"
     ],
     "meanings_id": [
-      "untuk menjual grosir",
+      "menjual grosir",
       "parut (sayuran)"
     ],
     "example_ja": "",
@@ -43753,7 +43753,7 @@
       "to send back"
     ],
     "meanings_id": [
-      "untuk mengirim kembali"
+      "mengirim kembali"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43773,9 +43773,9 @@
       "to substitute"
     ],
     "meanings_id": [
-      "untuk bertukar",
-      "untuk bertukar",
-      "untuk menggantikan"
+      "bertukar",
+      "bertukar",
+      "menggantikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43795,9 +43795,9 @@
       "to curve"
     ],
     "meanings_id": [
-      "untuk melengkung",
+      "melengkung",
       "menjadi bengkok",
-      "untuk melengkung"
+      "melengkung"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43815,7 +43815,7 @@
       "to scratch"
     ],
     "meanings_id": [
-      "untuk menggaruk"
+      "menggaruk"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43834,8 +43834,8 @@
       "to smell"
     ],
     "meanings_id": [
-      "untuk mengendus",
-      "untuk mencium"
+      "mengendus",
+      "mencium"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43854,7 +43854,7 @@
       "lie on top of one another"
     ],
     "meanings_id": [
-      "untuk ditumpuk",
+      "ditumpuk",
       "berbaring di atas satu sama lain"
     ],
     "example_ja": "",
@@ -43875,9 +43875,9 @@
       "to heap up"
     ],
     "meanings_id": [
-      "untuk menumpuk",
-      "untuk menaruh sesuatu pada yang lain",
-      "untuk menumpuk"
+      "menumpuk",
+      "menaruh sesuatu pada yang lain",
+      "menumpuk"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -43936,8 +43936,8 @@
       "to solve"
     ],
     "meanings_id": [
-      "untuk menertibkan",
-      "untuk memecahkan"
+      "menertibkan",
+      "memecahkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44213,9 +44213,9 @@
       "to be substituted for"
     ],
     "meanings_id": [
-      "untuk menggantikan",
-      "untuk meringankan",
-      "untuk diganti"
+      "menggantikan",
+      "meringankan",
+      "diganti"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44378,8 +44378,8 @@
       "to descend"
     ],
     "meanings_id": [
-      "untuk turun",
-      "untuk turun"
+      "turun",
+      "turun"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44400,8 +44400,8 @@
     ],
     "meanings_id": [
       "menggambar",
-      "untuk menyendok",
-      "untuk memompa"
+      "menyendok",
+      "memompa"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44419,7 +44419,7 @@
       "to serve sake"
     ],
     "meanings_id": [
-      "untuk menyajikan sake"
+      "menyajikan sake"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44459,7 +44459,7 @@
       "to hold something in the mouth"
     ],
     "meanings_id": [
-      "untuk menahan sesuatu di mulut"
+      "menahan sesuatu di mulut"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44515,7 +44515,7 @@
       "to kick"
     ],
     "meanings_id": [
-      "untuk menendang"
+      "menendang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44612,8 +44612,8 @@
     ],
     "meanings_id": [
       "melebihi",
-      "untuk menyeberang",
-      "untuk menyeberang"
+      "menyeberang",
+      "menyeberang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44669,9 +44669,9 @@
       "to tide over"
     ],
     "meanings_id": [
-      "untuk menyeberang",
-      "untuk lulus",
-      "untuk mengatasi"
+      "menyeberang",
+      "lulus",
+      "mengatasi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44707,7 +44707,7 @@
       "to spill"
     ],
     "meanings_id": [
-      "untuk tumpah"
+      "tumpah"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44727,7 +44727,7 @@
     ],
     "meanings_id": [
       "meluap",
-      "untuk tumpah"
+      "tumpah"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44746,8 +44746,8 @@
       "to split"
     ],
     "meanings_id": [
-      "untuk merobek",
-      "untuk berpisah"
+      "merobek",
+      "berpisah"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44766,7 +44766,7 @@
       "to be stuck"
     ],
     "meanings_id": [
-      "untuk menempel",
+      "menempel",
       "terjebak"
     ],
     "example_ja": "",
@@ -44792,8 +44792,8 @@
       "menyengat",
       "menggigit (misalnya",
       "serangga)",
-      "untuk menusuk",
-      "untuk menusuk"
+      "menusuk",
+      "menusuk"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44813,9 +44813,9 @@
       "to graft"
     ],
     "meanings_id": [
-      "untuk memasukkan",
-      "untuk memasukkan",
-      "untuk mencangkok"
+      "memasukkan",
+      "memasukkan",
+      "mencangkok"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44834,8 +44834,8 @@
       "to serve (drinks)"
     ],
     "meanings_id": [
-      "untuk menuangkan (minum)",
-      "untuk menyajikan (minuman)"
+      "menuangkan (minum)",
+      "menyajikan (minuman)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44854,8 +44854,8 @@
       "to strike"
     ],
     "meanings_id": [
-      "untuk bersinar",
-      "untuk menyerang"
+      "bersinar",
+      "menyerang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44895,7 +44895,7 @@
       "to examine (a patient)"
     ],
     "meanings_id": [
-      "untuk memeriksa (seorang pasien)"
+      "memeriksa (seorang pasien)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -44914,7 +44914,7 @@
       "to skin"
     ],
     "meanings_id": [
-      "untuk mengupas",
+      "mengupas",
       "ke kulit"
     ],
     "example_ja": "",
@@ -44955,8 +44955,8 @@
       "to be sultry"
     ],
     "meanings_id": [
-      "untuk mengukus",
-      "untuk tapal",
+      "mengukus",
+      "tapal",
       "menjadi gerah"
     ],
     "example_ja": "",
@@ -45095,7 +45095,7 @@
       "to burn"
     ],
     "meanings_id": [
-      "untuk membakar"
+      "membakar"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45113,7 +45113,7 @@
       "to translate"
     ],
     "meanings_id": [
-      "untuk menerjemahkan"
+      "menerjemahkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45132,7 +45132,7 @@
       "to wear out"
     ],
     "meanings_id": [
-      "untuk robek",
+      "robek",
       "menjadi usang"
     ],
     "example_ja": "",
@@ -45208,8 +45208,8 @@
       "to make dirty"
     ],
     "meanings_id": [
-      "untuk mencemari",
-      "untuk membuat kotor"
+      "mencemari",
+      "membuat kotor"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45229,9 +45229,9 @@
       "to put aside"
     ],
     "meanings_id": [
-      "untuk mengumpulkan",
-      "untuk berkumpul",
-      "untuk dikesampingkan"
+      "mengumpulkan",
+      "berkumpul",
+      "dikesampingkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45249,7 +45249,7 @@
       "to come from"
     ],
     "meanings_id": [
-      "untuk datang dari"
+      "datang dari"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45344,8 +45344,8 @@
       "to diverge from"
     ],
     "meanings_id": [
-      "untuk bercabang",
-      "untuk menyimpang dari"
+      "bercabang",
+      "menyimpang dari"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45480,8 +45480,8 @@
       "to put"
     ],
     "meanings_id": [
-      "untuk mengatasi",
-      "untuk menempatkan"
+      "mengatasi",
+      "menempatkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45661,9 +45661,9 @@
       "to spoil"
     ],
     "meanings_id": [
-      "untuk merusak",
-      "untuk merusak",
-      "untuk merusak"
+      "merusak",
+      "merusak",
+      "merusak"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45681,7 +45681,7 @@
       "to stir-fry"
     ],
     "meanings_id": [
-      "untuk menggoreng"
+      "menggoreng"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45776,8 +45776,8 @@
       "to be filled"
     ],
     "meanings_id": [
-      "untuk dikuburkan",
-      "untuk diisi"
+      "dikuburkan",
+      "diisi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45798,8 +45798,8 @@
     ],
     "meanings_id": [
       "melahirkan (v.t.)",
-      "untuk menyampaikan",
-      "untuk menghasilkan"
+      "menyampaikan",
+      "menghasilkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45838,7 +45838,7 @@
       "to owe"
     ],
     "meanings_id": [
-      "untuk menanggung",
+      "menanggung",
       "berhutang"
     ],
     "example_ja": "",
@@ -45919,7 +45919,7 @@
       "to weave"
     ],
     "meanings_id": [
-      "untuk menenun"
+      "menenun"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -45939,7 +45939,7 @@
     ],
     "meanings_id": [
       "kekurangan",
-      "untuk retak"
+      "retak"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -46017,7 +46017,7 @@
       "to run"
     ],
     "meanings_id": [
-      "untuk berlari"
+      "berlari"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -46039,7 +46039,7 @@
     "meanings_id": [
       "bertaruh",
       "mengambil risiko",
-      "untuk berjudi"
+      "berjudi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -46362,8 +46362,8 @@
       "to establish"
     ],
     "meanings_id": [
-      "untuk membangun",
-      "untuk membangun"
+      "membangun",
+      "membangun"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47100,8 +47100,8 @@
       "to assault"
     ],
     "meanings_id": [
-      "untuk menyerang",
-      "untuk menyerang"
+      "menyerang",
+      "menyerang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47177,7 +47177,7 @@
       "to be furnished with"
     ],
     "meanings_id": [
-      "untuk dilengkapi"
+      "dilengkapi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47254,8 +47254,8 @@
       "to arrange"
     ],
     "meanings_id": [
-      "untuk menertibkan",
-      "untuk mengatur"
+      "menertibkan",
+      "mengatur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47333,9 +47333,9 @@
       "to boost"
     ],
     "meanings_id": [
-      "untuk meningkatkan",
-      "untuk mengangkat",
-      "untuk meningkatkan"
+      "meningkatkan",
+      "mengangkat",
+      "meningkatkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47355,7 +47355,7 @@
     ],
     "meanings_id": [
       "mendidih",
-      "untuk memasak"
+      "memasak"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47375,9 +47375,9 @@
       "to build a fire"
     ],
     "meanings_id": [
-      "untuk membakar",
-      "untuk menyalakan",
-      "untuk membuat api"
+      "membakar",
+      "menyalakan",
+      "membuat api"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47418,7 +47418,7 @@
       "(something) helps (v.i.)"
     ],
     "meanings_id": [
-      "untuk diselamatkan",
+      "diselamatkan",
       "(sesuatu) membantu (v.i.)"
     ],
     "example_ja": "",
@@ -47480,10 +47480,10 @@
       "to be erected"
     ],
     "meanings_id": [
-      "untuk berdiri",
+      "berdiri",
       "akan dibangun (v.i.)",
-      "untuk mendirikan",
-      "untuk didirikan"
+      "mendirikan",
+      "didirikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47521,9 +47521,9 @@
       "to deceive"
     ],
     "meanings_id": [
-      "untuk mengelabui",
-      "untuk menipu",
-      "untuk menipu"
+      "mengelabui",
+      "menipu",
+      "menipu"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47543,9 +47543,9 @@
       "to accumulate"
     ],
     "meanings_id": [
-      "untuk mengumpulkan",
-      "untuk berkumpul",
-      "untuk terakumulasi"
+      "mengumpulkan",
+      "berkumpul",
+      "terakumulasi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47564,8 +47564,8 @@
       "to collect"
     ],
     "meanings_id": [
-      "untuk mengumpulkan",
-      "untuk mengumpulkan"
+      "mengumpulkan",
+      "mengumpulkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47585,9 +47585,9 @@
       "to distribute"
     ],
     "meanings_id": [
-      "untuk menyebar",
-      "untuk membubarkan",
-      "untuk mendistribusikan"
+      "menyebar",
+      "membubarkan",
+      "mendistribusikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47608,7 +47608,7 @@
     ],
     "meanings_id": [
       "jatuh",
-      "untuk menyebar (misalnya",
+      "menyebar (misalnya",
       "bunga)"
     ],
     "example_ja": "",
@@ -47685,9 +47685,9 @@
       "to get on with"
     ],
     "meanings_id": [
-      "untuk bergaul dengan",
-      "untuk menemani",
-      "untuk melanjutkan"
+      "bergaul dengan",
+      "menemani",
+      "melanjutkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47707,9 +47707,9 @@
       "to adhere"
     ],
     "meanings_id": [
-      "untuk berdampingan",
-      "untuk dilampirkan",
-      "untuk mematuhi"
+      "berdampingan",
+      "dilampirkan",
+      "mematuhi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47729,9 +47729,9 @@
       "to poke"
     ],
     "meanings_id": [
-      "untuk mendorong",
-      "untuk menyerang",
-      "untuk menyodok"
+      "mendorong",
+      "menyerang",
+      "menyodok"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47750,8 +47750,8 @@
       "to come after"
     ],
     "meanings_id": [
-      "untuk memberi peringkat di sebelah",
-      "untuk datang setelahnya"
+      "memberi peringkat di sebelah",
+      "datang setelahnya"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47771,9 +47771,9 @@
       "to draw up"
     ],
     "meanings_id": [
-      "untuk memakai",
-      "untuk memakai",
-      "untuk menyusun"
+      "memakai",
+      "memakai",
+      "menyusun"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47792,8 +47792,8 @@
       "to be transmitted"
     ],
     "meanings_id": [
-      "untuk diturunkan",
-      "untuk ditransmisikan"
+      "diturunkan",
+      "ditransmisikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47812,8 +47812,8 @@
       "to be related to"
     ],
     "meanings_id": [
-      "untuk dihubungkan ke",
-      "untuk dikaitkan dengan"
+      "dihubungkan ke",
+      "dikaitkan dengan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47831,7 +47831,7 @@
       "to connect"
     ],
     "meanings_id": [
-      "untuk menghubungkan"
+      "menghubungkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -47850,8 +47850,8 @@
       "to stack"
     ],
     "meanings_id": [
-      "untuk menumpuk",
-      "untuk menumpuk"
+      "menumpuk",
+      "menumpuk"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48001,7 +48001,7 @@
       "to dissolve (paint)"
     ],
     "meanings_id": [
-      "untuk larut (cat)"
+      "larut (cat)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48021,9 +48021,9 @@
       "to withdraw"
     ],
     "meanings_id": [
-      "untuk mundur",
-      "untuk surut",
-      "untuk menarik diri"
+      "mundur",
+      "surut",
+      "menarik diri"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48063,9 +48063,9 @@
       "to dissolve"
     ],
     "meanings_id": [
-      "untuk meleleh",
-      "untuk mencairkan",
-      "untuk larut"
+      "meleleh",
+      "mencairkan",
+      "larut"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48083,7 +48083,7 @@
       "to have someone stay (over night) (v.t.)"
     ],
     "meanings_id": [
-      "untuk meminta seseorang menginap (bermalam) (v.t.)"
+      "meminta seseorang menginap (bermalam) (v.t.)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48181,9 +48181,9 @@
       "to punch"
     ],
     "meanings_id": [
-      "untuk menyerang",
-      "untuk memukul",
-      "untuk memukul"
+      "menyerang",
+      "memukul",
+      "memukul"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48202,8 +48202,8 @@
       "to sound"
     ],
     "meanings_id": [
-      "untuk menelepon",
-      "untuk berbunyi"
+      "menelepon",
+      "berbunyi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48221,7 +48221,7 @@
       "to bear fruit"
     ],
     "meanings_id": [
-      "untuk menghasilkan buah"
+      "menghasilkan buah"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48240,7 +48240,7 @@
       "to become tame"
     ],
     "meanings_id": [
-      "untuk dijinakkan",
+      "dijinakkan",
       "menjadi jinak"
     ],
     "example_ja": "",
@@ -48262,8 +48262,8 @@
     ],
     "meanings_id": [
       "mendidih",
-      "untuk memasak",
-      "untuk dimasak"
+      "memasak",
+      "dimasak"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48283,7 +48283,7 @@
     ],
     "meanings_id": [
       "mendidih",
-      "untuk memasak"
+      "memasak"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48302,8 +48302,8 @@
       "to soak"
     ],
     "meanings_id": [
-      "untuk membasahi",
-      "untuk berendam"
+      "membasahi",
+      "berendam"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48322,8 +48322,8 @@
       "to publish"
     ],
     "meanings_id": [
-      "untuk menempatkan (sesuatu)",
-      "untuk mempublikasikan"
+      "menempatkan (sesuatu)",
+      "mempublikasikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48342,8 +48342,8 @@
       "to look in"
     ],
     "meanings_id": [
-      "untuk mengintip",
-      "untuk melihat ke dalam"
+      "mengintip",
+      "melihat ke dalam"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48363,9 +48363,9 @@
       "to reach out"
     ],
     "meanings_id": [
-      "untuk memperluas",
-      "untuk meregangkan",
-      "untuk menjangkau"
+      "memperluas",
+      "meregangkan",
+      "menjangkau"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48403,9 +48403,9 @@
       "to climb"
     ],
     "meanings_id": [
-      "untuk naik",
-      "untuk naik",
-      "untuk mendaki"
+      "naik",
+      "naik",
+      "mendaki"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48424,8 +48424,8 @@
       "to be recorded"
     ],
     "meanings_id": [
-      "untuk muncul (di cetak)",
-      "untuk direkam"
+      "muncul (di cetak)",
+      "direkam"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48463,9 +48463,9 @@
       "to cut (teeth)"
     ],
     "meanings_id": [
-      "untuk tumbuh",
-      "untuk muncul",
-      "untuk memotong (gigi)"
+      "tumbuh",
+      "muncul",
+      "memotong (gigi)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48485,9 +48485,9 @@
       "to survey"
     ],
     "meanings_id": [
-      "untuk mengukur",
-      "untuk menimbang",
-      "untuk melakukan survei"
+      "mengukur",
+      "menimbang",
+      "melakukan survei"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48507,9 +48507,9 @@
       "to survey"
     ],
     "meanings_id": [
-      "untuk mengukur",
-      "untuk menimbang",
-      "untuk melakukan survei"
+      "mengukur",
+      "menimbang",
+      "melakukan survei"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48529,9 +48529,9 @@
       "to gather up"
     ],
     "meanings_id": [
-      "untuk menyapu",
-      "untuk menyikat",
-      "untuk berkumpul"
+      "menyapu",
+      "menyikat",
+      "berkumpul"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48551,7 +48551,7 @@
       "of gear)"
     ],
     "meanings_id": [
-      "untuk diputuskan",
+      "diputuskan",
       "keluar (misalnya",
       "perlengkapan)"
     ],
@@ -48617,9 +48617,9 @@
       "to cut oneself off"
     ],
     "meanings_id": [
-      "untuk pergi",
-      "untuk mendapatkan gratis",
-      "untuk memotong diri sendiri"
+      "pergi",
+      "mendapatkan gratis",
+      "memotong diri sendiri"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48657,7 +48657,7 @@
     ],
     "meanings_id": [
       "menjadi populer",
-      "untuk menjadi mode"
+      "menjadi mode"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48736,8 +48736,8 @@
       "to refrigerate"
     ],
     "meanings_id": [
-      "untuk mendinginkan",
-      "untuk mendinginkan"
+      "mendinginkan",
+      "mendinginkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48758,10 +48758,10 @@
       "to enlarge"
     ],
     "meanings_id": [
-      "untuk menyebar",
-      "untuk memperluas",
-      "untuk memperluas",
-      "untuk memperbesar"
+      "menyebar",
+      "memperluas",
+      "memperluas",
+      "memperbesar"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48780,8 +48780,8 @@
       "to propagate"
     ],
     "meanings_id": [
-      "untuk memperluas",
-      "untuk menyebarkan"
+      "memperluas",
+      "menyebarkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48799,7 +48799,7 @@
       "to deepen"
     ],
     "meanings_id": [
-      "untuk memperdalam"
+      "memperdalam"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48818,7 +48818,7 @@
       "to dry"
     ],
     "meanings_id": [
-      "untuk menghapus",
+      "menghapus",
       "mengering"
     ],
     "example_ja": "",
@@ -48837,7 +48837,7 @@
       "to include"
     ],
     "meanings_id": [
-      "untuk memasukkan"
+      "memasukkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48878,8 +48878,8 @@
       "to collide with"
     ],
     "meanings_id": [
-      "untuk menyerang",
-      "untuk bertabrakan"
+      "menyerang",
+      "bertabrakan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48899,9 +48899,9 @@
       "to hit and attack"
     ],
     "meanings_id": [
-      "untuk mengetuk",
-      "untuk menyerang dengan keras",
-      "untuk memukul dan menyerang"
+      "mengetuk",
+      "menyerang dengan keras",
+      "memukul dan menyerang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48920,8 +48920,8 @@
       "to add to"
     ],
     "meanings_id": [
-      "untuk meningkatkan (v.t.)",
-      "untuk ditambahkan"
+      "meningkatkan (v.t.)",
+      "ditambahkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -48940,8 +48940,8 @@
       "to add to"
     ],
     "meanings_id": [
-      "untuk meningkatkan",
-      "untuk ditambahkan"
+      "meningkatkan",
+      "ditambahkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49037,9 +49037,9 @@
       "to roll"
     ],
     "meanings_id": [
-      "untuk angin",
-      "untuk menggulung",
-      "untuk berguling"
+      "angin",
+      "menggulung",
+      "berguling"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49057,7 +49057,7 @@
       "to sow (seeds)"
     ],
     "meanings_id": [
-      "untuk menabur (benih)"
+      "menabur (benih)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49077,9 +49077,9 @@
       "to sow"
     ],
     "meanings_id": [
-      "untuk menyebar",
-      "untuk memercikkan",
-      "untuk menabur"
+      "menyebar",
+      "memercikkan",
+      "menabur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49098,8 +49098,8 @@
       "to mingle with"
     ],
     "meanings_id": [
-      "untuk dicampur",
-      "untuk bergaul"
+      "dicampur",
+      "bergaul"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49118,8 +49118,8 @@
       "to mingle with"
     ],
     "meanings_id": [
-      "untuk dicampur",
-      "untuk bergaul"
+      "dicampur",
+      "bergaul"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49138,8 +49138,8 @@
       "to mingle with"
     ],
     "meanings_id": [
-      "untuk dicampur",
-      "untuk bergaul"
+      "dicampur",
+      "bergaul"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49158,8 +49158,8 @@
       "to mingle with"
     ],
     "meanings_id": [
-      "untuk dicampur",
-      "untuk bergaul"
+      "dicampur",
+      "bergaul"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49178,8 +49178,8 @@
       "to stir"
     ],
     "meanings_id": [
-      "untuk mencampur",
-      "untuk mengaduk"
+      "mencampur",
+      "mengaduk"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49198,8 +49198,8 @@
       "to be blended with"
     ],
     "meanings_id": [
-      "untuk dicampur",
-      "untuk dicampur"
+      "dicampur",
+      "dicampur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49219,9 +49219,9 @@
       "to be in order"
     ],
     "meanings_id": [
-      "untuk dikumpulkan",
-      "untuk diselesaikan",
-      "untuk menjadi teratur"
+      "dikumpulkan",
+      "diselesaikan",
+      "menjadi teratur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49241,9 +49241,9 @@
       "to bring to a conclusion"
     ],
     "meanings_id": [
-      "untuk menertibkan",
-      "untuk mengumpulkan",
-      "untuk mengambil kesimpulan"
+      "menertibkan",
+      "mengumpulkan",
+      "mengambil kesimpulan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49303,8 +49303,8 @@
       "to burst"
     ],
     "meanings_id": [
-      "untuk membagi",
-      "untuk merobek",
+      "membagi",
+      "merobek",
       "meledak"
     ],
     "example_ja": "",
@@ -49323,7 +49323,7 @@
       "to judge"
     ],
     "meanings_id": [
-      "untuk menilai"
+      "menilai"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -49992,8 +49992,8 @@
       "to chafe"
     ],
     "meanings_id": [
-      "untuk menggosok",
-      "untuk lecet"
+      "menggosok",
+      "lecet"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50274,8 +50274,8 @@
       "to follow"
     ],
     "meanings_id": [
-      "untuk berlari bersama",
-      "untuk mengikuti"
+      "berlari bersama",
+      "mengikuti"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50294,8 +50294,8 @@
       "to comply with"
     ],
     "meanings_id": [
-      "untuk menemani",
-      "untuk mematuhi"
+      "menemani",
+      "mematuhi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50489,9 +50489,9 @@
       "to mount (v.i.)"
     ],
     "meanings_id": [
-      "untuk bangkit",
-      "untuk tumbuh",
-      "untuk memasang (v.i.)"
+      "bangkit",
+      "tumbuh",
+      "memasang (v.i.)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50510,8 +50510,8 @@
       "to cut off"
     ],
     "meanings_id": [
-      "untuk memutuskan",
-      "untuk memotong"
+      "memutuskan",
+      "memotong"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50626,9 +50626,9 @@
       "to graft (trees)"
     ],
     "meanings_id": [
-      "untuk bergabung",
-      "untuk menyatukan",
-      "untuk mengatur (tulang)",
+      "bergabung",
+      "menyatukan",
+      "mengatur (tulang)",
       "mencangkok (pohon)"
     ],
     "example_ja": "",
@@ -50647,7 +50647,7 @@
       "to succeed (someone in a business or inheritance"
     ],
     "meanings_id": [
-      "untuk sukses (seseorang dalam bisnis atau warisan"
+      "sukses (seseorang dalam bisnis atau warisan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50667,9 +50667,9 @@
       "to trim"
     ],
     "meanings_id": [
-      "untuk memetik",
-      "untuk memilih",
-      "untuk memangkas"
+      "memetik",
+      "memilih",
+      "memangkas"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50706,8 +50706,8 @@
       "to gain strength"
     ],
     "meanings_id": [
-      "untuk menjadi kuat",
-      "untuk mendapatkan kekuatan"
+      "menjadi kuat",
+      "mendapatkan kekuatan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50726,8 +50726,8 @@
       "to emphasize"
     ],
     "meanings_id": [
-      "untuk memperkuat",
-      "untuk menekankan"
+      "memperkuat",
+      "menekankan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50854,8 +50854,8 @@
       "to question"
     ],
     "meanings_id": [
-      "untuk bertanya",
-      "untuk bertanya"
+      "bertanya",
+      "bertanya"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -50996,8 +50996,8 @@
       "to advocate"
     ],
     "meanings_id": [
-      "untuk menjelaskan",
-      "untuk melakukan advokasi"
+      "menjelaskan",
+      "melakukan advokasi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51016,8 +51016,8 @@
       "to file"
     ],
     "meanings_id": [
-      "untuk mengikat",
-      "untuk mengajukan"
+      "mengikat",
+      "mengajukan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51087,7 +51087,7 @@
       "to accustom"
     ],
     "meanings_id": [
-      "untuk membiasakan"
+      "membiasakan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51106,8 +51106,8 @@
       "to tame"
     ],
     "meanings_id": [
-      "untuk menjinakkan",
-      "untuk menjinakkan"
+      "menjinakkan",
+      "menjinakkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51187,8 +51187,8 @@
       "to attend (function)"
     ],
     "meanings_id": [
-      "untuk diwaspadai",
-      "untuk menghadapi",
+      "diwaspadai",
+      "menghadapi",
       "menghadiri (fungsi)"
     ],
     "example_ja": "",
@@ -51247,8 +51247,8 @@
       "to look pretty"
     ],
     "meanings_id": [
-      "untuk bersinar",
-      "untuk tampil menarik",
+      "bersinar",
+      "tampil menarik",
       "agar terlihat cantik"
     ],
     "example_ja": "",
@@ -51268,8 +51268,8 @@
       "to confer"
     ],
     "meanings_id": [
-      "untuk berkonsultasi dengan",
-      "untuk berunding"
+      "berkonsultasi dengan",
+      "berunding"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51291,11 +51291,11 @@
       "to refer A to B"
     ],
     "meanings_id": [
-      "untuk merencanakan",
-      "untuk mencoba",
-      "untuk merancang",
-      "untuk merancang",
-      "untuk merujuk A ke B"
+      "merencanakan",
+      "mencoba",
+      "merancang",
+      "merancang",
+      "merujuk A ke B"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51315,8 +51315,8 @@
       "to wear beard"
     ],
     "meanings_id": [
-      "untuk tumbuh",
-      "untuk mengolah",
+      "tumbuh",
+      "mengolah",
       "memakai janggut"
     ],
     "example_ja": "",
@@ -51454,8 +51454,8 @@
       "to be propagated"
     ],
     "meanings_id": [
-      "untuk menyebar",
-      "untuk disebarkan"
+      "menyebar",
+      "disebarkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51475,9 +51475,9 @@
       "to intensify"
     ],
     "meanings_id": [
-      "untuk memperdalam",
-      "untuk meningkatkan",
-      "untuk mengintensifkan"
+      "memperdalam",
+      "meningkatkan",
+      "mengintensifkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51535,9 +51535,9 @@
       "to experience"
     ],
     "meanings_id": [
-      "untuk lulus",
+      "lulus",
       "berlalu",
-      "untuk mengalami"
+      "mengalami"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51737,9 +51737,9 @@
       "to catch sight of"
     ],
     "meanings_id": [
-      "untuk (kebetulan melihat)",
-      "untuk memperhatikan",
-      "untuk melihat"
+      "(kebetulan melihat)",
+      "memperhatikan",
+      "melihat"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51758,8 +51758,8 @@
       "to turn pages of a book"
     ],
     "meanings_id": [
-      "untuk membalikkan",
-      "untuk membalik halaman buku"
+      "membalikkan",
+      "membalik halaman buku"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -51917,7 +51917,7 @@
       "to be dejected"
     ],
     "meanings_id": [
-      "untuk melemahkan",
+      "melemahkan",
       "menjadi kurus",
       "menjadi sedih"
     ],
@@ -51937,7 +51937,7 @@
       "to weaken"
     ],
     "meanings_id": [
-      "untuk melemah"
+      "melemah"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -52034,8 +52034,8 @@
       "to jump into"
     ],
     "meanings_id": [
-      "untuk menyelam",
-      "untuk melompat ke dalam"
+      "menyelam",
+      "melompat ke dalam"
     ],
     "example_ja": "プールに勢いよく飛び込んだ。",
     "example_reading": "ぷーるにいきおいよくとびこんだ。",
@@ -52056,8 +52056,8 @@
       "to undertake"
     ],
     "meanings_id": [
-      "untuk mengambil",
-      "untuk melakukan"
+      "mengambil",
+      "melakukan"
     ],
     "example_ja": "難しい仕事を進んで引き受けた。",
     "example_reading": "むずかしいしごとをすすんでひきうけた。",
@@ -52077,7 +52077,7 @@
       "to come up with an idea"
     ],
     "meanings_id": [
-      "untuk mendapatkan sebuah ide"
+      "mendapatkan sebuah ide"
     ],
     "example_ja": "いいアイデアを思いついた！",
     "example_reading": "いいあいであをおもいついた！",
@@ -52098,8 +52098,8 @@
       "to exchange"
     ],
     "meanings_id": [
-      "untuk menggantikan",
-      "untuk bertukar"
+      "menggantikan",
+      "bertukar"
     ],
     "example_ja": "古い電池を新しいものに取り替えた。",
     "example_reading": "ふるいでんちをあたらしいものにとりかえた。",
@@ -52120,8 +52120,8 @@
       "to revoke"
     ],
     "meanings_id": [
-      "untuk membatalkan",
-      "untuk mencabut"
+      "membatalkan",
+      "mencabut"
     ],
     "example_ja": "先ほどの発言を取り消します。",
     "example_reading": "さきほどのはつげんをとりけします。",
@@ -52142,8 +52142,8 @@
       "to recover"
     ],
     "meanings_id": [
-      "untuk mendapatkan kembali",
-      "untuk pulih"
+      "mendapatkan kembali",
+      "pulih"
     ],
     "example_ja": "休養して元気を取り戻した。",
     "example_reading": "きゅうようしてげんきをとりもどした。",
@@ -52164,8 +52164,8 @@
       "to put together"
     ],
     "meanings_id": [
-      "untuk berkumpul",
-      "untuk disatukan"
+      "berkumpul",
+      "disatukan"
     ],
     "example_ja": "説明書を見ながら棚を組み立てた。",
     "example_reading": "せつめいしょをみながらたなをくみたてた。",
@@ -52186,8 +52186,8 @@
       "to start over"
     ],
     "meanings_id": [
-      "untuk mengulang",
-      "untuk memulai kembali"
+      "mengulang",
+      "memulai kembali"
     ],
     "example_ja": "計算を間違えたので最初からやり直した。",
     "example_reading": "けいさんをまちがえたのでさいしょからやりなおした。",
@@ -52207,7 +52207,7 @@
       "to rewrite"
     ],
     "meanings_id": [
-      "untuk menulis ulang"
+      "menulis ulang"
     ],
     "example_ja": "レポートをきれいに書き直した。",
     "example_reading": "れぽーとをきれいにきなおした。",
@@ -52227,7 +52227,7 @@
       "to use up completely"
     ],
     "meanings_id": [
-      "untuk menggunakan sepenuhnya"
+      "menggunakan sepenuhnya"
     ],
     "example_ja": "給料を月末までに使い切ってしまった。",
     "example_reading": "きゅうりょうをげつまつまでにつかいきってしまった。",
@@ -52247,7 +52247,7 @@
       "to start eating (half-eaten)"
     ],
     "meanings_id": [
-      "untuk mulai makan (setengah dimakan)"
+      "mulai makan (setengah dimakan)"
     ],
     "example_ja": "食べかけのパンが机の上にある。",
     "example_reading": "たべかけのぱんがつくえのうえにある。",
@@ -52267,7 +52267,7 @@
       "to start raining/snowing"
     ],
     "meanings_id": [
-      "untuk mulai turun hujan/salju"
+      "mulai turun hujan/salju"
     ],
     "example_ja": "家を出た途端に雨が降り出した。",
     "example_reading": "いえをでたとたんにあめがふりだした。",
@@ -52686,9 +52686,9 @@
       "to do something completely"
     ],
     "meanings_id": [
-      "untuk menyelesaikan",
-      "untuk menutup",
-      "untuk melakukan sesuatu sepenuhnya"
+      "menyelesaikan",
+      "menutup",
+      "melakukan sesuatu sepenuhnya"
     ],
     "example_ja": "",
     "example_reading": "",
