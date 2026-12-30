@@ -1,6 +1,7 @@
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata, Viewport } from "next";
 import { AppShell } from "@/components/AppShell";
+import { SubscriptionProvider } from "@/components/SubscriptionProvider";
 import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
@@ -84,7 +85,9 @@ export default function RootLayout({
     <html lang="id">
       <body>
         <ClerkProvider>
-          <AppShell>{children}</AppShell>
+          <SubscriptionProvider>
+            <AppShell>{children}</AppShell>
+          </SubscriptionProvider>
         </ClerkProvider>
       </body>
     </html>

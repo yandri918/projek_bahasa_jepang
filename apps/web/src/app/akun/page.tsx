@@ -30,6 +30,7 @@ import {
   SubscriptionBillingCard,
   type SubscriptionSummary,
 } from "@/components/SubscriptionBillingCard";
+import { useSubscription } from "@/components/SubscriptionProvider";
 import { isPaywallEnabled } from "@/lib/entitlements";
 import { useLearning, useLearningStatus } from "@/components/LearningProvider";
 import type { GroupRecommendation } from "@/data/placementTest";
@@ -62,6 +63,7 @@ function readNumKey(learning:ReturnType<typeof useLearning>,key: string): number
 export default function AkunPage() {
   const learning=useLearning();
   const { user, isLoaded } = useUser();
+  const { entitlement } = useSubscription();
   const [placementLocal, setPlacementLocal] = useState<GroupRecommendation[] | null>(null);
   const [activeSub, setActiveSub] = useState<SubscriptionSummary | null>(null);
   const {state:cloudStatus,label}=useLearningStatus();
@@ -114,7 +116,8 @@ export default function AkunPage() {
   }, [learning,cloudStatus]);
 
   const paywallEnabled = isPaywallEnabled();
-  const planTier = activeSub?.isAdmin
+  const isOwnerAdmin = Boolean(activeSub?.isAdmin || entitlement.isAdmin);
+  const planTier = isOwnerAdmin
     ? "Admin / Owner (Akses Penuh)"
     : !paywallEnabled
       ? "Gratis (Akses Penuh)"
