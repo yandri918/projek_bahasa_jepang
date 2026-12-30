@@ -42,13 +42,13 @@ function AnimeHero({ children }: { children: React.ReactNode }) {
 
   return (
     <section className="relative overflow-hidden bg-[#FAF9F5]">
-      <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url(/ai-sensei-anime.jpg)" }}>
-        <video ref={video} muted loop playsInline preload="none" aria-hidden="true"
+      <div className="absolute inset-0 bg-cover bg-top lg:bg-center" style={{ backgroundImage: "url(/ai-sensei-anime.jpg)" }}>
+        <video ref={video} autoPlay muted loop playsInline preload="auto" aria-hidden="true"
           poster="/ai-sensei-anime.jpg" src="/ai-sensei-anime.mp4"
-          className="absolute inset-0 size-full object-cover"
+          className="absolute inset-0 size-full object-cover object-top lg:object-center"
           onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
           onError={() => setFailed(true)} />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF9F5]/85 via-[#FAF9F5]/75 to-[#FAF9F5] lg:bg-[linear-gradient(90deg,rgba(250,249,245,0.9),rgba(250,249,245,0.78)_43%,transparent_70%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-[#FAF9F5]/55 via-40% to-[#FAF9F5] to-72% lg:bg-[linear-gradient(90deg,rgba(250,249,245,0.88),rgba(250,249,245,0.72)_42%,transparent_72%)]" />
         <audio ref={music} src="/audio/mirai-e.mp3" loop preload="none"
           onPlaying={() => setMusicPlaying(true)} onPause={() => setMusicPlaying(false)} />
         <button type="button" aria-pressed={musicPlaying}
@@ -77,7 +77,7 @@ function AnimeHero({ children }: { children: React.ReactNode }) {
           </button>
         )}
       </div>
-      <div className="relative mx-auto max-w-7xl px-5 pt-14 pb-8 sm:py-10 sm:px-8 lg:py-16">
+      <div className="relative mx-auto max-w-7xl px-5 pt-44 pb-8 sm:pt-52 sm:pb-10 sm:px-8 lg:py-16">
         <div className="max-w-2xl lg:w-[52%]">{children}</div>
       </div>
     </section>
