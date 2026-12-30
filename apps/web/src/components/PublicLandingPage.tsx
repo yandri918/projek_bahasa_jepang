@@ -415,6 +415,75 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
                 })}
               </div>
             </section>
+
+            {/* TENTANG PENDIRI */}
+            <section
+              id="tentang-pendiri"
+              className="rounded-3xl border border-[#E6DFD8] bg-white p-6 shadow-xs sm:p-8"
+            >
+              <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+                <div className="max-w-xl space-y-3">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/12 px-3 py-1 text-xs font-bold text-[#08665B]">
+                    <Award className="h-3.5 w-3.5" /> Dibangun oleh Praktisi Langsung di Jepang
+                  </span>
+                  <h2 className="text-2xl font-bold text-[#141413] sm:text-3xl">
+                    Andriyanto
+                  </h2>
+                  <p className="text-xs font-bold text-[#A9583E]">
+                    Alumni IM Japan · Pemegang Tokutei Ginou 2 (Aichi, Jepang) · Applied AI &amp; Software Engineer
+                  </p>
+                  <p className="text-sm leading-relaxed text-[#192741]/80">
+                    Berawal dari program magang industri <strong>IM Japan (3 tahun)</strong> hingga
+                    menembus <strong>Tokutei Ginou 2 (TG2)</strong> di Tahara, Aichi, Jepang,
+                    platform ini lahir dari pengalaman nyata menghadapi sulitnya belajar kanji,
+                    JFT-Basic, dan ujian SSW sambil bekerja penuh waktu.
+                  </p>
+                  <p className="text-xs leading-relaxed text-[#192741]/70">
+                    Dirancang agar pembelajar Indonesia dan LPK memiliki sistem belajar terarah,
+                    terukur, dan modern — bukan sekadar kumpulan teori.
+                  </p>
+                </div>
+
+                <div className="grid flex-1 gap-3 sm:grid-cols-2">
+                  {[
+                    {
+                      icon: Plane,
+                      title: "IM Japan & Tokutei Ginou 2",
+                      desc: "3 tahun magang manufaktur IM Japan + operasional greenhouse di Tahara, Aichi (2023–sekarang, jalur JLPT N2).",
+                    },
+                    {
+                      icon: Cpu,
+                      title: "B.Sc. Computer Engineering",
+                      desc: "Lulusan Teknik Komputer Utel University (2026) dengan IPK sempurna 10.0 / 10.0 & sertifikasi Software Testing.",
+                    },
+                    {
+                      icon: GraduationCap,
+                      title: "S1 Ekonomi Pembangunan (UT)",
+                      desc: "Universitas Terbuka (2026, IPK 3.33) dengan riset empiris adopsi pembayaran digital QRIS UMKM (nilai 98,3/100).",
+                    },
+                    {
+                      icon: Sparkles,
+                      title: "Applied AI & System Architect",
+                      desc: "AI Model Evaluator (Mercor) serta arsitek ekosistem AgriSensa (106 modul) dan KikuLog (Fine-tuned Llama-3.2).",
+                    },
+                  ].map((cred) => {
+                    const CredIcon = cred.icon;
+                    return (
+                      <div
+                        key={cred.title}
+                        className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] p-4"
+                      >
+                        <CredIcon className="h-4 w-4 text-[#08665B]" />
+                        <h3 className="mt-2 text-xs font-bold text-[#141413]">{cred.title}</h3>
+                        <p className="mt-1 text-[11px] leading-relaxed text-[#192741]/70">
+                          {cred.desc}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
           </>
         )}
 
