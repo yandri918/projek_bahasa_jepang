@@ -29,7 +29,7 @@ it("prioritizes overdue reviews and excludes scheduled future cards",()=>{
   }]));
   expect(reviewQueue(words.slice(0,4),cards,300)).toEqual([early,late,fresh]);
   const added=words.filter(v=>!v.example_ja && withContext(v).example_ja);
-  expect(added.length).toBeGreaterThanOrEqual(16);
+  expect(added.length).toBeGreaterThanOrEqual(13);
   for(const v of added) expect(withContext(v).example_id).toBeTruthy();
 });
 it("checks compounds and radical families against the kanji catalog",()=>{

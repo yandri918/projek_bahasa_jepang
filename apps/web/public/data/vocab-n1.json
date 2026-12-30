@@ -2409,7 +2409,8 @@
     "meanings_id": [
       "hampir tidak",
       "nyaris",
-      "hanya berhasil melakukan st"
+      "hanya berhasil melakukan st",
+      "secara sempit"
     ],
     "example_ja": "際どいところを辛うじて助かった。",
     "example_reading": "きわどいところをかろうじてたすかった。",
@@ -5669,26 +5670,6 @@
     "example_id": "We get the materials from Malaysia."
   },
   {
-    "id": 100271,
-    "external_id": "jlpt-n1-271-ミリ",
-    "jlpt_level": 1,
-    "word": "ミリ",
-    "reading": "ミリ",
-    "romaji": "miri",
-    "part_of_speech": [],
-    "meanings_en": [
-      "milli-",
-      "10^-3"
-    ],
-    "meanings_id": [
-      "mili-",
-      "10^-3"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 100272,
     "external_id": "jlpt-n1-272-判定",
     "jlpt_level": 1,
@@ -6690,10 +6671,12 @@
       "int"
     ],
     "meanings_en": [
-      "hey!"
+      "hey!",
+      "hey"
     ],
     "meanings_id": [
-      "hei!"
+      "hei!",
+      "hei"
     ],
     "example_ja": "若い時、彼はおおいに有望だった。",
     "example_reading": "わかいとき、かれはおおいにゆうぼうだった。",
@@ -10490,26 +10473,6 @@
     "example_ja": "ガラス製のシャンデリアがテーブルの真上に下がっていた。",
     "example_reading": "",
     "example_id": "Sebuah lampu kristal tergantung di atas meja."
-  },
-  {
-    "id": 100491,
-    "external_id": "jlpt-n1-491-アルカリ",
-    "jlpt_level": 1,
-    "word": "アルカリ",
-    "reading": "アルカリ",
-    "romaji": "arukari",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "alkali"
-    ],
-    "meanings_id": [
-      "alkali"
-    ],
-    "example_ja": "アルカリは酸を中和する。",
-    "example_reading": "アルカリはさんをちゅうわする。",
-    "example_id": "Alkali menetralkan asam."
   },
   {
     "id": 100492,
@@ -17061,26 +17024,6 @@
     "example_id": "Mereka menjual berbagai jenis makanan dan produk kelontong."
   },
   {
-    "id": 100796,
-    "external_id": "jlpt-n1-796-ダース",
-    "jlpt_level": 1,
-    "word": "ダース",
-    "reading": "ダース",
-    "romaji": "dāsu",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "dozen"
-    ],
-    "meanings_id": [
-      "selusin"
-    ],
-    "example_ja": "鉛筆は１ダースいくらで売られる。",
-    "example_reading": "えんぴつは１ダースいくらでうられる。",
-    "example_id": "Pensil dijual."
-  },
-  {
     "id": 100797,
     "external_id": "jlpt-n1-797-国産",
     "jlpt_level": 1,
@@ -18551,7 +18494,10 @@
       "2.  something additional",
       "bonus",
       "an extra",
-      "3.  an exaggeration"
+      "3.  an exaggeration",
+      "a discount",
+      "something additional",
+      "an exaggeration"
     ],
     "meanings_id": [
       "1. diskon",
@@ -18559,7 +18505,12 @@
       "2. sesuatu yang tambahan",
       "bonus",
       "tambahan",
-      "3. berlebihan"
+      "3. berlebihan",
+      "a discount",
+      "a prize",
+      "something additional",
+      "an extra",
+      "an exaggeration"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -19415,13 +19366,15 @@
       "to tease",
       "to coax",
       "to solicit",
-      "to demand"
+      "to demand",
+      "to nag"
     ],
     "meanings_id": [
       "menggoda",
       "membujuk",
       "meminta",
-      "menuntut"
+      "menuntut",
+      "mengomel"
     ],
     "example_ja": "彼は父にねだってとうとう新車を買ってもらった。",
     "example_reading": "かれはちちにねだってとうとうしんしゃをかってもらった。",
@@ -20374,32 +20327,6 @@
     "example_id": "Sekarang Anda telah menyerahkan diri Anda sendiri."
   },
   {
-    "id": 100942,
-    "external_id": "jlpt-n1-942-あくどい",
-    "jlpt_level": 1,
-    "word": "あくどい",
-    "reading": "あくどい",
-    "romaji": "akudoi",
-    "part_of_speech": [
-      "adj-i"
-    ],
-    "meanings_en": [
-      "1.  gaudy",
-      "showy",
-      "excessive",
-      "2.  vicious"
-    ],
-    "meanings_id": [
-      "1. mencolok",
-      "menyolok",
-      "berlebihan",
-      "2. ganas"
-    ],
-    "example_ja": "かなりあくどい事をしてきたそうだな。",
-    "example_reading": "かなりあくどいことをしてきたそうだな。",
-    "example_id": "Saya mendengar Anda telah melakukan beberapa hal yang cukup ekstrem."
-  },
-  {
     "id": 100943,
     "external_id": "jlpt-n1-943-待ち合わせ",
     "jlpt_level": 1,
@@ -20622,7 +20549,9 @@
       "conflicting",
       "different",
       "diverse",
-      "2.  trivial"
+      "2.  trivial",
+      "several",
+      "trivial"
     ],
     "meanings_id": [
       "1. beberapa",
@@ -20631,7 +20560,9 @@
       "bertentangan",
       "berbeda",
       "beragam",
-      "2. sepele"
+      "2. sepele",
+      "beberapa",
+      "sepele"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -27064,13 +26995,15 @@
       "sluggish",
       "feel heavy",
       "languid",
-      "dull"
+      "dull",
+      "feel heavy (tired)"
     ],
     "meanings_id": [
       "lamban",
       "terasa berat",
       "lesu",
-      "membosankan"
+      "membosankan",
+      "merasa berat (lelah)"
     ],
     "example_ja": "だるいし頭がずきずきする。",
     "example_reading": "だるいしあたまがずきずきする。",
@@ -28881,12 +28814,15 @@
     "meanings_en": [
       "not only...but also",
       "in addition to",
-      "consequently"
+      "consequently",
+      "not only…but also"
     ],
     "meanings_id": [
       "tidak hanya...tetapi juga",
       "sebagai tambahan",
-      "akibatnya"
+      "akibatnya",
+      "tidak hanya…tetapi juga",
+      "selain itu"
     ],
     "example_ja": "テストでは辞書をひいてはいけません。",
     "example_reading": "",
@@ -29730,7 +29666,8 @@
       "maag",
       "abses",
       "ruam",
-      "jerawat"
+      "jerawat",
+      "mendidih"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -30997,31 +30934,6 @@
     "example_id": "Sinar matahari sore langsung masuk ke dalam kamarku."
   },
   {
-    "id": 101451,
-    "external_id": "jlpt-n1-1451-こだわる",
-    "jlpt_level": 1,
-    "word": "こだわる",
-    "reading": "こだわる",
-    "romaji": "kodawaru",
-    "part_of_speech": [
-      "v5r",
-      "vi"
-    ],
-    "meanings_en": [
-      "to fuss over",
-      "to be particular about",
-      "to be concerned about"
-    ],
-    "meanings_id": [
-      "ribut",
-      "lebih khusus tentang",
-      "dikhawatirkan"
-    ],
-    "example_ja": "日本人はあまり宗教にはこだわらない。",
-    "example_reading": "にほんじんはあまりしゅうきょうにはこだわらない。",
-    "example_id": "Orang Jepang tidak terlalu peduli dengan agama."
-  },
-  {
     "id": 101452,
     "external_id": "jlpt-n1-1452-厳密",
     "jlpt_level": 1,
@@ -31170,28 +31082,6 @@
     "example_ja": "王家の家族は皇居に住んでいる。",
     "example_reading": "おうけのかぞくはこうきょにすんでいる。",
     "example_id": "Keluarga kerajaan tinggal di Istana kekaisaran."
-  },
-  {
-    "id": 101459,
-    "external_id": "jlpt-n1-1459-さっと",
-    "jlpt_level": 1,
-    "word": "さっと",
-    "reading": "さっと",
-    "romaji": "satto",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "quickly",
-      "suddenly"
-    ],
-    "meanings_id": [
-      "dengan cepat",
-      "tiba-tiba"
-    ],
-    "example_ja": "編集者は原稿にさっと目を通した。",
-    "example_reading": "へんしゅうしゃはげんこうにさっとめをとおした。",
-    "example_id": "Redaksi melirik naskahnya."
   },
   {
     "id": 101460,
@@ -31403,13 +31293,15 @@
       "to blame",
       "to find fault",
       "to take someone to task",
-      "to aggravate (an injury)"
+      "to aggravate (an injury)",
+      "to rebuke"
     ],
     "meanings_id": [
       "disalahkan",
       "mencari kesalahan",
       "membawa seseorang ke tugas",
-      "memperburuk (cedera)"
+      "memperburuk (cedera)",
+      "menegur"
     ],
     "example_ja": "先生は彼女が間違ったことを咎めた。",
     "example_reading": "せんせいはかのじょがまちがったことをとがめた。",
@@ -35721,28 +35613,6 @@
     "example_ja": "その橋のおかげで、私達は大いに時間が短縮できた。",
     "example_reading": "",
     "example_id": "The bridge saved us a lot of time."
-  },
-  {
-    "id": 101666,
-    "external_id": "jlpt-n1-1666-もろに",
-    "jlpt_level": 1,
-    "word": "もろに",
-    "reading": "もろに",
-    "romaji": "moroni",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "completely",
-      "all the way"
-    ],
-    "meanings_id": [
-      "sepenuhnya",
-      "sepanjang jalan"
-    ],
-    "example_ja": "彼はもろに壁にぶつかった。",
-    "example_reading": "かれはもろにかべにぶつかった。",
-    "example_id": "He ran sheer into the wall."
   },
   {
     "id": 101667,
@@ -41744,11 +41614,13 @@
     ],
     "meanings_en": [
       "(please) look",
-      "(please) try to do"
+      "(please) try to do",
+      "look"
     ],
     "meanings_id": [
       "(tolong) lihat",
-      "(tolong) coba lakukan"
+      "(tolong) coba lakukan",
+      "Lihat"
     ],
     "example_ja": "受付で聞いてご覧なさい。",
     "example_reading": "うけつけできいてごらんなさい。",
@@ -43413,34 +43285,6 @@
     "example_id": "Oh, tolong hubungi aku Angela."
   },
   {
-    "id": 102025,
-    "external_id": "jlpt-n1-openjlpt-2025-ありのまま",
-    "jlpt_level": 1,
-    "word": "ありのまま",
-    "reading": "ありのまま",
-    "romaji": "arinomama",
-    "part_of_speech": [
-      "adj-no",
-      "adv",
-      "n"
-    ],
-    "meanings_en": [
-      "the truth",
-      "fact",
-      "as it is",
-      "frankly"
-    ],
-    "meanings_id": [
-      "kebenaran",
-      "fakta",
-      "apa adanya",
-      "terus terang"
-    ],
-    "example_ja": "ありのままの事実を伝えることは難しい。",
-    "example_reading": "ありのままのじじつをつたえることはむずかしい。",
-    "example_id": "Sulit untuk mengatakan fakta sebenarnya."
-  },
-  {
     "id": 102027,
     "external_id": "jlpt-n1-openjlpt-2027-案の定",
     "jlpt_level": 1,
@@ -44365,30 +44209,6 @@
     "example_id": "Mendengkur dan merokok berlebihan memang saling berkaitan."
   },
   {
-    "id": 102065,
-    "external_id": "jlpt-n1-openjlpt-2065-いやいや",
-    "jlpt_level": 1,
-    "word": "いやいや",
-    "reading": "いやいや",
-    "romaji": "iyaiya",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "unwillingly",
-      "grudgingly",
-      "shaking head in refusal (to children)"
-    ],
-    "meanings_id": [
-      "dengan enggan",
-      "dengan enggan",
-      "menggelengkan kepala karena menolak (kepada anak-anak)"
-    ],
-    "example_ja": "その命令に嫌々従う兵もいた。",
-    "example_reading": "",
-    "example_id": "Beberapa prajurit engganati perintah."
-  },
-  {
     "id": 102066,
     "external_id": "jlpt-n1-openjlpt-2066-卑しい",
     "jlpt_level": 1,
@@ -44419,28 +44239,6 @@
     "example_ja": "卑しいことは絶対にしない。",
     "example_reading": "いやしいことはぜったいにしない。",
     "example_id": "Dia di atas segalanya yang kejam."
-  },
-  {
-    "id": 102067,
-    "external_id": "jlpt-n1-openjlpt-2067-いやに",
-    "jlpt_level": 1,
-    "word": "いやに",
-    "reading": "いやに",
-    "romaji": "iyani",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "awfully",
-      "terribly"
-    ],
-    "meanings_id": [
-      "sangat",
-      "sangat"
-    ],
-    "example_ja": "彼は、今日はいやに礼儀正しい。",
-    "example_reading": "",
-    "example_id": "Dia menyatakan sangat sopan hari ini."
   },
   {
     "id": 102068,
@@ -45176,26 +44974,6 @@
     "example_id": "Dia mengalami kemalangan demi kemalangan tahun lalu."
   },
   {
-    "id": 102099,
-    "external_id": "jlpt-n1-openjlpt-2099-えい",
-    "jlpt_level": 1,
-    "word": "えい",
-    "reading": "えい",
-    "romaji": "ei",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "ray (fish)"
-    ],
-    "meanings_id": [
-      "pari (ikan)"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 102100,
     "external_id": "jlpt-n1-openjlpt-2100-衛生",
     "jlpt_level": 1,
@@ -45771,27 +45549,6 @@
     "example_id": "Dia melakukan tindakan yang berani."
   },
   {
-    "id": 102124,
-    "external_id": "jlpt-n1-openjlpt-2124-おごる",
-    "jlpt_level": 1,
-    "word": "おごる",
-    "reading": "おごる",
-    "romaji": "ogoru",
-    "part_of_speech": [
-      "v5r",
-      "vi"
-    ],
-    "meanings_en": [
-      "to be proud"
-    ],
-    "meanings_id": [
-      "menjadi bangga"
-    ],
-    "example_ja": "驕れる者は久しからず。",
-    "example_reading": "おごれるものはひさしからず。",
-    "example_id": "Kebanggaan terjadi sebelum kehancuran."
-  },
-  {
     "id": 102125,
     "external_id": "jlpt-n1-openjlpt-2125-治まる",
     "jlpt_level": 1,
@@ -46138,58 +45895,6 @@
     "example_ja": "どこかであなたにお会いした覚えがあります。",
     "example_reading": "",
     "example_id": "I remember seeing you somewhere."
-  },
-  {
-    "id": 102139,
-    "external_id": "jlpt-n1-openjlpt-2139-おまけ",
-    "jlpt_level": 1,
-    "word": "おまけ",
-    "reading": "おまけ",
-    "romaji": "omake",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "a discount",
-      "a prize",
-      "something additional",
-      "bonus",
-      "an extra",
-      "an exaggeration"
-    ],
-    "meanings_id": [
-      "a discount",
-      "a prize",
-      "something additional",
-      "bonus",
-      "an extra",
-      "an exaggeration"
-    ],
-    "example_ja": "彼は若いし、おまけに、二枚目だ。",
-    "example_reading": "かれはわかいし、おまけに、にまいめだ。",
-    "example_id": "He is young and, what is more, handsome."
-  },
-  {
-    "id": 102140,
-    "external_id": "jlpt-n1-openjlpt-2140-おむつ",
-    "jlpt_level": 1,
-    "word": "おむつ",
-    "reading": "おむつ",
-    "romaji": "omutsu",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "diaper",
-      "nappy"
-    ],
-    "meanings_id": [
-      "diaper",
-      "nappy"
-    ],
-    "example_ja": "ピーターは新しいオムツを必要としているのかもしれない。",
-    "example_reading": "",
-    "example_id": "Peter may need a new diaper."
   },
   {
     "id": 102141,
@@ -47408,29 +47113,6 @@
     "example_id": "Dia adalah pria yang tinggi dan kekar."
   },
   {
-    "id": 102196,
-    "external_id": "jlpt-n1-openjlpt-2196-かつて",
-    "jlpt_level": 1,
-    "word": "かつて",
-    "reading": "かつて",
-    "romaji": "katsute",
-    "part_of_speech": [
-      "adv",
-      "adj-no"
-    ],
-    "meanings_en": [
-      "once",
-      "ever"
-    ],
-    "meanings_id": [
-      "sekali",
-      "pernah"
-    ],
-    "example_ja": "彼女はかってその問題に直面した。",
-    "example_reading": "かのじょはかってそのもんだいにちょくめんした。",
-    "example_id": "Dia pernah memikirkan masalah tersebut."
-  },
-  {
     "id": 102197,
     "external_id": "jlpt-n1-openjlpt-2197-合併",
     "jlpt_level": 1,
@@ -47608,31 +47290,6 @@
     "example_ja": "株式は一晩のうちに下がった。",
     "example_reading": "かぶしきはひとばんのうちにさがった。",
     "example_id": "Stoknya turun dalam semalam."
-  },
-  {
-    "id": 102204,
-    "external_id": "jlpt-n1-openjlpt-2204-かぶれる",
-    "jlpt_level": 1,
-    "word": "かぶれる",
-    "reading": "かぶれる",
-    "romaji": "kabureru",
-    "part_of_speech": [
-      "v1",
-      "vi"
-    ],
-    "meanings_en": [
-      "to react to",
-      "to be influenced by",
-      "to go overboard for"
-    ],
-    "meanings_id": [
-      "bereaksi",
-      "dipengaruhi oleh",
-      "berlebihan"
-    ],
-    "example_ja": "ツタウルシにかぶれました。",
-    "example_reading": "",
-    "example_id": "Saya mendapat ruam akibat racun ivy."
   },
   {
     "id": 102205,
@@ -49835,37 +49492,19 @@
       "to pass through",
       "to go under",
       "to slip through",
-      "to evade"
+      "to evade",
+      "to go around"
     ],
     "meanings_id": [
       "melewati",
       "tenggelam",
       "lolos",
-      "menghindari"
+      "menghindari",
+      "berkeliling"
     ],
     "example_ja": "",
     "example_reading": "",
     "example_id": ""
-  },
-  {
-    "id": 102307,
-    "external_id": "jlpt-n1-openjlpt-2307-くすぐったい",
-    "jlpt_level": 1,
-    "word": "くすぐったい",
-    "reading": "くすぐったい",
-    "romaji": "kusuguttai",
-    "part_of_speech": [
-      "adj-i"
-    ],
-    "meanings_en": [
-      "ticklish"
-    ],
-    "meanings_id": [
-      "geli"
-    ],
-    "example_ja": "やめて。くすぐったい。",
-    "example_reading": "",
-    "example_id": "Berhenti. Itu menggelitik."
   },
   {
     "id": 102308,
@@ -52033,28 +51672,6 @@
     "example_id": "Kami meninggalkan kesalahan margin dalam perkiraan kami."
   },
   {
-    "id": 102407,
-    "external_id": "jlpt-n1-openjlpt-2407-ございます",
-    "jlpt_level": 1,
-    "word": "ございます",
-    "reading": "ございます",
-    "romaji": "gozaimasu",
-    "part_of_speech": [
-      "exp"
-    ],
-    "meanings_en": [
-      "to be (polite)",
-      "to exist"
-    ],
-    "meanings_id": [
-      "menjadi (sopan)",
-      "ada"
-    ],
-    "example_ja": "ご親切誠にありがとうございます。",
-    "example_reading": "ごしんせつまことにありがとうございます。",
-    "example_id": "Terima kasih atas kebaikan Anda."
-  },
-  {
     "id": 102408,
     "external_id": "jlpt-n1-openjlpt-2408-孤児",
     "jlpt_level": 1,
@@ -52161,28 +51778,6 @@
     "example_ja": "古代インカの時代に、アメリカ大陸でもっとも大きい都市であった。",
     "example_reading": "こだいインカのじだいに、アメリカたいりくでもっともおおきいとしであった。",
     "example_id": "Pada zaman suku Inca kuno, kota ini adalah kota terbesar di Amerika."
-  },
-  {
-    "id": 102414,
-    "external_id": "jlpt-n1-openjlpt-2414-こたつ",
-    "jlpt_level": 1,
-    "word": "こたつ",
-    "reading": "こたつ",
-    "romaji": "kotatsu",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "table with heater",
-      "(orig) charcoal brazier in a floor well"
-    ],
-    "meanings_id": [
-      "meja dengan pemanas",
-      "(asal) anglo arang di sumur lantai"
-    ],
-    "example_ja": "こたつで寝ちゃったら風邪引くのはあたりまえ。自己管理がなっていない。",
-    "example_reading": "",
-    "example_id": "Tentu saja kamu akan masuk angin jika tertidur di bawah kotatsu. Anda harus belajar menjaga diri sendiri."
   },
   {
     "id": 102415,
@@ -52478,33 +52073,6 @@
     "example_ja": "あなたの報告書に目を通し、コメントを書いておきました。",
     "example_reading": "あなたのほうこくしょにめをとおし、コメントをかいておきました。",
     "example_id": "Saya telah memeriksa laporan Anda dan membuat beberapa catatan mengenainya."
-  },
-  {
-    "id": 102428,
-    "external_id": "jlpt-n1-openjlpt-2428-こもる",
-    "jlpt_level": 1,
-    "word": "こもる",
-    "reading": "こもる",
-    "romaji": "komoru",
-    "part_of_speech": [
-      "v5r",
-      "vi"
-    ],
-    "meanings_en": [
-      "to seclude oneself",
-      "to be confined in",
-      "to be implied",
-      "to be stuffy"
-    ],
-    "meanings_id": [
-      "mengasingkan diri",
-      "dikurung",
-      "tersirat",
-      "menjadi pengap"
-    ],
-    "example_ja": "彼は私に愛情のこもった手紙をくれた。",
-    "example_reading": "かれはわたしにあいじょうのこもったてがみをくれた。",
-    "example_id": "Dia mengirimiku surat penuh kasih sayang."
   },
   {
     "id": 102429,
@@ -53122,30 +52690,6 @@
     "example_id": "Saya membaptis dengan udara."
   },
   {
-    "id": 102455,
-    "external_id": "jlpt-n1-openjlpt-2455-さぞ",
-    "jlpt_level": 1,
-    "word": "さぞ",
-    "reading": "さぞ",
-    "romaji": "sazo",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "I am sure",
-      "certainly",
-      "no doubt"
-    ],
-    "meanings_id": [
-      "saya yakin",
-      "tentu",
-      "tidak diragukan lagi"
-    ],
-    "example_ja": "さぞショックだったでしょう。",
-    "example_reading": "",
-    "example_id": "Itu pasti mengejutkanmu."
-  },
-  {
     "id": 102456,
     "external_id": "jlpt-n1-openjlpt-2456-座談会",
     "jlpt_level": 1,
@@ -53258,28 +52802,6 @@
     "example_id": ""
   },
   {
-    "id": 102462,
-    "external_id": "jlpt-n1-openjlpt-2462-さほど",
-    "jlpt_level": 1,
-    "word": "さほど",
-    "reading": "さほど",
-    "romaji": "sahodo",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "(not) very",
-      "(not) much"
-    ],
-    "meanings_id": [
-      "(not) very",
-      "(not) much"
-    ],
-    "example_ja": "誠実さほど重要なものはない。",
-    "example_reading": "",
-    "example_id": "Nothing is more important than sincerity."
-  },
-  {
     "id": 102463,
     "external_id": "jlpt-n1-openjlpt-2463-サボる",
     "jlpt_level": 1,
@@ -53330,33 +52852,6 @@
     "example_ja": "フラフラと歩き回る様は、あまりにデンジャラスだ。",
     "example_reading": "フラフラとあるきまわるさまは、あまりにデンジャラスだ。",
     "example_id": "The way she dizzily moves around is far too dangerous."
-  },
-  {
-    "id": 102465,
-    "external_id": "jlpt-n1-openjlpt-2465-さらう",
-    "jlpt_level": 1,
-    "word": "さらう",
-    "reading": "さらう",
-    "romaji": "sarau",
-    "part_of_speech": [
-      "v5u",
-      "vt"
-    ],
-    "meanings_en": [
-      "to carry off",
-      "to run away with",
-      "to kidnap",
-      "to abduct"
-    ],
-    "meanings_id": [
-      "membawa pergi",
-      "melarikan diri dengan",
-      "menculik",
-      "menculik"
-    ],
-    "example_ja": "彼女は全部の賞をさらって行った。",
-    "example_reading": "",
-    "example_id": "She carried off all the prizes."
   },
   {
     "id": 102466,
@@ -53690,29 +53185,6 @@
     "example_id": "Perangkat ini diaktifkan oleh saklar."
   },
   {
-    "id": 102483,
-    "external_id": "jlpt-n1-openjlpt-2483-しかしながら",
-    "jlpt_level": 1,
-    "word": "しかしながら",
-    "reading": "しかしながら",
-    "romaji": "shikashinagara",
-    "part_of_speech": [
-      "adv",
-      "conj"
-    ],
-    "meanings_en": [
-      "nevertheless",
-      "however"
-    ],
-    "meanings_id": [
-      "namun demikian",
-      "Namun"
-    ],
-    "example_ja": "しかしながら、品物の数が誤っていました。",
-    "example_reading": "しかしながら、しなもののかずがあやまっていました。",
-    "example_id": "Namun jumlahnya tidak tepat."
-  },
-  {
     "id": 102484,
     "external_id": "jlpt-n1-openjlpt-2484-地方",
     "jlpt_level": 1,
@@ -53739,26 +53211,6 @@
     "example_ja": "彼らは北極地方から南へとびます。",
     "example_reading": "",
     "example_id": "Mereka terbang ke selatan dari wilayah Arktik."
-  },
-  {
-    "id": 102486,
-    "external_id": "jlpt-n1-openjlpt-2486-しきたり",
-    "jlpt_level": 1,
-    "word": "しきたり",
-    "reading": "しきたり",
-    "romaji": "shikitari",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "customs"
-    ],
-    "meanings_id": [
-      "bea cukai"
-    ],
-    "example_ja": "彼はそのしきたりをよく知っている。",
-    "example_reading": "かれはそのしきたりをよくしっている。",
-    "example_id": "Dia mengetahui adat istiadat tersebut."
   },
   {
     "id": 102487,
@@ -58334,34 +57786,6 @@
     "example_id": "Dia bekerja keras untuk memajukan perdamaian."
   },
   {
-    "id": 102698,
-    "external_id": "jlpt-n1-openjlpt-2698-そこら",
-    "jlpt_level": 1,
-    "word": "そこら",
-    "reading": "そこら",
-    "romaji": "sokora",
-    "part_of_speech": [
-      "pn"
-    ],
-    "meanings_en": [
-      "everywhere",
-      "somewhere",
-      "approximately",
-      "that area",
-      "around there"
-    ],
-    "meanings_id": [
-      "dimana-mana",
-      "suatu tempat",
-      "sekitar",
-      "daerah itu",
-      "di sekitar sana"
-    ],
-    "example_ja": "彼女はそこらにいますか。",
-    "example_reading": "かのじょはそこらにいますか。",
-    "example_id": "Apakah dia ada di mana-mana?"
-  },
-  {
     "id": 102699,
     "external_id": "jlpt-n1-openjlpt-2699-阻止",
     "jlpt_level": 1,
@@ -58440,26 +57864,6 @@
     "example_ja": "彼女は彼を素っ気なくあしらった。",
     "example_reading": "かのじょはかれをそっけなくあしらった。",
     "example_id": "Dia mengangkat hidungnya ke arahnya."
-  },
-  {
-    "id": 102702,
-    "external_id": "jlpt-n1-openjlpt-2702-そっぽ",
-    "jlpt_level": 1,
-    "word": "そっぽ",
-    "reading": "そっぽ",
-    "romaji": "soppo",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "look (or turn) the other way"
-    ],
-    "meanings_id": [
-      "melihat (atau berbalik) ke arah lain"
-    ],
-    "example_ja": "彼は眉をひそめてそっぽをむいた。",
-    "example_reading": "かれはまゆをひそめてそっぽをむいた。",
-    "example_id": "Dia mengerutkan kening dan berbalik."
   },
   {
     "id": 102703,
@@ -63144,49 +62548,6 @@
     "example_id": "Apakah Anda ingin saya memesannya?"
   },
   {
-    "id": 102908,
-    "external_id": "jlpt-n1-openjlpt-2908-とりわけ",
-    "jlpt_level": 1,
-    "word": "とりわけ",
-    "reading": "とりわけ",
-    "romaji": "toriwake",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "especially",
-      "above all"
-    ],
-    "meanings_id": [
-      "khususnya",
-      "di atas segalanya"
-    ],
-    "example_ja": "とりわけ子供たちは愛情を必要とする。",
-    "example_reading": "とりわけこどもたちはあいじょうをひつようとする。",
-    "example_id": "Yang terpenting, anak-anak membutuhkan cinta."
-  },
-  {
-    "id": 102909,
-    "external_id": "jlpt-n1-openjlpt-2909-とろける",
-    "jlpt_level": 1,
-    "word": "とろける",
-    "reading": "とろける",
-    "romaji": "torokeru",
-    "part_of_speech": [
-      "v1",
-      "vi"
-    ],
-    "meanings_en": [
-      "to be enchanted with"
-    ],
-    "meanings_id": [
-      "terpesona dengan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 102910,
     "external_id": "jlpt-n1-openjlpt-2910-乃至",
     "jlpt_level": 1,
@@ -63543,39 +62904,6 @@
     "example_id": "Meja ini memiliki permukaan yang halus."
   },
   {
-    "id": 102925,
-    "external_id": "jlpt-n1-openjlpt-2925-なめる",
-    "jlpt_level": 1,
-    "word": "なめる",
-    "reading": "なめる",
-    "romaji": "nameru",
-    "part_of_speech": [
-      "v1",
-      "vt"
-    ],
-    "meanings_en": [
-      "to lick",
-      "to taste",
-      "to experience",
-      "to make fun of",
-      "to make light of",
-      "to put down",
-      "to treat with contempt"
-    ],
-    "meanings_id": [
-      "menjilat",
-      "secukupnya",
-      "mengalami",
-      "mengolok-olok",
-      "meremehkan",
-      "meletakkan",
-      "memperlakukan dengan jijik"
-    ],
-    "example_ja": "そのジャムをちょっとなめてみた。",
-    "example_reading": "",
-    "example_id": "Aku sempat mengira selainya."
-  },
-  {
     "id": 102926,
     "external_id": "jlpt-n1-openjlpt-2926-悩ましい",
     "jlpt_level": 1,
@@ -63620,28 +62948,6 @@
     "example_id": ""
   },
   {
-    "id": 102929,
-    "external_id": "jlpt-n1-openjlpt-2929-なるたけ",
-    "jlpt_level": 1,
-    "word": "なるたけ",
-    "reading": "なるたけ",
-    "romaji": "narutake",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "as much as possible",
-      "if possible"
-    ],
-    "meanings_id": [
-      "sebanyak mungkin",
-      "jika memungkinkan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 102930,
     "external_id": "jlpt-n1-openjlpt-2930-南",
     "jlpt_level": 1,
@@ -63660,26 +62966,6 @@
     "example_ja": "",
     "example_reading": "",
     "example_id": ""
-  },
-  {
-    "id": 102932,
-    "external_id": "jlpt-n1-openjlpt-2932-なんだかんだ",
-    "jlpt_level": 1,
-    "word": "なんだかんだ",
-    "reading": "なんだかんだ",
-    "romaji": "nandakanda",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "something or other"
-    ],
-    "meanings_id": [
-      "sesuatu atau lainnya"
-    ],
-    "example_ja": "彼は、なんだかんだ言って支払いを延期した。",
-    "example_reading": "",
-    "example_id": "Dia menunda pembayaran dengan alasan tertentu."
   },
   {
     "id": 102933,
@@ -63746,7 +63032,8 @@
     "meanings_id": [
       "setiap",
       "apa pun",
-      "terserah"
+      "terserah",
+      "apa saja"
     ],
     "example_ja": "何なりと言って下さい。",
     "example_reading": "",
@@ -63775,28 +63062,6 @@
     "example_ja": "船はその港で荷を下ろされた。",
     "example_reading": "",
     "example_id": "Kapal dibongkar di pelabuhan."
-  },
-  {
-    "id": 102937,
-    "external_id": "jlpt-n1-openjlpt-2937-にきび",
-    "jlpt_level": 1,
-    "word": "にきび",
-    "reading": "にきび",
-    "romaji": "nikibi",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "pimple",
-      "acne"
-    ],
-    "meanings_id": [
-      "jerawat",
-      "jerawat"
-    ],
-    "example_ja": "ニキビが治りません。",
-    "example_reading": "ニキビがなおりません。",
-    "example_id": "Aku tidak bisa menghilangkan jerawatku."
   },
   {
     "id": 102938,
@@ -64584,42 +63849,6 @@
     "example_id": "The typhoon destroyed many houses."
   },
   {
-    "id": 102974,
-    "external_id": "jlpt-n1-openjlpt-2974-はかない",
-    "jlpt_level": 1,
-    "word": "はかない",
-    "reading": "はかない",
-    "romaji": "hakanai",
-    "part_of_speech": [
-      "adj-i"
-    ],
-    "meanings_en": [
-      "fleeting",
-      "transient",
-      "short-lived",
-      "momentary",
-      "vain",
-      "fickle",
-      "miserable",
-      "empty",
-      "ephemeral"
-    ],
-    "meanings_id": [
-      "sekilas",
-      "sementara",
-      "berumur pendek",
-      "sejenak",
-      "sia-sia",
-      "berubah-ubah",
-      "menderita",
-      "kosong",
-      "bersifat sementara"
-    ],
-    "example_ja": "人生は、はかない夢にすぎない。",
-    "example_reading": "じんせいは、はかないゆめにすぎない。",
-    "example_id": "Life is but an empty dream."
-  },
-  {
     "id": 102975,
     "external_id": "jlpt-n1-openjlpt-2975-破棄",
     "jlpt_level": 1,
@@ -65137,41 +64366,6 @@
     "example_id": "Perahu-perahu ditinggalkan di pantai."
   },
   {
-    "id": 102997,
-    "external_id": "jlpt-n1-openjlpt-2997-はまる",
-    "jlpt_level": 1,
-    "word": "はまる",
-    "reading": "はまる",
-    "romaji": "hamaru",
-    "part_of_speech": [
-      "v5r",
-      "vi"
-    ],
-    "meanings_en": [
-      "to get into",
-      "to go into",
-      "to fit",
-      "to be fit for",
-      "to suit",
-      "to fall into",
-      "to plunge into",
-      "to be deceived"
-    ],
-    "meanings_id": [
-      "masuk ke",
-      "masuk ke",
-      "agar sesuai",
-      "menjadi cocok untuk",
-      "sesuai",
-      "jatuh ke dalam",
-      "terjun ke",
-      "ditipu"
-    ],
-    "example_ja": "彼女は編み物にはまっている。",
-    "example_reading": "かのじょはあみものにはまっている。",
-    "example_id": "Dia asyik."
-  },
-  {
     "id": 102998,
     "external_id": "jlpt-n1-openjlpt-2998-原っぱ",
     "jlpt_level": 1,
@@ -65194,31 +64388,6 @@
     "example_ja": "",
     "example_reading": "",
     "example_id": ""
-  },
-  {
-    "id": 102999,
-    "external_id": "jlpt-n1-openjlpt-2999-ばらまく",
-    "jlpt_level": 1,
-    "word": "ばらまく",
-    "reading": "ばらまく",
-    "romaji": "baramaku",
-    "part_of_speech": [
-      "v5k",
-      "vt"
-    ],
-    "meanings_en": [
-      "to disseminate",
-      "to scatter",
-      "to give money freely"
-    ],
-    "meanings_id": [
-      "menyebarkan",
-      "menyebar",
-      "memberikan uang secara cuma-cuma"
-    ],
-    "example_ja": "彼女は金をばらまくのが好きだった。",
-    "example_reading": "かのじょはかねをばらまくのがすきだった。",
-    "example_id": "Dia suka membuang-buang uangnya."
   },
   {
     "id": 103000,
@@ -65641,27 +64810,6 @@
     "example_ja": "鳥は首をひょいと水に浸した。",
     "example_reading": "とりはくびをひょいとみずにひたした。",
     "example_id": "Burung itu mencelupkan kepalanya ke dalam air."
-  },
-  {
-    "id": 103019,
-    "external_id": "jlpt-n1-openjlpt-3019-ひたすら",
-    "jlpt_level": 1,
-    "word": "ひたすら",
-    "reading": "ひたすら",
-    "romaji": "hitasura",
-    "part_of_speech": [
-      "adv",
-      "adj-na"
-    ],
-    "meanings_en": [
-      "earnestly"
-    ],
-    "meanings_id": [
-      "dengan sungguh-sungguh"
-    ],
-    "example_ja": "私はそれで一向に構いません。",
-    "example_reading": "わたしはそれでいっこうにかまいません。",
-    "example_id": "Tidak masalah bagi saya."
   },
   {
     "id": 103020,
@@ -68274,30 +67422,6 @@
     "example_id": "Kindness is the essence of politeness."
   },
   {
-    "id": 103137,
-    "external_id": "jlpt-n1-openjlpt-3137-ほんの",
-    "jlpt_level": 1,
-    "word": "ほんの",
-    "reading": "ほんの",
-    "romaji": "honno",
-    "part_of_speech": [
-      "adj-pn"
-    ],
-    "meanings_en": [
-      "mere",
-      "only",
-      "just"
-    ],
-    "meanings_id": [
-      "belaka",
-      "hanya",
-      "hanya"
-    ],
-    "example_ja": "クリスマスはほんの２週間先です。",
-    "example_reading": "",
-    "example_id": "Christmas is only two weeks off."
-  },
-  {
     "id": 103138,
     "external_id": "jlpt-n1-openjlpt-3138-本場",
     "jlpt_level": 1,
@@ -68438,29 +67562,6 @@
     "example_ja": "株主たちはもうけまくっています。",
     "example_reading": "かぶぬしたちはもうけまくっています。",
     "example_id": "The stockholders are making money hand over fist."
-  },
-  {
-    "id": 103144,
-    "external_id": "jlpt-n1-openjlpt-3144-まごつく",
-    "jlpt_level": 1,
-    "word": "まごつく",
-    "reading": "まごつく",
-    "romaji": "magotsuku",
-    "part_of_speech": [
-      "v5k",
-      "vi"
-    ],
-    "meanings_en": [
-      "to be confused",
-      "to be flustered"
-    ],
-    "meanings_id": [
-      "to be confused",
-      "to be flustered"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
   },
   {
     "id": 103145,
@@ -68618,33 +67719,6 @@
     "example_id": "Kamarku ada di bawah."
   },
   {
-    "id": 103151,
-    "external_id": "jlpt-n1-openjlpt-3151-まして",
-    "jlpt_level": 1,
-    "word": "まして",
-    "reading": "まして",
-    "romaji": "mashite",
-    "part_of_speech": [
-      "exp",
-      "adv"
-    ],
-    "meanings_en": [
-      "still more",
-      "still less (with neg. verb)",
-      "to say nothing of",
-      "not to mention"
-    ],
-    "meanings_id": [
-      "masih banyak lagi",
-      "masih lebih sedikit (dengan kata kerja neg.)",
-      "belum lagi",
-      "belum lagi"
-    ],
-    "example_ja": "彼は浮くことさえできない。まして泳げない。",
-    "example_reading": "かれはうくことさえできない。ましておよげない。",
-    "example_id": "Ia bahkan tidak bisa mengapung apalagi berenang."
-  },
-  {
     "id": 103152,
     "external_id": "jlpt-n1-openjlpt-3152-交わる",
     "jlpt_level": 1,
@@ -68676,63 +67750,6 @@
     "example_id": "Garis-garis ini bertemu pada sudut siku-siku."
   },
   {
-    "id": 103155,
-    "external_id": "jlpt-n1-openjlpt-3155-またがる",
-    "jlpt_level": 1,
-    "word": "またがる",
-    "reading": "またがる",
-    "romaji": "matagaru",
-    "part_of_speech": [
-      "v5r",
-      "vi"
-    ],
-    "meanings_en": [
-      "to extend over or into",
-      "to straddle"
-    ],
-    "meanings_id": [
-      "memperluas atau ke dalam",
-      "mengangkang"
-    ],
-    "example_ja": "最後の試験は来月にまたがるだろう。",
-    "example_reading": "さいごのしけんはらいげつにまたがるだろう。",
-    "example_id": "Ujian akhir mungkin akan berlanjut ke bulan depan."
-  },
-  {
-    "id": 103156,
-    "external_id": "jlpt-n1-openjlpt-3156-まちまち",
-    "jlpt_level": 1,
-    "word": "まちまち",
-    "reading": "まちまち",
-    "romaji": "machimachi",
-    "part_of_speech": [
-      "adj-no",
-      "adj-na",
-      "n"
-    ],
-    "meanings_en": [
-      "several",
-      "various",
-      "divergent",
-      "conflicting",
-      "different",
-      "diverse",
-      "trivial"
-    ],
-    "meanings_id": [
-      "beberapa",
-      "bermacam-macam",
-      "berbeda",
-      "bertentangan",
-      "berbeda",
-      "beragam",
-      "sepele"
-    ],
-    "example_ja": "その件について彼らの意見はまちまちだ。",
-    "example_reading": "",
-    "example_id": "Pandangan mereka berbeda-beda mengenai topik ini."
-  },
-  {
     "id": 103157,
     "external_id": "jlpt-n1-openjlpt-3157-纏まり",
     "jlpt_level": 1,
@@ -68755,28 +67772,6 @@
     "example_ja": "この組織はまとまりに欠けている。",
     "example_reading": "このそしきはまとまりにかけている。",
     "example_id": "Organisasi ini tidak memiliki kesatuan."
-  },
-  {
-    "id": 103158,
-    "external_id": "jlpt-n1-openjlpt-3158-まとめ",
-    "jlpt_level": 1,
-    "word": "まとめ",
-    "reading": "まとめ",
-    "romaji": "matome",
-    "part_of_speech": [
-      "n"
-    ],
-    "meanings_en": [
-      "settlement",
-      "conclusion"
-    ],
-    "meanings_id": [
-      "penyelesaian",
-      "kesimpulan"
-    ],
-    "example_ja": "本はひとまとめに束ねてあった。",
-    "example_reading": "ほんはひとまとめにたばねてあった。",
-    "example_id": "Buku-buku itu panjangnya menjadi satu bundel."
   },
   {
     "id": 103159,
@@ -69839,31 +68834,6 @@
     "example_id": "Mereka berkelahi seperti kucing dan anjing."
   },
   {
-    "id": 103206,
-    "external_id": "jlpt-n1-openjlpt-3206-もがく",
-    "jlpt_level": 1,
-    "word": "もがく",
-    "reading": "もがく",
-    "romaji": "mogaku",
-    "part_of_speech": [
-      "v5k",
-      "vi"
-    ],
-    "meanings_en": [
-      "to struggle",
-      "to wriggle",
-      "to be impatient"
-    ],
-    "meanings_id": [
-      "berjuang",
-      "menggeliat",
-      "menjadi tidak sabar"
-    ],
-    "example_ja": "その動物は檻から出ようともがいた。",
-    "example_reading": "そのどうぶつはおりからでようともがいた。",
-    "example_id": "Hewan itu berjuang untuk keluar dari kandang."
-  },
-  {
     "id": 103207,
     "external_id": "jlpt-n1-openjlpt-3207-目論見",
     "jlpt_level": 1,
@@ -69941,53 +68911,6 @@
     "example_id": "Saya mencari solusi yang lebih sederhana."
   },
   {
-    "id": 103210,
-    "external_id": "jlpt-n1-openjlpt-3210-もしかして",
-    "jlpt_level": 1,
-    "word": "もしかして",
-    "reading": "もしかして",
-    "romaji": "moshikashite",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "perhaps",
-      "possibly"
-    ],
-    "meanings_id": [
-      "mungkin",
-      "mungkin"
-    ],
-    "example_ja": "ああ、もしかして名前を呼ばれるのが恥ずかしいって？",
-    "example_reading": "ああ、もしかしてなまえをよばれるのがはずかしいって？",
-    "example_id": "Ah, mungkinkah kamu malu dipanggil dengan nama depanmu?"
-  },
-  {
-    "id": 103211,
-    "external_id": "jlpt-n1-openjlpt-3211-もたらす",
-    "jlpt_level": 1,
-    "word": "もたらす",
-    "reading": "もたらす",
-    "romaji": "motarasu",
-    "part_of_speech": [
-      "v5s",
-      "vt"
-    ],
-    "meanings_en": [
-      "to bring",
-      "to take",
-      "to bring about"
-    ],
-    "meanings_id": [
-      "membawa",
-      "mengambil",
-      "mewujudkannya"
-    ],
-    "example_ja": "富は幸福をもたらすとは限らない。",
-    "example_reading": "とみはこうふくをもたらすとはかぎらない。",
-    "example_id": "Kekayaan tidak selalu memberi kita kebahagiaan."
-  },
-  {
     "id": 103212,
     "external_id": "jlpt-n1-openjlpt-3212-以て",
     "jlpt_level": 1,
@@ -70039,29 +68962,6 @@
     "example_ja": "その特権はもっぱらご婦人だけに限られている。",
     "example_reading": "そのとっけんはもっぱらごふじんだけにかぎられている。",
     "example_id": "Hak istimewa ini hanya diperuntukkan bagi perempuan."
-  },
-  {
-    "id": 103214,
-    "external_id": "jlpt-n1-openjlpt-3214-もてなす",
-    "jlpt_level": 1,
-    "word": "もてなす",
-    "reading": "もてなす",
-    "romaji": "motenasu",
-    "part_of_speech": [
-      "v5s",
-      "vt"
-    ],
-    "meanings_en": [
-      "to entertain",
-      "to make welcome"
-    ],
-    "meanings_id": [
-      "menghibur",
-      "menyambut"
-    ],
-    "example_ja": "主人はパーティーで私達をもてなしてくれた。",
-    "example_reading": "",
-    "example_id": "Tuan rumah menjamu kami di pesta itu."
   },
   {
     "id": 103215,
@@ -70904,62 +69804,6 @@
     "example_ja": "欲望を愛と混同するな。",
     "example_reading": "よくぼうをあいとこんどうするな。",
     "example_id": "Jangan bingung antara keinginan dengan cinta."
-  },
-  {
-    "id": 103250,
-    "external_id": "jlpt-n1-openjlpt-3250-よって",
-    "jlpt_level": 1,
-    "word": "よって",
-    "reading": "よって",
-    "romaji": "yotte",
-    "part_of_speech": [
-      "conj"
-    ],
-    "meanings_en": [
-      "therefore",
-      "consequently",
-      "accordingly",
-      "because of"
-    ],
-    "meanings_id": [
-      "oleh karena itu",
-      "akibatnya",
-      "demikian",
-      "karena"
-    ],
-    "example_ja": "「帰ろ」「マックよってかない？」",
-    "example_reading": "「かえろ」「マックよってかない？」",
-    "example_id": "Ayo kembali. \"Bagaimana kalau kita mampir ke McDonald's?\""
-  },
-  {
-    "id": 103251,
-    "external_id": "jlpt-n1-openjlpt-3251-よっぽど",
-    "jlpt_level": 1,
-    "word": "よっぽど",
-    "reading": "よっぽど",
-    "romaji": "yoppodo",
-    "part_of_speech": [
-      "adv",
-      "adj-no",
-      "adj-na"
-    ],
-    "meanings_en": [
-      "very",
-      "greatly",
-      "much",
-      "to a large extent",
-      "quite"
-    ],
-    "meanings_id": [
-      "sangat",
-      "sangat",
-      "banyak",
-      "secara luas",
-      "cukup"
-    ],
-    "example_ja": "よっぽど印象に残る事じゃないと覚えてないんだよね。",
-    "example_reading": "よっぽどいんしょうにのこることじゃないとおぼえてないんだよね。",
-    "example_id": "Kecuali itu sesuatu yang cukup mengesankan, saya tidak akan mengingatnya."
   },
   {
     "id": 103252,
@@ -72077,31 +70921,6 @@
     "example_id": "Apakah ada kehidupan di planet lain?"
   },
   {
-    "id": 103302,
-    "external_id": "jlpt-n1-openjlpt-3302-わざわざ",
-    "jlpt_level": 1,
-    "word": "わざわざ",
-    "reading": "わざわざ",
-    "romaji": "wazawaza",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "expressly",
-      "specially",
-      "doing something especially rather than incidentally"
-    ],
-    "meanings_id": [
-      "secara tegas",
-      "khususnya",
-      "melakukan sesuatu secara khusus",
-      "bukan secara kebetulan"
-    ],
-    "example_ja": "わざわざおいでにならなくて結構です。",
-    "example_reading": "わざわざおいでにならなくてけっこうです。",
-    "example_id": "Jangan repot-repot datang ke rumahku."
-  },
-  {
     "id": 103303,
     "external_id": "jlpt-n1-openjlpt-3303-煩わしい",
     "jlpt_level": 1,
@@ -72903,11 +71722,15 @@
     "part_of_speech": [],
     "meanings_en": [
       "to be (polite)",
-      "to exist"
+      "to exist",
+      "to be (polite",
+      "to exist)"
     ],
     "meanings_id": [
       "menjadi (sopan)",
-      "ada"
+      "ada",
+      "to be (polite",
+      "to exist)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -73626,26 +72449,6 @@
     "example_id": ""
   },
   {
-    "id": 103392,
-    "external_id": "jlpt-n1-jmdict-3392-しいんと",
-    "jlpt_level": 1,
-    "word": "しいんと",
-    "reading": "しいんと",
-    "romaji": "shiinto",
-    "part_of_speech": [],
-    "meanings_en": [
-      "silent (as the grave)",
-      "(deathly) quiet"
-    ],
-    "meanings_id": [
-      "diam (seperti kuburan)",
-      "(mematikan) tenang"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103393,
     "external_id": "jlpt-n1-jmdict-3393-此れ等",
     "jlpt_level": 1,
@@ -73856,24 +72659,6 @@
     "example_id": ""
   },
   {
-    "id": 103412,
-    "external_id": "jlpt-n1-jmdict-3412-しまった",
-    "jlpt_level": 1,
-    "word": "しまった",
-    "reading": "しまった",
-    "romaji": "shimatta",
-    "part_of_speech": [],
-    "meanings_en": [
-      "Damn it!"
-    ],
-    "meanings_id": [
-      "Sialan!"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103413,
     "external_id": "jlpt-n1-jmdict-3413-傾",
     "jlpt_level": 1,
@@ -73978,28 +72763,6 @@
       "mungkin",
       "Mungkin",
       "secara kebetulan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103419,
-    "external_id": "jlpt-n1-jmdict-3419-し",
-    "jlpt_level": 1,
-    "word": "し",
-    "reading": "し",
-    "romaji": "shi",
-    "part_of_speech": [],
-    "meanings_en": [
-      "10^24 (kanji is JIS X 0212 kuten 4906)",
-      "septillion (American)",
-      "quadrillion (British)"
-    ],
-    "meanings_id": [
-      "10^24 (kanjinya adalah JIS X 0212 kuten 4906)",
-      "septillion (Amerika)",
-      "kuadriliun (Inggris)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -74358,30 +73121,6 @@
       "dengan tajam",
       "dalam",
       "dengan sepenuh hati"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103446,
-    "external_id": "jlpt-n1-jmdict-3446-賛成",
-    "jlpt_level": 1,
-    "word": "賛成",
-    "reading": "さんせい",
-    "romaji": "sansei",
-    "part_of_speech": [],
-    "meanings_en": [
-      "approval",
-      "agreement",
-      "support",
-      "favour"
-    ],
-    "meanings_id": [
-      "persetujuan",
-      "perjanjian",
-      "mendukung",
-      "mendukung"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -75498,46 +74237,6 @@
     "example_id": ""
   },
   {
-    "id": 103512,
-    "external_id": "jlpt-n1-tanos-3512-ございます (かん)",
-    "jlpt_level": 1,
-    "word": "ございます (かん)",
-    "reading": "ございます (かん)",
-    "romaji": "gozaimasu kan",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to be (polite",
-      "to exist)"
-    ],
-    "meanings_id": [
-      "to be (polite",
-      "to exist)"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103513,
-    "external_id": "jlpt-n1-tanos-3513-こじれる",
-    "jlpt_level": 1,
-    "word": "こじれる",
-    "reading": "こじれる",
-    "romaji": "kojireru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to get complicated",
-      "to grow worse"
-    ],
-    "meanings_id": [
-      "menjadi rumit",
-      "menjadi lebih buruk"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103514,
     "external_id": "jlpt-n1-tanos-3514-こす (みずを～)",
     "jlpt_level": 1,
@@ -75580,26 +74279,6 @@
     "example_id": ""
   },
   {
-    "id": 103516,
-    "external_id": "jlpt-n1-tanos-3516-ことごとく",
-    "jlpt_level": 1,
-    "word": "ことごとく",
-    "reading": "ことごとく",
-    "romaji": "kotogotoku",
-    "part_of_speech": [],
-    "meanings_en": [
-      "altogether",
-      "entirely"
-    ],
-    "meanings_id": [
-      "sama sekali",
-      "seluruhnya"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103517,
     "external_id": "jlpt-n1-tanos-3517-言付け",
     "jlpt_level": 1,
@@ -75612,28 +74291,6 @@
     ],
     "meanings_id": [
       "to leave a message"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103518,
-    "external_id": "jlpt-n1-tanos-3518-ごまかす",
-    "jlpt_level": 1,
-    "word": "ごまかす",
-    "reading": "ごまかす",
-    "romaji": "gomakasu",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to deceive",
-      "to falsify",
-      "to misrepresent"
-    ],
-    "meanings_id": [
-      "menipu",
-      "memalsukan",
-      "menggambarkan secara keliru"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -75660,26 +74317,6 @@
     "example_id": ""
   },
   {
-    "id": 103520,
-    "external_id": "jlpt-n1-tanos-3520-ごらんなさい (かん)",
-    "jlpt_level": 1,
-    "word": "ごらんなさい (かん)",
-    "reading": "ごらんなさい (かん)",
-    "romaji": "gorannasai kan",
-    "part_of_speech": [],
-    "meanings_en": [
-      "look",
-      "(please) try to do"
-    ],
-    "meanings_id": [
-      "Lihat",
-      "(tolong) coba lakukan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103521,
     "external_id": "jlpt-n1-tanos-3521-コンタクト (レンズ)",
     "jlpt_level": 1,
@@ -75694,28 +74331,6 @@
     "meanings_id": [
       "kontak",
       "lensa kontak"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103522,
-    "external_id": "jlpt-n1-tanos-3522-さえずる",
-    "jlpt_level": 1,
-    "word": "さえずる",
-    "reading": "さえずる",
-    "romaji": "saezuru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to sing",
-      "to chirp",
-      "to twitter"
-    ],
-    "meanings_id": [
-      "bernyanyi",
-      "berkicau",
-      "ke Twitter"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -75824,26 +74439,6 @@
     "example_id": ""
   },
   {
-    "id": 103528,
-    "external_id": "jlpt-n1-tanos-3528-さも",
-    "jlpt_level": 1,
-    "word": "さも",
-    "reading": "さも",
-    "romaji": "samo",
-    "part_of_speech": [],
-    "meanings_en": [
-      "with gusto",
-      "with satisfaction"
-    ],
-    "meanings_id": [
-      "dengan penuh semangat",
-      "dengan kepuasan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103529,
     "external_id": "jlpt-n1-tanos-3529-さらう (こどもを～)",
     "jlpt_level": 1,
@@ -75904,26 +74499,6 @@
     "example_id": ""
   },
   {
-    "id": 103532,
-    "external_id": "jlpt-n1-tanos-3532-けがらわしい",
-    "jlpt_level": 1,
-    "word": "けがらわしい",
-    "reading": "けがらわしい",
-    "romaji": "kegarawashii",
-    "part_of_speech": [],
-    "meanings_en": [
-      "filthy",
-      "unfair"
-    ],
-    "meanings_id": [
-      "kotor",
-      "tidak adil"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103533,
     "external_id": "jlpt-n1-tanos-3533-決",
     "jlpt_level": 1,
@@ -75938,24 +74513,6 @@
     "meanings_id": [
       "keputusan",
       "memilih"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103534,
-    "external_id": "jlpt-n1-tanos-3534-けなす",
-    "jlpt_level": 1,
-    "word": "けなす",
-    "reading": "けなす",
-    "romaji": "kenasu",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to speak ill of"
-    ],
-    "meanings_id": [
-      "berbicara buruk tentang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -75978,68 +74535,6 @@
       "prototipe",
       "model",
       "pola dasar"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103536,
-    "external_id": "jlpt-n1-tanos-3536-とかく",
-    "jlpt_level": 1,
-    "word": "とかく",
-    "reading": "とかく",
-    "romaji": "tokaku",
-    "part_of_speech": [],
-    "meanings_en": [
-      "anyhow",
-      "anyway",
-      "in any case"
-    ],
-    "meanings_id": [
-      "bagaimanapun",
-      "Bagaimanapun",
-      "dalam hal apapun"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103537,
-    "external_id": "jlpt-n1-tanos-3537-とがめる",
-    "jlpt_level": 1,
-    "word": "とがめる",
-    "reading": "とがめる",
-    "romaji": "togameru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to blame",
-      "to rebuke"
-    ],
-    "meanings_id": [
-      "disalahkan",
-      "menegur"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103538,
-    "external_id": "jlpt-n1-tanos-3538-とぎれる",
-    "jlpt_level": 1,
-    "word": "とぎれる",
-    "reading": "とぎれる",
-    "romaji": "togireru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to pause",
-      "to be interrupted"
-    ],
-    "meanings_id": [
-      "to pause",
-      "to be interrupted"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -76102,28 +74597,6 @@
     "example_id": ""
   },
   {
-    "id": 103542,
-    "external_id": "jlpt-n1-tanos-3542-とって",
-    "jlpt_level": 1,
-    "word": "とって",
-    "reading": "とって",
-    "romaji": "totte",
-    "part_of_speech": [],
-    "meanings_en": [
-      "handle",
-      "grip",
-      "knob"
-    ],
-    "meanings_id": [
-      "menangani",
-      "pegangan",
-      "kenop"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103543,
     "external_id": "jlpt-n1-tanos-3543-届",
     "jlpt_level": 1,
@@ -76168,28 +74641,6 @@
       "memiliki ekspresi wajah kosong",
       "berpura-pura bodoh",
       "berada dalam keadaan pikun"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103545,
-    "external_id": "jlpt-n1-tanos-3545-とりあえず",
-    "jlpt_level": 1,
-    "word": "とりあえず",
-    "reading": "とりあえず",
-    "romaji": "toriaezu",
-    "part_of_speech": [],
-    "meanings_en": [
-      "at once",
-      "first of all",
-      "for the time being"
-    ],
-    "meanings_id": [
-      "sekaligus",
-      "Pertama",
-      "untuk saat ini"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -76348,26 +74799,6 @@
     "example_id": ""
   },
   {
-    "id": 103553,
-    "external_id": "jlpt-n1-tanos-3553-なおさら",
-    "jlpt_level": 1,
-    "word": "なおさら",
-    "reading": "なおさら",
-    "romaji": "naosara",
-    "part_of_speech": [],
-    "meanings_en": [
-      "all the more",
-      "still less"
-    ],
-    "meanings_id": [
-      "terlebih lagi",
-      "masih kurang"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103554,
     "external_id": "jlpt-n1-tanos-3554-渚",
     "jlpt_level": 1,
@@ -76432,48 +74863,6 @@
     "example_id": ""
   },
   {
-    "id": 103557,
-    "external_id": "jlpt-n1-tanos-3557-なにとぞ",
-    "jlpt_level": 1,
-    "word": "なにとぞ",
-    "reading": "なにとぞ",
-    "romaji": "nanitozo",
-    "part_of_speech": [],
-    "meanings_en": [
-      "please",
-      "kindly",
-      "by all means"
-    ],
-    "meanings_id": [
-      "Tolong",
-      "baik",
-      "dengan segala cara"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103558,
-    "external_id": "jlpt-n1-tanos-3558-なにより",
-    "jlpt_level": 1,
-    "word": "なにより",
-    "reading": "なにより",
-    "romaji": "naniyori",
-    "part_of_speech": [],
-    "meanings_en": [
-      "most",
-      "best"
-    ],
-    "meanings_id": [
-      "sebagian besar",
-      "terbaik"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103559,
     "external_id": "jlpt-n1-tanos-3559-馴々しい",
     "jlpt_level": 1,
@@ -76506,26 +74895,6 @@
     ],
     "meanings_id": [
       "setidaknya ~"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103561,
-    "external_id": "jlpt-n1-tanos-3561-なんなり",
-    "jlpt_level": 1,
-    "word": "なんなり",
-    "reading": "なんなり",
-    "romaji": "nannari",
-    "part_of_speech": [],
-    "meanings_en": [
-      "anything",
-      "whatever"
-    ],
-    "meanings_id": [
-      "apa saja",
-      "terserah"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -76594,24 +74963,6 @@
     "example_id": ""
   },
   {
-    "id": 103565,
-    "external_id": "jlpt-n1-tanos-3565-ねじまわし",
-    "jlpt_level": 1,
-    "word": "ねじまわし",
-    "reading": "ねじまわし",
-    "romaji": "nejimawashi",
-    "part_of_speech": [],
-    "meanings_en": [
-      "screwdriver"
-    ],
-    "meanings_id": [
-      "obeng"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103566,
     "external_id": "jlpt-n1-tanos-3566-捩れる",
     "jlpt_level": 1,
@@ -76626,26 +74977,6 @@
     "meanings_id": [
       "memutar",
       "tekanan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103567,
-    "external_id": "jlpt-n1-tanos-3567-ねだる",
-    "jlpt_level": 1,
-    "word": "ねだる",
-    "reading": "ねだる",
-    "romaji": "nedaru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to nag",
-      "to demand"
-    ],
-    "meanings_id": [
-      "mengomel",
-      "menuntut"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -76712,28 +75043,6 @@
     "example_id": ""
   },
   {
-    "id": 103571,
-    "external_id": "jlpt-n1-tanos-3571-のどか",
-    "jlpt_level": 1,
-    "word": "のどか",
-    "reading": "のどか",
-    "romaji": "nodoka",
-    "part_of_speech": [],
-    "meanings_en": [
-      "tranquil",
-      "calm",
-      "quiet"
-    ],
-    "meanings_id": [
-      "tenang",
-      "tenang",
-      "tenang"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103572,
     "external_id": "jlpt-n1-tanos-3572-～派",
     "jlpt_level": 1,
@@ -76788,46 +75097,6 @@
     ],
     "meanings_id": [
       "kekalahan (sebagai kata kerja artinya 'dikalahkan')"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103576,
-    "external_id": "jlpt-n1-tanos-3576-いたわる",
-    "jlpt_level": 1,
-    "word": "いたわる",
-    "reading": "いたわる",
-    "romaji": "itawaru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to sympathize with",
-      "to console",
-      "to care for"
-    ],
-    "meanings_id": [
-      "bersimpati dengan",
-      "menghibur",
-      "merawat"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103577,
-    "external_id": "jlpt-n1-tanos-3577-いびき",
-    "jlpt_level": 1,
-    "word": "いびき",
-    "reading": "いびき",
-    "romaji": "ibiki",
-    "part_of_speech": [],
-    "meanings_en": [
-      "snoring"
-    ],
-    "meanings_id": [
-      "mendengkur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -76978,28 +75247,6 @@
     "example_id": ""
   },
   {
-    "id": 103586,
-    "external_id": "jlpt-n1-tanos-3586-うぬぼれ",
-    "jlpt_level": 1,
-    "word": "うぬぼれ",
-    "reading": "うぬぼれ",
-    "romaji": "unubore",
-    "part_of_speech": [],
-    "meanings_en": [
-      "pretension",
-      "conceit",
-      "hubris"
-    ],
-    "meanings_id": [
-      "pretensi",
-      "kesombongan",
-      "keangkuhan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103587,
     "external_id": "jlpt-n1-tanos-3587-梅干し",
     "jlpt_level": 1,
@@ -77050,44 +75297,6 @@
     "meanings_id": [
       "kunjungan dokter",
       "panggilan rumah"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103590,
-    "external_id": "jlpt-n1-tanos-3590-おおい (かん)",
-    "jlpt_level": 1,
-    "word": "おおい (かん)",
-    "reading": "おおい (かん)",
-    "romaji": "ooi kan",
-    "part_of_speech": [],
-    "meanings_en": [
-      "hey"
-    ],
-    "meanings_id": [
-      "hei"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103591,
-    "external_id": "jlpt-n1-tanos-3591-おおげさ",
-    "jlpt_level": 1,
-    "word": "おおげさ",
-    "reading": "おおげさ",
-    "romaji": "oogesa",
-    "part_of_speech": [],
-    "meanings_en": [
-      "grandiose",
-      "exaggerated"
-    ],
-    "meanings_id": [
-      "muluk",
-      "berlebihan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -77170,24 +75379,6 @@
     "example_id": ""
   },
   {
-    "id": 103596,
-    "external_id": "jlpt-n1-tanos-3596-おだてる",
-    "jlpt_level": 1,
-    "word": "おだてる",
-    "reading": "おだてる",
-    "romaji": "odateru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to flatter"
-    ],
-    "meanings_id": [
-      "menyanjung"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103597,
     "external_id": "jlpt-n1-tanos-3597-落葉",
     "jlpt_level": 1,
@@ -77200,26 +75391,6 @@
     ],
     "meanings_id": [
       "daun-daun berguguran"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103598,
-    "external_id": "jlpt-n1-tanos-3598-おびただしい",
-    "jlpt_level": 1,
-    "word": "おびただしい",
-    "reading": "おびただしい",
-    "romaji": "obitadashii",
-    "part_of_speech": [],
-    "meanings_en": [
-      "abundantly",
-      "innumerably"
-    ],
-    "meanings_id": [
-      "abundantly",
-      "innumerably"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -77280,28 +75451,6 @@
     "meanings_id": [
       "kesempatan",
       "kesempatan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103602,
-    "external_id": "jlpt-n1-tanos-3602-おろそか",
-    "jlpt_level": 1,
-    "word": "おろそか",
-    "reading": "おろそか",
-    "romaji": "orosoka",
-    "part_of_speech": [],
-    "meanings_en": [
-      "neglect",
-      "negligence",
-      "carelessness"
-    ],
-    "meanings_id": [
-      "mengabaikan",
-      "kelalaian",
-      "kecerobohan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -77498,44 +75647,6 @@
     "example_id": ""
   },
   {
-    "id": 103613,
-    "external_id": "jlpt-n1-tanos-3613-かさばる",
-    "jlpt_level": 1,
-    "word": "かさばる",
-    "reading": "かさばる",
-    "romaji": "kasabaru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to be bulky"
-    ],
-    "meanings_id": [
-      "menjadi besar"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103614,
-    "external_id": "jlpt-n1-tanos-3614-かさむ",
-    "jlpt_level": 1,
-    "word": "かさむ",
-    "reading": "かさむ",
-    "romaji": "kasamu",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to pile up",
-      "to increase"
-    ],
-    "meanings_id": [
-      "menumpuk",
-      "meningkat"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103615,
     "external_id": "jlpt-n1-tanos-3615-箇条書",
     "jlpt_level": 1,
@@ -77668,7 +75779,6 @@
     "meanings_en": [
       "to protect someone",
       "to&nbsp",
-      "&nbsp",
       "cover up for someone"
     ],
     "meanings_id": [
@@ -77696,26 +75806,6 @@
       "sementara",
       "jika",
       "demi argumen"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103623,
-    "external_id": "jlpt-n1-tanos-3623-かろうじて",
-    "jlpt_level": 1,
-    "word": "かろうじて",
-    "reading": "かろうじて",
-    "romaji": "karoujite",
-    "part_of_speech": [],
-    "meanings_en": [
-      "barely",
-      "narrowly"
-    ],
-    "meanings_id": [
-      "hampir tidak",
-      "secara sempit"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -77820,28 +75910,6 @@
     "example_id": ""
   },
   {
-    "id": 103629,
-    "external_id": "jlpt-n1-tanos-3629-きしむ",
-    "jlpt_level": 1,
-    "word": "きしむ",
-    "reading": "きしむ",
-    "romaji": "kishimu",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to jar",
-      "to creak",
-      "to grate"
-    ],
-    "meanings_id": [
-      "toples",
-      "berderit",
-      "memarut"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103630,
     "external_id": "jlpt-n1-tanos-3630-傷付ける",
     "jlpt_level": 1,
@@ -77856,26 +75924,6 @@
     "meanings_id": [
       "melukai",
       "menyakiti perasaan seseorang"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103631,
-    "external_id": "jlpt-n1-tanos-3631-きまりわるい",
-    "jlpt_level": 1,
-    "word": "きまりわるい",
-    "reading": "きまりわるい",
-    "romaji": "kimariwarui",
-    "part_of_speech": [],
-    "meanings_en": [
-      "feeling awkward",
-      "being ashamed"
-    ],
-    "meanings_id": [
-      "merasa canggung",
-      "merasa malu"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -77940,28 +75988,6 @@
     "example_id": ""
   },
   {
-    "id": 103635,
-    "external_id": "jlpt-n1-tanos-3635-きらびやか",
-    "jlpt_level": 1,
-    "word": "きらびやか",
-    "reading": "きらびやか",
-    "romaji": "kirabiyaka",
-    "part_of_speech": [],
-    "meanings_en": [
-      "gorgeous",
-      "gaudy",
-      "dazzling"
-    ],
-    "meanings_id": [
-      "cantik",
-      "mencolok",
-      "mempesona"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103636,
     "external_id": "jlpt-n1-tanos-3636-～きり",
     "jlpt_level": 1,
@@ -78002,26 +76028,6 @@
     "example_id": ""
   },
   {
-    "id": 103638,
-    "external_id": "jlpt-n1-tanos-3638-くぐる",
-    "jlpt_level": 1,
-    "word": "くぐる",
-    "reading": "くぐる",
-    "romaji": "kuguru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to pass through",
-      "to go around"
-    ],
-    "meanings_id": [
-      "melewati",
-      "berkeliling"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103639,
     "external_id": "jlpt-n1-tanos-3639-くじ (～をひく)",
     "jlpt_level": 1,
@@ -78036,26 +76042,6 @@
     "meanings_id": [
       "lotere",
       "banyak"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103640,
-    "external_id": "jlpt-n1-tanos-3640-くじびき",
-    "jlpt_level": 1,
-    "word": "くじびき",
-    "reading": "くじびき",
-    "romaji": "kujibiki",
-    "part_of_speech": [],
-    "meanings_en": [
-      "lottery",
-      "drawn lot"
-    ],
-    "meanings_id": [
-      "lotere",
-      "banyak yang ditarik"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -78328,26 +76314,6 @@
     "example_id": ""
   },
   {
-    "id": 103654,
-    "external_id": "jlpt-n1-tanos-3654-あつらえる",
-    "jlpt_level": 1,
-    "word": "あつらえる",
-    "reading": "あつらえる",
-    "romaji": "atsuraeru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to give an order",
-      "to place an order"
-    ],
-    "meanings_id": [
-      "memberi perintah",
-      "melakukan pemesanan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103655,
     "external_id": "jlpt-n1-tanos-3655-～宛",
     "jlpt_level": 1,
@@ -78544,48 +76510,6 @@
     "example_id": ""
   },
   {
-    "id": 103665,
-    "external_id": "jlpt-n1-tanos-3665-いじる",
-    "jlpt_level": 1,
-    "word": "いじる",
-    "reading": "いじる",
-    "romaji": "ijiru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to touch",
-      "to tamper with"
-    ],
-    "meanings_id": [
-      "menyentuh",
-      "mengutak-atik"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103666,
-    "external_id": "jlpt-n1-tanos-3666-いたって",
-    "jlpt_level": 1,
-    "word": "いたって",
-    "reading": "いたって",
-    "romaji": "itatte",
-    "part_of_speech": [],
-    "meanings_en": [
-      "very much",
-      "exceedingly",
-      "extremely"
-    ],
-    "meanings_id": [
-      "sangat banyak",
-      "sangat",
-      "sangat"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103667,
     "external_id": "jlpt-n1-tanos-3667-～署",
     "jlpt_level": 1,
@@ -78738,26 +76662,6 @@
     "example_id": ""
   },
   {
-    "id": 103675,
-    "external_id": "jlpt-n1-tanos-3675-すがすがしい",
-    "jlpt_level": 1,
-    "word": "すがすがしい",
-    "reading": "すがすがしい",
-    "romaji": "sugasugashii",
-    "part_of_speech": [],
-    "meanings_en": [
-      "fresh",
-      "refreshing"
-    ],
-    "meanings_id": [
-      "segar",
-      "menyegarkan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103676,
     "external_id": "jlpt-n1-tanos-3676-すくう (みずを～)",
     "jlpt_level": 1,
@@ -78788,26 +76692,6 @@
     ],
     "meanings_id": [
       "(singkatan) menyerang"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103678,
-    "external_id": "jlpt-n1-tanos-3678-ずぶぬれ",
-    "jlpt_level": 1,
-    "word": "ずぶぬれ",
-    "reading": "ずぶぬれ",
-    "romaji": "zubunure",
-    "part_of_speech": [],
-    "meanings_en": [
-      "soaked",
-      "dripping wet"
-    ],
-    "meanings_id": [
-      "basah kuyup",
-      "basah kuyup"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -78848,24 +76732,6 @@
     ],
     "meanings_id": [
       "cepat"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103681,
-    "external_id": "jlpt-n1-tanos-3681-すれちがい",
-    "jlpt_level": 1,
-    "word": "すれちがい",
-    "reading": "すれちがい",
-    "romaji": "surechigai",
-    "part_of_speech": [],
-    "meanings_en": [
-      "chance encounter"
-    ],
-    "meanings_id": [
-      "pertemuan kebetulan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -79038,28 +76904,6 @@
     "example_id": ""
   },
   {
-    "id": 103690,
-    "external_id": "jlpt-n1-tanos-3690-それゆえ",
-    "jlpt_level": 1,
-    "word": "それゆえ",
-    "reading": "それゆえ",
-    "romaji": "soreyue",
-    "part_of_speech": [],
-    "meanings_en": [
-      "therefore",
-      "for that reason",
-      "so"
-    ],
-    "meanings_id": [
-      "oleh karena itu",
-      "karena alasan itu",
-      "jadi"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103691,
     "external_id": "jlpt-n1-tanos-3691-大家",
     "jlpt_level": 1,
@@ -79112,28 +76956,6 @@
     "meanings_id": [
       "berhenti",
       "menjadi punah"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103694,
-    "external_id": "jlpt-n1-tanos-3694-たくましい",
-    "jlpt_level": 1,
-    "word": "たくましい",
-    "reading": "たくましい",
-    "romaji": "takumashii",
-    "part_of_speech": [],
-    "meanings_en": [
-      "burly",
-      "strong",
-      "sturdy"
-    ],
-    "meanings_id": [
-      "kekar",
-      "kuat",
-      "kokoh"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -79248,50 +77070,6 @@
     "meanings_id": [
       "mengikat dalam satu bundel",
       "mengontrol"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103701,
-    "external_id": "jlpt-n1-tanos-3701-たやすい",
-    "jlpt_level": 1,
-    "word": "たやすい",
-    "reading": "たやすい",
-    "romaji": "tayasui",
-    "part_of_speech": [],
-    "meanings_en": [
-      "easy",
-      "simple",
-      "light"
-    ],
-    "meanings_id": [
-      "mudah",
-      "sederhana",
-      "ringan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103702,
-    "external_id": "jlpt-n1-tanos-3702-だるい",
-    "jlpt_level": 1,
-    "word": "だるい",
-    "reading": "だるい",
-    "romaji": "darui",
-    "part_of_speech": [],
-    "meanings_en": [
-      "sluggish",
-      "feel heavy (tired)",
-      "languid"
-    ],
-    "meanings_id": [
-      "lamban",
-      "merasa berat (lelah)",
-      "lesu"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -79496,24 +77274,6 @@
     "example_id": ""
   },
   {
-    "id": 103713,
-    "external_id": "jlpt-n1-tanos-3713-つねる",
-    "jlpt_level": 1,
-    "word": "つねる",
-    "reading": "つねる",
-    "romaji": "tsuneru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to pinch"
-    ],
-    "meanings_id": [
-      "mencubit"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103714,
     "external_id": "jlpt-n1-tanos-3714-つぶら",
     "jlpt_level": 1,
@@ -79610,26 +77370,6 @@
     "example_id": ""
   },
   {
-    "id": 103719,
-    "external_id": "jlpt-n1-tanos-3719-できもの",
-    "jlpt_level": 1,
-    "word": "できもの",
-    "reading": "できもの",
-    "romaji": "dekimono",
-    "part_of_speech": [],
-    "meanings_en": [
-      "boil",
-      "rash"
-    ],
-    "meanings_id": [
-      "mendidih",
-      "ruam"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103720,
     "external_id": "jlpt-n1-tanos-3720-てっぺん",
     "jlpt_level": 1,
@@ -79714,26 +77454,6 @@
     "example_id": ""
   },
   {
-    "id": 103724,
-    "external_id": "jlpt-n1-tanos-3724-ろくな",
-    "jlpt_level": 1,
-    "word": "ろくな",
-    "reading": "ろくな",
-    "romaji": "rokuna",
-    "part_of_speech": [],
-    "meanings_en": [
-      "satisfactory",
-      "decent"
-    ],
-    "meanings_id": [
-      "memuaskan",
-      "baik"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103725,
     "external_id": "jlpt-n1-tanos-3725-～割",
     "jlpt_level": 1,
@@ -79788,24 +77508,6 @@
     "meanings_id": [
       "memotong",
       "mengganggu"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103728,
-    "external_id": "jlpt-n1-tanos-3728-ばかばかしい",
-    "jlpt_level": 1,
-    "word": "ばかばかしい",
-    "reading": "ばかばかしい",
-    "romaji": "bakabakashii",
-    "part_of_speech": [],
-    "meanings_en": [
-      "stupid"
-    ],
-    "meanings_id": [
-      "bodoh"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -79914,28 +77616,6 @@
     "example_id": ""
   },
   {
-    "id": 103734,
-    "external_id": "jlpt-n1-tanos-3734-しなやか",
-    "jlpt_level": 1,
-    "word": "しなやか",
-    "reading": "しなやか",
-    "romaji": "shinayaka",
-    "part_of_speech": [],
-    "meanings_en": [
-      "supple",
-      "flexible",
-      "elastic"
-    ],
-    "meanings_id": [
-      "lentur",
-      "fleksibel",
-      "elastis"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103735,
     "external_id": "jlpt-n1-tanos-3735-～宗",
     "jlpt_level": 1,
@@ -80008,24 +77688,6 @@
       "menikmati",
       "menyerahkan diri",
       "diserap"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103739,
-    "external_id": "jlpt-n1-tanos-3739-ふさわしい",
-    "jlpt_level": 1,
-    "word": "ふさわしい",
-    "reading": "ふさわしい",
-    "romaji": "fusawashii",
-    "part_of_speech": [],
-    "meanings_en": [
-      "appropriate"
-    ],
-    "meanings_id": [
-      "sesuai"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -80144,24 +77806,6 @@
     "example_id": ""
   },
   {
-    "id": 103745,
-    "external_id": "jlpt-n1-tanos-3745-へりくだる",
-    "jlpt_level": 1,
-    "word": "へりくだる",
-    "reading": "へりくだる",
-    "romaji": "herikudaru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to deprecate oneself and praise the listener"
-    ],
-    "meanings_id": [
-      "mencela diri sendiri dan memuji pendengarnya"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103746,
     "external_id": "jlpt-n1-tanos-3746-膨張",
     "jlpt_level": 1,
@@ -80234,24 +77878,6 @@
     ],
     "meanings_id": [
       "kering ~"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103750,
-    "external_id": "jlpt-n1-tanos-3750-ほっぺた",
-    "jlpt_level": 1,
-    "word": "ほっぺた",
-    "reading": "ほっぺた",
-    "romaji": "hoppeta",
-    "part_of_speech": [],
-    "meanings_en": [
-      "cheek"
-    ],
-    "meanings_id": [
-      "cheek"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -80396,28 +78022,6 @@
     "example_id": ""
   },
   {
-    "id": 103758,
-    "external_id": "jlpt-n1-tanos-3758-まさしく",
-    "jlpt_level": 1,
-    "word": "まさしく",
-    "reading": "まさしく",
-    "romaji": "masashiku",
-    "part_of_speech": [],
-    "meanings_en": [
-      "surely",
-      "no doubt",
-      "evidently"
-    ],
-    "meanings_id": [
-      "surely",
-      "no doubt",
-      "evidently"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103759,
     "external_id": "jlpt-n1-tanos-3759-～増し",
     "jlpt_level": 1,
@@ -80494,28 +78098,6 @@
     "example_id": ""
   },
   {
-    "id": 103763,
-    "external_id": "jlpt-n1-tanos-3763-まるっきり",
-    "jlpt_level": 1,
-    "word": "まるっきり",
-    "reading": "まるっきり",
-    "romaji": "marukkiri",
-    "part_of_speech": [],
-    "meanings_en": [
-      "completely",
-      "perfectly",
-      "just as if"
-    ],
-    "meanings_id": [
-      "sepenuhnya",
-      "dengan sempurna",
-      "seolah-olah"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103764,
     "external_id": "jlpt-n1-tanos-3764-真ん円い",
     "jlpt_level": 1,
@@ -80546,26 +78128,6 @@
     ],
     "meanings_id": [
       "~ pemeran (indra perasa)"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103766,
-    "external_id": "jlpt-n1-tanos-3766-みすぼらしい",
-    "jlpt_level": 1,
-    "word": "みすぼらしい",
-    "reading": "みすぼらしい",
-    "romaji": "misuborashii",
-    "part_of_speech": [],
-    "meanings_en": [
-      "shabby",
-      "seedy"
-    ],
-    "meanings_id": [
-      "lusuh",
-      "kumuh"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -80690,28 +78252,6 @@
     "example_id": ""
   },
   {
-    "id": 103773,
-    "external_id": "jlpt-n1-tanos-3773-むしる",
-    "jlpt_level": 1,
-    "word": "むしる",
-    "reading": "むしる",
-    "romaji": "mushiru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to pluck",
-      "to pick",
-      "to tear"
-    ],
-    "meanings_id": [
-      "memetik",
-      "memilih",
-      "merobek"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103774,
     "external_id": "jlpt-n1-tanos-3774-目途",
     "jlpt_level": 1,
@@ -80772,26 +78312,6 @@
     "example_id": ""
   },
   {
-    "id": 103777,
-    "external_id": "jlpt-n1-tanos-3777-もしくは",
-    "jlpt_level": 1,
-    "word": "もしくは",
-    "reading": "もしくは",
-    "romaji": "moshikuha",
-    "part_of_speech": [],
-    "meanings_en": [
-      "or",
-      "otherwise"
-    ],
-    "meanings_id": [
-      "atau",
-      "sebaliknya"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
     "id": 103778,
     "external_id": "jlpt-n1-tanos-3778-目下",
     "jlpt_level": 1,
@@ -80806,66 +78326,6 @@
     "meanings_id": [
       "saat ini",
       "sekarang"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103779,
-    "external_id": "jlpt-n1-tanos-3779-もてる",
-    "jlpt_level": 1,
-    "word": "もてる",
-    "reading": "もてる",
-    "romaji": "moteru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to be well liked",
-      "to be popular"
-    ],
-    "meanings_id": [
-      "disukai",
-      "menjadi populer"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103780,
-    "external_id": "jlpt-n1-tanos-3780-もはや",
-    "jlpt_level": 1,
-    "word": "もはや",
-    "reading": "もはや",
-    "romaji": "mohaya",
-    "part_of_speech": [],
-    "meanings_en": [
-      "already",
-      "now"
-    ],
-    "meanings_id": [
-      "sudah",
-      "sekarang"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103781,
-    "external_id": "jlpt-n1-tanos-3781-もめる",
-    "jlpt_level": 1,
-    "word": "もめる",
-    "reading": "もめる",
-    "romaji": "momeru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to disagree",
-      "to dispute"
-    ],
-    "meanings_id": [
-      "tidak setuju",
-      "berselisih"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -80904,46 +78364,6 @@
     "meanings_id": [
       "tentu",
       "sangat"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103784,
-    "external_id": "jlpt-n1-tanos-3784-やりとおす",
-    "jlpt_level": 1,
-    "word": "やりとおす",
-    "reading": "やりとおす",
-    "romaji": "yaritoosu",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to carry through",
-      "to achieve",
-      "to complete"
-    ],
-    "meanings_id": [
-      "melaksanakan",
-      "mencapai",
-      "menyelesaikan"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103785,
-    "external_id": "jlpt-n1-tanos-3785-やりとげる",
-    "jlpt_level": 1,
-    "word": "やりとげる",
-    "reading": "やりとげる",
-    "romaji": "yaritogeru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to accomplish"
-    ],
-    "meanings_id": [
-      "mencapai"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -81004,24 +78424,6 @@
       "menghindari (kontak fisik dengan",
       "menangkal",
       "menghindari"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103789,
-    "external_id": "jlpt-n1-tanos-3789-よし (かん)",
-    "jlpt_level": 1,
-    "word": "よし (かん)",
-    "reading": "よし (かん)",
-    "romaji": "yoshi kan",
-    "part_of_speech": [],
-    "meanings_en": [
-      "all right!"
-    ],
-    "meanings_id": [
-      "baiklah!"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -81174,28 +78576,6 @@
     ],
     "meanings_id": [
       "(seseorang) beberapa tahun terakhir"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103798,
-    "external_id": "jlpt-n1-tanos-3798-ひいては",
-    "jlpt_level": 1,
-    "word": "ひいては",
-    "reading": "ひいては",
-    "romaji": "hiiteha",
-    "part_of_speech": [],
-    "meanings_en": [
-      "not only…but also",
-      "in addition to",
-      "consequently"
-    ],
-    "meanings_id": [
-      "tidak hanya…tetapi juga",
-      "selain itu",
-      "akibatnya"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -81767,7 +79147,9 @@
       "1. gaudy",
       "showy",
       "excessive",
-      "2. vicious"
+      "2. vicious",
+      "1.  gaudy",
+      "2.  vicious"
     ],
     "meanings_id": [
       "1. mencolok",
@@ -82068,24 +79450,6 @@
     "meanings_id": [
       "atau",
       "atau yang lain"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
-  },
-  {
-    "id": 103843,
-    "external_id": "jlpt-n1-yomitan-3843-たれ",
-    "jlpt_level": 1,
-    "word": "たれ",
-    "reading": "たれ",
-    "romaji": "tare",
-    "part_of_speech": [],
-    "meanings_en": [
-      "adjectival suffix for a person"
-    ],
-    "meanings_id": [
-      "akhiran kata sifat untuk seseorang"
     ],
     "example_ja": "",
     "example_reading": "",
