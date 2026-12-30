@@ -215,10 +215,14 @@
       "vi"
     ],
     "meanings_en": [
-      "to be attached"
+      "to be attached",
+      "to adjoin",
+      "to adhere"
     ],
     "meanings_id": [
-      "dilampirkan"
+      "dilampirkan",
+      "berdampingan",
+      "mematuhi"
     ],
     "example_ja": "うちの車にはエアコンが付いている。",
     "example_reading": "うちのくるまにはエアコンがついている。",
@@ -634,10 +638,12 @@
       "n"
     ],
     "meanings_en": [
-      "high school"
+      "high school",
+      "senior high school"
     ],
     "meanings_id": [
-      "sekolah menengah"
+      "sekolah menengah",
+      "sekolah menengah atas"
     ],
     "example_ja": "彼は高等学校の生徒ではありません。",
     "example_reading": "かれはこうとうがっこうのせいとではありません。",
@@ -1021,24 +1027,6 @@
     "example_ja": "以上ですか？",
     "example_reading": "いじょうですか？",
     "example_id": "Apakah itu saja?"
-  },
-  {
-    "id": 400050,
-    "external_id": "jlpt-n4-50-掛ける",
-    "jlpt_level": 4,
-    "word": "掛ける",
-    "reading": "かける",
-    "romaji": "kakeru",
-    "part_of_speech": [],
-    "meanings_en": [
-      "to hang something"
-    ],
-    "meanings_id": [
-      "menggantung sesuatu"
-    ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
   },
   {
     "id": 400051,
@@ -3484,10 +3472,12 @@
       "adj-na"
     ],
     "meanings_en": [
-      "really"
+      "really",
+      "so"
     ],
     "meanings_id": [
-      "sungguh"
+      "sungguh",
+      "jadi"
     ],
     "example_ja": "まもなく雨が降りそうだ。",
     "example_reading": "まもなくあめがふりそうだ。",
@@ -5745,10 +5735,12 @@
       "vi"
     ],
     "meanings_en": [
-      "to start to rain"
+      "to start to rain",
+      "to start raining/snowing"
     ],
     "meanings_id": [
-      "mulai turun hujan"
+      "mulai turun hujan",
+      "mulai turun hujan/salju"
     ],
     "example_ja": "その上雨が降り出している。",
     "example_reading": "そのうえあめがふりだしている。",
@@ -5806,10 +5798,12 @@
       "vt"
     ],
     "meanings_en": [
-      "to exchange"
+      "to exchange",
+      "to replace"
     ],
     "meanings_id": [
-      "bertukar"
+      "bertukar",
+      "menggantikan"
     ],
     "example_ja": "これを青いのと取り替えてください。",
     "example_reading": "これをあおいのととりかえてください。",
@@ -6455,10 +6449,14 @@
       "vt"
     ],
     "meanings_en": [
-      "to withdraw"
+      "to withdraw",
+      "to pull out",
+      "to take out"
     ],
     "meanings_id": [
-      "menarik diri"
+      "menarik diri",
+      "menarik keluar",
+      "mengambil"
     ],
     "example_ja": "彼のいいところを引き出すようにしなさい。",
     "example_reading": "かれのいいところをひきだすようにしなさい。",
@@ -6967,27 +6965,6 @@
     "example_ja": "いつ旅行においでになりますか。",
     "example_reading": "いつりょこうにおいでになりますか。",
     "example_id": "Kapan Anda akan melakukan perjalanan?"
-  },
-  {
-    "id": 400335,
-    "external_id": "jlpt-n4-335-うち",
-    "jlpt_level": 4,
-    "word": "うち",
-    "reading": "うち",
-    "romaji": "uchi",
-    "part_of_speech": [
-      "n",
-      "adv"
-    ],
-    "meanings_en": [
-      "within"
-    ],
-    "meanings_id": [
-      "di dalam"
-    ],
-    "example_ja": "教会は私の家とあなたの家の中にあります。",
-    "example_reading": "",
-    "example_id": "Gereja berada di antara rumahku dan rumahmu."
   },
   {
     "id": 400336,
@@ -8544,10 +8521,12 @@
       "n"
     ],
     "meanings_en": [
-      "part time"
+      "part time",
+      "part-time job"
     ],
     "meanings_id": [
-      "paruh waktu"
+      "paruh waktu",
+      "pekerjaan paruh waktu"
     ],
     "example_ja": "ごめんね。明日は朝からパートがあるのよ。",
     "example_reading": "",
@@ -8906,10 +8885,14 @@
       "conj"
     ],
     "meanings_en": [
-      "then"
+      "then",
+      "thereupon",
+      "hereupon"
     ],
     "meanings_id": [
-      "lalu"
+      "lalu",
+      "setelah itu",
+      "setelah ini"
     ],
     "example_ja": "するとあなたは幸せでしょう。",
     "example_reading": "するとあなたはしあわせでしょう。",
@@ -10737,26 +10720,6 @@
     "example_id": "Dia terlihat mencolok dengan jasnya."
   },
   {
-    "id": 400515,
-    "external_id": "jlpt-n4-515-ああ",
-    "jlpt_level": 4,
-    "word": "ああ",
-    "reading": "ああ",
-    "romaji": "aa",
-    "part_of_speech": [
-      "adv"
-    ],
-    "meanings_en": [
-      "like that"
-    ],
-    "meanings_id": [
-      "seperti itu"
-    ],
-    "example_ja": "ある人はこうだと言い、またある人はああだと言う。",
-    "example_reading": "",
-    "example_id": "Yang satu mengatakan ini, yang lain mengatakan itu."
-  },
-  {
     "id": 400516,
     "external_id": "jlpt-n4-516-最後",
     "jlpt_level": 4,
@@ -10993,10 +10956,12 @@
     "romaji": "keredo / keredomo",
     "part_of_speech": [],
     "meanings_en": [
-      "however"
+      "however",
+      "but"
     ],
     "meanings_id": [
-      "Namun"
+      "Namun",
+      "tapi"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -13243,10 +13208,26 @@
       "vi"
     ],
     "meanings_en": [
-      "to rise"
+      "to rise",
+      "to enter",
+      "to go up",
+      "to climb up",
+      "to advance",
+      "to appreciate",
+      "to be promoted",
+      "to improve",
+      "to call on"
     ],
     "meanings_id": [
-      "bangkit"
+      "bangkit",
+      "masuk",
+      "naik",
+      "memanjat",
+      "maju",
+      "menghargai",
+      "dipromosikan",
+      "meningkatkan",
+      "menelepon"
     ],
     "example_ja": "車のバッテリーが上がってるよ。",
     "example_reading": "くるまのバッテリーがあがってるよ。",
@@ -13264,10 +13245,13 @@
       "vi"
     ],
     "meanings_en": [
-      "to gather"
+      "to gather",
+      "to collect",
+      "to assemble"
     ],
     "meanings_id": [
-      "berkumpul"
+      "berkumpul",
+      "mengumpulkan"
     ],
     "example_ja": "通りに人がたくさん集まっている。",
     "example_reading": "とおりにひとがたくさんあつまっている。",
@@ -13305,10 +13289,16 @@
       "vi"
     ],
     "meanings_en": [
-      "to fall or drop"
+      "to fall or drop",
+      "to fail (e.g. exam)",
+      "to fall down",
+      "to drop"
     ],
     "meanings_id": [
-      "jatuh atau jatuh"
+      "jatuh atau jatuh",
+      "gagal (misalnya ujian)",
+      "jatuh",
+      "menjatuhkan"
     ],
     "example_ja": "勉強しないと試験に落ちるよ。",
     "example_reading": "べんきょうしないとしけんにおちるよ。",
@@ -13325,10 +13315,22 @@
       "adj-i"
     ],
     "meanings_en": [
-      "hard"
+      "hard",
+      "firm",
+      "solid",
+      "hard (esp. wood)",
+      "steadfast",
+      "honorable",
+      "stuffy writing"
     ],
     "meanings_id": [
-      "keras"
+      "keras",
+      "tegas",
+      "padat",
+      "keras (khususnya kayu)",
+      "tabah",
+      "terhormat",
+      "tulisan pengap"
     ],
     "example_ja": "ダイヤモンドは本来堅いものだ。",
     "example_reading": "",
@@ -13346,10 +13348,14 @@
       "vi"
     ],
     "meanings_en": [
-      "to be decided"
+      "to be decided",
+      "to be settled",
+      "to look good in (clothes)"
     ],
     "meanings_id": [
-      "diputuskan"
+      "diputuskan",
+      "diselesaikan",
+      "agar terlihat bagus dalam (pakaian)"
     ],
     "example_ja": "いつ始めるのかはまだ決まっていない。",
     "example_reading": "いつはじめるのかはまだきまっていない。",
@@ -13390,10 +13396,12 @@
       "prt"
     ],
     "meanings_en": [
-      "however"
+      "however",
+      "but"
     ],
     "meanings_id": [
-      "Namun"
+      "Namun",
+      "tapi"
     ],
     "example_ja": "ちょっと会いたいのだけれど。",
     "example_reading": "ちょっとあいたいのだけれど。",
@@ -13454,11 +13462,21 @@
     ],
     "meanings_en": [
       "to get down",
-      "to descend"
+      "to descend",
+      "to hang down",
+      "to abate",
+      "to retire",
+      "to fall",
+      "to step back"
     ],
     "meanings_id": [
       "turun",
-      "turun"
+      "turun",
+      "menggantung",
+      "mereda",
+      "pensiun",
+      "jatuh",
+      "mundur"
     ],
     "example_ja": "ロープから下がっていなさい。",
     "example_reading": "ロープからさがっていなさい。",
@@ -13476,10 +13494,12 @@
       "adv"
     ],
     "meanings_en": [
-      "the month after next"
+      "the month after next",
+      "month after next"
     ],
     "meanings_id": [
-      "bulan berikutnya"
+      "bulan berikutnya",
+      "bulan demi bulan berikutnya"
     ],
     "example_ja": "再来月は１２月だ。",
     "example_reading": "",
@@ -13497,10 +13517,12 @@
       "adv"
     ],
     "meanings_en": [
-      "the week after next"
+      "the week after next",
+      "week after next"
     ],
     "meanings_id": [
-      "minggu berikutnya"
+      "minggu berikutnya",
+      "minggu demi minggu berikutnya"
     ],
     "example_ja": "再来週の木曜日はどう？",
     "example_reading": "さらいしゅうのもくようびはどう？",
@@ -13581,10 +13603,13 @@
       "n"
     ],
     "meanings_en": [
-      "middle"
+      "middle",
+      "centre",
+      "mid-way"
     ],
     "meanings_id": [
-      "tengah"
+      "tengah",
+      "di tengah jalan"
     ],
     "example_ja": "トラックが道の真ん中に止まっていた。",
     "example_reading": "トラックがみちのまんなかにとまっていた。",
@@ -13602,11 +13627,19 @@
     ],
     "meanings_en": [
       "as I thought",
-      "absolutely"
+      "absolutely",
+      "also",
+      "still",
+      "in spite of",
+      "of course"
     ],
     "meanings_id": [
       "seperti yang kupikirkan",
-      "tentu saja"
+      "tentu saja",
+      "juga",
+      "tetap",
+      "meskipun",
+      "sangat"
     ],
     "example_ja": "やっぱり何とかやってのけたね。",
     "example_reading": "やっぱりなんとかやってのけたね。",
@@ -13625,10 +13658,12 @@
       "vt"
     ],
     "meanings_en": [
-      "report"
+      "report",
+      "paper"
     ],
     "meanings_id": [
-      "laporan"
+      "laporan",
+      "kertas"
     ],
     "example_ja": "このレポートを終えたら休もうと思う。",
     "example_reading": "このレポートをおえたらやすもうとおもう。",
@@ -13741,10 +13776,12 @@
     "romaji": "tokoya",
     "part_of_speech": [],
     "meanings_en": [
-      "barber's (shop)"
+      "barber's (shop)",
+      "barber"
     ],
     "meanings_id": [
-      "tukang cukur (toko)"
+      "tukang cukur (toko)",
+      "tukang cukur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -13893,7 +13930,8 @@
     "romaji": "tsuki",
     "part_of_speech": [],
     "meanings_en": [
-      "moon"
+      "moon",
+      "month"
     ],
     "meanings_id": [
       "bulan"
@@ -13911,10 +13949,16 @@
     "romaji": "okosu",
     "part_of_speech": [],
     "meanings_en": [
-      "to wake (someone) up"
+      "to wake (someone) up",
+      "to raise",
+      "to cause",
+      "to wake someone"
     ],
     "meanings_id": [
-      "membangunkan (seseorang)."
+      "membangunkan (seseorang).",
+      "meningkatkan",
+      "menyebabkan",
+      "membangunkan seseorang"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -13949,10 +13993,16 @@
     "romaji": "uso",
     "part_of_speech": [],
     "meanings_en": [
-      "lie"
+      "lie",
+      "falsehood",
+      "incorrect fact",
+      "inappropriate"
     ],
     "meanings_id": [
-      "berbohong"
+      "berbohong",
+      "dusta",
+      "fakta yang salah",
+      "tidak pantas"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14123,12 +14173,18 @@
     "meanings_en": [
       "thing(s)",
       "matter(s)",
-      "fact"
+      "fact",
+      "thing",
+      "matter",
+      "circumstances"
     ],
     "meanings_id": [
       "benda",
       "masalah",
-      "fakta"
+      "fakta",
+      "hal",
+      "urusan",
+      "keadaan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14144,11 +14200,14 @@
     "part_of_speech": [],
     "meanings_en": [
       "wonderful",
-      "terrific"
+      "terrific",
+      "splendid",
+      "magnificent"
     ],
     "meanings_id": [
       "luar biasa",
-      "hebat"
+      "hebat",
+      "bagus sekali"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14163,10 +14222,12 @@
     "romaji": "nesshin",
     "part_of_speech": [],
     "meanings_en": [
-      "enthusiasm"
+      "enthusiasm",
+      "zeal"
     ],
     "meanings_id": [
-      "antusiasme"
+      "antusiasme",
+      "semangat"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14182,11 +14243,16 @@
     "part_of_speech": [],
     "meanings_en": [
       "odor",
-      "smell"
+      "smell",
+      "odour",
+      "scent",
+      "stench"
     ],
     "meanings_id": [
       "bau",
-      "bau"
+      "bau",
+      "aroma",
+      "bau busuk"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14293,22 +14359,28 @@
     "word": "オーバー",
     "reading": "オーバー",
     "romaji": "o-ba-",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n"
+    ],
     "meanings_en": [
       "overcoat",
       "over",
       "exceeding",
-      "exaggeration"
+      "exaggeration",
+      "(1) overcoat",
+      "(2) over"
     ],
     "meanings_id": [
       "mantel",
       "lebih",
       "melebihi",
-      "berlebihan"
+      "berlebihan",
+      "(1) mantel",
+      "(2) selesai"
     ],
-    "example_ja": "",
+    "example_ja": "あなたはオーバーなしですますつもりですか。",
     "example_reading": "",
-    "example_id": ""
+    "example_id": "Apakah Anda bermaksud melakukannya tanpa perapian?"
   },
   {
     "id": 400688,
@@ -14358,11 +14430,13 @@
     "part_of_speech": [],
     "meanings_en": [
       "diligent",
-      "serious"
+      "serious",
+      "honest"
     ],
     "meanings_id": [
       "rajin",
-      "serius"
+      "serius",
+      "jujur"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14436,11 +14510,16 @@
     "part_of_speech": [],
     "meanings_en": [
       "humble form of 行く (いく)",
-      "聞く (きく) and 来る (くる)"
+      "聞く (きく) and 来る (くる)",
+      "(hon) to visit",
+      "to ask",
+      "to inquire"
     ],
     "meanings_id": [
       "bentuk sederhana dari 行く (いく)",
-      "聞く (きく) dan 来る (くる)"
+      "聞く (きく) dan 来る (くる)",
+      "(hon) untuk mengunjungi",
+      "bertanya"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14525,16 +14604,19 @@
     "word": "叱る",
     "reading": "しかる",
     "romaji": "shikaru",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "v5r",
+      "vt"
+    ],
     "meanings_en": [
       "to scold"
     ],
     "meanings_id": [
       "memarahi"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "ママに叱られますよ。",
+    "example_reading": "ママにしかられますよ。",
+    "example_id": "Anda akan menangkapnya dari Mummy."
   },
   {
     "id": 400700,
@@ -14543,18 +14625,24 @@
     "word": "通り",
     "reading": "とおり",
     "romaji": "toori",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n"
+    ],
     "meanings_en": [
       "~ Street",
-      "~ Avenue"
+      "~ Avenue",
+      "in accordance with ~",
+      "following ~"
     ],
     "meanings_id": [
       "~ Jalan",
-      "~ Jalan"
+      "~ Jalan",
+      "sesuai dengan ~",
+      "berikut ~"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "この煙突は通りが悪くなった。",
+    "example_reading": "このえんとつはとおりがわるくなった。",
+    "example_id": "Cerobong asap ini sudah mulai rusak parah."
   },
   {
     "id": 400701,
@@ -14780,11 +14868,15 @@
     "part_of_speech": [],
     "meanings_en": [
       "to praise",
-      "to say nice things"
+      "to say nice things",
+      "to admire",
+      "to speak well"
     ],
     "meanings_id": [
       "memuji",
-      "mengatakan hal-hal yang baik"
+      "mengatakan hal-hal yang baik",
+      "mengagumi",
+      "berbicara dengan baik"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14799,10 +14891,13 @@
     "romaji": "mottomo",
     "part_of_speech": [],
     "meanings_en": [
-      "most"
+      "most",
+      "extremely"
     ],
     "meanings_id": [
-      "paling"
+      "paling",
+      "sebagian besar",
+      "sangat"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14837,10 +14932,12 @@
     "romaji": "nedan",
     "part_of_speech": [],
     "meanings_en": [
-      "price"
+      "price",
+      "cost"
     ],
     "meanings_id": [
-      "harga"
+      "harga",
+      "biaya"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14853,7 +14950,10 @@
     "word": "様",
     "reading": "よう",
     "romaji": "you",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n-suf",
+      "n"
+    ],
     "meanings_en": [
       "way",
       "manner",
@@ -14864,9 +14964,9 @@
       "tata krama",
       "baik hati"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "彼はそれについて知っている様だ。",
+    "example_reading": "かれはそれについてしっているようだ。",
+    "example_id": "Sepertinya dia mengetahuinya."
   },
   {
     "id": 400717,
@@ -14911,18 +15011,25 @@
     "word": "点く",
     "reading": "つく",
     "romaji": "tsuku",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "v5k",
+      "vi"
+    ],
     "meanings_en": [
       "to be started",
-      "to be switched on"
+      "to be switched on",
+      "to catch fire",
+      "(electricity) comes on"
     ],
     "meanings_id": [
       "memulai",
-      "dihidupkan"
+      "dihidupkan",
+      "terbakar",
+      "(listrik) menyala"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "木造建築物は火がつきやすい。",
+    "example_reading": "もくぞうけんちくぶつはひがつきやすい。",
+    "example_id": "Bangunan kayu mudah terbakar."
   },
   {
     "id": 400720,
@@ -14934,11 +15041,13 @@
     "part_of_speech": [],
     "meanings_en": [
       "the other day",
-      "recently"
+      "recently",
+      "lately"
     ],
     "meanings_id": [
       "beberapa hari yang lalu",
-      "baru-baru ini"
+      "baru-baru ini",
+      "akhir-akhir ini"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -14957,14 +15066,18 @@
       "manner",
       "shape",
       "form",
-      "posture"
+      "posture",
+      "suitability"
     ],
     "meanings_id": [
       "penampilan",
       "tata krama",
       "membentuk",
       "membentuk",
-      "postur"
+      "postur",
+      "bentuk",
+      "sikap",
+      "kesesuaian"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -15056,11 +15169,15 @@
     "part_of_speech": [],
     "meanings_en": [
       "degree",
-      "extent"
+      "extent",
+      "bounds",
+      "limit"
     ],
     "meanings_id": [
       "gelar",
-      "sejauh mana"
+      "sejauh mana",
+      "cakupan",
+      "batas"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -15135,12 +15252,18 @@
     "meanings_en": [
       "not at all",
       "wholly",
-      "entirely"
+      "entirely",
+      "(1) wholly",
+      "completely",
+      "(2) not at all (with neg. verb)"
     ],
     "meanings_id": [
       "tidak sama sekali",
       "sepenuhnya",
-      "seluruhnya"
+      "seluruhnya",
+      "(1) seluruhnya",
+      "sama sekali",
+      "(2) tidak sama sekali (dengan kata kerja neg.)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -15156,11 +15279,13 @@
     "part_of_speech": [],
     "meanings_en": [
       "these days",
-      "nowadays"
+      "nowadays",
+      "recently"
     ],
     "meanings_id": [
       "hari ini",
-      "saat ini"
+      "saat ini",
+      "baru-baru ini"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -15252,11 +15377,16 @@
     "part_of_speech": [],
     "meanings_en": [
       "to be happy",
-      "to be glad"
+      "to be glad",
+      "happy",
+      "glad",
+      "pleasant"
     ],
     "meanings_id": [
       "menjadi bahagia",
-      "menjadi senang"
+      "menjadi senang",
+      "senang",
+      "menyenangkan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -15270,15 +15400,20 @@
     "reading": "といあわせる",
     "romaji": "toiawaseru",
     "part_of_speech": [
-      "v1"
+      "v1",
+      "vt"
     ],
     "meanings_en": [
       "to inquire",
-      "to contact"
+      "to contact",
+      "to enquire",
+      "to seek information"
     ],
     "meanings_id": [
       "menanyakan",
-      "menghubungi"
+      "menghubungi",
+      "bertanya",
+      "mencari informasi"
     ],
     "example_ja": "電話で詳しく問い合わせました。",
     "example_reading": "でんわでくわしくといあわせました。",
@@ -15593,15 +15728,20 @@
     "reading": "うっかり",
     "romaji": "ukkari",
     "part_of_speech": [
-      "adv"
+      "adv",
+      "adv-to",
+      "vs"
     ],
     "meanings_en": [
       "carelessly",
-      "accidentally"
+      "accidentally",
+      "inadvertently",
+      "thoughtlessly"
     ],
     "meanings_id": [
       "sembarangan",
-      "secara tidak sengaja"
+      "secara tidak sengaja",
+      "tanpa berpikir panjang"
     ],
     "example_ja": "うっかり約束を忘れてしまった。",
     "example_reading": "うっかりやくそくをわすれてしまった。",
@@ -15615,17 +15755,23 @@
     "reading": "すっきり",
     "romaji": "sukkiri",
     "part_of_speech": [
-      "adv"
+      "adv",
+      "adv-to",
+      "vs"
     ],
     "meanings_en": [
       "refreshed",
       "tidy",
-      "clear"
+      "clear",
+      "shapely",
+      "neat"
     ],
     "meanings_id": [
       "segar",
       "rapi",
-      "jelas"
+      "jelas",
+      "indah",
+      "jernih"
     ],
     "example_ja": "シャワーを浴びてすっきりしました。",
     "example_reading": "しゃわーをあびてすっきりしました。",
@@ -15639,17 +15785,24 @@
     "reading": "ぴったり",
     "romaji": "pittari",
     "part_of_speech": [
-      "adv"
+      "adv",
+      "adv-to",
+      "vs"
     ],
     "meanings_en": [
       "exact",
       "snug fit",
-      "precisely"
+      "precisely",
+      "exactly",
+      "neatly",
+      "sharp"
     ],
     "meanings_id": [
       "akurat",
       "pas",
-      "tepatnya"
+      "tepatnya",
+      "dengan rapi",
+      "tajam"
     ],
     "example_ja": "この靴はサイズがぴったりです。",
     "example_reading": "このくつはさいずがぴったりです。",
@@ -15663,15 +15816,20 @@
     "reading": "ぎっしり",
     "romaji": "gisshiri",
     "part_of_speech": [
-      "adv"
+      "adv",
+      "adv-to"
     ],
     "meanings_en": [
       "tightly packed",
-      "chock-full"
+      "chock-full",
+      "tightly",
+      "fully"
     ],
     "meanings_id": [
       "dikemas rapat",
-      "penuh sesak"
+      "penuh sesak",
+      "erat",
+      "sepenuhnya"
     ],
     "example_ja": "今週は予定がぎっしり詰まっている。",
     "example_reading": "こんしゅうはよていがぎっしりつまっている。",
@@ -15690,11 +15848,21 @@
     ],
     "meanings_en": [
       "spitting image",
-      "identical"
+      "identical",
+      "all",
+      "altogether",
+      "entirely",
+      "be just like",
+      "the splitting image of"
     ],
     "meanings_id": [
       "gambar meludah",
-      "identik"
+      "identik",
+      "semua",
+      "sama sekali",
+      "sepenuhnya",
+      "jadilah seperti",
+      "gambar pemisahan"
     ],
     "example_ja": "彼はお父さんにそっくりです。",
     "example_reading": "かれはおとうさんにそっくりです。",
@@ -15829,16 +15997,26 @@
     "word": "硬い",
     "reading": "かたい",
     "romaji": "katai",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "adj-i"
+    ],
     "meanings_en": [
-      "hard"
+      "hard",
+      "solid",
+      "hard (esp. metal",
+      "stone)",
+      "unpolished writing"
     ],
     "meanings_id": [
-      "keras"
+      "keras",
+      "padat",
+      "keras (khususnya logam",
+      "batu)",
+      "tulisan yang tidak dipoles"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "卵は硬くゆでてください。",
+    "example_reading": "たまごはかたくゆでてください。",
+    "example_id": "Rebus telur hingga matang."
   },
   {
     "id": 400764,
@@ -15847,16 +16025,22 @@
     "word": "固い",
     "reading": "かたい",
     "romaji": "katai",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "adj-i"
+    ],
     "meanings_en": [
-      "hard"
+      "hard",
+      "stubborn",
+      "firm (not viscous or easily moved)"
     ],
     "meanings_id": [
-      "keras"
+      "keras",
+      "keras kepala",
+      "keras (tidak kental atau mudah digerakkan)"
     ],
-    "example_ja": "",
+    "example_ja": "このふたは固くて取れないよ。",
     "example_reading": "",
-    "example_id": ""
+    "example_id": "This lid is too tight for me to open."
   },
   {
     "id": 400765,
@@ -15865,16 +16049,18 @@
     "word": "金持ち",
     "reading": "かねもち",
     "romaji": "kanemochi",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n"
+    ],
     "meanings_en": [
       "rich man"
     ],
     "meanings_id": [
       "orang kaya"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "金持ちが必ずしも幸福とは限らない。",
+    "example_reading": "かねもちがかならずしもこうふくとはかぎらない。",
+    "example_id": "Orang kaya tidak selalu bahagia."
   },
   {
     "id": 400766,
@@ -15885,10 +16071,16 @@
     "romaji": "kureru",
     "part_of_speech": [],
     "meanings_en": [
-      "to give"
+      "to give",
+      "to let one have",
+      "to do for one",
+      "to be given"
     ],
     "meanings_id": [
-      "memberi"
+      "memberi",
+      "membiarkan seseorang memiliki",
+      "melakukan sesuatu",
+      "diberikan"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -15901,16 +16093,25 @@
     "word": "怪我",
     "reading": "けが",
     "romaji": "kega",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n",
+      "vs",
+      "vt",
+      "vi"
+    ],
     "meanings_en": [
-      "to injure"
+      "to injure",
+      "injury (to animate object)",
+      "hurt"
     ],
     "meanings_id": [
-      "melukai"
+      "melukai",
+      "cedera (untuk menghidupkan objek)",
+      "terluka"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "ラグビーをしているとき、彼はけがをした。",
+    "example_reading": "ラグビーをしているとき、かれはけがをした。",
+    "example_id": "Saat bermain rugby, dia terluka."
   },
   {
     "id": 400768,
@@ -15937,16 +16138,26 @@
     "word": "喧嘩",
     "reading": "けんか",
     "romaji": "kenka",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n",
+      "vs",
+      "vi"
+    ],
     "meanings_en": [
-      "to quarrel"
+      "to quarrel",
+      "quarrel",
+      "(drunken) brawl",
+      "failure"
     ],
     "meanings_id": [
-      "bertengkar"
+      "bertengkar",
+      "pertengkaran",
+      "(mabuk) tawuran",
+      "kegagalan"
     ],
-    "example_ja": "",
+    "example_ja": "ケンとけんかしたのか。",
     "example_reading": "",
-    "example_id": ""
+    "example_id": "Apakah kamu berdiskusi dengan Ken?"
   },
   {
     "id": 400770,
@@ -15973,16 +16184,22 @@
     "word": "塵",
     "reading": "ごみ",
     "romaji": "gomi",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n"
+    ],
     "meanings_en": [
-      "rubbish"
+      "rubbish",
+      "dust",
+      "dirt"
     ],
     "meanings_id": [
-      "sampah"
+      "sampah",
+      "debu",
+      "kotoran"
     ],
-    "example_ja": "",
+    "example_ja": "１年が過ぎ、彼の死体は塵と化した。",
     "example_reading": "",
-    "example_id": ""
+    "example_id": "Setahun telah berlalu dan tubuhnya berubah menjadi debu."
   },
   {
     "id": 400772,
@@ -15991,16 +16208,18 @@
     "word": "コンピューター",
     "reading": "コンピューター",
     "romaji": "konpyu-ta-",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n"
+    ],
     "meanings_en": [
       "computer"
     ],
     "meanings_id": [
       "komputer"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "そのコンピューターは新しいです。",
+    "example_reading": "そのコンピューターはあたらしいです。",
+    "example_id": "Komputernya baru."
   },
   {
     "id": 400773,
@@ -16083,10 +16302,12 @@
     "romaji": "tsumori",
     "part_of_speech": [],
     "meanings_en": [
-      "intention"
+      "intention",
+      "plan"
     ],
     "meanings_id": [
-      "niat"
+      "niat",
+      "rencana"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -16139,10 +16360,13 @@
     "romaji": "hige",
     "part_of_speech": [],
     "meanings_en": [
-      "beard"
+      "beard",
+      "moustache",
+      "whiskers"
     ],
     "meanings_id": [
-      "jenggot"
+      "jenggot",
+      "kumis"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -16155,16 +16379,27 @@
     "word": "びっくり",
     "reading": "びっくり",
     "romaji": "bikkuri",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "vs",
+      "vi",
+      "adv"
+    ],
     "meanings_en": [
-      "to be surprised"
+      "to be surprised",
+      "be surprised",
+      "be amazed",
+      "be frightened",
+      "astonishment"
     ],
     "meanings_id": [
-      "terkejut"
+      "terkejut",
+      "kagum",
+      "menjadi takut",
+      "keheranan"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "彼はびっくりして彼女を見つめた。",
+    "example_reading": "かれはびっくりしてかのじょをみつめた。",
+    "example_id": "Dia menatap dengan dia."
   },
   {
     "id": 400782,
@@ -16193,10 +16428,20 @@
     "romaji": "mazu",
     "part_of_speech": [],
     "meanings_en": [
-      "first of all"
+      "first of all",
+      "first (of all)",
+      "to start with",
+      "about",
+      "almost",
+      "hardly (with neg. verb)"
     ],
     "meanings_id": [
-      "pertama-tama"
+      "pertama-tama",
+      "pertama (dari semuanya)",
+      "memulai",
+      "tentang",
+      "hampir",
+      "hampir tidak (dengan kata kerja neg.)"
     ],
     "example_ja": "",
     "example_reading": "",
@@ -16209,18 +16454,28 @@
     "word": "やっぱり",
     "reading": "やっぱり",
     "romaji": "yappari",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "adv"
+    ],
     "meanings_en": [
       "as I thought",
-      "absolutely"
+      "absolutely",
+      "also",
+      "still",
+      "in spite of",
+      "of course"
     ],
     "meanings_id": [
       "seperti yang kupikirkan",
-      "tentu saja"
+      "tentu saja",
+      "juga",
+      "tetap",
+      "meskipun",
+      "sangat"
     ],
-    "example_ja": "",
-    "example_reading": "",
-    "example_id": ""
+    "example_ja": "やっぱり何とかやってのけたね。",
+    "example_reading": "やっぱりなんとかやってのけたね。",
+    "example_id": "Anda berhasil melakukannya."
   },
   {
     "id": 400785,
@@ -16229,15 +16484,21 @@
     "word": "リポート",
     "reading": "リポート",
     "romaji": "ripo-to",
-    "part_of_speech": [],
+    "part_of_speech": [
+      "n",
+      "vs",
+      "vt"
+    ],
     "meanings_en": [
-      "report"
+      "report",
+      "paper"
     ],
     "meanings_id": [
-      "laporan"
+      "laporan",
+      "kertas"
     ],
-    "example_ja": "",
+    "example_ja": "彼のリポートはたった今提出された。",
     "example_reading": "",
-    "example_id": ""
+    "example_id": "Laporannya baru saja diserahkan."
   }
 ]
