@@ -278,7 +278,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     ? group.items.filter((i) => [i.label, i.href.slice(1), MENU_ALIASES[i.href] ?? ""].some((term) => term.toLowerCase().includes(q)))
                     : group.items,
                 })).filter((g) => g.items.length > 0);
-                const showAdmin = isAdmin && (!q || "admin cms (no-code)".includes(q));
+                const showAdmin = isAdmin && (!q || "panel owner pelanggan admin".includes(q));
 
                 if (filteredGroups.length === 0 && !showAdmin) {
                   return (
@@ -328,7 +328,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                               : "bg-[#FAF8F3] text-[#192741]/80"
                           }`}
                         >
-                          <ShieldCheck className="h-4 w-4 shrink-0" /> Admin CMS (No-Code)
+                          <ShieldCheck className="h-4 w-4 shrink-0" /> Panel Owner · Pelanggan
                         </Link>
                       </div>
                     )}
@@ -449,7 +449,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   : "border-[#192741]/12 bg-[#FAF8F3] text-[#192741]/80 hover:border-[#08665B]/40"
               }`}
             >
-              <ShieldCheck className="h-4 w-4" /> Admin CMS (No-Code)
+              <ShieldCheck className="h-4 w-4" /> Panel Owner · Pelanggan
             </Link>
           )}
           <div className="rounded-xl bg-[#FAF8F3] p-3 text-xs text-[#192741]/75">
