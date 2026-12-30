@@ -139,7 +139,7 @@ export default function AkunPage() {
             <div>
               <h1 className="text-2xl font-bold text-[#141413]">Akun &amp; Rapor Belajar</h1>
               <p className="text-xs text-[#192741]/70">
-                Autentikasi aman berbasis <strong>Clerk</strong> · Siap integrasi langganan lokal (Midtrans / QRIS).
+                Kelola profil, status akses, dan ringkasan progres belajarmu.
               </p>
             </div>
           </div>
@@ -216,13 +216,23 @@ export default function AkunPage() {
                   <p className="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-[#08665B]">
                     <ShieldCheck className="h-4 w-4" /> {planTier.toUpperCase()}
                   </p>
-                  <p className="text-[11px] text-[#192741]/60">
-                    {!paywallEnabled
-                      ? "Seluruh fitur belajar terbuka gratis selama masa peluncuran awal."
-                      : activeSub?.isActive && activeSub.expiresAt
-                        ? `Aktif s/d ${new Date(activeSub.expiresAt).toLocaleDateString("id-ID")}`
-                        : "Upgrade otomatis via QRIS / VA Midtrans di bawah"}
+                  <p className="mt-0.5 text-[11px] text-[#192741]/60">
+                    {isOwnerAdmin
+                      ? "Akses penuh seluruh fitur & Panel Owner."
+                      : !paywallEnabled
+                        ? "Seluruh fitur belajar terbuka untukmu."
+                        : activeSub?.isActive && activeSub.expiresAt
+                          ? `Aktif s/d ${new Date(activeSub.expiresAt).toLocaleDateString("id-ID")}`
+                          : "Upgrade otomatis via QRIS / VA Midtrans di bawah"}
                   </p>
+                  {isOwnerAdmin && (
+                    <Link
+                      href="/admin"
+                      className="mt-2 inline-flex items-center gap-1 text-[11px] font-bold text-[#08665B] hover:underline"
+                    >
+                      Buka Panel Owner →
+                    </Link>
+                  )}
                 </div>
                 <div className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
                   <p className="text-[11px] font-bold text-[#192741]/55 uppercase">Penyimpanan Progres</p>
@@ -353,8 +363,15 @@ export default function AkunPage() {
         )}
       </section>
 
-      {/* JSON Backup / Restore */}
-      <ProgressBackupCard />
+      {/* Pengaturan Lanjutan: Backup / Restore JSON */}
+      <details className="rounded-3xl border border-[#E6DFD8] bg-white p-5 shadow-xs">
+        <summary className="cursor-pointer list-none text-xs font-bold text-[#192741]/75 hover:text-[#08665B]">
+          Pengaturan Lanjutan · Cadangkan &amp; Pulihkan Progres (JSON)
+        </summary>
+        <div className="mt-4">
+          <ProgressBackupCard />
+        </div>
+      </details>
     </div>
   );
 }
