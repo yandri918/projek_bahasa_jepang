@@ -109,6 +109,16 @@ const FOCUS_WORKSPACES: Record<
   string,
   { title: string; badge: string; Component: React.ComponentType }
 > = {
+  "/pemula": {
+    title: "Paket Pemula · Minna no Nihongo I",
+    badge: "Mode Fokus · Pemula",
+    Component: dynamic(() => import("@/app/pemula/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
+  "/lanjutan": {
+    title: "Paket Lanjutan · Minna no Nihongo II",
+    badge: "Mode Fokus · Lanjutan",
+    Component: dynamic(() => import("@/app/lanjutan/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
   "/kotoba": {
     title: "Kamus & Kartu Kosakata (8.999 Kata)",
     badge: "Mode Fokus · Kotoba & FSRS",

@@ -5,14 +5,46 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { FocusWorkspaceModal } from "./FocusWorkspaceModal";
 
-const BunpouFocusWorkspace = dynamic(() => import("@/app/bunpou/page"), {
-  ssr: false,
-  loading: () => (
-    <div className="py-12 text-center text-xs font-semibold text-[#192741]/60">
-      Memuat ruang fokus Tata Bahasa N5–N1...
-    </div>
-  ),
-});
+const DASHBOARD_WORKSPACES = {
+  belajar: {
+    title: "Belajar JLPT N5–N1",
+    badge: "Mode Fokus · Unit Kurikulum",
+    href: "/belajar",
+    Component: dynamic(() => import("@/app/belajar/page"), { ssr: false }),
+  },
+  kanji: {
+    title: "Latihan Menulis Kanji (Canvas)",
+    badge: "Mode Fokus · Kakijun & Kanvas",
+    href: "/kanji",
+    Component: dynamic(() => import("@/app/kanji/page"), { ssr: false }),
+  },
+  simulasi: {
+    title: "Simulasi Bank Soal Resmi JLPT",
+    badge: "Mode Fokus · Tryout Resmi",
+    href: "/simulasi",
+    Component: dynamic(() => import("@/app/simulasi/page"), { ssr: false }),
+  },
+  bunpou: {
+    title: "Tata Bahasa JLPT N5–N1",
+    badge: "Mode Fokus · Bank Bunpou",
+    href: "/bunpou",
+    Component: dynamic(() => import("@/app/bunpou/page"), { ssr: false }),
+  },
+  "scan-kanji": {
+    title: "Pindai Kanji & Foto Teks",
+    badge: "Mode Fokus · OCR & AI Sensei",
+    href: "/scan-kanji",
+    Component: dynamic(() => import("@/app/scan-kanji/page"), { ssr: false }),
+  },
+  sensei: {
+    title: "Tanya AI Sensei (Tutor 1-on-1)",
+    badge: "Mode Fokus · AI Sensei",
+    href: "/sensei",
+    Component: dynamic(() => import("@/app/sensei/page"), { ssr: false }),
+  },
+} as const;
+
+type DashboardFocusKey = keyof typeof DASHBOARD_WORKSPACES;
 import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import {
   ArrowRight,
@@ -90,7 +122,7 @@ export function HomeDashboardClient() {
   const [kanjiHistory, setKanjiHistory] = useState<KanjiHistoryEntry[]>([]);
   const [simHistory, setSimHistory] = useState<SimulasiHistoryEntry[]>([]);
   const [mistakeCount, setMistakeCount] = useState(0);
-  const [focusSampleOpen, setFocusSampleOpen] = useState(false);
+  const [focusKey, setFocusKey] = useState<DashboardFocusKey | null>(null);
   const learning=useLearning();
   const {user}=useUser();
   const [xpTotal,setXp]=useState(0);
@@ -339,34 +371,35 @@ export function HomeDashboardClient() {
         <div className="mt-3.5 grid gap-2.5 sm:grid-cols-3">
           {[
             {
+              key: "belajar" as const,
               done: doneBelajarToday,
               title: `Selesaikan 1 Unit (${nextUnit.code})`,
               sub: "Latihan tata bahasa, rumus & dialog audio",
-              href: `/belajar?level=${nextUnit.jlptLevel}`,
               cta: "Buka Unit",
             },
             {
+              key: "kanji" as const,
               done: doneKanjiToday,
               title: "Latihan Menulis Kanji",
               sub:
                 kanjiHistory.length > 0
                   ? `${kanjiHistory.length} percobaan tercatat`
                   : "Coba mode Tracing & Guided",
-              href: "/kanji",
               cta: "Buka Canvas",
             },
             {
+              key: "simulasi" as const,
               done: doneSimToday,
               title: "Uji Bank Soal Resmi JLPT",
               sub: "289 soal huruf, kosakata, tata bahasa, dan membaca",
-              href: "/simulasi",
               cta: "Mulai Uji",
             },
           ].map((m) => (
-            <Link
+            <button
               key={m.title}
-              href={m.href}
-              className={`flex flex-col justify-between rounded-2xl border p-4 transition ${
+              type="button"
+              onClick={() => setFocusKey(m.key)}
+              className={`flex flex-col justify-between rounded-2xl border p-4 text-left transition active:scale-[0.98] ${
                 m.done
                   ? "border-[#08665B]/35 bg-[#08665B]/8"
                   : "border-[#192741]/10 bg-[#FAF8F3] hover:border-[#08665B]/45"
@@ -386,7 +419,7 @@ export function HomeDashboardClient() {
               <div className="mt-3 pl-6 text-[11px] font-bold text-[#08665B]">
                 {m.done ? "Selesai hari ini ✓" : `${m.cta} →`}
               </div>
-            </Link>
+            </button>
           ))}
         </div>
       </section>
@@ -395,8 +428,8 @@ export function HomeDashboardClient() {
       <section className="grid gap-4 md:grid-cols-3">
         <button
           type="button"
-          onClick={() => setFocusSampleOpen(true)}
-          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 text-left shadow-xs transition hover:border-[#08665B]/45 hover:shadow-md"
+          onClick={() => setFocusKey("bunpou")}
+          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 text-left shadow-xs transition hover:border-[#08665B]/45 hover:shadow-md active:scale-[0.98]"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#08665B]/12 text-[#08665B]">
@@ -414,9 +447,10 @@ export function HomeDashboardClient() {
           </p>
         </button>
 
-        <Link
-          href="/scan-kanji"
-          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-xs transition hover:border-[#08665B]/40"
+        <button
+          type="button"
+          onClick={() => setFocusKey("scan-kanji")}
+          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 text-left shadow-xs transition hover:border-[#08665B]/45 hover:shadow-md active:scale-[0.98]"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E77960]/15 text-[#E77960]">
@@ -433,11 +467,12 @@ export function HomeDashboardClient() {
             Arahkan kamera ke papan, kemasan, atau dokumen Jepang untuk baca furigana &amp; arti
             instan.
           </p>
-        </Link>
+        </button>
 
-        <Link
-          href="/sensei"
-          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-xs transition hover:border-[#08665B]/40"
+        <button
+          type="button"
+          onClick={() => setFocusKey("sensei")}
+          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 text-left shadow-xs transition hover:border-[#08665B]/45 hover:shadow-md active:scale-[0.98]"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#08665B]/12 text-[#08665B]">
@@ -453,18 +488,24 @@ export function HomeDashboardClient() {
           <p className="mt-1 text-xs leading-relaxed text-[#192741]/70">
             Latihan dialog atau tanyakan beda nuansa tata bahasa &amp; kanji dengan rujukan materi.
           </p>
-        </Link>
+        </button>
       </section>
 
-      <FocusWorkspaceModal
-        open={focusSampleOpen}
-        onClose={() => setFocusSampleOpen(false)}
-        title="Tata Bahasa JLPT N5–N1"
-        badge="Mode Fokus · Sample AI Sensei"
-        fullHref="/bunpou"
-      >
-        <BunpouFocusWorkspace />
-      </FocusWorkspaceModal>
+      {(() => {
+        const active = focusKey ? DASHBOARD_WORKSPACES[focusKey] : null;
+        const ActiveComp = active?.Component;
+        return (
+          <FocusWorkspaceModal
+            open={Boolean(active)}
+            onClose={() => setFocusKey(null)}
+            title={active?.title ?? ""}
+            badge={active?.badge}
+            fullHref={active?.href ?? "/"}
+          >
+            {ActiveComp ? <ActiveComp /> : null}
+          </FocusWorkspaceModal>
+        );
+      })()}
     </div>
   );
 }
