@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { LearningProvider } from "./LearningProvider";
 import { useSubscription } from "./SubscriptionProvider";
 import { RoutePaywallGuard } from "./RoutePaywallGuard";
+import { FocusWorkspaceModal } from "./FocusWorkspaceModal";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Show, SignInButton, SignUpButton, UserButton, useAuth } from "@clerk/nextjs";
@@ -97,6 +99,48 @@ const MOBILE_PRIMARY_TABS = [
   { href: "/ssw", label: "SSW", icon: HeartHandshake },
 ];
 
+const FOCUS_LOADING = () => (
+  <div className="py-16 text-center text-xs font-semibold text-[#192741]/60">
+    Membuka ruang belajar fokus...
+  </div>
+);
+
+const FOCUS_WORKSPACES: Record<
+  string,
+  { title: string; badge: string; Component: React.ComponentType }
+> = {
+  "/kotoba": {
+    title: "Kamus & Kartu Kosakata (8.999 Kata)",
+    badge: "Mode Fokus · Kotoba & FSRS",
+    Component: dynamic(() => import("@/app/kotoba/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
+  "/bunpou": {
+    title: "Tata Bahasa JLPT N5–N1",
+    badge: "Mode Fokus · Bank Bunpou",
+    Component: dynamic(() => import("@/app/bunpou/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
+  "/kanji": {
+    title: "Latihan Menulis Kanji (Canvas)",
+    badge: "Mode Fokus · Kakijun & Kanvas",
+    Component: dynamic(() => import("@/app/kanji/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
+  "/scan-kanji": {
+    title: "Pindai Kanji dari Foto",
+    badge: "Mode Fokus · OCR & AI Sensei",
+    Component: dynamic(() => import("@/app/scan-kanji/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
+  "/simulasi": {
+    title: "Simulasi Ujian JLPT N5–N1",
+    badge: "Mode Fokus · Tryout Resmi",
+    Component: dynamic(() => import("@/app/simulasi/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
+  "/sensei": {
+    title: "Tanya AI Sensei (Tutor 1-on-1)",
+    badge: "Mode Fokus · AI Sensei",
+    Component: dynamic(() => import("@/app/sensei/page"), { ssr: false, loading: FOCUS_LOADING }),
+  },
+};
+
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { isSignedIn } = useAuth();
@@ -105,6 +149,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerQuery, setDrawerQuery] = useState("");
   const [darkMode, setDarkMode] = useState(false);
+  const [focusHref, setFocusHref] = useState<string | null>(null);
 
   const closeDrawer = () => {
     setDrawerOpen(false);
@@ -179,8 +224,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const isDrawerRouteActive =
     !MOBILE_PRIMARY_TABS.some((t) => t.href === pathname) && pathname !== "/";
 
+  const activeFocus = focusHref ? FOCUS_WORKSPACES[focusHref] : null;
+  const ActiveFocusComponent = activeFocus?.Component;
+
   return (
-    <div className="min-h-screen bg-[#FAF8F3] text-[#192741]">
+    <LearningProvider>
+      <div className="min-h-screen bg-[#FAF8F3] text-[#192741]">
       {/* Mobile Sticky Top Header */}
       <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-[#192741]/10 bg-white/95 px-3 py-2 backdrop-blur md:hidden print:hidden">
         <Link href="/" className="flex min-w-0 items-center gap-2">
@@ -297,7 +346,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         </div>
                         {group.items.map((item) => {
                           const Icon = item.icon;
-                          const active = pathname === item.href;
+                          const active = pathname === item.href || focusHref === item.href;
+                          const isFocusMenu = Boolean(FOCUS_WORKSPACES[item.href]);
+                          if (isFocusMenu) {
+                            return (
+                              <button
+                                key={item.href}
+                                type="button"
+                                onClick={() => {
+                                  closeDrawer();
+                                  setFocusHref(item.href);
+                                }}
+                                className={`flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold transition active:scale-[0.97] ${
+                                  active
+                                    ? "bg-[#08665B] text-white"
+                                    : "text-[#192741]/80 hover:bg-[#FAF8F3]"
+                                }`}
+                              >
+                                <span className="flex items-center gap-3">
+                                  <Icon className="h-4 w-4 shrink-0" />
+                                  {item.label}
+                                </span>
+                                <span className="rounded-full bg-[#08665B]/12 px-2 py-0.5 text-[9.5px] font-bold text-[#08665B]">
+                                  Fokus
+                                </span>
+                              </button>
+                            );
+                          }
                           return (
                             <Link
                               key={item.href}
@@ -391,7 +466,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
               {group.items.map((item) => {
                 const Icon = item.icon;
-                const active = pathname === item.href;
+                const active = pathname === item.href || focusHref === item.href;
+                const isFocusMenu = Boolean(FOCUS_WORKSPACES[item.href]);
+                if (isFocusMenu) {
+                  return (
+                    <button
+                      key={item.href}
+                      type="button"
+                      onClick={() => setFocusHref(item.href)}
+                      className={`flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2 text-left text-sm font-semibold transition active:scale-[0.97] ${
+                        active
+                          ? "bg-[#08665B] text-white shadow-xs"
+                          : "text-[#192741]/75 hover:bg-[#FAF8F3] hover:text-[#192741]"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3 truncate">
+                        <Icon className="h-4 w-4 shrink-0" />
+                        <span className="truncate">{item.label}</span>
+                      </span>
+                    </button>
+                  );
+                }
                 return (
                   <Link
                     key={item.href}
@@ -464,9 +559,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Main Content */}
       <main className="min-w-0 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:pb-10 md:pl-60 print:pb-0 print:pl-0">
         <div className="mx-auto max-w-5xl px-3 py-3.5 sm:px-6 sm:py-6 lg:px-8 print:max-w-none print:p-0">
-          <LearningProvider>
-            <RoutePaywallGuard>{children}</RoutePaywallGuard>
-          </LearningProvider>
+          <RoutePaywallGuard>{children}</RoutePaywallGuard>
         </div>
       </main>
 
@@ -503,6 +596,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <span>Lainnya</span>
         </button>
       </nav>
+
+      <FocusWorkspaceModal
+        open={Boolean(activeFocus)}
+        onClose={() => setFocusHref(null)}
+        title={activeFocus?.title ?? ""}
+        badge={activeFocus?.badge}
+        fullHref={focusHref ?? "/"}
+      >
+        {ActiveFocusComponent ? <ActiveFocusComponent /> : null}
+      </FocusWorkspaceModal>
     </div>
+    </LearningProvider>
   );
 }
