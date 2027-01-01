@@ -5,7 +5,6 @@ import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import Link from "next/link";
 import { Show, SignInButton, SignUpButton } from "@clerk/nextjs";
 import { MidtransCheckoutButton } from "@/components/MidtransCheckoutButton";
-import { SamuraiSenseiCompanion } from "@/components/SamuraiSenseiCompanion";
 import { isPaywallEnabled } from "@/lib/entitlements";
 import {
   Award,
@@ -687,8 +686,6 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
           </Link>
         </div>
       </footer>
-
-      <SamuraiSenseiCompanion mode="floating" />
     </div>
   );
 }

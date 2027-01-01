@@ -4,7 +4,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { FocusWorkspaceModal } from "./FocusWorkspaceModal";
-import { SamuraiSenseiCompanion } from "./SamuraiSenseiCompanion";
 
 const DASHBOARD_WORKSPACES = {
   belajar: {
@@ -507,8 +506,6 @@ export function HomeDashboardClient() {
           </FocusWorkspaceModal>
         );
       })()}
-
-      {!focusKey && <SamuraiSenseiCompanion mode="floating" />}
     </div>
   );
 }
