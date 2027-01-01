@@ -10,6 +10,13 @@ describe("JFT Intermediate", () => {
     [1, "cbadcbbbababddbabbacbcdac"],
     [2, "bddbbaccaaddacccccabbdcb"],
     [3, "baadacacddaccccbbdacabcac"],
+    [4, "babcdcbaaabdcbabacbacabd"],
+    [5, "ddcabdabcaacccbbabdacdcb"],
+    [6, "adbddaadababddbaacdbcbca"],
+    [7, "aadbbdbbddacdaaccccacabcd"],
+    [8, "bbdadcbddcbbbacddddbacdab"],
+    [9, "abacdcaacabddcdcaddbcbba"],
+    [10, "accaaadadbbcaccdadabdbcc"],
   ] as const)("memeriksa kunci, gambar, dan bacaan paket %i", (level, key) => {
     const items = intermediateSets[level - 1];
     expect(items.map(q => "abcd"[q.choices.indexOf(q.correct)]).join("")).toBe(key);
@@ -29,6 +36,18 @@ describe("JFT Intermediate", () => {
         expect("passage" in q && q.passage?.trim()).toBeTruthy();
       }
     }
+  });
+
+  it("membedakan biaya kelas dari lokasi dan biaya fotokopi di Intermediate 7", () => {
+    const item = intermediateSets[6][22];
+    expect("passage" in item && item.passage).toContain("費用：無料");
+    expect(item.correct).toBe("無料");
+  });
+
+  it("menjaga koreksi kunci percakapan Intermediate 5", () => {
+    expect([16, 18, 19, 20].map(n => intermediateSets[4][n - 1].correct)).toEqual([
+      "はい、いいですよ", "一箱１００円です", "来るでしょう", "話せますか",
+    ]);
   });
 
   it("tidak mengulang teks soal paket sebelumnya", () => {
