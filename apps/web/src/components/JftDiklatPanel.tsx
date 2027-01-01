@@ -7,6 +7,7 @@ import simulations from "@/data/jftSimulasi.json";
 import basicSets from "@/data/jftDasar.json";
 import intermediateSets from "@/data/jftIntermediate.json";
 import sheets from "@/data/jftDiklat.json";
+import hyougenIrodori from "@/data/jftHyougenIrodori.json";
 import questions from "@/data/jftEkspresi.json";
 
 function expressionSection(title: string, rows: string[][]) {
@@ -63,49 +64,93 @@ const selected = " bg-[#192741] text-white";
 
 export default function JftDiklatPanel() {
   const [tab, setTab] = useState(0);
+  const cardTabs = [
+    { label: "Kanji Diklat", count: sheets.flat().length },
+    { label: "Hyougen Irodori", count: hyougenIrodori.length },
+  ];
   return (
     <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 text-[#192741] sm:p-6">
       <h2 className="text-xl font-bold">Diklat &amp; Ekspresi</h2>
       <div className="flex flex-wrap gap-2">
-        {["Kanji Diklat", ...sections.map(s => s.title)].map((label, i) => (
-          <button type="button" key={label} aria-pressed={tab === i} className={button + (tab === i ? selected : "")} onClick={() => setTab(i)}>
-            {label} · {i ? sections[i - 1].items.length : sheets.flat().length}
+        {[
+          ...cardTabs.map((t) => `${t.label} · ${t.count}`),
+          ...sections.map((s) => `${s.title} · ${s.items.length}`),
+        ].map((text, i) => (
+          <button type="button" key={text} aria-pressed={tab === i} className={button + (tab === i ? selected : "")} onClick={() => setTab(i)}>
+            {text}
           </button>
         ))}
       </div>
-      {tab === 0 ? <Cards /> : <Quiz key={tab} {...sections[tab - 1]} />}
+      {tab === 0 ? (
+        <CardGrid
+          key="diklat"
+          groups={sheets}
+          searchLabel="Cari kanji, bacaan atau arti"
+          hideHint="Buka kartu untuk melihat bacaan dan arti."
+          footer="JFT Kanji Diklat · Beberapa kata diulang untuk tinjauan. Bacaan dan arti dilengkapi untuk belajar mandiri."
+          accentFirst
+        />
+      ) : tab === 1 ? (
+        <CardGrid
+          key="hyougen-irodori"
+          groups={[hyougenIrodori]}
+          searchLabel="Cari ekspresi, arti atau kegunaan"
+          hideHint="Buka kartu untuk melihat arti dan kegunaan."
+          footer="Hyougen Irodori · 226 ungkapan praktis sehari-hari dan tempat kerja beserta arti dan kegunaannya."
+        />
+      ) : (
+        <Quiz key={tab} {...sections[tab - 2]} />
+      )}
     </section>
   );
 }
 
-function Cards() {
+function CardGrid({
+  groups,
+  searchLabel,
+  hideHint,
+  footer,
+  accentFirst = false,
+}: {
+  groups: string[][][];
+  searchLabel: string;
+  hideHint: string;
+  footer: string;
+  accentFirst?: boolean;
+}) {
   const [group, setGroup] = useState(0);
   const [query, setQuery] = useState("");
   const [hide, setHide] = useState(false);
-  const rows = (group ? sheets[group - 1] : sheets.flat()).filter(row =>
-    row.some(value => value.toLowerCase().includes(query.trim().toLowerCase()))
+  const rows = (group ? groups[group - 1] : groups.flat()).filter((row) =>
+    row.some((value) => value.toLowerCase().includes(query.trim().toLowerCase()))
   );
   return (
     <>
       <div className="flex flex-wrap items-center gap-3 text-sm">
-        <select aria-label="Lembar diklat" className={button} value={group} onChange={e => setGroup(Number(e.target.value))}>
-          <option value={0}>Semua lembar</option>
-          {sheets.map((sheet, i) => <option key={i} value={i + 1}>Lembar {i + 1} ({sheet.length})</option>)}
-        </select>
-        <input type="search" aria-label="Cari kanji, bacaan atau arti" placeholder="Cari kanji, bacaan atau arti" value={query} onChange={e => setQuery(e.target.value)} className="min-w-0 flex-1 basis-56 rounded-xl border border-slate-200 px-4 py-2" />
-        <label><input type="checkbox" checked={hide} onChange={e => setHide(e.target.checked)} /> Sembunyikan jawaban</label>
+        {groups.length > 1 && (
+          <select aria-label="Lembar diklat" className={button} value={group} onChange={(e) => setGroup(Number(e.target.value))}>
+            <option value={0}>Semua lembar</option>
+            {groups.map((sheet, i) => (
+              <option key={i} value={i + 1}>
+                Lembar {i + 1} ({sheet.length})
+              </option>
+            ))}
+          </select>
+        )}
+        <input type="search" aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={(e) => setQuery(e.target.value)} className="min-w-0 flex-1 basis-56 rounded-xl border border-slate-200 px-4 py-2" />
+        <label><input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} /> Sembunyikan jawaban</label>
       </div>
-      <p className="text-sm">{rows.length ? rows.length + " kartu" : "Tidak ada kartu yang cocok."} {hide && "Buka kartu untuk melihat bacaan dan arti."}</p>
+      <p className="text-sm">{rows.length ? rows.length + " kartu" : "Tidak ada kartu yang cocok."} {hide && hideHint}</p>
       <div className="grid max-h-[60vh] gap-3 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
-        {rows.map(([word, reading, meaning], i) => (
-          <details key={[group, word, reading, i, hide].join("-")} open={!hide} className="rounded-xl bg-slate-50 p-4">
-            <summary className="cursor-pointer text-xl font-bold" lang="ja">{word}</summary>
-            <p lang="ja" className="mt-2 text-teal-800">{reading}</p>
-            <p className="text-sm">{meaning}</p>
+        {rows.map(([primary, secondary, detail], i) => (
+          <details key={[group, primary, secondary, i, hide].join("-")} open={!hide} className="rounded-xl bg-slate-50 p-4">
+            <summary className="cursor-pointer text-xl font-bold" lang="ja">{primary}</summary>
+            <p lang={accentFirst ? "ja" : undefined} className="mt-2 font-medium text-teal-800">{secondary}</p>
+            <p className="mt-1 text-sm text-slate-700">{detail}</p>
           </details>
         ))}
       </div>
-      <p className="text-xs text-slate-600">JFT Kanji Diklat · Beberapa kata diulang untuk tinjauan. Bacaan dan arti dilengkapi untuk belajar mandiri.</p>
+      <p className="text-xs text-slate-600">{footer}</p>
     </>
   );
 }

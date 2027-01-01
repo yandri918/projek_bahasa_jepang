@@ -4,6 +4,7 @@ import packs from "../data/jftPersiapan.json";
 import simulations from "../data/jftSimulasi.json";
 import basicSets from "../data/jftDasar.json";
 import intermediateSets from "../data/jftIntermediate.json";
+import hyougenIrodori from "../data/jftHyougenIrodori.json";
 
 describe("JFT Intermediate", () => {
   it.each([
@@ -185,5 +186,15 @@ describe("Paket persiapan JFT", () => {
   it("memakai bacaan yang dikoreksi pada Tobimas", () => {
     expect(packs[1][0].correct).toBe("とぶ");
     expect(packs[1][13].correct).toBe("ほっかいどう");
+  });
+});
+
+describe("Hyougen Irodori", () => {
+  it("memuat 226 ungkapan lengkap dengan arti dan kegunaan", () => {
+    expect(hyougenIrodori).toHaveLength(226);
+    for (const row of hyougenIrodori) {
+      expect(row).toHaveLength(3);
+      expect(row.every((cell) => cell.trim().length > 0)).toBe(true);
+    }
   });
 });
