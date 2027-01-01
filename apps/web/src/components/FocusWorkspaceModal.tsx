@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { Maximize2, Sparkles, X } from "lucide-react";
+import { SamuraiSenseiCompanion } from "./SamuraiSenseiCompanion";
 
 interface FocusWorkspaceModalProps {
   open: boolean;
@@ -192,6 +193,9 @@ export function FocusWorkspaceModal({
           {children}
         </div>
       </div>
+
+      {/* Free-floating Samurai Sensei outside the pop-up pointing at the active feature */}
+      <SamuraiSenseiCompanion mode="pointing" pointingLabel={title} />
     </div>
   );
 }

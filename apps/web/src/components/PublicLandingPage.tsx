@@ -306,18 +306,13 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
 
             {/* 3 JALUR BELAJAR */}
             <section id="jalur" className="space-y-5">
-              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div className="max-w-xl">
-                  <p className="text-xs font-bold tracking-wider text-[#A9583E] uppercase">
-                    3 Jalur Terstruktur
-                  </p>
-                  <h2 className="mt-1 text-2xl font-bold text-[#141413]">
-                    Pilih Jalur Sesuai Targetmu ke Jepang
-                  </h2>
-                </div>
-                <div className="w-full max-w-md shrink-0">
-                  <SamuraiSenseiCompanion variant="landing" />
-                </div>
+              <div className="max-w-2xl">
+                <p className="text-xs font-bold tracking-wider text-[#A9583E] uppercase">
+                  3 Jalur Terstruktur
+                </p>
+                <h2 className="mt-1 text-2xl font-bold text-[#141413]">
+                  Pilih Jalur Sesuai Targetmu ke Jepang
+                </h2>
               </div>
 
               <div className="grid gap-4 md:grid-cols-3">
@@ -692,6 +687,8 @@ export function PublicLandingPage({ pricingOnly = false }: { pricingOnly?: boole
           </Link>
         </div>
       </footer>
+
+      <SamuraiSenseiCompanion mode="floating" />
     </div>
   );
 }

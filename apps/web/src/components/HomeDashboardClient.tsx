@@ -227,9 +227,7 @@ export function HomeDashboardClient() {
             </p>
           </div>
 
-          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-72">
-            <SamuraiSenseiCompanion variant="dashboard" />
-            <div className="w-full rounded-2xl bg-white/12 p-4 backdrop-blur-xs">
+          <div className="w-full rounded-2xl bg-white/12 p-4 backdrop-blur-xs sm:w-64">
             <div className="flex items-center justify-between text-xs font-bold">
               <span>Progres Kurikulum N5–N1</span>
               <span>{unitPct}%</span>
@@ -248,7 +246,6 @@ export function HomeDashboardClient() {
                 Detail →
               </Link>
             </div>
-          </div>
           </div>
         </div>
 
@@ -510,6 +507,8 @@ export function HomeDashboardClient() {
           </FocusWorkspaceModal>
         );
       })()}
+
+      {!focusKey && <SamuraiSenseiCompanion mode="floating" />}
     </div>
   );
 }
