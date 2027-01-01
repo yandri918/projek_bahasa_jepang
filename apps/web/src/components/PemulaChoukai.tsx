@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { Headphones, Square } from "lucide-react";
 import { pemulaChoukai as questions } from "@/data/pemulaChoukai";
 
@@ -66,6 +67,10 @@ export function PemulaChoukai() {
 
   return (
     <section id="contoh-choukai" className="space-y-5 rounded-3xl border border-slate-200 bg-white p-5 text-[#192741] sm:p-7">
+      <Link href="/pemula/choukai" className="block rounded-xl bg-[#192741] px-5 py-4 font-bold text-white hover:bg-teal-800">
+        Buka 69 soal Choukai gratis →
+        <span className="block text-sm font-normal text-white/85">Paket 2, 4, dan 5 · Rekaman Google Drive · Latihan mandiri</span>
+      </Link>
       <header className="flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-extrabold">Choukai · {item.topic}</h2>
         <span className="text-sm font-semibold">Soal {index + 1} dari {questions.length}</span>

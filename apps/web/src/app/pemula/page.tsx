@@ -283,7 +283,7 @@ export default function PaketPemulaPage() {
             : "border-[#192741]/10 bg-white text-[#192741] hover:border-[#08665B]/45"}`}>
           <Headphones className={`h-11 w-11 shrink-0 rounded-2xl p-2.5 ${activeSection === "choukai" ? "bg-white/15 text-[#F6C48B]" : "bg-teal-50 text-teal-800"}`} />
           <span><span className="block text-sm font-extrabold">Choukai · 聴解</span>
-            <span className="mt-1 block text-xs opacity-80">Coba 5 soal menyimak dengan transkrip dan pembahasan.</span></span>
+            <span className="mt-1 block text-xs opacity-80">5 contoh dengan pembahasan dan 69 soal latihan gratis.</span></span>
         </button>
       </section>
 
