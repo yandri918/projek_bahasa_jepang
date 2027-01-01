@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLearning } from "./LearningProvider";
 import Image from "next/image";
 import { Volume2 } from "lucide-react";
 import packs from "@/data/jftPersiapan.json";
@@ -395,9 +396,26 @@ function PolaKalimatGrid() {
 
 type QuizItem = (typeof packs)[number][number] & { passage?: string };
 
-function Quiz({ items, source }: { items: QuizItem[]; source: string }) {
+function Quiz({ items, source, title }: { items: QuizItem[]; source: string; title: string }) {
+  const learning = useLearning();
+  const storageKey = "ai_sensei_diklat_" + title.replace(/[^a-zA-Z0-9]+/g, "_") + "_v1";
   const [answers, setAnswers] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(learning.getItem(storageKey) ?? "{}")?.answers;
+      if (Array.isArray(saved) && saved.length <= items.length &&
+          saved.every((value, i) => items[i].choices.includes(value))) {
+        setAnswers(saved);
+        setIndex(Math.min(saved.length, items.length - 1));
+      }
+    } catch { /* Abaikan data lama yang rusak. */ }
+  }, [items, learning, storageKey]);
+
+  function save(next: string[]) {
+    learning.setItem(storageKey, JSON.stringify({ answers: next }));
+    setAnswers(next);
+  }
   const score = answers.filter((answer, i) => answer === items[i].correct).length;
   const { prompt, correct, choices, note, image, passage } = items[index];
   const answer = answers[index];
@@ -466,7 +484,7 @@ function Quiz({ items, source }: { items: QuizItem[]; source: string }) {
               aria-disabled={!!answer}
               className={`rounded-xl border px-4 py-3 text-left text-base font-semibold transition ${style}`}
               onClick={() => {
-                if (!answer) setAnswers([...answers, choice]);
+                if (!answer) save([...answers, choice]);
               }}
             >
               {choice}
@@ -496,7 +514,7 @@ function Quiz({ items, source }: { items: QuizItem[]; source: string }) {
                 className={button + selected}
                 onClick={() => {
                   setIndex(0);
-                  setAnswers([]);
+                  save([]);
                 }}
               >
                 Ulangi latihan · {score}/{items.length}
@@ -506,7 +524,7 @@ function Quiz({ items, source }: { items: QuizItem[]; source: string }) {
         )}
       </div>
 
-      <p className="text-xs text-slate-500">Diadaptasi dari {source}. Skor berlaku selama bagian ini terbuka.</p>
+      <p className="text-xs text-slate-500">Diadaptasi dari {source}. Progres disimpan per paket.</p>
     </div>
   );
 }

@@ -177,15 +177,15 @@
         },
         {
           "number": 15,
-          "promptJa": "田中さんは 会社を やめて、新しい 仕事を （　　）。",
+          "promptJa": "田中さんの 友だちに 聞いた 話では、田中さんは 来月から 新しい 仕事を （　　）。",
           "options": [
-            "はじめる つもり",
+            "はじめそうな",
             "はじめる そうです",
             "はじめた そうです",
-            "はじめる らしい"
+            "はじめる そうな"
           ],
           "correctAnswer": "はじめる そうです",
-          "explanationId": "Pola 「V(bentuk biasa) + そうです」 (kabar/hearsay) digunakan untuk menyampaikan informasi yang didengar dari orang lain secara sopan (\"kabarnya Tanaka-san berhenti dari perusahaan dan akan memulai pekerjaan baru\")."
+          "explanationId": "「聞いた話では」menandai kabar dari orang lain. Karena pekerjaan baru dimulai bulan depan (来月から), gunakan bentuk nonlampau はじめる + そうです."
         }
       ]
     },
@@ -208,15 +208,15 @@
         },
         {
           "number": 17,
-          "promptJa": "わたしは ＿＿＿ ★ ＿＿＿ ＿＿＿ います。",
+          "promptJa": "わたしは 毎日 日本語を ＿＿＿ ★ ＿＿＿ ＿＿＿ います。",
           "options": [
             "１時間",
-            "毎日",
-            "勉強して",
-            "日本語を"
+            "ずつ",
+            "して",
+            "勉強"
           ],
-          "correctAnswer": "１時間",
-          "explanationId": "Susunan yang benar adalah: 毎日 (2) → １時間 (1) → 日本語を (4) → 勉強して (3). Kalimat lengkap: 「わたしは 毎日 １時間 日本語を 勉強して います。」 (\"Saya belajar bahasa Jepang satu jam setiap hari\"). Jadi posisi ★ adalah 「１時間」."
+          "correctAnswer": "ずつ",
+          "explanationId": "Urutannya １時間 → ずつ → 勉強 → して. Kalimat わたしは毎日日本語を１時間ずつ勉強しています berarti saya belajar bahasa Jepang satu jam setiap hari."
         },
         {
           "number": 18,
@@ -259,7 +259,7 @@
     {
       "part": "問題III",
       "titleId": "Bagian III: Tata Bahasa dalam Bacaan",
-      "instructionId": "Pilihlah salah satu dari 1, 2, 3, atau 4 yang paling tepat untuk mengisi bagian [1] hingga [5] pada setiap bacaan.",
+      "instructionId": "Pilih jawaban yang paling tepat untuk nomor dalam kurung siku yang ditunjukkan di atas setiap soal.",
       "questions": [
         {
           "number": 1,
@@ -270,8 +270,8 @@
             "くださって",
             "くれて"
           ],
-          "correctAnswer": "くださって",
-          "explanationId": "「くださる」 adalah bentuk hormat dari 「くれる」 (memberi kepada pembicara/pihak pembicara). Karena pemberinya adalah guru (orang yang lebih tinggi), digunakan 「くださって」."
+          "correctAnswer": "いただいて",
+          "explanationId": "Dalam 先生におみやげをいただいて, murid menerima oleh-oleh dari guru. いただく adalah bentuk rendah hati dari もらう. Jika guru menjadi subjek yang memberi, gunakan 先生がくださって."
         },
         {
           "number": 2,

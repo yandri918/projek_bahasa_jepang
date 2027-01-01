@@ -6,6 +6,30 @@ import specialTopics from "../data/nihongoChallengeSpecialN4.json";
 import finalTest from "../data/nihongoChallengeFinalTestN4.json";
 
 describe("Nihongo Challenge Bunpo & Yomu N4", () => {
+  it("memeriksa seluruh 338 soal, termasuk semua kuis topik khusus", () => {
+    const questions = [
+      ...bunpoLessons.flatMap(l => l.quiz), ...yomuLessons.flatMap(l => l.questions),
+      ...fukushuuTests.flatMap(t => t.questions), ...specialTopics.jidoushiTadoushi.quiz,
+      ...specialTopics.conjunctions.quiz, ...specialTopics.textGrammar.flatMap(t => t.questions),
+      ...finalTest.sections.flatMap(s => s.questions),
+    ];
+    expect(questions).toHaveLength(338);
+    for (const q of questions) {
+      expect(q.promptJa.trim()).toBeTruthy();
+      expect(q.options.length).toBeGreaterThan(1);
+      expect(q.options.every(opt => opt.trim())).toBe(true);
+      expect(new Set(q.options.map(opt => opt.trim())).size).toBe(q.options.length);
+      expect(q.options).toContain(q.correctAnswer);
+      expect(q.explanationId.trim()).toBeTruthy();
+    }
+  });
+
+  it("mencocokkan posisi kunci Yomu dengan halaman 73–78 buku jawaban", () => {
+    expect(yomuLessons.map(l => l.questions.map(q =>
+      q.options.indexOf(q.correctAnswer) + 1).join(""))).toEqual([
+      "3","3","31","34","33","21","224","123","423","234","43","32","32","34","24",
+    ]);
+  });
   it("memuat 32 bab Bunpo N4 lengkap dengan pola, contoh kalimat, dan latihan", () => {
     expect(bunpoLessons).toHaveLength(32);
     expect(bunpoLessons.map((l) => l.lessonNumber)).toEqual(

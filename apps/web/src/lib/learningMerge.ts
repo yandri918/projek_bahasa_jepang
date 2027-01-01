@@ -64,7 +64,9 @@ export function mergeLearning(current:string|null, change:Change): string|null {
       done:changedSet(list(s.done),list(a.done),list(b.done)),
     });
   }
-  if (key.includes("fukushuu_best") || key === "ai_sensei_fsrs_vocab_v1") {
+  if (key.includes("fukushuu_best") || key === "ai_sensei_fsrs_vocab_v1" ||
+      key.startsWith("ai_sensei_nc_answers_") || key === "ai_sensei_nc_rewards_v1" ||
+      key === "ai_sensei_choukai_gratis_v1") {
     const result={...object(saved)}, a=object(base), b=object(next);
     for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) {
       if (["constructor","__proto__","prototype"].includes(id)) continue;

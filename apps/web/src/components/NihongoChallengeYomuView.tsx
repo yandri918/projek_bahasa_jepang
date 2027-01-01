@@ -1,4 +1,5 @@
 "use client";
+import { rewardOnce, useChallengeProgress } from "./useChallengeProgress";
 
 import React, { useEffect, useMemo, useState } from "react";
 import { BookOpenCheck, CheckCircle2, Compass, Eye, Search, Volume2, XCircle } from "lucide-react";
@@ -22,12 +23,13 @@ export function NihongoChallengeYomuView() {
   const [selectedNo, setSelectedNo] = useState(1);
   const [done, setDone] = useState<number[]>([]);
   const [showTranslation, setShowTranslation] = useState(false);
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const { answers, answer, retry } = useChallengeProgress("yomu");
 
   useEffect(() => {
     try {
       const raw = learning.getItem(DONE_KEY);
-      if (raw) setDone(JSON.parse(raw) as number[]);
+      const saved = JSON.parse(raw ?? "[]");
+      if (Array.isArray(saved)) setDone([...new Set(saved.filter(id => typeof id === "number"))]);
     } catch {
       // ignore
     }
@@ -47,18 +49,18 @@ export function NihongoChallengeYomuView() {
   const active =
     filtered.find((l) => l.lessonNumber === selectedNo) ?? filtered[0] ?? yomuLessons[0];
 
+  const questionId = (index: number) => `yomu-${active.lessonNumber}-${index}`;
+  const wrong = active.questions.flatMap((q, i) => {
+    const id = questionId(i);
+    return answers[id] && answers[id] !== q.correctAnswer ? [id] : [];
+  });
+
   const toggleDone = (num: number) => {
-    setDone((prev) => {
-      const exists = prev.includes(num);
-      const next = exists ? prev.filter((n) => n !== num) : [...prev, num];
-      try {
-        learning.setItem(DONE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      if (!exists) learning.addXp(15);
-      return next;
-    });
+    const exists = done.includes(num);
+    const next = exists ? done.filter((n) => n !== num) : [...done, num];
+    learning.setItem(DONE_KEY, JSON.stringify(next));
+    rewardOnce(learning, DONE_KEY + ":" + num, exists ? 0 : 15);
+    setDone(next);
   };
 
   const isDone = done.includes(active.lessonNumber);
@@ -129,6 +131,9 @@ export function NihongoChallengeYomuView() {
           })}
         </aside>
 
+        {filtered.length === 0 ? (
+          <p role="status" className="p-4">Bab tidak ditemukan. Coba kata kunci lain.</p>
+        ) : (
         <div className="space-y-5">
           {/* Strategi & Teks Bacaan */}
           <div className="rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-sm space-y-4">
@@ -238,8 +243,13 @@ export function NihongoChallengeYomuView() {
               Soal Pemahaman Bacaan ({active.questions.length} Soal)
             </h5>
             <div className="space-y-4">
+              {wrong.length > 0 && (
+                <button type="button" className="text-sm font-bold text-teal-800 underline" onClick={() => retry(wrong)}>
+                  Ulangi {wrong.length} soal yang salah
+                </button>
+              )}
               {active.questions.map((q, qIdx) => {
-                const key = `yomu-${active.lessonNumber}-${qIdx}`;
+                const key = questionId(qIdx);
                 const picked = answers[key];
                 const isRight = picked === q.correctAnswer;
                 return (
@@ -270,8 +280,7 @@ export function NihongoChallengeYomuView() {
                             type="button"
                             disabled={!!picked}
                             onClick={() => {
-                              setAnswers((prev) => ({ ...prev, [key]: opt }));
-                              if (opt === q.correctAnswer) learning.addXp(5);
+                              answer(key, opt, q.correctAnswer);
                             }}
                             className={`rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold transition ${cls}`}
                             lang="ja"
@@ -308,6 +317,7 @@ export function NihongoChallengeYomuView() {
             </div>
           </div>
         </div>
+        )}
       </div>
     </div>
   );

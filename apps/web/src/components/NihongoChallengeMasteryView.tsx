@@ -1,8 +1,8 @@
 "use client";
+import { useChallengeProgress } from "./useChallengeProgress";
 
 import React, { useState } from "react";
 import { Award, CheckCircle2, Layers, Volume2, XCircle } from "lucide-react";
-import { useLearning } from "@/components/LearningProvider";
 import fukushuuTests from "@/data/nihongoChallengeFukushuuN4.json";
 import specialTopics from "@/data/nihongoChallengeSpecialN4.json";
 import finalTest from "@/data/nihongoChallengeFinalTestN4.json";
@@ -17,6 +17,7 @@ function speakJa(text: string) {
 }
 
 interface QuestionItem {
+  number?: number;
   promptJa: string;
   options: string[];
   correctAnswer: string;
@@ -24,14 +25,19 @@ interface QuestionItem {
 }
 
 function QuestionList({
+  progress,
   prefix,
   questions,
 }: {
+  progress: ReturnType<typeof useChallengeProgress>;
   prefix: string;
   questions: QuestionItem[];
 }) {
-  const learning = useLearning();
-  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const { answers, answer, retry } = progress;
+  const wrong = questions.flatMap((q, i) => {
+    const id = `${prefix}-${i}`;
+    return answers[id] && answers[id] !== q.correctAnswer ? [id] : [];
+  });
   const answeredCount = questions.filter((_, i) => answers[`${prefix}-${i}`]).length;
   const correctCount = questions.filter(
     (q, i) => answers[`${prefix}-${i}`] === q.correctAnswer
@@ -47,6 +53,11 @@ function QuestionList({
           Skor Benar: {correctCount} / {questions.length}
         </span>
       </div>
+      {wrong.length > 0 && (
+        <button type="button" className="text-sm font-bold text-teal-800 underline" onClick={() => retry(wrong)}>
+          Ulangi {wrong.length} soal yang salah
+        </button>
+      )}
       {questions.map((q, idx) => {
         const key = `${prefix}-${idx}`;
         const picked = answers[key];
@@ -57,7 +68,7 @@ function QuestionList({
             className="rounded-xl border border-[#192741]/10 bg-[#FAF8F3] p-4 space-y-3"
           >
             <p className="whitespace-pre-line text-sm font-bold leading-relaxed text-[#192741]" lang="ja">
-              {idx + 1}. {q.promptJa}
+              {q.number ?? idx + 1}. {q.promptJa}
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
               {q.options.map((opt) => {
@@ -75,8 +86,7 @@ function QuestionList({
                     type="button"
                     disabled={!!picked}
                     onClick={() => {
-                      setAnswers((prev) => ({ ...prev, [key]: opt }));
-                      if (opt === q.correctAnswer) learning.addXp(5);
+                      answer(key, opt, q.correctAnswer);
                     }}
                     className={`rounded-xl border px-3.5 py-2.5 text-left text-sm font-semibold transition ${cls}`}
                     lang="ja"
@@ -115,6 +125,11 @@ function QuestionList({
 }
 
 export function NihongoChallengeMasteryView() {
+  const progress = useChallengeProgress("mastery");
+  const finalResults = finalTest.sections.flatMap(s => s.questions.map((q, i) => {
+    const choice = progress.answers[`final-${s.part}-${i}`];
+    return { choice, correct: choice === q.correctAnswer };
+  }));
   const [section, setSection] = useState<"fukushuu" | "special" | "final">("fukushuu");
   const [testIdx, setTestIdx] = useState(0);
   const [specialTab, setSpecialTab] = useState<"pairs" | "conjunctions" | "text">("pairs");
@@ -128,11 +143,17 @@ export function NihongoChallengeMasteryView() {
       <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-sm space-y-3">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E77960]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#c9563c]">
-            <Award className="h-3.5 w-3.5" /> Uji Ulang, Topik Khusus &amp; Tes Akhir Buku (207 Soal)
+            <Award className="h-3.5 w-3.5" /> Uji Ulang, Topik Khusus &amp; Tes Akhir Adaptasi (207 Soal)
           </span>
           <h3 className="mt-1 text-base font-extrabold text-[#192741]">
             ふくしゅう問題 1–8 · 他動詞と自動詞 · 接続詞 · 文章の文法 · 文法ふくしゅうテスト
           </h3>
+          {section === "final" && (
+            <p role="status" className="mt-2 text-sm font-bold text-teal-800">
+              Total tes akhir · {finalResults.filter(r => r.choice).length}/{finalResults.length} dijawab
+              {" · "}{finalResults.filter(r => r.correct).length} benar
+            </p>
+          )}
         </div>
         <div className="flex flex-wrap gap-2">
           {[
@@ -170,7 +191,7 @@ export function NihongoChallengeMasteryView() {
                     : "border-[#192741]/15 bg-[#FAF8F3] text-[#192741]"
                 }`}
               >
-                Uji Ulang {t.testNumber} · {t.questions.length}
+                Uji Ulang {t.testNumber} · {t.questions.filter((_, j) => progress.answers[`f-${t.testNumber}-${j}`]).length}/{t.questions.length}
               </button>
             ))}
           </div>
@@ -180,7 +201,7 @@ export function NihongoChallengeMasteryView() {
             </h4>
             <p className="text-xs text-[#192741]/70">{activeFukushuu.titleId}</p>
           </div>
-          <QuestionList
+          <QuestionList progress={progress}
             key={`fukushuu-${activeFukushuu.testNumber}`}
             prefix={`f-${activeFukushuu.testNumber}`}
             questions={activeFukushuu.questions}
@@ -238,7 +259,7 @@ export function NihongoChallengeMasteryView() {
                   </div>
                 ))}
               </div>
-              <QuestionList prefix="jidoushi" questions={specialTopics.jidoushiTadoushi.quiz} />
+              <QuestionList progress={progress} prefix="jidoushi" questions={specialTopics.jidoushiTadoushi.quiz} />
             </div>
           )}
 
@@ -269,7 +290,7 @@ export function NihongoChallengeMasteryView() {
                   </div>
                 ))}
               </div>
-              <QuestionList prefix="conj" questions={specialTopics.conjunctions.quiz} />
+              <QuestionList progress={progress} prefix="conj" questions={specialTopics.conjunctions.quiz} />
             </div>
           )}
 
@@ -289,7 +310,7 @@ export function NihongoChallengeMasteryView() {
                   <p className="whitespace-pre-line rounded-xl border border-[#192741]/10 bg-[#FAF8F3] p-4 text-sm leading-loose text-[#192741]" lang="ja">
                     {tg.passageJa}
                   </p>
-                  <QuestionList prefix={`tg-${tg.number}`} questions={tg.questions} />
+                  <QuestionList progress={progress} prefix={`tg-${tg.number}`} questions={tg.questions} />
                 </div>
               ))}
             </div>
@@ -311,7 +332,7 @@ export function NihongoChallengeMasteryView() {
                     : "border-[#192741]/15 bg-[#FAF8F3] text-[#192741]"
                 }`}
               >
-                {s.part} · {s.questions.length} Soal
+                {s.part} · {s.questions.filter((_, j) => progress.answers[`final-${s.part}-${j}`]).length}/{s.questions.length}
               </button>
             ))}
           </div>
@@ -321,7 +342,7 @@ export function NihongoChallengeMasteryView() {
             </h4>
             <p className="text-xs text-[#192741]/70">{activeFinalSection.instructionId}</p>
           </div>
-          <QuestionList
+          <QuestionList progress={progress}
             key={`final-${activeFinalSection.part}`}
             prefix={`final-${activeFinalSection.part}`}
             questions={activeFinalSection.questions}

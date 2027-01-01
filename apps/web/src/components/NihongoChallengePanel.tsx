@@ -1,4 +1,5 @@
 "use client";
+import { rewardOnce } from "./useChallengeProgress";
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
@@ -66,11 +67,12 @@ export function NihongoChallengePanel() {
   useEffect(() => {
     try {
       const raw = learning.getItem(NC_DONE_KEY);
-      if (raw) setDoneLessons(JSON.parse(raw) as string[]);
+      const saved = JSON.parse(raw ?? "[]");
+      if (Array.isArray(saved)) setDoneLessons([...new Set(saved.filter(id => typeof id === "string"))]);
     } catch {
       // ignore
     }
-  }, []);
+  }, [learning]);
 
   useEffect(() => {
     if (cachedKanjiMap) return;
@@ -136,24 +138,18 @@ export function NihongoChallengePanel() {
   };
 
   const toggleDone = (lessonId: string) => {
-    setDoneLessons((prev) => {
-      const exists = prev.includes(lessonId);
-      const next = exists ? prev.filter((id) => id !== lessonId) : [...prev, lessonId];
-      try {
-        learning.setItem(NC_DONE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
-      if (!exists) learning.addXp(10);
-      return next;
-    });
+    const exists = doneLessons.includes(lessonId);
+    const next = exists ? doneLessons.filter((n) => n !== lessonId) : [...doneLessons, lessonId];
+    learning.setItem(NC_DONE_KEY, JSON.stringify(next));
+    rewardOnce(learning, NC_DONE_KEY + ":" + lessonId, exists ? 0 : 10);
+    setDoneLessons(next);
   };
 
   const handleCheckQuiz = () => {
     if (!quizChoice || quizSubmitted) return;
     setQuizSubmitted(true);
     if (quizChoice === activeLesson.quiz.correctAnswer) {
-      learning.addXp(15);
+      rewardOnce(learning, "kanji:" + activeLesson.id, 15);
     }
   };
 
