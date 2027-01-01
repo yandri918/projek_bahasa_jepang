@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { Volume2 } from "lucide-react";
 import packs from "@/data/jftPersiapan.json";
 import simulations from "@/data/jftSimulasi.json";
 import basicSets from "@/data/jftDasar.json";
@@ -59,29 +60,119 @@ const sections = [
   { title: "Volume 20 · Tertulis", items: packs[18], source: "Persiapan JFT Basic Volume 20 (tanpa bagian menyimak)" },
   { title: "Tobimas", items: packs[1], source: "Persiapan JFT Basic Tobimas" },
 ];
-const button = "rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold hover:border-teal-600 disabled:opacity-50";
-const selected = " bg-[#192741] text-white";
+const button =
+  "rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-[#192741] transition hover:border-teal-600 hover:bg-teal-50/40 disabled:opacity-50";
+const selected = " !border-[#192741] !bg-[#192741] !text-white hover:!bg-[#192741]";
+
+type CategoryId = "diklat" | "hyougen" | "ekspresi" | "dasar" | "intermediate" | "persiapan";
+
+const CATEGORIES: { id: CategoryId; label: string; desc: string }[] = [
+  { id: "diklat", label: "Kanji Diklat", desc: `${sheets.flat().length} kartu` },
+  { id: "hyougen", label: "Hyougen Irodori", desc: `${hyougenIrodori.length} ungkapan` },
+  { id: "ekspresi", label: "Ekspresi & Tata Bahasa", desc: "3 modul" },
+  { id: "dasar", label: "Level Dasar", desc: "10 paket" },
+  { id: "intermediate", label: "Intermediate", desc: "10 paket" },
+  { id: "persiapan", label: "Persiapan & Simulasi", desc: "22 paket" },
+];
+
+function getSectionIndices(category: CategoryId): number[] {
+  if (category === "ekspresi") return [0, 1, 2];
+  if (category === "dasar") return Array.from({ length: 10 }, (_, i) => 3 + i);
+  if (category === "intermediate") return Array.from({ length: 10 }, (_, i) => 13 + i);
+  if (category === "persiapan") return Array.from({ length: sections.length - 23 }, (_, i) => 23 + i);
+  return [];
+}
+
+function speakJa(text: string) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text.replace(/～/g, ""));
+  utter.lang = "ja-JP";
+  utter.rate = 0.9;
+  window.speechSynthesis.speak(utter);
+}
 
 export default function JftDiklatPanel() {
-  const [tab, setTab] = useState(0);
-  const cardTabs = [
-    { label: "Kanji Diklat", count: sheets.flat().length },
-    { label: "Hyougen Irodori", count: hyougenIrodori.length },
-  ];
+  const [category, setCategory] = useState<CategoryId>("diklat");
+  const [sectionIndex, setSectionIndex] = useState(0);
+
+  const subIndices = getSectionIndices(category);
+  const activeSectionIdx = subIndices.includes(sectionIndex) ? sectionIndex : (subIndices[0] ?? 0);
+
+  const handleCategoryChange = (next: CategoryId) => {
+    setCategory(next);
+    const nextIndices = getSectionIndices(next);
+    if (nextIndices.length > 0) setSectionIndex(nextIndices[0]);
+  };
+
   return (
-    <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 text-[#192741] sm:p-6">
-      <h2 className="text-xl font-bold">Diklat &amp; Ekspresi</h2>
-      <div className="flex flex-wrap gap-2">
-        {[
-          ...cardTabs.map((t) => `${t.label} · ${t.count}`),
-          ...sections.map((s) => `${s.title} · ${s.items.length}`),
-        ].map((text, i) => (
-          <button type="button" key={text} aria-pressed={tab === i} className={button + (tab === i ? selected : "")} onClick={() => setTab(i)}>
-            {text}
-          </button>
-        ))}
+    <section className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 text-[#192741] shadow-sm sm:p-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-100 pb-4">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight">Diklat &amp; Ekspresi</h2>
+          <p className="mt-0.5 text-sm text-slate-600">
+            Pilih kategori materi, kartu ungkapan Irodori, atau paket latihan tertulis JFT-Basic.
+          </p>
+        </div>
       </div>
-      {tab === 0 ? (
+
+      {/* Kategori Utama (6 tab rapi) */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+        {CATEGORIES.map((cat) => {
+          const active = category === cat.id;
+          return (
+            <button
+              type="button"
+              key={cat.id}
+              aria-pressed={active}
+              onClick={() => handleCategoryChange(cat.id)}
+              className={`flex flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition ${
+                active
+                  ? "border-[#192741] bg-[#192741] text-white shadow-sm"
+                  : "border-slate-200 bg-slate-50/70 text-[#192741] hover:border-teal-600 hover:bg-white"
+              }`}
+            >
+              <span className="text-sm font-bold leading-snug">{cat.label}</span>
+              <span className={`mt-0.5 text-xs ${active ? "text-slate-300" : "text-slate-500"}`}>
+                {cat.desc}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Sub-paket untuk kategori latihan */}
+      {subIndices.length > 0 && (
+        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Pilih Paket Latihan ({subIndices.length})
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {subIndices.map((idx) => {
+              const s = sections[idx];
+              const active = activeSectionIdx === idx;
+              return (
+                <button
+                  type="button"
+                  key={s.title}
+                  aria-pressed={active}
+                  className={
+                    "rounded-lg border px-3 py-1.5 text-xs font-semibold transition " +
+                    (active
+                      ? "border-teal-700 bg-teal-700 text-white shadow-xs"
+                      : "border-slate-200 bg-white text-[#192741] hover:border-teal-600")
+                  }
+                  onClick={() => setSectionIndex(idx)}
+                >
+                  {s.title} · {s.items.length}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {category === "diklat" ? (
         <CardGrid
           key="diklat"
           groups={sheets}
@@ -90,7 +181,7 @@ export default function JftDiklatPanel() {
           footer="JFT Kanji Diklat · Beberapa kata diulang untuk tinjauan. Bacaan dan arti dilengkapi untuk belajar mandiri."
           accentFirst
         />
-      ) : tab === 1 ? (
+      ) : category === "hyougen" ? (
         <CardGrid
           key="hyougen-irodori"
           groups={[hyougenIrodori]}
@@ -99,7 +190,7 @@ export default function JftDiklatPanel() {
           footer="Hyougen Irodori · 226 ungkapan praktis sehari-hari dan tempat kerja beserta arti dan kegunaannya."
         />
       ) : (
-        <Quiz key={tab} {...sections[tab - 2]} />
+        <Quiz key={activeSectionIdx} {...sections[activeSectionIdx]} />
       )}
     </section>
   );
@@ -125,8 +216,8 @@ function CardGrid({
     row.some((value) => value.toLowerCase().includes(query.trim().toLowerCase()))
   );
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-3 text-sm">
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 text-sm">
         {groups.length > 1 && (
           <select aria-label="Lembar diklat" className={button} value={group} onChange={(e) => setGroup(Number(e.target.value))}>
             <option value={0}>Semua lembar</option>
@@ -137,21 +228,58 @@ function CardGrid({
             ))}
           </select>
         )}
-        <input type="search" aria-label={searchLabel} placeholder={searchLabel} value={query} onChange={(e) => setQuery(e.target.value)} className="min-w-0 flex-1 basis-56 rounded-xl border border-slate-200 px-4 py-2" />
-        <label><input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} /> Sembunyikan jawaban</label>
+        <input
+          type="search"
+          aria-label={searchLabel}
+          placeholder={searchLabel}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="min-w-0 flex-1 basis-56 rounded-xl border border-slate-200 bg-white px-4 py-2 focus:border-teal-600 focus:outline-none"
+        />
+        <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+          <input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} className="accent-teal-700" />
+          Sembunyikan jawaban
+        </label>
       </div>
-      <p className="text-sm">{rows.length ? rows.length + " kartu" : "Tidak ada kartu yang cocok."} {hide && hideHint}</p>
-      <div className="grid max-h-[60vh] gap-3 overflow-y-auto sm:grid-cols-2 lg:grid-cols-3">
+      <p className="text-sm font-medium text-slate-600">
+        {rows.length ? `${rows.length} kartu ditampilkan` : "Tidak ada kartu yang cocok."} {hide && hideHint}
+      </p>
+      <div className="grid max-h-[60vh] gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map(([primary, secondary, detail], i) => (
-          <details key={[group, primary, secondary, i, hide].join("-")} open={!hide} className="rounded-xl bg-slate-50 p-4">
-            <summary className="cursor-pointer text-xl font-bold" lang="ja">{primary}</summary>
-            <p lang={accentFirst ? "ja" : undefined} className="mt-2 font-medium text-teal-800">{secondary}</p>
-            <p className="mt-1 text-sm text-slate-700">{detail}</p>
+          <details
+            key={[group, primary, secondary, i, hide].join("-")}
+            open={!hide}
+            className="group rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 transition hover:border-teal-600/40 hover:bg-white"
+          >
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-2">
+              <span className="text-lg font-bold leading-snug text-[#192741]" lang="ja">
+                <span className="mr-1.5 text-xs font-semibold text-slate-400">#{i + 1}</span>
+                {primary}
+              </span>
+              <button
+                type="button"
+                aria-label={`Putar suara ${primary}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  speakJa(primary);
+                }}
+                className="shrink-0 rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 transition hover:border-teal-600 hover:text-teal-700"
+                title="Dengarkan pelafalan"
+              >
+                <Volume2 className="h-4 w-4" />
+              </button>
+            </summary>
+            <div className="mt-2.5 border-t border-slate-200/70 pt-2.5">
+              <p lang={accentFirst ? "ja" : undefined} className="text-sm font-semibold text-teal-800">
+                {secondary}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-slate-600">{detail}</p>
+            </div>
           </details>
         ))}
       </div>
-      <p className="text-xs text-slate-600">{footer}</p>
-    </>
+      <p className="text-xs text-slate-500">{footer}</p>
+    </div>
   );
 }
 
@@ -163,41 +291,112 @@ function Quiz({ items, source }: { items: QuizItem[]; source: string }) {
   const score = answers.filter((answer, i) => answer === items[i].correct).length;
   const { prompt, correct, choices, note, image, passage } = items[index];
   const answer = answers[index];
+  const progressPct = Math.round(((index + (answer ? 1 : 0)) / items.length) * 100);
+  const isCorrect = answer === correct;
+
   return (
-    <div className="space-y-4">
-      <p className="text-sm">Soal {index + 1} dari {items.length} · Benar {score} dari {answers.length} dijawab</p>
+    <div className="space-y-4 rounded-xl border border-slate-200/80 bg-slate-50/40 p-4 sm:p-5">
+      <div className="space-y-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+          <span className="font-semibold text-[#192741]">
+            Soal {index + 1} dari {items.length}
+          </span>
+          <span className="rounded-full bg-teal-50 px-3 py-0.5 text-xs font-bold text-teal-800">
+            Benar {score} / {answers.length} dijawab
+          </span>
+        </div>
+        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
+          <div className="h-full rounded-full bg-teal-600 transition-all duration-300" style={{ width: `${progressPct}%` }} />
+        </div>
+      </div>
+
       <p className="text-sm text-slate-600">
-        {passage ? "Baca teks berikut, lalu pilih jawaban yang sesuai." :
-          image ? (index >= 15 ? prompt : "Pilih kosakata yang sesuai dengan gambar.") : prompt.includes("【")
-          ? "Pilih cara membaca kata di dalam tanda 【 】."
-          : "Pilih jawaban yang paling sesuai untuk melengkapi kalimat."}
+        {passage
+          ? "Baca teks berikut, lalu pilih jawaban yang sesuai."
+          : image
+            ? index >= 15
+              ? prompt
+              : "Pilih kosakata yang sesuai dengan gambar."
+            : prompt.includes("【")
+              ? "Pilih cara membaca kata di dalam tanda 【 】."
+              : "Pilih jawaban yang paling sesuai untuk melengkapi kalimat."}
       </p>
+
       {passage && (
         <p lang="ja" className="whitespace-pre-line rounded-xl border-l-4 border-teal-600 bg-teal-50 p-4 text-lg leading-loose">
           {passage.replace(/／/g, "\n")}
         </p>
       )}
+
       {image ? (
-        <Image src={image} alt={prompt} width={240} height={200} unoptimized className="mx-auto h-48 w-full object-contain" />
+        <div className="rounded-xl border border-slate-200 bg-white p-3">
+          <Image src={image} alt={prompt} width={240} height={200} unoptimized className="mx-auto h-48 w-full object-contain" />
+        </div>
       ) : (
-        <p lang="ja" className="whitespace-pre-line rounded-xl bg-slate-50 p-5 text-xl leading-loose">{prompt.replace(/／/g, "\n").replace("＿", answer ? correct : "（　）")}</p>
+        <p lang="ja" className="whitespace-pre-line rounded-xl border border-slate-200 bg-white p-5 text-xl leading-loose">
+          {prompt.replace(/／/g, "\n").replace("＿", answer ? correct : "（　）")}
+        </p>
       )}
-      <div className="flex flex-wrap gap-2">
-        {choices.map(choice => (
-          <button type="button" lang="ja" key={choice} aria-disabled={!!answer} className={button + (answer === choice ? selected : "")}
-            onClick={() => { if (!answer) setAnswers([...answers, choice]); }}>{choice}</button>
-        ))}
+
+      <div className="grid gap-2 sm:grid-cols-2">
+        {choices.map((choice) => {
+          const picked = answer === choice;
+          const rightChoice = answer && choice === correct;
+          let style = "border-slate-200 bg-white text-[#192741] hover:border-teal-600 hover:bg-teal-50/40";
+          if (answer) {
+            if (rightChoice) style = "border-emerald-600 bg-emerald-50 text-emerald-900";
+            else if (picked) style = "border-rose-500 bg-rose-50 text-rose-900";
+            else style = "border-slate-200 bg-white/60 text-slate-400";
+          }
+          return (
+            <button
+              type="button"
+              lang="ja"
+              key={choice}
+              aria-disabled={!!answer}
+              className={`rounded-xl border px-4 py-3 text-left text-base font-semibold transition ${style}`}
+              onClick={() => {
+                if (!answer) setAnswers([...answers, choice]);
+              }}
+            >
+              {choice}
+            </button>
+          );
+        })}
       </div>
+
       <div aria-live="polite">
-        {answer && <div className="space-y-3">
-          <p className="font-semibold">{answer === correct ? "Benar!" : "Belum tepat. Jawaban yang benar adalah " + correct + "."}</p>
-          <p>{note}</p>
-          {index + 1 < items.length ?
-            <button type="button" className={button + selected} onClick={() => setIndex(index + 1)}>Soal berikutnya</button> :
-            <button type="button" className={button + selected} onClick={() => { setIndex(0); setAnswers([]); }}>Ulangi latihan · {score}/{items.length}</button>}
-        </div>}
+        {answer && (
+          <div
+            className={`space-y-3 rounded-xl border p-4 ${
+              isCorrect ? "border-emerald-200 bg-emerald-50/80 text-emerald-950" : "border-amber-200 bg-amber-50/80 text-amber-950"
+            }`}
+          >
+            <p className="font-bold">
+              {isCorrect ? "Benar!" : `Belum tepat. Jawaban yang benar adalah ${correct}.`}
+            </p>
+            <p className="text-sm leading-relaxed">{note}</p>
+            {index + 1 < items.length ? (
+              <button type="button" className={button + selected} onClick={() => setIndex(index + 1)}>
+                Soal berikutnya
+              </button>
+            ) : (
+              <button
+                type="button"
+                className={button + selected}
+                onClick={() => {
+                  setIndex(0);
+                  setAnswers([]);
+                }}
+              >
+                Ulangi latihan · {score}/{items.length}
+              </button>
+            )}
+          </div>
+        )}
       </div>
-      <p className="text-xs text-slate-600">Diadaptasi dari {source}. Skor berlaku selama bagian ini terbuka.</p>
+
+      <p className="text-xs text-slate-500">Diadaptasi dari {source}. Skor berlaku selama bagian ini terbuka.</p>
     </div>
   );
 }
