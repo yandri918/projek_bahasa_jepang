@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import packs from "@/data/jftPersiapan.json";
 import simulations from "@/data/jftSimulasi.json";
+import basicSets from "@/data/jftDasar.json";
 import sheets from "@/data/jftDiklat.json";
 import questions from "@/data/jftEkspresi.json";
 
@@ -20,6 +21,12 @@ const sections = [
   expressionSection("Tata bahasa", questions.slice(0, 24)),
   expressionSection("Ungkapan", questions.slice(24, 35)),
   expressionSection("Latihan ujian", questions.slice(35)),
+  ...basicSets.map((items, index) => ({
+    title: "Level Dasar " + (index + 1),
+    items,
+    source: "Soal JFT Basic Level Dasar " + (index + 1) +
+      (index === 1 ? " (bagian tertulis, kunci dari PDF)" : " (kunci disusun berdasarkan konteks soal)"),
+  })),
   ...simulations.map((items, index) => ({
     title: "Simulasi " + (index + 2) + " · Tertulis",
     items,

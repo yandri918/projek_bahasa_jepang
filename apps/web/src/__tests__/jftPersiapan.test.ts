@@ -2,6 +2,35 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import packs from "../data/jftPersiapan.json";
 import simulations from "../data/jftSimulasi.json";
+import basicSets from "../data/jftDasar.json";
+
+describe("JFT Level Dasar", () => {
+  it("memuat tiga paket unik dengan ilustrasi dan empat pilihan lengkap", () => {
+    expect(basicSets.map(items => items.length)).toEqual([25, 20, 21]);
+    expect(new Set(basicSets.flat().map(q => q.prompt)).size).toBe(66);
+    for (const items of basicSets) {
+      for (const [i, q] of items.entries()) {
+        expect(q.choices).toHaveLength(4);
+        expect(new Set(q.choices.map(s => s.trim())).size).toBe(4);
+        expect(q.choices.every(s => s.trim().length > 0)).toBe(true);
+        expect(q.choices).toContain(q.correct);
+        expect(q.note.trim()).toBeTruthy();
+        if (i < 5) {
+          expect(q.image).toBeTruthy();
+          expect(existsSync("public" + q.image)).toBe(true);
+        } else {
+          expect(q.prompt).toMatch(/＿|【.+】/);
+        }
+      }
+    }
+  });
+
+  it("mengikuti kunci tertulis PDF Level Dasar 2", () => {
+    expect(basicSets[1].map(q => "abcd"[q.choices.indexOf(q.correct)]).join(""))
+      .toBe("badcbbacddabcdbcadad");
+    expect(basicSets[1][2].correct).toBe("しょうかいします");
+  });
+});
 
 describe("Simulasi JFT-Basic tertulis", () => {
   it("memuat seluruh soal, pilihan dan ilustrasi simulasi 2–4", () => {
