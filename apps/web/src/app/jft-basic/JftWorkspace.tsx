@@ -27,6 +27,7 @@ const JftCbtSimulator = dynamic(() => import("@/components/JftCbtSimulator").the
 const JftDiagnostic = dynamic(() => import("@/components/JftDiagnostic").then(m => m.JftDiagnostic), { loading: LoadingPanel });
 const JftAdaptive = dynamic(() => import("@/components/JftAdaptive").then(m => m.JftAdaptive), { loading: LoadingPanel });
 import { useUser } from "@clerk/nextjs";
+const JftDiklatPanel = dynamic(() => import("@/components/JftDiklatPanel"), { loading: LoadingPanel });
 const JftIrodoriTrialPanel = dynamic(() => import("@/components/JftIrodoriTrialPanel").then(m => m.JftIrodoriTrialPanel), { loading: LoadingPanel });
 const JftSession2SummaryPanel = dynamic(() => import("@/components/JftSession2SummaryPanel").then(m => m.JftSession2SummaryPanel), { loading: LoadingPanel });
 const MarugotoKanjiPanel = dynamic(() => import("@/components/MarugotoKanjiPanel").then(m => m.MarugotoKanjiPanel), { loading: LoadingPanel });
@@ -48,7 +49,7 @@ function speakJapanese(text: string) {
 
 export default function JftWorkspace({packCount, questionCount}: {packCount:number; questionCount:number}) {
   const learning = useLearning();
-  const [mode, setMode] = useState<"adaptive" | "diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt">("irodori");
+  const [mode, setMode] = useState<"adaptive" | "diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt" | "diklat">("irodori");
   const {user, isLoaded} = useUser();
   const account = user?.id ?? "guest";
   const [lessonQuestion, setLessonQuestion] = useState("");
@@ -249,6 +250,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
                     { id: "diagnostic", label: "Tes Diagnostik", icon: ClipboardList },
                     { id: "irodori", label: "Irodori A2", icon: BookOpen },
                     { id: "challenge", label: "310 Kanji", icon: Layers },
+                    { id: "diklat", label: "Diklat & Ekspresi", icon: BookOpen },
                     { id: "marugoto", label: "494 Marugoto", icon: Sparkles },
                     { id: "materi", label: "Strategi & Sesi 2", icon: Compass },
                   ] as const
@@ -361,6 +363,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
       {mode === "cbt" && <JftCbtSimulator />}
 
       {/* MODE 1E: TRIAL EXAM IRODORI TERPISAH (60 SOAL · 4 BAGIAN · AUDIO TTS) */}
+      {mode === "diklat" && <JftDiklatPanel />}
       {mode === "trial_irodori" && <JftIrodoriTrialPanel />}
 
       {/* MODE 1B: NIHONGO CHALLENGE KANJI N5-N4 (31 BAB · 310 KANJI) */}
