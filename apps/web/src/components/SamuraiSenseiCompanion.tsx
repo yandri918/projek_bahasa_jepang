@@ -34,51 +34,58 @@ export function SamuraiSenseiCompanion({
     <div
       className={`pointer-events-none select-none ${
         isPointing
-          ? "fixed bottom-3 left-3 z-[60] hidden items-end gap-1 sm:flex lg:bottom-6 lg:left-6"
-          : "fixed right-3 bottom-20 z-30 flex flex-col items-end gap-1.5 md:bottom-5 md:right-5 print:hidden"
+          ? "fixed bottom-2 left-2 z-[60] hidden items-end gap-1 sm:flex lg:bottom-5 lg:left-5"
+          : "fixed right-3 bottom-20 z-30 flex flex-col items-end gap-1 md:bottom-4 md:right-5 print:hidden"
       }`}
     >
       <style>{`
         @keyframes samuraiFreeFloat {
-          0%, 100% { transform: translateY(0px) rotate(-1deg); }
-          50% { transform: translateY(-7px) rotate(1.2deg); }
+          0%, 100% { transform: translateY(0px) rotate(-1.2deg); }
+          50% { transform: translateY(-8px) rotate(1.2deg); }
         }
         @keyframes samuraiPointNudge {
-          0%, 100% { transform: translate(0px, 0px) rotate(-6deg); }
-          50% { transform: translate(6px, -3px) rotate(2deg); }
+          0%, 100% { transform: translate(0px, 0px) scale(1); }
+          50% { transform: translate(6px, -2px) scale(1.12); }
+        }
+        @keyframes samuraiAuraGlow {
+          0%, 100% { opacity: 0.45; transform: scale(0.95); }
+          50% { opacity: 0.8; transform: scale(1.06); }
         }
         .samurai-free-float {
-          animation: samuraiFreeFloat 3.4s ease-in-out infinite;
+          animation: samuraiFreeFloat 3.6s ease-in-out infinite;
         }
         .samurai-point-nudge {
-          animation: samuraiPointNudge 1.4s ease-in-out infinite;
+          animation: samuraiPointNudge 1.2s ease-in-out infinite;
+        }
+        .samurai-aura-glow {
+          animation: samuraiAuraGlow 3.6s ease-in-out infinite;
         }
       `}</style>
 
-      {/* Speech Bubble */}
+      {/* Organic Callout Pill (no heavy box) */}
       {(isPointing || showBubble) && (
         <div
-          className={`pointer-events-auto relative max-w-[200px] rounded-2xl border px-3 py-2 text-[11px] shadow-lg backdrop-blur-md ${
+          className={`pointer-events-auto relative rounded-full px-3.5 py-1.5 text-[11px] shadow-lg backdrop-blur-md ${
             isPointing
-              ? "order-2 mb-12 border-[#CC785C]/40 bg-[#FAF9F5]/95 text-[#141413]"
-              : "border-[#E6DFD8] bg-white/95 text-[#141413]"
+              ? "order-2 mb-16 bg-[#FAF9F5]/95 text-[#141413] ring-1 ring-[#CC785C]/40"
+              : "bg-[#192741]/85 text-white ring-1 ring-white/20"
           }`}
         >
           {isPointing ? (
             <div className="flex items-center gap-1.5 font-extrabold text-[#08665B]">
-              <span>Membuka: {pointingLabel}</span>
-              <span className="samurai-point-nudge inline-block text-base leading-none">👉</span>
+              <span className="max-w-[160px] truncate">{pointingLabel}</span>
+              <span className="samurai-point-nudge inline-block text-sm leading-none">👉</span>
             </div>
           ) : (
             <button type="button" onClick={handleTap} className="text-left">
-              <div className="font-extrabold text-[#08665B]">{q.ja}</div>
-              <div className="text-[10.5px] text-[#192741]/75">{q.id}</div>
+              <span className="font-extrabold text-[#F6C48B]">{q.ja}</span>{" "}
+              <span className="text-white/90">{q.id}</span>
             </button>
           )}
         </div>
       )}
 
-      {/* Free-floating Samurai (no card box, cream background blends seamlessly) */}
+      {/* True Transparent Cutout Samurai (zero box, zero border) */}
       <button
         type="button"
         onClick={handleTap}
@@ -87,11 +94,15 @@ export function SamuraiSenseiCompanion({
           isPointing ? "order-1 -scale-x-100" : ""
         }`}
       >
+        <div
+          aria-hidden="true"
+          className="samurai-aura-glow absolute inset-2 -z-10 rounded-full bg-gradient-to-tr from-[#CC785C]/35 via-[#F6C48B]/30 to-[#08665B]/30 blur-xl"
+        />
         <img
-          src="/images/samurai-sensei-mascot.jpg"
+          src="/images/samurai-sensei-mascot.png"
           alt="Samurai Sensei"
-          className={`h-24 w-24 object-contain mix-blend-multiply drop-shadow-md sm:h-28 sm:w-28 ${
-            isPointing ? "lg:h-32 lg:w-32" : ""
+          className={`w-auto object-contain drop-shadow-[0_12px_18px_rgba(25,39,65,0.28)] ${
+            isPointing ? "h-32 sm:h-36 lg:h-44" : "h-24 sm:h-28 lg:h-32"
           }`}
         />
       </button>
