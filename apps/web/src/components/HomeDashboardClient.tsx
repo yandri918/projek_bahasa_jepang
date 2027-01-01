@@ -1,7 +1,18 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
+import { FocusWorkspaceModal } from "./FocusWorkspaceModal";
+
+const BunpouFocusWorkspace = dynamic(() => import("@/app/bunpou/page"), {
+  ssr: false,
+  loading: () => (
+    <div className="py-12 text-center text-xs font-semibold text-[#192741]/60">
+      Memuat ruang fokus Tata Bahasa N5–N1...
+    </div>
+  ),
+});
 import { BUNPOU_TOTAL } from "@/data/jlptCounts";
 import {
   ArrowRight,
@@ -79,6 +90,7 @@ export function HomeDashboardClient() {
   const [kanjiHistory, setKanjiHistory] = useState<KanjiHistoryEntry[]>([]);
   const [simHistory, setSimHistory] = useState<SimulasiHistoryEntry[]>([]);
   const [mistakeCount, setMistakeCount] = useState(0);
+  const [focusSampleOpen, setFocusSampleOpen] = useState(false);
   const learning=useLearning();
   const {user}=useUser();
   const [xpTotal,setXp]=useState(0);
@@ -381,16 +393,17 @@ export function HomeDashboardClient() {
 
       {/* Core Feature Shortcuts */}
       <section className="grid gap-4 md:grid-cols-3">
-        <Link
-          href="/bunpou"
-          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 shadow-xs transition hover:border-[#08665B]/40"
+        <button
+          type="button"
+          onClick={() => setFocusSampleOpen(true)}
+          className="group rounded-2xl border border-[#192741]/10 bg-white p-5 text-left shadow-xs transition hover:border-[#08665B]/45 hover:shadow-md"
         >
           <div className="flex items-center justify-between">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#08665B]/12 text-[#08665B]">
               <BookMarked className="h-5 w-5" />
             </div>
-            <span className="rounded-full bg-[#FAF8F3] px-2.5 py-1 text-[11px] font-semibold text-[#192741]/70">
-              {BUNPOU_TOTAL}+ Pola
+            <span className="rounded-full bg-[#08665B]/10 px-2.5 py-1 text-[11px] font-bold text-[#08665B]">
+              {BUNPOU_TOTAL}+ Pola · Pop-Up Fokus
             </span>
           </div>
           <h2 className="mt-3.5 text-base font-bold text-[#192741] group-hover:text-[#08665B]">
@@ -399,7 +412,7 @@ export function HomeDashboardClient() {
           <p className="mt-1 text-xs leading-relaxed text-[#192741]/70">
             Rumus sambungan, contoh ber-furigana, pola pembanding, dan koreksi kalimat AI Sensei.
           </p>
-        </Link>
+        </button>
 
         <Link
           href="/scan-kanji"
@@ -442,6 +455,16 @@ export function HomeDashboardClient() {
           </p>
         </Link>
       </section>
+
+      <FocusWorkspaceModal
+        open={focusSampleOpen}
+        onClose={() => setFocusSampleOpen(false)}
+        title="Tata Bahasa JLPT N5–N1"
+        badge="Mode Fokus · Sample AI Sensei"
+        fullHref="/bunpou"
+      >
+        <BunpouFocusWorkspace />
+      </FocusWorkspaceModal>
     </div>
   );
 }
