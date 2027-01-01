@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { FocusWorkspaceModal } from "./FocusWorkspaceModal";
+import { SamuraiSenseiCompanion } from "./SamuraiSenseiCompanion";
 
 const DASHBOARD_WORKSPACES = {
   belajar: {
@@ -226,7 +227,9 @@ export function HomeDashboardClient() {
             </p>
           </div>
 
-          <div className="w-full rounded-2xl bg-white/12 p-4 backdrop-blur-xs sm:w-64">
+          <div className="flex w-full shrink-0 flex-col gap-3 sm:w-72">
+            <SamuraiSenseiCompanion variant="dashboard" />
+            <div className="w-full rounded-2xl bg-white/12 p-4 backdrop-blur-xs">
             <div className="flex items-center justify-between text-xs font-bold">
               <span>Progres Kurikulum N5–N1</span>
               <span>{unitPct}%</span>
@@ -245,6 +248,7 @@ export function HomeDashboardClient() {
                 Detail →
               </Link>
             </div>
+          </div>
           </div>
         </div>
 
