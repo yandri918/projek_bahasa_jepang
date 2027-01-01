@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import bunpoLessons from "../data/nihongoChallengeBunpoN4.json";
 import yomuLessons from "../data/nihongoChallengeYomuN4.json";
+import fukushuuTests from "../data/nihongoChallengeFukushuuN4.json";
+import specialTopics from "../data/nihongoChallengeSpecialN4.json";
+import finalTest from "../data/nihongoChallengeFinalTestN4.json";
 
 describe("Nihongo Challenge Bunpo & Yomu N4", () => {
   it("memuat 32 bab Bunpo N4 lengkap dengan pola, contoh kalimat, dan latihan", () => {
@@ -43,6 +46,31 @@ describe("Nihongo Challenge Bunpo & Yomu N4", () => {
       expect(lesson.vocabulary.length).toBeGreaterThan(0);
       expect(lesson.questions.length).toBeGreaterThan(0);
       for (const q of lesson.questions) {
+        expect(q.options).toContain(q.correctAnswer);
+        expect(q.explanationId.trim()).toBeTruthy();
+      }
+    }
+  });
+
+  it("memuat 8 Uji Ulang, Topik Khusus, dan Tes Akhir Tata Bahasa (207 soal)", () => {
+    expect(fukushuuTests).toHaveLength(8);
+    expect(fukushuuTests.reduce((a, t) => a + t.questions.length, 0)).toBe(120);
+    for (const test of fukushuuTests) {
+      for (const q of test.questions) {
+        expect(q.options).toContain(q.correctAnswer);
+        expect(q.explanationId.trim()).toBeTruthy();
+      }
+    }
+    expect(specialTopics.jidoushiTadoushi.pairs).toHaveLength(18);
+    expect(specialTopics.jidoushiTadoushi.quiz).toHaveLength(4);
+    expect(specialTopics.conjunctions.items).toHaveLength(14);
+    expect(specialTopics.conjunctions.quiz).toHaveLength(14);
+    expect(specialTopics.textGrammar).toHaveLength(5);
+    expect(specialTopics.textGrammar.reduce((a, t) => a + t.questions.length, 0)).toBe(25);
+    expect(finalTest.sections).toHaveLength(3);
+    expect(finalTest.sections.reduce((a, s) => a + s.questions.length, 0)).toBe(44);
+    for (const sec of finalTest.sections) {
+      for (const q of sec.questions) {
         expect(q.options).toContain(q.correctAnswer);
         expect(q.explanationId.trim()).toBeTruthy();
       }

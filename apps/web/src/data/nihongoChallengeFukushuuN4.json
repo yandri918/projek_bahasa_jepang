@@ -1,0 +1,1378 @@
+[
+  {
+    "testNumber": 1,
+    "titleJa": "ふくしゅう問題 1（第1話〜第4話）",
+    "titleId": "Uji Ulang 1 (Bab 1–4)",
+    "questions": [
+      {
+        "promptJa": "東京駅 ＿＿＿＿ 会いましょう。",
+        "options": [
+          "に",
+          "で",
+          "を",
+          "へ"
+        ],
+        "correctAnswer": "で",
+        "explanationId": "Partikel 「で」 digunakan untuk menunjukkan tempat terjadinya suatu aksi/kegiatan (bertemu di Stasiun Tokyo)."
+      },
+      {
+        "promptJa": "駅から 学校 ＿＿＿＿ 走りました。",
+        "options": [
+          "で",
+          "から",
+          "まで",
+          "と"
+        ],
+        "correctAnswer": "まで",
+        "explanationId": "「〜から〜まで」 berarti 'dari ~ sampai ~'. Di sini menunjukkan titik akhir pergerakan (berlari dari stasiun sampai sekolah)."
+      },
+      {
+        "promptJa": "友だちが 弟 ＿＿＿＿ 本を くれました。",
+        "options": [
+          "で",
+          "に",
+          "も",
+          "を"
+        ],
+        "correctAnswer": "に",
+        "explanationId": "Dengan kata kerja 「くれる」 (memberi kepada saya/pihak saya), partikel 「に」 menandai penerima pemberian (adik laki-laki saya)."
+      },
+      {
+        "promptJa": "休みの 日は うちに いますが、たまに ＿＿＿＿ ことが あります。",
+        "options": [
+          "出かける",
+          "出かけない",
+          "出かけて",
+          "出かけます"
+        ],
+        "correctAnswer": "出かける",
+        "explanationId": "Pola 「V-る + ことが あります」 berarti 'terkadang melakukan ~'. Menggunakan bentuk kamus (出かける)."
+      },
+      {
+        "promptJa": "今夜は 寒いから、温かい スープが ＿＿＿＿ たいです。",
+        "options": [
+          "飲みます",
+          "飲んで",
+          "飲み",
+          "飲む"
+        ],
+        "correctAnswer": "飲み",
+        "explanationId": "Pola keinginan 「V-ます (akar) + たいです」. Bentuk akar dari 飲みます adalah 飲み."
+      },
+      {
+        "promptJa": "アニメが ＿＿＿＿ だから、よく 見ます。",
+        "options": [
+          "好きな",
+          "好きの",
+          "好きだ",
+          "好き"
+        ],
+        "correctAnswer": "好き",
+        "explanationId": "Kata sifat-na (な形容詞) sebelum 「だから」 tidak menggunakan 「な」 maupun 「だ」 tambahan (好き + だから)."
+      },
+      {
+        "promptJa": "ここに 名前と 住所を ＿＿＿＿ から、出して ください。",
+        "options": [
+          "書き",
+          "書いて",
+          "書きた",
+          "書きて"
+        ],
+        "correctAnswer": "書いて",
+        "explanationId": "Pola 「V-て + から」 berarti 'setelah melakukan ~'. Bentuk-て dari 書く adalah 書いて."
+      },
+      {
+        "promptJa": "ねこに えさ ＿＿＿＿ やって から、出かけます。",
+        "options": [
+          "に",
+          "を",
+          "が",
+          "へ"
+        ],
+        "correctAnswer": "を",
+        "explanationId": "Partikel 「を」 menandai objek langsung dari kata kerja 「やる」 (memberi makan kepada kucing)."
+      },
+      {
+        "promptJa": "ときどき スペイン語 ＿＿＿＿ 電話を します。",
+        "options": [
+          "に",
+          "が",
+          "で",
+          "へ"
+        ],
+        "correctAnswer": "で",
+        "explanationId": "Partikel 「で」 digunakan untuk menunjukkan bahasa yang dipakai sebagai alat komunikasi (menelepon dengan bahasa Spanyol)."
+      },
+      {
+        "promptJa": "まだ 神社で おみくじを 引いた ＿＿＿＿。",
+        "options": [
+          "ことで ありません",
+          "ことでは ありません",
+          "ことが あります",
+          "ことが ありません"
+        ],
+        "correctAnswer": "ことが ありません",
+        "explanationId": "Pola pengalaman 「V-た + ことが ありません」 berarti 'belum pernah melakukan ~' (cocok dengan まだ)."
+      },
+      {
+        "promptJa": "ピーターさんの ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ですか。",
+        "options": [
+          "図書館",
+          "10分くらい",
+          "まで",
+          "うちから"
+        ],
+        "correctAnswer": "まで",
+        "explanationId": "Susunan kalimat lengkap: 「ピーターさんの うちから(4) 図書館(1) まで(3★) 10分くらい(2) ですか。」 Artinya: 'Dari rumah Peter sampai perpustakaan kira-kira 10 menit?' (Catatan: kunci buku mencetak angka 2 sebagai posisi ★, namun urutan 4→1→3→2 menempatkan 「まで」 di posisi ★ ke-3)."
+      },
+      {
+        "promptJa": "カルロスは、山田さん ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ もらいました。",
+        "options": [
+          "に",
+          "を",
+          "日本語の",
+          "辞書"
+        ],
+        "correctAnswer": "に",
+        "explanationId": "Susunan kalimat lengkap: 「カルロスは、山田さん に(1★) 日本語の(3) 辞書(4) を(2) もらいました。」 Urutan: 1→3→4→2. Dengan 「もらう」, pemberi ditandai partikel 「に」."
+      },
+      {
+        "promptJa": "ビール ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ を しました。",
+        "options": [
+          "仕事",
+          "を",
+          "ながら",
+          "飲み"
+        ],
+        "correctAnswer": "ながら",
+        "explanationId": "Susunan kalimat lengkap: 「ビール を(2) 飲み(4) ながら(3★) 仕事(1) を しました。」 Urutan: 2→4→3→1. Pola 「V-ます + ながら」 berarti 'sambil melakukan ~'."
+      },
+      {
+        "promptJa": "コンビニで ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 行きます。",
+        "options": [
+          "買って",
+          "日本語の 教室へ",
+          "から",
+          "飲み物を"
+        ],
+        "correctAnswer": "から",
+        "explanationId": "Susunan kalimat lengkap: 「コンビニで 飲み物を(4) 買って(1) から(3★) 日本語の 教室へ(2) 行きます。」 Urutan: 4→1→3→2. Pola 「V-て + から」 berarti 'setelah ~'."
+      },
+      {
+        "promptJa": "日本語 ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ あります。",
+        "options": [
+          "が",
+          "したこと",
+          "で",
+          "スピーチを"
+        ],
+        "correctAnswer": "スピーチを",
+        "explanationId": "Susunan kalimat lengkap: 「日本語 で(3) スピーチを(4★) したこと(2) が(1) あります。」 Urutan: 3→4→2→1. Menyatakan pengalaman pernah berpidato dalam bahasa Jepang."
+      }
+    ]
+  },
+  {
+    "testNumber": 2,
+    "titleJa": "ふくしゅう問題 2（第5話〜第8話）",
+    "titleId": "Uji Ulang 2 (Bab 5–8)",
+    "questions": [
+      {
+        "promptJa": "日本に 来て から、貯金を ＿＿＿＿ ように なった。",
+        "options": [
+          "して",
+          "した",
+          "する",
+          "し"
+        ],
+        "correctAnswer": "する",
+        "explanationId": "Pola 「V-る + ように なる」 menunjukkan perubahan kebiasaan/kemampuan ('menjadi terbiasa menabung')."
+      },
+      {
+        "promptJa": "私が 子どもの ころ、父は よく 動物園に 連れていって ＿＿＿＿。",
+        "options": [
+          "あげた",
+          "もらった",
+          "やった",
+          "くれた"
+        ],
+        "correctAnswer": "くれた",
+        "explanationId": "Subjek pemberi kebaikan adalah ayah (父は) dan penerimanya adalah pembicara (私), sehingga memakai 「〜てくれた」."
+      },
+      {
+        "promptJa": "この コーラ、＿＿＿＿ も いい？",
+        "options": [
+          "飲んで",
+          "飲みて",
+          "飲む",
+          "飲んだ"
+        ],
+        "correctAnswer": "飲んで",
+        "explanationId": "Pola izin 「V-て + も いい」. Bentuk-て dari 飲む adalah 飲んで."
+      },
+      {
+        "promptJa": "明日は 朝 早いから、目覚まし時計を 二つ ＿＿＿＿ おきます。",
+        "options": [
+          "かける",
+          "かけて",
+          "かけた",
+          "かけ"
+        ],
+        "correctAnswer": "かけて",
+        "explanationId": "Pola persiapan 「V-て + おきます」 berarti melakukan sesuatu terlebih dahulu untuk persiapan."
+      },
+      {
+        "promptJa": "ABC ストア ＿＿＿＿ コンビニを 知っていますか。",
+        "options": [
+          "という",
+          "の",
+          "いう",
+          "で"
+        ],
+        "correctAnswer": "という",
+        "explanationId": "Pola 「N1 + という + N2」 digunakan untuk menyebut nama atau istilah ('minimarket yang bernama ABC Store')."
+      },
+      {
+        "promptJa": "ピーターは タイ料理が 好き ＿＿＿＿ わかりません。",
+        "options": [
+          "くても",
+          "かどうか",
+          "という",
+          "たら"
+        ],
+        "correctAnswer": "かどうか",
+        "explanationId": "Pola 「〜かどうか」 berarti 'apakah ~ atau tidak'. Untuk kata sifat-na langsung diikuti 「かどうか」 (好きかどうか)."
+      },
+      {
+        "promptJa": "交番で おまわりさんに 道を 教えて ＿＿＿＿。",
+        "options": [
+          "くれました",
+          "やりました",
+          "もらいました",
+          "あげました"
+        ],
+        "correctAnswer": "もらいました",
+        "explanationId": "Pemberi bantuan ditandai dengan partikel 「に」 (おまわりさんに), sehingga kalimat menggunakan sudut pandang penerima 「〜てもらいました」."
+      },
+      {
+        "promptJa": "「パーティーは どうでしたか。」「＿＿＿＿り ＿＿＿＿りして、とても 楽しかったです。」",
+        "options": [
+          "歌い／おどり",
+          "歌った／おどった",
+          "歌って／おどって",
+          "歌う／おどる"
+        ],
+        "correctAnswer": "歌った／おどった",
+        "explanationId": "Pola 「V-たり V-たり する」 menggunakan bentuk lampau biasa (bentuk-た): 歌ったり、おどったりして."
+      },
+      {
+        "promptJa": "「薬を ＿＿＿＿ら どう？」「うん、そうするよ。」",
+        "options": [
+          "飲んで",
+          "飲む",
+          "飲みた",
+          "飲んだ"
+        ],
+        "correctAnswer": "飲んだ",
+        "explanationId": "Pola saran 「V-たら どう」 menggunakan bentuk-た + ら (飲んだら)."
+      },
+      {
+        "promptJa": "「明日、病院へ 一人で 行きますか。」「いいえ、山田さんに 送って ＿＿＿＿ます。」",
+        "options": [
+          "くれ",
+          "あげ",
+          "もらい",
+          "やり"
+        ],
+        "correctAnswer": "もらい",
+        "explanationId": "Karena pemberi bantuan ditandai 「に」 (山田さんに), pembicara menerima bantuan tersebut sehingga memakai 「送ってもらいます」."
+      },
+      {
+        "promptJa": "来週、横浜 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ なりました。",
+        "options": [
+          "に",
+          "こと",
+          "へ",
+          "引っこす"
+        ],
+        "correctAnswer": "こと",
+        "explanationId": "Susunan kalimat lengkap: 「来週、横浜 へ(3) 引っこす(4) こと(2★) に(1) なりました。」 Urutan: 3→4→2→1. Pola 「V-る + ことに なる」 menyatakan keputusan/ketetapan."
+      },
+      {
+        "promptJa": "雨 ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ あります。",
+        "options": [
+          "明日の",
+          "は",
+          "でも",
+          "試合"
+        ],
+        "correctAnswer": "明日の",
+        "explanationId": "Susunan kalimat lengkap: 「雨 でも(3) 明日の(1★) 試合(4) は(2) あります。」 Urutan: 3→1→4→2. 「でも」 berarti 'meskipun/walaupun hujan'."
+      },
+      {
+        "promptJa": "コップは まだ ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ おいて ください。",
+        "options": [
+          "から",
+          "して",
+          "そのままに",
+          "使います"
+        ],
+        "correctAnswer": "そのままに",
+        "explanationId": "Susunan kalimat lengkap: 「コップは まだ 使います(4) から(1) そのままに(3★) して(2) おいて ください。」 Urutan: 4→1→3→2. 「そのままにしておく」 berarti 'biarkan saja seperti itu'."
+      },
+      {
+        "promptJa": "バス停 ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ よ。",
+        "options": [
+          "間に合いません",
+          "走って",
+          "まで",
+          "も"
+        ],
+        "correctAnswer": "走って",
+        "explanationId": "Susunan kalimat lengkap: 「バス停 まで(3) 走って(2★) も(4) 間に合いません(1) よ。」 Urutan: 3→2→4→1. Pola 「V-ても」 berarti 'meskipun berlari pun tidak akan sempat'."
+      },
+      {
+        "promptJa": "「明日、マリアさん 来る？」「わからない。電話して ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ みよう。」",
+        "options": [
+          "か",
+          "聞いて",
+          "来る",
+          "どうか"
+        ],
+        "correctAnswer": "か",
+        "explanationId": "Susunan kalimat lengkap: 「電話して 来る(3) か(1★) どうか(4) 聞いて(2) みよう。」 Urutan: 3→1→4→2. 「来るかどうか聞いてみる」 berarti 'coba tanya apakah datang atau tidak'."
+      }
+    ]
+  },
+  {
+    "testNumber": 3,
+    "titleJa": "ふくしゅう問題 3（第9話〜第12話）",
+    "titleId": "Uji Ulang 3 (Bab 9–12)",
+    "questions": [
+      {
+        "promptJa": "名古屋空港への ＿＿＿＿ 方を 知っていますか。",
+        "options": [
+          "行く",
+          "行き",
+          "行った",
+          "行って"
+        ],
+        "correctAnswer": "行き",
+        "explanationId": "Pola 「V-ます (akar) + 方 (かた)」 berarti 'cara melakukan ~' (行き方 = cara pergi)."
+      },
+      {
+        "promptJa": "この くつは ＿＿＿＿ やすいです。",
+        "options": [
+          "はく",
+          "はか",
+          "はいて",
+          "はき"
+        ],
+        "correctAnswer": "はき",
+        "explanationId": "Pola 「V-ます (akar) + やすい」 berarti 'mudah untuk ~' (はきやすい = mudah/nyaman dipakai)."
+      },
+      {
+        "promptJa": "弟は マリアの お母さん ＿＿＿＿ お土産を もらいました。",
+        "options": [
+          "を",
+          "で",
+          "に",
+          "へ"
+        ],
+        "correctAnswer": "に",
+        "explanationId": "Dengan kata kerja 「もらう」, pihak pemberi ditandai partikel 「に」 (atau 「から」)."
+      },
+      {
+        "promptJa": "先生は ブラジルに ＿＿＿＿ ことが ありますか。",
+        "options": [
+          "おっしゃった",
+          "いらっしゃった",
+          "ごらんになった",
+          "めしあがった"
+        ],
+        "correctAnswer": "いらっしゃった",
+        "explanationId": "「いらっしゃる」 adalah bentuk hormat (sonkeigo) dari 「行く・来る・いる」. Cocok untuk menanyakan apakah guru pernah pergi ke Brasil."
+      },
+      {
+        "promptJa": "カメラを 買う ＿＿＿＿ 秋葉原が 安いですよ。",
+        "options": [
+          "なら",
+          "たら",
+          "ので",
+          "ば"
+        ],
+        "correctAnswer": "なら",
+        "explanationId": "Pola 「〜なら」 digunakan untuk memberi saran/rekomendasi berdasarkan topik atau niat lawan bicara ('kalau mau beli kamera, Akihabara murah')."
+      },
+      {
+        "promptJa": "たくさん 食べて おなかが いっぱい ＿＿＿＿、まだ 食べたいです。",
+        "options": [
+          "だから",
+          "なので",
+          "なのに",
+          "だのに"
+        ],
+        "correctAnswer": "なのに",
+        "explanationId": "Pola pertentangan 「〜のに」 ('padahal sudah kenyang, tapi masih ingin makan'). Untuk kata benda/sifat-na sebelum のに memakai な (いっぱい + なのに)."
+      },
+      {
+        "promptJa": "貯金が たくさん ＿＿＿＿、オートバイを 買います。",
+        "options": [
+          "あれば",
+          "あるば",
+          "あってなら",
+          "あたら"
+        ],
+        "correctAnswer": "あれば",
+        "explanationId": "Bentuk pengandaian 「〜ば」 dari kata kerja 「ある」 adalah 「あれば」 ('kalau punya banyak tabungan')."
+      },
+      {
+        "promptJa": "若い 人たちは パソコン ＿＿＿＿ ケータイ ＿＿＿＿ で 友だちに 連絡します。",
+        "options": [
+          "や／や",
+          "には／には",
+          "とも／とも",
+          "とか／とか"
+        ],
+        "correctAnswer": "とか／とか",
+        "explanationId": "Pola 「N1 とか N2 とか」 digunakan untuk menyebutkan contoh-contoh benda secara kasual ('seperti PC, ponsel, dll.')."
+      },
+      {
+        "promptJa": "「いらっしゃいませ。コーヒーは ホットと アイス、どちらに ＿＿＿＿ か。」",
+        "options": [
+          "しています",
+          "なさいます",
+          "お飲みします",
+          "ございます"
+        ],
+        "correctAnswer": "なさいます",
+        "explanationId": "「なさいます」 adalah bentuk hormat (sonkeigo) dari 「します」 ('memilih yang mana?')."
+      },
+      {
+        "promptJa": "「のり子さん、おいしい クッキーが 焼いて ＿＿＿＿ よ。」",
+        "options": [
+          "います",
+          "おきます",
+          "あります",
+          "おります"
+        ],
+        "correctAnswer": "あります",
+        "explanationId": "Pola 「N が + V-て + あります」 menyatakan hasil dari suatu tindakan yang sengaja dilakukan ('kue kering sudah selesai dipanggang dan tersedia')."
+      },
+      {
+        "promptJa": "図書館で ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿、ありませんでした。",
+        "options": [
+          "が",
+          "本を",
+          "みました",
+          "探して"
+        ],
+        "correctAnswer": "探して",
+        "explanationId": "Susunan kalimat lengkap: 「図書館で 本を(2) 探して(4★) みました(3) が(1)、ありませんでした。」 Urutan: 2→4→3→1. Pola 「〜てみる」 berarti 'mencoba mencari'."
+      },
+      {
+        "promptJa": "先生、 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ ありますか。",
+        "options": [
+          "めしあがったこと",
+          "を",
+          "が",
+          "タイ料理"
+        ],
+        "correctAnswer": "めしあがったこと",
+        "explanationId": "Susunan kalimat lengkap: 「先生、タイ料理(4) を(2) めしあがったこと(1★) が(3) ありますか。」 Urutan: 4→2→1→3. 「めしあがる」 adalah bentuk hormat dari 「食べる」."
+      },
+      {
+        "promptJa": "手が ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 持って 1時間 歩いた。",
+        "options": [
+          "を",
+          "のに",
+          "重い 荷物",
+          "いたい"
+        ],
+        "correctAnswer": "いたい",
+        "explanationId": "Susunan kalimat lengkap: 「手が いたい(4★) のに(2) 重い 荷物(3) を(1) 持って 1時間 歩いた。」 Urutan: 4→2→3→1. 「のに」 berarti 'padahal tangan sakit'."
+      },
+      {
+        "promptJa": "あの セーター、赤くて ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ ね。",
+        "options": [
+          "から",
+          "買いたい",
+          "安ければ",
+          "きれいだ"
+        ],
+        "correctAnswer": "買いたい",
+        "explanationId": "Susunan kalimat lengkap: 「あの セーター、赤くて きれいだ(4) から(1) 安ければ(3) 買いたい(2★) ね。」 Urutan: 4→1→3→2."
+      },
+      {
+        "promptJa": "かぎは ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ あります。",
+        "options": [
+          "置いて",
+          "に",
+          "上",
+          "テーブルの"
+        ],
+        "correctAnswer": "テーブルの",
+        "explanationId": "Susunan kalimat lengkap: 「かぎは テーブルの(4★) 上(3) に(2) 置いて(1) あります。」 Urutan: 4→3→2→1."
+      }
+    ]
+  },
+  {
+    "testNumber": 4,
+    "titleJa": "ふくしゅう問題 4（第13話〜第16話）",
+    "titleId": "Uji Ulang 4 (Bab 13–16)",
+    "questions": [
+      {
+        "promptJa": "「たくさん パンを 買いましたね。」「ええ、この店の パンは とても ＿＿＿＿ です。」",
+        "options": [
+          "おいしくて",
+          "おいしいなので",
+          "おいしいん",
+          "おいしいで"
+        ],
+        "correctAnswer": "おいしいん",
+        "explanationId": "Pola 「〜んです」 digunakan untuk memberi penjelasan atau alasan ('soalnya roti toko ini sangat enak'). Kata sifat-i langsung diikuti 「んです」."
+      },
+      {
+        "promptJa": "あなたは どのくらい 漢字が ＿＿＿＿ か。",
+        "options": [
+          "読む",
+          "読めます",
+          "読みます",
+          "読まない"
+        ],
+        "correctAnswer": "読めます",
+        "explanationId": "Menanyakan kemampuan ('bisa membaca berapa banyak kanji?') menggunakan bentuk potensial 「読めます」 dengan partikel 「が」."
+      },
+      {
+        "promptJa": "週に3回なら ＿＿＿＿ ことが できます。",
+        "options": [
+          "働く",
+          "働いて",
+          "働き",
+          "働いた"
+        ],
+        "correctAnswer": "働く",
+        "explanationId": "Pola kemampuan 「V-る + ことが できます」 menggunakan bentuk kamus (働く)."
+      },
+      {
+        "promptJa": "たくさん ありますね。どれ ＿＿＿＿ 一つ もらっても いいですか。",
+        "options": [
+          "が",
+          "は",
+          "か",
+          "と"
+        ],
+        "correctAnswer": "か",
+        "explanationId": "Kata tanya + 「か」 (どれか) berarti 'salah satu / yang mana saja'."
+      },
+      {
+        "promptJa": "うちに ＿＿＿＿ と、だれも いなかった。",
+        "options": [
+          "帰る",
+          "帰って",
+          "帰った",
+          "帰り"
+        ],
+        "correctAnswer": "帰る",
+        "explanationId": "Pola 「V-る + と」 untuk menyatakan kejadian tak terduga atau penemuan setelah melakukan suatu aksi ('begitu pulang ke rumah, tidak ada siapa-siapa')."
+      },
+      {
+        "promptJa": "3時の チャイムが ＿＿＿＿、少し 休んで ください。",
+        "options": [
+          "なって",
+          "なると",
+          "なったら",
+          "なるなら"
+        ],
+        "correctAnswer": "なったら",
+        "explanationId": "Karena kalimat utama berupa permintaan (〜てください), tidak boleh memakai 「〜と」; gunakan 「〜たら」 (なったら)."
+      },
+      {
+        "promptJa": "熱が ある ときは、お風呂に ＿＿＿＿ ほうが いいでしょう。",
+        "options": [
+          "入らない",
+          "入らなかった",
+          "入らなくて",
+          "入らなければ"
+        ],
+        "correctAnswer": "入らない",
+        "explanationId": "Pola nasihat negatif 「V-ない + ほうが いい」 berarti 'sebaiknya tidak masuk ke bak mandi'."
+      },
+      {
+        "promptJa": "先週 電話で 話したので、佐藤さんは そのことを 知っている ＿＿＿＿ です。",
+        "options": [
+          "なら",
+          "もの",
+          "こと",
+          "はず"
+        ],
+        "correctAnswer": "はず",
+        "explanationId": "Pola 「〜はず です」 menyatakan keyakinan logis berdasarkan alasan/bukti ('seharusnya Sato sudah tahu')."
+      },
+      {
+        "promptJa": "A「バスが なかなか 来ませんね。」 B「歩いた ほうが ＿＿＿＿ ね。」",
+        "options": [
+          "早い はずが ない",
+          "早い かもしれません",
+          "早く しましょう",
+          "早い ように する"
+        ],
+        "correctAnswer": "早い かもしれません",
+        "explanationId": "「〜かもしれません」 berarti 'mungkin ~' ('mungkin lebih cepat kalau berjalan kaki')."
+      },
+      {
+        "promptJa": "A「お昼は 毎日 カップラーメン ですか。体に よくないですね。」 B「そうですね。これから お弁当を ＿＿＿＿。」",
+        "options": [
+          "つくるように なります",
+          "つくるように します",
+          "つくって そうです",
+          "つくる ことを します"
+        ],
+        "correctAnswer": "つくるように します",
+        "explanationId": "Pola 「V-る + ように します」 berarti 'berusaha untuk melakukan ~ / membiasakan diri melakukan ~'."
+      },
+      {
+        "promptJa": "駅 ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 10分 かかります。",
+        "options": [
+          "だ",
+          "と",
+          "まで",
+          "自転車"
+        ],
+        "correctAnswer": "と",
+        "explanationId": "Susunan kalimat lengkap: 「駅 まで(3) 自転車(4) だ(1) と(2★) 10分 かかります。」 Urutan: 3→4→1→2. 「自転車だと」 berarti 'kalau naik sepeda'."
+      },
+      {
+        "promptJa": "カルロスは ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ はずが ないよ。",
+        "options": [
+          "遅れる",
+          "サッカーが",
+          "試合に",
+          "大好きだから"
+        ],
+        "correctAnswer": "試合に",
+        "explanationId": "Susunan kalimat lengkap: 「カルロスは サッカーが(2) 大好きだから(4) 試合に(3★) 遅れる(1) はずが ないよ。」 Urutan: 2→4→3→1."
+      },
+      {
+        "promptJa": "だれ ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 落としませんでしたか？",
+        "options": [
+          "を",
+          "か",
+          "ボールペン",
+          "この"
+        ],
+        "correctAnswer": "この",
+        "explanationId": "Susunan kalimat lengkap: 「だれ か(2) この(4★) ボールペン(3) を(1) 落としませんでしたか？」 Urutan: 2→4→3→1. 「だれか」 berarti 'seseorang'."
+      },
+      {
+        "promptJa": "A：「私は この仕事が したいです。」 B：「では、明日、日本語で ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ ますか。」 A：「はい わかりました。持ってきます。」",
+        "options": [
+          "こられ",
+          "持って",
+          "書いて",
+          "履歴書を"
+        ],
+        "correctAnswer": "こられ",
+        "explanationId": "Susunan kalimat lengkap: 「日本語で 履歴書を(4) 書いて(3) 持って(2) こられ(1★) ますか。」 Urutan: 4→3→2→1. Bentuk potensial dari 持ってくる adalah 持ってこられる."
+      },
+      {
+        "promptJa": "ビザが ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ を します。",
+        "options": [
+          "予約",
+          "来週",
+          "飛行機の",
+          "下りたら"
+        ],
+        "correctAnswer": "飛行機の",
+        "explanationId": "Susunan kalimat lengkap: 「ビザが 下りたら(4) 来週(2) 飛行機の(3★) 予約(1) を します。」 Urutan: 4→2→3→1 (atau 2→4→3→1 juga benar)."
+      }
+    ]
+  },
+  {
+    "testNumber": 5,
+    "titleJa": "ふくしゅう問題 5（第17話〜第20話）",
+    "titleId": "Uji Ulang 5 (Bab 17–20)",
+    "questions": [
+      {
+        "promptJa": "来週の 会議に ＿＿＿＿ いいですか。",
+        "options": [
+          "出ないも",
+          "出るも",
+          "出なくても",
+          "出てるも"
+        ],
+        "correctAnswer": "出なくても",
+        "explanationId": "Pola 「V-なくても いいです」 berarti 'tidak melakukan ~ pun tidak apa-apa' (boleh tidak hadir di rapat minggu depan)."
+      },
+      {
+        "promptJa": "「どこへ 行きますか。」「スーパーへ たまごを ＿＿＿＿ に 行きます。」",
+        "options": [
+          "買って",
+          "買い",
+          "買う",
+          "買った"
+        ],
+        "correctAnswer": "買い",
+        "explanationId": "Pola tujuan pergerakan 「V-ます (akar) + に 行く」 (pergi untuk membeli telur)."
+      },
+      {
+        "promptJa": "昨日も 隣の 部屋が ＿＿＿＿ て ねられなかった。",
+        "options": [
+          "うるさく",
+          "うるさい",
+          "うるさ",
+          "うるさかっ"
+        ],
+        "correctAnswer": "うるさく",
+        "explanationId": "Bentuk-て dari kata sifat-i untuk menyatakan sebab adalah 「〜くて」 (うるさい → うるさくて)."
+      },
+      {
+        "promptJa": "「先生、明日 研究室に ＿＿＿＿ も いいですか。」「ええ、どうぞ。」",
+        "options": [
+          "ごらん",
+          "いらっしゃい",
+          "うかがって",
+          "拝見"
+        ],
+        "correctAnswer": "うかがって",
+        "explanationId": "「うかがう」 adalah bentuk merendah (kenjōgo) dari 「行く・来る・聞く」 saat pembicara mengunjungi guru."
+      },
+      {
+        "promptJa": "「さようなら」も ＿＿＿＿ ずに 帰りました。",
+        "options": [
+          "言う",
+          "言った",
+          "言って",
+          "言わ"
+        ],
+        "correctAnswer": "言わ",
+        "explanationId": "Pola 「V-ない (tanpa ない) + ずに」 berarti 'tanpa melakukan ~' (言わない → 言わずに)."
+      },
+      {
+        "promptJa": "名前を 呼ばれた 方は こちらに お ＿＿＿＿ になって、お待ちください。",
+        "options": [
+          "入って",
+          "入て",
+          "入り",
+          "入った"
+        ],
+        "correctAnswer": "入り",
+        "explanationId": "Pola hormat 「お + V-ます (akar) + に なる」 (お入りになって)."
+      },
+      {
+        "promptJa": "「その アパートは 駅から 近い ＿＿＿＿ ？」「ううん、遠いんだ。」",
+        "options": [
+          "だ",
+          "へ",
+          "よ",
+          "の"
+        ],
+        "correctAnswer": "の",
+        "explanationId": "「〜の？」 di akhir kalimat tanya kasual berfungsi sama seperti 「〜んですか」 untuk meminta konfirmasi/penjelasan."
+      },
+      {
+        "promptJa": "のり子さんは ＿＿＿＿ みんなに 人気が あります。",
+        "options": [
+          "親切な",
+          "親切だ",
+          "親切と",
+          "親切で"
+        ],
+        "correctAnswer": "親切で",
+        "explanationId": "Bentuk sambung kata sifat-na untuk menyatakan sebab/alasan adalah 「〜で」 (親切で)."
+      },
+      {
+        "promptJa": "ここに 自転車を ＿＿＿＿ いけません。",
+        "options": [
+          "止めては",
+          "止めでは",
+          "止めたは",
+          "止めたいは"
+        ],
+        "correctAnswer": "止めては",
+        "explanationId": "Pola larangan 「V-ては いけません」 berarti 'tidak boleh ~'."
+      },
+      {
+        "promptJa": "「のり子さんが 言ってたけど この 映画、 ＿＿＿＿ そうだよ。」「そう。見たいね。」",
+        "options": [
+          "おもしろくて",
+          "おもしろく",
+          "おもしろい",
+          "おもしろいだ"
+        ],
+        "correctAnswer": "おもしろい",
+        "explanationId": "Pola kabar burung 「〜そうです」 ('katanya ~') menggunakan bentuk biasa (おもしろい + そうだよ)."
+      },
+      {
+        "promptJa": "窓を 開けた まま ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ かぜを ひいた。",
+        "options": [
+          "から",
+          "ねて",
+          "朝まで",
+          "しまった"
+        ],
+        "correctAnswer": "ねて",
+        "explanationId": "Susunan kalimat lengkap: 「窓を 開けた まま 朝まで(3) ねて(2★) しまった(4) から(1) かぜを ひいた。」 Urutan: 3→2→4→1."
+      },
+      {
+        "promptJa": "「ちょっと ＿★＿ ＿＿＿、 ＿＿＿ ＿＿＿ ですか。」「いいえ、あちらです。」",
+        "options": [
+          "おたずねします",
+          "が",
+          "こちらの ほう",
+          "駅は"
+        ],
+        "correctAnswer": "おたずねします",
+        "explanationId": "Susunan kalimat lengkap: 「ちょっと おたずねします(1★) が(2)、駅は(4) こちらの ほう(3) ですか。」 Urutan: 1→2→4→3."
+      },
+      {
+        "promptJa": "この 道 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ あります。",
+        "options": [
+          "行く",
+          "と",
+          "を",
+          "駅が"
+        ],
+        "correctAnswer": "と",
+        "explanationId": "Susunan kalimat lengkap: 「この 道 を(3) 行く(1) と(2★) 駅が(4) あります。」 Urutan: 3→1→2→4."
+      },
+      {
+        "promptJa": "友だちと ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ です。",
+        "options": [
+          "行く",
+          "音楽を",
+          "つもり",
+          "聞きに"
+        ],
+        "correctAnswer": "聞きに",
+        "explanationId": "Susunan kalimat lengkap: 「友だちと 音楽を(2) 聞きに(4★) 行く(1) つもり(3) です。」 Urutan: 2→4→1→3."
+      },
+      {
+        "promptJa": "＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ なりません。",
+        "options": [
+          "いなければ",
+          "いつも",
+          "持って",
+          "外国人登録証は"
+        ],
+        "correctAnswer": "持って",
+        "explanationId": "Susunan kalimat lengkap: 「外国人登録証は(4) いつも(2) 持って(3★) いなければ(1) なりません。」 Urutan: 4→2→3→1 (atau 2→4→3→1 juga benar)."
+      }
+    ]
+  },
+  {
+    "testNumber": 6,
+    "titleJa": "ふくしゅう問題 6（第21話〜第24話）",
+    "titleId": "Uji Ulang 6 (Bab 21–24)",
+    "questions": [
+      {
+        "promptJa": "暑いですねえ。冷たい コーヒー ＿＿＿＿ いかがですか。",
+        "options": [
+          "でも",
+          "までに",
+          "ほど",
+          "ごろ"
+        ],
+        "correctAnswer": "でも",
+        "explanationId": "Partikel 「でも」 setelah kata benda digunakan saat menawarkan/menyarankan sesuatu sebagai contoh ('kopi dingin misalnya, bagaimana?')."
+      },
+      {
+        "promptJa": "「いつ 国へ 帰るんですか。」「今年は ＿＿＿＿ ことに しました。」",
+        "options": [
+          "帰れない",
+          "帰らないで",
+          "帰らない",
+          "帰らなくて"
+        ],
+        "correctAnswer": "帰らない",
+        "explanationId": "Pola keputusan pribadi 「V-る / V-ない + ことに する」 ('memutuskan untuk tidak pulang tahun ini')."
+      },
+      {
+        "promptJa": "天気予報で「晴れるでしょう。」 ＿＿＿＿ いたから 自転車で 行きます。",
+        "options": [
+          "と言う",
+          "と言て",
+          "と言った",
+          "と言って"
+        ],
+        "correctAnswer": "と言って",
+        "explanationId": "Pola kutipan sedang berlangsung/hasil 「〜と 言って いた」 (bentuk-て dari 言う adalah 言って)."
+      },
+      {
+        "promptJa": "あの アパートは 新しいから、家賃が ＿＿＿＿ だろうなあ。",
+        "options": [
+          "高くも",
+          "高くて",
+          "高い",
+          "高く"
+        ],
+        "correctAnswer": "高い",
+        "explanationId": "Pola dugaan 「〜だろう」 setelah kata sifat-i menggunakan bentuk biasa (高い + だろう)."
+      },
+      {
+        "promptJa": "プールで ＿＿＿＿ あと、いつも ジュースを 飲みます。",
+        "options": [
+          "泳いで",
+          "泳いだ",
+          "泳ぐの",
+          "泳ぐ"
+        ],
+        "correctAnswer": "泳いだ",
+        "explanationId": "Pola 「V-た + あと」 berarti 'setelah melakukan ~' (泳いだあと)."
+      },
+      {
+        "promptJa": "「どうして 休んだんですか。」「ごめんなさい。昨日 ＿＿＿＿ を わすれました。おなかが いたかったんです。」",
+        "options": [
+          "連絡するの",
+          "連絡したの",
+          "連絡の",
+          "連絡での"
+        ],
+        "correctAnswer": "連絡するの",
+        "explanationId": "Nominalisasi kata kerja menggunakan 「V-る + の」 agar bisa diikuti partikel 「を」 (連絡するのをわすれました = lupa menghubungi)."
+      },
+      {
+        "promptJa": "今日は、昨日 ＿＿＿＿ ずっと 寒いです。",
+        "options": [
+          "より",
+          "ほど",
+          "まで",
+          "くらい"
+        ],
+        "correctAnswer": "より",
+        "explanationId": "Partikel perbandingan 「より」 berarti 'daripada' ('hari ini jauh lebih dingin daripada kemarin')."
+      },
+      {
+        "promptJa": "私の 仕事は いそがしいですが、彼の 仕事は このごろ ＿＿＿＿ ようです。",
+        "options": [
+          "ひま",
+          "ひまな",
+          "ひまに",
+          "ひまだ"
+        ],
+        "correctAnswer": "ひまな",
+        "explanationId": "Pola dugaan berdasarkan pengamatan 「〜ようだ」 setelah kata sifat-na memakai 「な」 (ひまなようです)."
+      },
+      {
+        "promptJa": "東京から 大阪へは 新幹線より 飛行機の ほう ＿＿＿＿ 安いです。",
+        "options": [
+          "も",
+          "より",
+          "が",
+          "で"
+        ],
+        "correctAnswer": "が",
+        "explanationId": "Pola perbandingan 「A より B の ほう が 〜」 ('B lebih ~ daripada A')."
+      },
+      {
+        "promptJa": "雪が ＿＿＿＿ ために 道路が すべりやすく なっていますから、注意して ください。",
+        "options": [
+          "降ろう",
+          "降って",
+          "降り",
+          "降った"
+        ],
+        "correctAnswer": "降った",
+        "explanationId": "Pola sebab-akibat 「〜ために」 menggunakan bentuk biasa; karena salju sudah turun membuat jalan licin, gunakan bentuk lampau 「降った」."
+      },
+      {
+        "promptJa": "お土産 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ いこう。",
+        "options": [
+          "に",
+          "買って",
+          "でも",
+          "ケーキ"
+        ],
+        "correctAnswer": "でも",
+        "explanationId": "Susunan kalimat lengkap: 「お土産 に(1) ケーキ(4) でも(3★) 買って(2) いこう。」 Urutan: 1→4→3→2."
+      },
+      {
+        "promptJa": "今年の 夏は ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ です。",
+        "options": [
+          "ハワイ",
+          "つもり",
+          "へ",
+          "行く"
+        ],
+        "correctAnswer": "行く",
+        "explanationId": "Susunan kalimat lengkap: 「今年の 夏は ハワイ(1) へ(3) 行く(4★) つもり(2) です。」 Urutan: 1→3→4→2."
+      },
+      {
+        "promptJa": "ねる ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 読みます。",
+        "options": [
+          "本や",
+          "などを",
+          "新聞",
+          "まえに"
+        ],
+        "correctAnswer": "本や",
+        "explanationId": "Susunan kalimat lengkap: 「ねる まえに(4) 本や(1★) 新聞(3) などを(2) 読みます。」 Urutan: 4→1→3→2."
+      },
+      {
+        "promptJa": "店で ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ なかった。",
+        "options": [
+          "買おうと",
+          "したら",
+          "もう",
+          "ゲームソフトを"
+        ],
+        "correctAnswer": "したら",
+        "explanationId": "Susunan kalimat lengkap: 「店で ゲームソフトを(4) 買おうと(1) したら(2★) もう(3) なかった。」 Urutan: 4→1→2→3. 「〜ようとしたら」 berarti 'ketika hendak membeli'."
+      },
+      {
+        "promptJa": "台風の ＿★＿ ＿＿＿ ＿＿＿ ＿＿＿ 倒れました。",
+        "options": [
+          "家",
+          "木や",
+          "ために",
+          "が"
+        ],
+        "correctAnswer": "ために",
+        "explanationId": "Susunan kalimat lengkap: 「台風の ために(3★) 木や(2) 家(1) が(4) 倒れました。」 Urutan: 3→2→1→4."
+      }
+    ]
+  },
+  {
+    "testNumber": 7,
+    "titleJa": "ふくしゅう問題 7（第25話〜第28話）",
+    "titleId": "Uji Ulang 7 (Bab 25–28)",
+    "questions": [
+      {
+        "promptJa": "友だちに 引っこしの 手伝いを ＿＿＿＿ ました。",
+        "options": [
+          "頼む",
+          "頼まれ",
+          "頼められ",
+          "頼まられ"
+        ],
+        "correctAnswer": "頼まれ",
+        "explanationId": "Kalimat pasif (受身): 頼む → 頼まれる ('diminta bantuan pindahan oleh teman')."
+      },
+      {
+        "promptJa": "お医者さんは、一日3回 薬を ＿＿＿＿ ように 言いました。",
+        "options": [
+          "飲んで",
+          "飲んだ",
+          "飲む",
+          "飲もう"
+        ],
+        "correctAnswer": "飲む",
+        "explanationId": "Pola menyampaikan instruksi/pesan tidak langsung 「V-る + ように 言う」 ('dokter menyuruh agar minum obat 3 kali sehari')."
+      },
+      {
+        "promptJa": "もう 12時 ですよ。早く ＿＿＿＿ なさい。",
+        "options": [
+          "ねる",
+          "ね",
+          "ねた",
+          "ねれ"
+        ],
+        "correctAnswer": "ね",
+        "explanationId": "Pola perintah halus 「V-ます (akar) + なさい」. Dari ねます → ねなさい."
+      },
+      {
+        "promptJa": "この 本は、あさって まで ＿＿＿＿ 返して ください。",
+        "options": [
+          "に",
+          "へ",
+          "も",
+          "を"
+        ],
+        "correctAnswer": "に",
+        "explanationId": "Partikel 「までに」 menunjukkan batas waktu paling lambat untuk suatu tindakan selesai ('tolong kembalikan paling lambat lusa')."
+      },
+      {
+        "promptJa": "家族からの 電話が いつも 彼女を 元気 ＿＿＿＿ くれる。",
+        "options": [
+          "して",
+          "がして",
+          "にして",
+          "をして"
+        ],
+        "correctAnswer": "にして",
+        "explanationId": "Pola 「N / Kata sifat-na + に する」 berarti 'membuat jadi ~' ('membuatnya jadi bersemangat')."
+      },
+      {
+        "promptJa": "私が 卒業した 小学校は 80年前に ＿＿＿＿ ました。",
+        "options": [
+          "建たされ",
+          "建たれ",
+          "建てれ",
+          "建てられ"
+        ],
+        "correctAnswer": "建てられ",
+        "explanationId": "Kalimat pasif untuk bangunan/objek: 建てる → 建てられる ('dibangun 80 tahun lalu')."
+      },
+      {
+        "promptJa": "バスの 窓から 海や 山 ＿＿＿＿ 見えて、景色が きれいです。",
+        "options": [
+          "を",
+          "に",
+          "へ",
+          "が"
+        ],
+        "correctAnswer": "が",
+        "explanationId": "Kata kerja 「見える」 (terlihat secara alami) menggunakan partikel 「が」 untuk objeknya."
+      },
+      {
+        "promptJa": "「富士山に のぼりたいなあ。」「のぼるのは ＿＿＿＿ らしいよ。」",
+        "options": [
+          "大変だ",
+          "大変な",
+          "大変",
+          "大変に"
+        ],
+        "correctAnswer": "大変",
+        "explanationId": "Pola kabar burung 「〜らしい」 setelah kata sifat-na langsung ditempel tanpa 「だ」 maupun 「な」 (大変らしいよ)."
+      },
+      {
+        "promptJa": "子どもの ころ、母に きらいな 野菜を ＿＿＿＿ られました。",
+        "options": [
+          "食べさせ",
+          "食べらせ",
+          "食べさせて",
+          "食べられ"
+        ],
+        "correctAnswer": "食べさせ",
+        "explanationId": "Bentuk kausatif-pasif (使役受身) dari 食べる adalah 食べさせられる ('dipaksa makan oleh ibu')."
+      },
+      {
+        "promptJa": "今日は 先生 ＿＿＿＿ おこられたり、電車の 中で 足 ＿＿＿＿ ふまれたり、ひどい 一日 だった。",
+        "options": [
+          "が／を",
+          "に／を",
+          "を／に",
+          "を／を"
+        ],
+        "correctAnswer": "に／を",
+        "explanationId": "Dalam kalimat pasif: pelaku ditandai 「に」 (先生に おこられたり) dan bagian tubuh/milik yang terkena dampak ditandai 「を」 (足を ふまれたり)."
+      },
+      {
+        "promptJa": "明日、 ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ ください。",
+        "options": [
+          "休ませて",
+          "あります",
+          "用事が",
+          "から"
+        ],
+        "correctAnswer": "あります",
+        "explanationId": "Susunan kalimat lengkap: 「明日、用事が(3) あります(2★) から(4) 休ませて(1) ください。」 Urutan: 3→2→4→1. 「休ませてください」 adalah bentuk kausatif untuk meminta izin libur."
+      },
+      {
+        "promptJa": "「もしもし カルロス？ もう 着きましたか。」「はい、 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ です。」",
+        "options": [
+          "成田空港に",
+          "今",
+          "ところ",
+          "着いた"
+        ],
+        "correctAnswer": "着いた",
+        "explanationId": "Susunan kalimat lengkap: 「はい、今(2) 成田空港に(1) 着いた(4★) ところ(3) です。」 Urutan: 2→1→4→3 (atau 1→2→4→3). Pola 「V-た + ところ」 berarti 'baru saja tiba'. (Catatan: kunci buku mencetak angka 3, namun di urutan 2→1→4→3 posisi ★ ke-3 ditempati 「着いた」)."
+      },
+      {
+        "promptJa": "「日本の 生活は どうですか。」「もう 慣れましたが、 ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ です。」",
+        "options": [
+          "ので",
+          "さびしい",
+          "いない",
+          "友だちが"
+        ],
+        "correctAnswer": "ので",
+        "explanationId": "Susunan kalimat lengkap: 「友だちが(4) いない(3) ので(1★) さびしい(2) です。」 Urutan: 4→3→1→2."
+      },
+      {
+        "promptJa": "カルロスの ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿、だいじょうぶかなあ。",
+        "options": [
+          "よ",
+          "らしい",
+          "お母さんが",
+          "入院した"
+        ],
+        "correctAnswer": "らしい",
+        "explanationId": "Susunan kalimat lengkap: 「カルロスの お母さんが(3) 入院した(4) らしい(2★) よ(1)、だいじょうぶかなあ。」 Urutan: 3→4→2→1."
+      },
+      {
+        "promptJa": "みんなの ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿、ちょっと はずかしかった。",
+        "options": [
+          "に",
+          "先生",
+          "ほめられて",
+          "前で"
+        ],
+        "correctAnswer": "に",
+        "explanationId": "Susunan kalimat lengkap: 「みんなの 前で(4) 先生(2) に(1★) ほめられて(3)、ちょっと はずかしかった。」 Urutan: 4→2→1→3."
+      }
+    ]
+  },
+  {
+    "testNumber": 8,
+    "titleJa": "ふくしゅう問題 8（第29話〜第32話）",
+    "titleId": "Uji Ulang 8 (Bab 29–32)",
+    "questions": [
+      {
+        "promptJa": "私は 店長に「遅刻 ＿＿＿＿」と おこられました。",
+        "options": [
+          "したら",
+          "するな",
+          "しな",
+          "しろ"
+        ],
+        "correctAnswer": "するな",
+        "explanationId": "Bentuk larangan keras 「V-る + な」 berarti 'jangan ~!' (遅刻するな = jangan terlambat!)."
+      },
+      {
+        "promptJa": "「美術館まで、駅から 何で 行きますか。」「私は、タクシー ＿＿＿＿ します。」",
+        "options": [
+          "を",
+          "が",
+          "に",
+          "は"
+        ],
+        "correctAnswer": "に",
+        "explanationId": "Pola pilihan/keputusan 「N + に する」 berarti 'memilih ~' ('saya pilih naik taksi')."
+      },
+      {
+        "promptJa": "マリア ＿＿＿＿ 明るい 色の 洋服だね。",
+        "options": [
+          "らしい",
+          "よう",
+          "ような",
+          "そうな"
+        ],
+        "correctAnswer": "らしい",
+        "explanationId": "Pola 「N + らしい」 berarti 'khas / mencerminkan sifat khas ~' ('baju berwarna cerah yang khas Maria')."
+      },
+      {
+        "promptJa": "「東京の 家賃は、高いね。」「そうだねえ。タイの バンコクも 高いけれど、ここ ＿＿＿＿ 高くないよ。」",
+        "options": [
+          "くらい",
+          "には",
+          "から",
+          "ほど"
+        ],
+        "correctAnswer": "ほど",
+        "explanationId": "Pola perbandingan negatif 「〜ほど 〜ない」 berarti 'tidak se-~ ini/itu' ('tidak semahal di sini')."
+      },
+      {
+        "promptJa": "＿＿＿＿ ばかり いないで、勉強しなさい。",
+        "options": [
+          "遊びて",
+          "遊んだ",
+          "遊んで",
+          "遊ぶで"
+        ],
+        "correctAnswer": "遊んで",
+        "explanationId": "Pola 「V-て + ばかり いる」 berarti 'hanya melakukan ~ melulu' (dengan nada kritik)."
+      },
+      {
+        "promptJa": "夕べは お酒を ＿＿＿＿ すぎて、今朝は 頭が いたいです。",
+        "options": [
+          "飲む",
+          "飲んで",
+          "飲み",
+          "飲んだ"
+        ],
+        "correctAnswer": "飲み",
+        "explanationId": "Pola berlebihan 「V-ます (akar) + すぎる」 (飲みすぎて = terlalu banyak minum)."
+      },
+      {
+        "promptJa": "つかれたので、明日は ゆっくり ＿＿＿＿ と 思います。",
+        "options": [
+          "休み",
+          "休んだ",
+          "休みて",
+          "休もう"
+        ],
+        "correctAnswer": "休もう",
+        "explanationId": "Pola niat/kehendak 「V-(よ)う + と 思う」 (休もうと思います = saya berencana beristirahat santai)."
+      },
+      {
+        "promptJa": "「秋の 京都に 行きたいね。」「そうだねえ。鈴木さんも ＿＿＿＿ がっていたよ。いっしょに どう？」",
+        "options": [
+          "行きたい",
+          "行きた",
+          "行く",
+          "行って"
+        ],
+        "correctAnswer": "行きた",
+        "explanationId": "Untuk menyatakan keinginan orang ketiga: 「V-たい (tanpa い) + がる」 → 行きたがる (行きたがっていたよ)."
+      },
+      {
+        "promptJa": "結婚 おめでとう。これから 二人で 楽しい 家庭を ＿＿＿＿ ください。",
+        "options": [
+          "つくっていって",
+          "つくるので",
+          "つくってきて",
+          "つくったら"
+        ],
+        "correctAnswer": "つくっていって",
+        "explanationId": "Pola 「V-て + いく」 menyatakan kelanjutan atau perkembangan mulai dari sekarang ke masa depan ('teruslah membangun keluarga yang bahagia')."
+      },
+      {
+        "promptJa": "財布の 中に 100円 ＿＿＿＿ ない。どこへも 行けない。",
+        "options": [
+          "だけ",
+          "しか",
+          "とか",
+          "ほど"
+        ],
+        "correctAnswer": "しか",
+        "explanationId": "Pola 「〜しか 〜ない」 berarti 'hanya ~ (dan tidak cukup)'. Selalu berpasangan dengan bentuk negatif."
+      },
+      {
+        "promptJa": "「旅行、どうだった？」「景色も ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 楽しかったです。」",
+        "options": [
+          "よくて",
+          "も",
+          "食べ物",
+          "とても"
+        ],
+        "correctAnswer": "も",
+        "explanationId": "Susunan kalimat lengkap: 「景色も 食べ物(3) も(2★) よくて(1) とても(4) 楽しかったです。」 Urutan: 3→2→1→4 (atau 3→2→4→1 juga benar)."
+      },
+      {
+        "promptJa": "この 部屋の ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ ですか。",
+        "options": [
+          "どれ",
+          "広さ",
+          "くらい",
+          "は"
+        ],
+        "correctAnswer": "くらい",
+        "explanationId": "Susunan kalimat lengkap: 「この 部屋の 広さ(2) は(4) どれ(1) くらい(3★) ですか。」 Urutan: 2→4→1→3. 「広さ」 adalah kata benda dari kata sifat 広い."
+      },
+      {
+        "promptJa": "「ちょっと 手伝って いただけませんか。」「ええ、 ＿＿＿ ＿★＿ ＿＿＿ ＿＿＿ 手伝います。」",
+        "options": [
+          "1時間",
+          "終わる",
+          "で",
+          "なら"
+        ],
+        "correctAnswer": "で",
+        "explanationId": "Susunan kalimat lengkap: 「ええ、1時間(1) で(3★) 終わる(2) なら(4) 手伝います。」 Urutan: 1→3→2→4. 「1時間で」 menunjukkan batas waktu penyelesaian."
+      },
+      {
+        "promptJa": "マリアさんが ＿＿＿ ＿＿＿ ＿＿＿ ＿★＿ 知っていますか。",
+        "options": [
+          "か",
+          "いつ",
+          "来た",
+          "日本に"
+        ],
+        "correctAnswer": "か",
+        "explanationId": "Susunan kalimat lengkap: 「マリアさんが 日本に(4) いつ(2) 来た(3) か(1★) 知っていますか。」 Urutan: 4→2→3→1 (atau 2→4→3→1 juga benar)."
+      },
+      {
+        "promptJa": "この 町では ＿＿＿ ＿＿＿ ＿★＿ ＿＿＿ 困っています。",
+        "options": [
+          "どんどん",
+          "ふえて",
+          "ごみが",
+          "きて"
+        ],
+        "correctAnswer": "ふえて",
+        "explanationId": "Susunan kalimat lengkap: 「この 町では ごみが(3) どんどん(1) ふえて(2★) きて(4) 困っています。」 Urutan: 3→1→2→4 (atau 1→3→2→4 juga benar). 「ふえてくる」 menyatakan perubahan yang terus meningkat hingga sekarang."
+      }
+    ]
+  }
+]

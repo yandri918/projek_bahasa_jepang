@@ -30,6 +30,10 @@ const NihongoChallengeYomuView = dynamic(
   () => import("@/components/NihongoChallengeYomuView").then((m) => m.NihongoChallengeYomuView),
   { loading: () => <p className="p-4 text-sm text-[#192741]/70">Memuat Yomu N4…</p> }
 );
+const NihongoChallengeMasteryView = dynamic(
+  () => import("@/components/NihongoChallengeMasteryView").then((m) => m.NihongoChallengeMasteryView),
+  { loading: () => <p className="p-4 text-sm text-[#192741]/70">Memuat Uji Ulang &amp; Tes Akhir…</p> }
+);
 
 const NC_DONE_KEY = "ai_sensei_nihongo_challenge_done_v1";
 
@@ -46,7 +50,7 @@ let cachedKanjiMap: Map<string, KanjiEntry> | null = null;
 
 export function NihongoChallengePanel() {
   const learning = useLearning();
-  const [bookMode, setBookMode] = useState<"kanji" | "bunpo" | "yomu">("bunpo");
+  const [bookMode, setBookMode] = useState<"kanji" | "bunpo" | "yomu" | "mastery">("bunpo");
   const [part, setPart] = useState<"N5" | "N4">("N4");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string>("nc-n4-01");
@@ -165,6 +169,7 @@ export function NihongoChallengePanel() {
         {[
           { id: "bunpo" as const, label: "Bunpo N4 · Tata Bahasa (32 Bab · 119 Pola)" },
           { id: "yomu" as const, label: "Yomu N4 · Bacaan (15 Bab · 32 Soal)" },
+          { id: "mastery" as const, label: "Uji Ulang & Tes Akhir (207 Soal)" },
           { id: "kanji" as const, label: "Kanji N5 & N4 (31 Bab · 310 Kanji)" },
         ].map((tab) => {
           const active = bookMode === tab.id;
@@ -187,6 +192,7 @@ export function NihongoChallengePanel() {
 
       {bookMode === "bunpo" && <NihongoChallengeBunpoView />}
       {bookMode === "yomu" && <NihongoChallengeYomuView />}
+      {bookMode === "mastery" && <NihongoChallengeMasteryView />}
 
       {bookMode === "kanji" && (
         <div className="space-y-5">

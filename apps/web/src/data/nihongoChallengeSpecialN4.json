@@ -1,0 +1,766 @@
+{
+  "jidoushiTadoushi": {
+    "pairs": [
+      {
+        "transitiveJa": "落とす",
+        "intransitiveJa": "落ちる",
+        "reading": "おとす / おちる",
+        "meaningId": "menjatuhkan (transitif) / jatuh (intransitif)",
+        "exampleJa": "あ、財布が落ちましたよ。",
+        "exampleId": "Eh, dompetnya jatuh lho."
+      },
+      {
+        "transitiveJa": "治す",
+        "intransitiveJa": "治る",
+        "reading": "なおす / なおる",
+        "meaningId": "menyembuhkan, memperbaiki / sembuh, pulih",
+        "exampleJa": "医者が病気を治す。／病気が治る。",
+        "exampleId": "Dokter menyembuhkan penyakit. / Penyakitnya sembuh."
+      },
+      {
+        "transitiveJa": "切る",
+        "intransitiveJa": "切れる",
+        "reading": "きる / きれる",
+        "meaningId": "memotong / terpotong, putus",
+        "exampleJa": "紙を切る。／ひもが切れる。",
+        "exampleId": "Memotong kertas. / Talinya putus."
+      },
+      {
+        "transitiveJa": "開ける",
+        "intransitiveJa": "開く",
+        "reading": "あける / あく",
+        "meaningId": "membuka / terbuka",
+        "exampleJa": "ドアを開ける。／ドアが開く。",
+        "exampleId": "Membuka pintu. / Pintunya terbuka."
+      },
+      {
+        "transitiveJa": "閉める",
+        "intransitiveJa": "閉まる",
+        "reading": "しめる / しまる",
+        "meaningId": "menutup / tertutup",
+        "exampleJa": "ドアが閉まります。ご注意ください。",
+        "exampleId": "Pintu akan tertutup. Harap berhati-hati."
+      },
+      {
+        "transitiveJa": "決める",
+        "intransitiveJa": "決まる",
+        "reading": "きめる / きまる",
+        "meaningId": "memutuskan / diputuskan, ditetapkan",
+        "exampleJa": "予定を決める。／予定が決まる。",
+        "exampleId": "Memutuskan jadwal. / Jadwal sudah ditetapkan."
+      },
+      {
+        "transitiveJa": "つける",
+        "intransitiveJa": "つく",
+        "reading": "つける / つく",
+        "meaningId": "menyalakan, menempelkan / menyala, menempel",
+        "exampleJa": "電気をつける。／電気がつく。",
+        "exampleId": "Menyalakan lampu. / Lampunya menyala."
+      },
+      {
+        "transitiveJa": "始める",
+        "intransitiveJa": "始まる",
+        "reading": "はじめる / はじまる",
+        "meaningId": "memulai / dimulai",
+        "exampleJa": "会議を始める。／会議が始まる。",
+        "exampleId": "Memulai rapat. / Rapatnya dimulai."
+      },
+      {
+        "transitiveJa": "変える",
+        "intransitiveJa": "変わる",
+        "reading": "かえる / かわる",
+        "meaningId": "mengubah / berubah",
+        "exampleJa": "時間を変える。／時間が変わる。",
+        "exampleId": "Mengubah waktu. / Waktunya berubah."
+      },
+      {
+        "transitiveJa": "出す",
+        "intransitiveJa": "出る",
+        "reading": "だす / でる",
+        "meaningId": "mengeluarkan / keluar",
+        "exampleJa": "ごみを出す。／部屋から出る。",
+        "exampleId": "Mengeluarkan sampah. / Keluar dari kamar."
+      },
+      {
+        "transitiveJa": "壊す",
+        "intransitiveJa": "壊れる",
+        "reading": "こわす / こわれる",
+        "meaningId": "merusak / rusak",
+        "exampleJa": "パソコンを壊す。／パソコンが壊れる。",
+        "exampleId": "Merusak komputer. / Komputernya rusak."
+      },
+      {
+        "transitiveJa": "割る",
+        "intransitiveJa": "割れる",
+        "reading": "わる / われる",
+        "meaningId": "memecahkan / pecah",
+        "exampleJa": "だれだ、ガラスを割ったのは？「すみません。ぼくが割りました。」",
+        "exampleId": "Siapa yang memecahkan kaca? 'Maaf, saya yang memecahkannya.'"
+      },
+      {
+        "transitiveJa": "消す",
+        "intransitiveJa": "消える",
+        "reading": "けす / きえる",
+        "meaningId": "mematikan, menghapus / padam, menghilang",
+        "exampleJa": "電気を消す。／電気が消える。",
+        "exampleId": "Mematikan lampu. / Lampunya padam."
+      },
+      {
+        "transitiveJa": "冷やす",
+        "intransitiveJa": "冷える",
+        "reading": "ひやす / ひえる",
+        "meaningId": "mendinginkan / menjadi dingin",
+        "exampleJa": "ビール、買ってきたから、冷蔵庫に入れて冷やしておいて。",
+        "exampleId": "Saya sudah beli bir, tolong masukkan ke kulkas dan dinginkan ya."
+      },
+      {
+        "transitiveJa": "倒す",
+        "intransitiveJa": "倒れる",
+        "reading": "たおす / たおれる",
+        "meaningId": "menjatuhkan, merobohkan / roboh, jatuh",
+        "exampleJa": "木を倒す。／木が倒れる。",
+        "exampleId": "Merobohkan pohon. / Pohonnya roboh."
+      },
+      {
+        "transitiveJa": "起こす",
+        "intransitiveJa": "起きる",
+        "reading": "おこす / おきる",
+        "meaningId": "membangunkan / bangun",
+        "exampleJa": "弟を起こす。／朝早く起きる。",
+        "exampleId": "Membangunkan adik laki-laki. / Bangun pagi-pagi."
+      },
+      {
+        "transitiveJa": "止める",
+        "intransitiveJa": "止まる",
+        "reading": "とめる / とまる",
+        "meaningId": "menghentikan / berhenti",
+        "exampleJa": "車を止める。／電車が止まる。",
+        "exampleId": "Menghentikan mobil. / Keretanya berhenti."
+      },
+      {
+        "transitiveJa": "汚す",
+        "intransitiveJa": "汚れる",
+        "reading": "よごす / よごれる",
+        "meaningId": "mengotori / menjadi kotor",
+        "exampleJa": "服を汚す。／服が汚れる。",
+        "exampleId": "Mengotori pakaian. / Pakaiannya menjadi kotor."
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "＜道を歩いていて＞「あ、財布が（　）よ。」「ありがとうございます。」",
+        "options": [
+          "落としました",
+          "落ちました"
+        ],
+        "correctAnswer": "落ちました",
+        "explanationId": "Subjeknya adalah 財布 (dompet) dengan partikel が dan jatuh dengan sendirinya tanpa menyebut pelakunya, sehingga memakai bentuk intransitif 落ちる (落ちました)."
+      },
+      {
+        "promptJa": "＜野球の練習をしていたら…＞「だれだ、ガラスを割ったのは？」「すみません。ぼくが（　）。」",
+        "options": [
+          "割りました",
+          "割れました"
+        ],
+        "correctAnswer": "割りました",
+        "explanationId": "Penutur (ぼく) mengakui bahwa dirinyalah pelaku yang memecahkan kaca, sehingga memakai kata kerja transitif 割る (割りました)."
+      },
+      {
+        "promptJa": "＜車内のアナウンス＞ドアが（　）。ご注意ください。",
+        "options": [
+          "閉めます",
+          "閉まります"
+        ],
+        "correctAnswer": "閉まります",
+        "explanationId": "Pengumuman di dalam kereta menyatakan keadaan pintu yang akan menutup secara otomatis dengan partikel が, sehingga memakai bentuk intransitif 閉まる (閉まります)."
+      },
+      {
+        "promptJa": "ビール、買ってきたから、冷蔵庫に入れて（　）おいて。",
+        "options": [
+          "冷やして",
+          "冷えて"
+        ],
+        "correctAnswer": "冷やして",
+        "explanationId": "Meminta seseorang melakukan tindakan mendinginkan bir (～ておいて), sehingga memakai bentuk transitif 冷やす (冷やして)."
+      }
+    ]
+  },
+  "conjunctions": {
+    "items": [
+      {
+        "wordJa": "そして",
+        "reading": "そして",
+        "meaningId": "dan, lalu, kemudian",
+        "usageId": "(1) Menyejajarkan hal yang serupa dengan kalimat sebelumnya (A + A'). (2) Menunjukkan tindakan yang dilakukan berurutan setelah kejadian sebelumnya (A → B).",
+        "exampleJa": "カルロスは、フットサルが好きです。そしてとても上手です。／ノーイは、ゆかたを着ました。そして、お祭りに行きました。",
+        "exampleId": "Carlos suka futsal. Dan dia sangat mahir. / Noi memakai yukata. Lalu, ia pergi ke festival."
+      },
+      {
+        "wordJa": "それから",
+        "reading": "それから",
+        "meaningId": "lalu, setelah itu, selain itu",
+        "usageId": "(1) Menyejajarkan hal atau benda yang serupa (A + A'). (2) Menunjukkan tindakan berikutnya setelah tindakan sebelumnya (A → B).",
+        "exampleJa": "おかしと、それから、お花も持っていこうよ。／野菜を切ります。それから、フライパンでいためます。",
+        "exampleId": "Ayo bawa kue, dan juga bunga. / Potong sayuran. Setelah itu, tumis di wajan."
+      },
+      {
+        "wordJa": "それに",
+        "reading": "それに",
+        "meaningId": "lagipula, selain itu, di samping itu",
+        "usageId": "(1) Menambahkan hal yang sejenis. (2) Menambahkan informasi yang lebih kuat/mendukung pernyataan sebelumnya (baik hal positif maupun negatif).",
+        "exampleJa": "ロベルトは英語が上手です。それに、ウェブのこともよく知っていて、すごいです。",
+        "exampleId": "Roberto pandai berbahasa Inggris. Selain itu, dia juga tahu banyak tentang web, hebat sekali."
+      },
+      {
+        "wordJa": "そのうえ",
+        "reading": "そのうえ",
+        "meaningId": "terlebih lagi, di samping itu, sudah begitu",
+        "usageId": "Menambahkan informasi yang tingkatannya lebih tinggi atau lebih kuat di atas pernyataan sebelumnya (A + A').",
+        "exampleJa": "休みにドライブに行ったら、道がとてもこんでいました。そのうえ、車が故障して、大変でした。",
+        "exampleId": "Saat liburan pergi berkendara, jalannya sangat macet. Terlebih lagi, mobilnya mogok, sungguh merepotkan."
+      },
+      {
+        "wordJa": "だから",
+        "reading": "だから",
+        "meaningId": "oleh karena itu, jadi",
+        "usageId": "Menunjukkan sebab-akibat (alasan → hasil/kesimpulan). Bisa diikuti bentuk perintah, ajakan, atau dugaan (～ください, ～よう, dll.).",
+        "exampleJa": "のり子さんはいそがしそうです。だから、手伝ってあげてください。",
+        "exampleId": "Noriko terlihat sibuk. Oleh karena itu, tolong bantu dia."
+      },
+      {
+        "wordJa": "それで",
+        "reading": "それで",
+        "meaningId": "karena itu, maka dari itu; lalu (bertanya kelanjutan)",
+        "usageId": "(1) Menyatakan sebab → akibat faktual (tidak dipakai bersama ～ください, ～だろう, ～しよう, ～てはいけません; dipakai saat menjelaskan alasan keterlambatan). (2) Mendorong lawan bicara melanjutkan cerita ('Lalu bagaimana?').",
+        "exampleJa": "すみません。自転車がこわれて、それで、遅れてしまいました。",
+        "exampleId": "Maaf. Sepeda saya rusak, karena itu saya jadi terlambat."
+      },
+      {
+        "wordJa": "すると",
+        "reading": "すると",
+        "meaningId": "lalu, tiba-tiba, begitu (melakukan itu)",
+        "usageId": "Menunjukkan kejadian atau penemuan yang muncul tepat setelah tindakan sebelumnya, terutama saat terkejut atau terjadi hal di luar dugaan.",
+        "exampleJa": "エレベーターのドアが開きました。すると、ノーイが出てきたので、びっくりしました。",
+        "exampleId": "Pintu lift terbuka. Lalu, Noi keluar sehingga saya terkejut."
+      },
+      {
+        "wordJa": "けれども／けれど",
+        "reading": "けれども / けれど",
+        "meaningId": "tetapi, namun",
+        "usageId": "Menyatakan pertentangan antara kalimat sebelumnya dan berikutnya (A ⇔ B). Dalam bentuk klausa ～けど／～けれども juga dipakai sebagai kalimat pengantar atau penghalus.",
+        "exampleJa": "このアパートは広くてきれいだ。けれど、駅から遠くて不便だ。",
+        "exampleId": "Apartemen ini luas dan bersih. Namun, jauh dari stasiun sehingga tidak praktis."
+      },
+      {
+        "wordJa": "でも",
+        "reading": "でも",
+        "meaningId": "tapi, namun",
+        "usageId": "Menyatakan pertentangan (A ⇔ B). Terutama digunakan dalam percakapan lisan.",
+        "exampleJa": "パーティーは楽しかったです。でも、ちょっとつかれました。",
+        "exampleId": "Pestanya menyenangkan. Tapi, saya agak lelah."
+      },
+      {
+        "wordJa": "しかし",
+        "reading": "しかし",
+        "meaningId": "namun, akan tetapi",
+        "usageId": "Menyatakan pertentangan (A ⇔ B) dalam ragam tulis formal, penjelasan buku, berita, laporan, atau pidato.",
+        "exampleJa": "東京タワーは、東京で一番高いテレビ塔だった。しかし、2012年にもっと高い新しいタワーが作られた。",
+        "exampleId": "Tokyo Tower dulu adalah menara TV tertinggi di Tokyo. Akan tetapi, pada tahun 2012 dibangun menara baru yang lebih tinggi."
+      },
+      {
+        "wordJa": "ところが",
+        "reading": "ところが",
+        "meaningId": "namun (ternyata), padahal",
+        "usageId": "Menyatakan hal yang terjadi/ditemukan ternyata berbeda dari perkiraan atau harapan sebelumnya. Tidak diikuti bentuk kehendak/perintah/dugaan (～つもりだ, ～しなさい, ～かもしれない).",
+        "exampleJa": "天気予報では雨が降ると言っていた。ところが、一日中いい天気だった。",
+        "exampleId": "Prakiraan cuaca mengatakan akan turun hujan. Namun ternyata, seharian cuacanya cerah."
+      },
+      {
+        "wordJa": "たとえば",
+        "reading": "たとえば",
+        "meaningId": "misalnya, contohnya",
+        "usageId": "Memberikan contoh konkret untuk menjelaskan pernyataan sebelumnya.",
+        "exampleJa": "カタカナが苦手です。たとえば、コンピューター、ファッションなどは、むずかしくて書けません。",
+        "exampleId": "Saya lemah dalam katakana. Misalnya, kata seperti 'kompyuutaa', 'fasshon', dan lainnya sulit sehingga tidak bisa saya tulis."
+      },
+      {
+        "wordJa": "それでは／では／じゃあ／じゃ",
+        "reading": "それでは / では / じゃあ / じゃ",
+        "meaningId": "kalau begitu, baiklah",
+        "usageId": "(1) Untuk memulai atau mengakhiri sesuatu (rapat, pelajaran, perpisahan). (2) Menanggapi pembicaraan sebelumnya dengan topik/tindakan terkait. じゃ(あ) adalah bentuk kasual dari では.",
+        "exampleJa": "それでは、会議を始めます。／映画が２時から始まるんだけど……「じゃ、急がないと！」",
+        "exampleId": "Kalau begitu, kita mulai rapatnya. / Filmnya mulai jam 2 lho... 'Kalau begitu, kita harus cepat!'"
+      },
+      {
+        "wordJa": "ところで",
+        "reading": "ところで",
+        "meaningId": "omong-omong, ngomong-ngomong",
+        "usageId": "Mengalihkan pembicaraan dari topik sebelumnya ke topik baru yang berbeda.",
+        "exampleJa": "おつかれさまでした。ところで、明日の約束は、何時にしますか。",
+        "exampleId": "Terima kasih atas kerja kerasnya. Omong-omong, janji besok jam berapa?"
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "これで終わりにします。あっ、それから、（　）",
+        "options": [
+          "明日の練習は３時からです。",
+          "そうじもしたから気持ちがいいです。",
+          "読み方がむずかしい。",
+          "買い物にも便利だ。"
+        ],
+        "correctAnswer": "明日の練習は３時からです。",
+        "explanationId": "「それから」 dipakai untuk menambahkan informasi terkait setelah topik sebelumnya selesai."
+      },
+      {
+        "promptJa": "天気がいいので洗たくをしました。そして、（　）",
+        "options": [
+          "明日の練習は３時からです。",
+          "そうじもしたから気持ちがいいです。",
+          "読み方がむずかしい。",
+          "買い物にも便利だ。"
+        ],
+        "correctAnswer": "そうじもしたから気持ちがいいです。",
+        "explanationId": "「そして」 menyambungkan tindakan berurutan atau sejajar: mencuci pakaian lalu juga bersih-bersih."
+      },
+      {
+        "promptJa": "日本語は漢字が多い。そのうえ、（　）",
+        "options": [
+          "明日の練習は３時からです。",
+          "そうじもしたから気持ちがいいです。",
+          "読み方がむずかしい。",
+          "買い物にも便利だ。"
+        ],
+        "correctAnswer": "読み方がむずかしい。",
+        "explanationId": "「そのうえ」 menambahkan poin kesulitan lain (cara bacanya sulit) di atas poin sebelumnya (kanjinya banyak)."
+      },
+      {
+        "promptJa": "このアパートは駅から近い。それに、（　）",
+        "options": [
+          "明日の練習は３時からです。",
+          "そうじもしたから気持ちがいいです。",
+          "読み方がむずかしい。",
+          "買い物にも便利だ。"
+        ],
+        "correctAnswer": "買い物にも便利だ。",
+        "explanationId": "「それに」 menambahkan kelebihan lain (praktis untuk berbelanja) selain dekat dari stasiun."
+      },
+      {
+        "promptJa": "かぎをかけるのを忘れて家に戻った。それで、（　）",
+        "options": [
+          "試験に遅れてしまった。",
+          "母の元気な声が聞こえてきた。",
+          "今夜は早くねよう。"
+        ],
+        "correctAnswer": "試験に遅れてしまった。",
+        "explanationId": "「それで」 menyatakan akibat faktual dari kejadian sebelumnya (lupa mengunci pintu dan kembali ke rumah sehingga terlambat ujian)."
+      },
+      {
+        "promptJa": "国に電話をした。すると、（　）",
+        "options": [
+          "試験に遅れてしまった。",
+          "母の元気な声が聞こえてきた。",
+          "今夜は早くねよう。"
+        ],
+        "correctAnswer": "母の元気な声が聞こえてきた。",
+        "explanationId": "「すると」 menyatakan hal yang langsung terjadi setelah tindakan menelepon (terdengar suara ibu yang sehat)."
+      },
+      {
+        "promptJa": "明日の朝、空港へ６時までに行かなければならない。だから、（　）",
+        "options": [
+          "試験に遅れてしまった。",
+          "母の元気な声が聞こえてきた。",
+          "今夜は早くねよう。"
+        ],
+        "correctAnswer": "今夜は早くねよう。",
+        "explanationId": "「だから」 menyatakan alasan yang diikuti bentuk ajakan/kehendak 「～よう」 (malam ini ayo tidur cepat)."
+      },
+      {
+        "promptJa": "アルバイトは大変だ。けれど、（　）",
+        "options": [
+          "日本人と話せるからとてもいい。",
+          "はいてみると、とても、歩きにくい。",
+          "電車が事故で動かなかった。",
+          "納豆だけは食べられない。"
+        ],
+        "correctAnswer": "日本人と話せるからとてもいい。",
+        "explanationId": "「けれど」 menyatakan kontras antara kerja paruh waktu yang berat dan sisi baiknya (bisa berbicara dengan orang Jepang)."
+      },
+      {
+        "promptJa": "このくつはデザインも、色もいい。しかし、（　）",
+        "options": [
+          "日本人と話せるからとてもいい。",
+          "はいてみると、とても、歩きにくい。",
+          "電車が事故で動かなかった。",
+          "納豆だけは食べられない。"
+        ],
+        "correctAnswer": "はいてみると、とても、歩きにくい。",
+        "explanationId": "「しかし」 menyatakan pertentangan: desain dan warnanya bagus, namun saat dipakai ternyata sulit untuk berjalan."
+      },
+      {
+        "promptJa": "駅に着いた。ところが、（　）",
+        "options": [
+          "日本人と話せるからとてもいい。",
+          "はいてみると、とても、歩きにくい。",
+          "電車が事故で動かなかった。",
+          "納豆だけは食べられない。"
+        ],
+        "correctAnswer": "電車が事故で動かなかった。",
+        "explanationId": "「ところが」 menyatakan kejadian tak terduga setelah sampai di stasiun (kereta tidak jalan karena kecelakaan)."
+      },
+      {
+        "promptJa": "日本料理は大好き。でも、（　）",
+        "options": [
+          "日本人と話せるからとてもいい。",
+          "はいてみると、とても、歩きにくい。",
+          "電車が事故で動かなかった。",
+          "納豆だけは食べられない。"
+        ],
+        "correctAnswer": "納豆だけは食べられない。",
+        "explanationId": "「でも」 menyatakan pertentangan dalam ragam percakapan: sangat suka masakan Jepang, tapi hanya natto yang tidak bisa dimakan."
+      },
+      {
+        "promptJa": "さようなら。じゃあ、（　）",
+        "options": [
+          "また、明日！",
+          "国へはいつ帰りますか。",
+          "ベトナム料理やタイ料理などが得意だ。"
+        ],
+        "correctAnswer": "また、明日！",
+        "explanationId": "「じゃあ」 dipakai saat berpisah untuk menutup percakapan."
+      },
+      {
+        "promptJa": "大学合格おめでとう。ところで、（　）",
+        "options": [
+          "また、明日！",
+          "国へはいつ帰りますか。",
+          "ベトナム料理やタイ料理などが得意だ。"
+        ],
+        "correctAnswer": "国へはいつ帰りますか。",
+        "explanationId": "「ところで」 mengalihkan topik dari ucapan selamat masuk universitas ke pertanyaan kapan pulang ke negara asal."
+      },
+      {
+        "promptJa": "彼女はどんな料理でもできる。たとえば、（　）",
+        "options": [
+          "また、明日！",
+          "国へはいつ帰りますか。",
+          "ベトナム料理やタイ料理などが得意だ。"
+        ],
+        "correctAnswer": "ベトナム料理やタイ料理などが得意だ。",
+        "explanationId": "「たとえば」 memberikan contoh konkret masakan yang bisa dibuatnya."
+      }
+    ]
+  },
+  "textGrammar": [
+    {
+      "number": 1,
+      "titleId": "Email setelah ujian JLPT N4",
+      "passageJa": "今日、N4の試験が終わりました。その後で、マリアとノーイは、カルロスにメールをしました。\n[マリア、ノーイ]\nカルロス、今、何してる？\n今日はつかれたけど、終わってホッとしたね。試験 [1] どうだった？\n私は、読解の1番の答えが [2] ……。\nマリア、ノーイ\n\n[カルロス]\n漢字もわからなかったし [3] 心配だなあ。\n読解の1番は（2）にしたと思う。\nカルロス\n\n[マリア、ノーイ]\n読解の最後のコーヒーの値段の問題は [4] ？\nノーイと私は（2）の「500円」をえらんだけど。\nカルロスは、聴解はよくできるよね。文法は？\nマリア、ノーイ\n\n[カルロス]\nコーヒーの値段はわからなかったけど、（2）の「500円」にした。\n2が好きだから、わからないところは、ぜんぶ（2）にした。\n文法は…わすれた。\n二人 [5]、今から遊びに行くね。\nカルロス",
+      "questions": [
+        {
+          "promptJa": "試験 [1] どうだった？",
+          "options": [
+            "が",
+            "は",
+            "を",
+            "に"
+          ],
+          "correctAnswer": "は",
+          "explanationId": "「は」 digunakan untuk menandai topik yang ditanyakan (mengenai ujiannya, bagaimana hasilnya?)."
+        },
+        {
+          "promptJa": "私は、読解の1番の答えが [2] ……。",
+          "options": [
+            "心配なのだから",
+            "心配しました",
+            "心配なんだけど",
+            "心配してたから"
+          ],
+          "correctAnswer": "心配なんだけど",
+          "explanationId": "「～んだけど……」 digunakan untuk mengungkapkan kekhawatiran secara lembut/menggantung agar lawan bicara merespons."
+        },
+        {
+          "promptJa": "漢字もわからなかったし [3] 心配だなあ。",
+          "options": [
+            "文法も わかったし",
+            "文法も むずかしかったし",
+            "文法も やさしかったから",
+            "文法も むずかしかったけど"
+          ],
+          "correctAnswer": "文法も むずかしかったし",
+          "explanationId": "Pola 「～し、～し」 dipakai untuk menyebutkan beberapa alasan yang membuat khawatir (kanji tidak tahu dan tata bahasa juga sulit)."
+        },
+        {
+          "promptJa": "読解の最後のコーヒーの値段の問題は [4] ？",
+          "options": [
+            "どれにする",
+            "どうする",
+            "どうにした",
+            "どれにした"
+          ],
+          "correctAnswer": "どれにした",
+          "explanationId": "Karena ujian sudah selesai (lampau), ditanyakan pilihan mana yang diambil dengan 「どれにした」."
+        },
+        {
+          "promptJa": "二人 [5]、今から遊びに行くね。",
+          "options": [
+            "いっしょにいれば",
+            "いっしょにいたなら",
+            "いっしょにいたら",
+            "いっしょにいるなら"
+          ],
+          "correctAnswer": "いっしょにいるなら",
+          "explanationId": "「～なら」 digunakan untuk menanggapi kondisi saat ini (kalau kalian berdua sedang bersama sekarang, aku akan datang main)."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "titleId": "Pengumuman dari Perpustakaan",
+      "passageJa": "つぎの文章は「図書館からのお知らせ」です。\n休館のお知らせ\n北東京市 中央図書館は、8月10日から8月24日 [1]、本の整理のため休館します。休館する1週間前の8月3日から本の貸し出しは、いつもの2倍、20冊までに [2]。また、休館中に、借りている本を返したい場合は、返却ボックス＊が図書館南側入り口にあります。[3]、A駅のエレベーター前にもありますので、そちらも [4]。\n毎週水曜日の「子どもと絵本を読む会」は、休館中もとなりの「中央コミュニティー・センター」2階で午後1時から2時まで行いますのでどうぞご参加ください。\n図書館は8月25日からいつもと同じ時間に [5]。よろしくお願いします。\n7月10日 北東京市 中央図書館",
+      "questions": [
+        {
+          "promptJa": "8月10日から8月24日 [1]、本の整理のため休館します。",
+          "options": [
+            "に",
+            "まで",
+            "では",
+            "のも"
+          ],
+          "correctAnswer": "まで",
+          "explanationId": "Menyatakan rentang waktu dari tanggal 10 Agustus sampai tanggal 24 Agustus menggunakan 「～から～まで」."
+        },
+        {
+          "promptJa": "本の貸し出しは、いつもの2倍、20冊までに [2]。",
+          "options": [
+            "なります",
+            "あります",
+            "できます",
+            "かします"
+          ],
+          "correctAnswer": "なります",
+          "explanationId": "「～になります」 menyatakan perubahan aturan/batas peminjaman menjadi 20 buku."
+        },
+        {
+          "promptJa": "返却ボックス＊が図書館南側入り口にあります。[3]、A駅のエレベーター前にもありますので",
+          "options": [
+            "それに",
+            "それで",
+            "それでも",
+            "そうして"
+          ],
+          "correctAnswer": "それに",
+          "explanationId": "「それに」 menambahkan informasi lokasi kotak pengembalian lainnya (selain di pintu masuk selatan perpustakaan, juga ada di depan lift Stasiun A)."
+        },
+        {
+          "promptJa": "そちらも [4]。",
+          "options": [
+            "ご利用しなさい",
+            "ご利用します",
+            "ご利用です",
+            "ご利用ください"
+          ],
+          "correctAnswer": "ご利用ください",
+          "explanationId": "Bentuk sopan/hormat untuk mempersilakan pengunjung menggunakan fasilitas adalah 「ご＋kata benda＋ください」 (ご利用ください)."
+        },
+        {
+          "promptJa": "図書館は8月25日からいつもと同じ時間に [5]。",
+          "options": [
+            "開館でした",
+            "開館です",
+            "開館します",
+            "開館しました"
+          ],
+          "correctAnswer": "開館します",
+          "explanationId": "Menyatakan jadwal buka kembali perpustakaan di masa mendatang (mulai 25 Agustus) dalam gaya formal pengumuman: 「開館します」."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "titleId": "Karangan: Salam Sapaan (Aisatsu)",
+      "passageJa": "つぎの文章は、日本語を勉強している学生が、作文の宿題で「あいさつ」について書いたものです。\n朝アルバイトに行くとき、いつもおじいさんに会います。[1] わかりません。おじいさんとはじめて [2] とき、何も言いませんでした。つぎの朝、おじいさんが「おはよう」と言いました。私はびっくりして、「おはようございます」と小さい声で言いました。\nそれからだんだん大きい声で「おはようございます」と [3]。[4]、おじいさんも「おはよう」と大きい声で言ってくれます。\nおじいさんと会ってから２ヵ月になります。おじいさんは、あいさつのことばといっしょに「寒いね」「元気だね」「がんばってね」と言います。\n私はおじいさんに [5] 好きです。そして、元気になります。今日もがんばってアルバイトをしようと思います。",
+      "questions": [
+        {
+          "promptJa": "[1] わかりません。",
+          "options": [
+            "名前と 家と",
+            "名前や 家や",
+            "名前も 家も",
+            "名前に 家に"
+          ],
+          "correctAnswer": "名前も 家も",
+          "explanationId": "「～も～も」 digunakan bersama bentuk negatif 「わかりません」 untuk menyatakan tidak tahu keduanya (baik namanya maupun rumahnya tidak tahu)."
+        },
+        {
+          "promptJa": "おじいさんとはじめて [2] とき、何も言いませんでした。",
+          "options": [
+            "会います",
+            "会いました",
+            "会って",
+            "会った"
+          ],
+          "correctAnswer": "会った",
+          "explanationId": "Sebelum 「とき」 untuk kejadian yang sudah terjadi di masa lampau, kata kerja menggunakan bentuk biasa lampau (bentuk た): 「会ったとき」."
+        },
+        {
+          "promptJa": "それからだんだん大きい声で「おはようございます」と [3]。",
+          "options": [
+            "言うように あります",
+            "言ったことが あります",
+            "言うことに なりました",
+            "言うように なりました"
+          ],
+          "correctAnswer": "言うように なりました",
+          "explanationId": "「～ようになる」 menyatakan perubahan kebiasaan atau kemampuan secara bertahap (lambat laun menjadi bisa/terbiasa mengucapkan dengan suara keras)."
+        },
+        {
+          "promptJa": "[4]、おじいさんも「おはよう」と大きい声で言ってくれます。",
+          "options": [
+            "しかし",
+            "すると",
+            "だけど",
+            "それに"
+          ],
+          "correctAnswer": "すると",
+          "explanationId": "「すると」 menunjukkan respons atau kejadian yang langsung mengikuti tindakan sebelumnya (ketika saya menyapa dengan suara keras, kakek pun membalas dengan suara keras)."
+        },
+        {
+          "promptJa": "私はおじいさんに [5] 好きです。",
+          "options": [
+            "会うのが",
+            "会うのを",
+            "会うは",
+            "会うが"
+          ],
+          "correctAnswer": "会うのが",
+          "explanationId": "Kata kerja yang dibendakan dengan 「の」 diikuti partikel 「が」 sebelum kata sifat 「好きです」: 「会うのが好きです」."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "titleId": "Kaiten-zushi (Sushi Berputar)",
+      "passageJa": "「日本のおいしい店」というガイドブックに「回転ずし」の紹介がありました。\n回転ずし\n日本の食べ物 [1] すしや天ぷらが有名です。日本人はすしが大好きですが、小さなすし屋では、とても値段が高いところもあります。家族4人で [2] 10,000円くらいになるので、行けないという人もいます。[3]、1990年の終わりごろから、一皿100円のすしが出てきました。店の中に長いテーブルがあって、その向こうにすしが乗った皿が [4]。客は自分が食べたいすしを取って食べます。大人でも7〜10皿 [5] おなかいっぱいになります。ビールやジュースなどの飲み物やケーキやくだものなどのデザートもあります。家族や若い人のグループが多いです。",
+      "questions": [
+        {
+          "promptJa": "日本の食べ物 [1] すしや天ぷらが有名です。",
+          "options": [
+            "には",
+            "では",
+            "のは",
+            "なか"
+          ],
+          "correctAnswer": "では",
+          "explanationId": "「では」 menandai kategori/lingkup ('di antara makanan Jepang, sushi dan tempura terkenal')."
+        },
+        {
+          "promptJa": "家族4人で [2] 10,000円くらいになるので、行けないという人もいます。",
+          "options": [
+            "行くと",
+            "行くのを",
+            "行くのが",
+            "行くは"
+          ],
+          "correctAnswer": "行くと",
+          "explanationId": "「～と」 menyatakan kondisi yang secara otomatis menghasilkan akibat tertentu (kalau pergi berempat sekeluarga, biayanya menjadi sekitar 10.000 yen)."
+        },
+        {
+          "promptJa": "[3]、1990年の終わりごろから、一皿100円のすしが出てきました。",
+          "options": [
+            "それから",
+            "たとえば",
+            "それで",
+            "しかし"
+          ],
+          "correctAnswer": "しかし",
+          "explanationId": "「しかし」 menyatakan pertentangan dalam tulisan informatif: sebelumnya dikatakan sushi mahal sehingga ada yang tidak bisa pergi, namun sejak akhir 1990-an muncul sushi 100 yen per piring."
+        },
+        {
+          "promptJa": "その向こうにすしが乗った皿が [4]。",
+          "options": [
+            "回って きます",
+            "回りていきます",
+            "回して きます",
+            "回していきます"
+          ],
+          "correctAnswer": "回って きます",
+          "explanationId": "Piring sushi bergerak berputar mendekati arah pelanggan (sudut pandang pelanggan), memakai intransitif 「回る」 + 「～てくる」: 「回ってきます」."
+        },
+        {
+          "promptJa": "大人でも7〜10皿 [5] おなかいっぱいになります。",
+          "options": [
+            "は",
+            "が",
+            "に",
+            "で"
+          ],
+          "correctAnswer": "で",
+          "explanationId": "「で」 menandai batas jumlah yang sudah cukup untuk menghasilkan suatu keadaan (dengan 7–10 piring saja sudah kenyang)."
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "titleId": "Poster Pencarian Anjing Hilang (John)",
+      "passageJa": "つぎの文章は、「犬を探してください」というはり紙です。\nジョンを探しています！\n9月17日(木)にどこかに行ってしまいました。\n雨が降って、かみなりの大きな音がして、ジョンは、とても [1]。\nどうしたら [2] わからなくて逃げたのだと思います。\nジョンは私たちにとって、大切な家族です。\nジョンを見つけた方は、[3] いいので教えてください。\n名前：ジョン\n種類：雑種 中くらいの大きさです。\n色：茶色\n年れい：11歳\n右の耳の方が左より大きいです。首に白い首輪を [4]。\n住所：東京都西東京市山手町\n下手町や中川公園に、よく散歩に行っていました。\nジョンを [5]、電話をお願いします。\n電話番号：080-1234-5678（山田）",
+      "questions": [
+        {
+          "promptJa": "雨が降って、かみなりの大きな音がして、ジョンは、とても [1]。",
+          "options": [
+            "こわいでした",
+            "こわかったです",
+            "こわがっていました",
+            "こわがりていました"
+          ],
+          "correctAnswer": "こわがっていました",
+          "explanationId": "Untuk menyatakan perasaan takut yang terlihat pada pihak ketiga (anjing/John), kata sifat-i 「こわい」 diubah menjadi kata kerja 「こわがる」 dalam bentuk 「～ていました」."
+        },
+        {
+          "promptJa": "どうしたら [2] わからなくて逃げたのだと思います。",
+          "options": [
+            "いいか",
+            "よくて",
+            "いい",
+            "いいが"
+          ],
+          "correctAnswer": "いいか",
+          "explanationId": "Klausa tanya tidak langsung sebelum 「わからなくて」 memakai 「～か」: 「どうしたらいいかわからなくて」 (tidak tahu harus berbuat apa)."
+        },
+        {
+          "promptJa": "ジョンを見つけた方は、[3] いいので教えてください。",
+          "options": [
+            "どんなことなら",
+            "どんなことが",
+            "どんなことだったら",
+            "どんなことでも"
+          ],
+          "correctAnswer": "どんなことでも",
+          "explanationId": "「どんな＋kata benda＋でもいい」 berarti 'hal apa pun tidak masalah / informasi sekecil apa pun boleh'."
+        },
+        {
+          "promptJa": "首に白い首輪を [4]。",
+          "options": [
+            "してあります",
+            "しています",
+            "しました",
+            "させました"
+          ],
+          "correctAnswer": "しています",
+          "explanationId": "「～をしています」 digunakan untuk menggambarkan ciri fisik/aksesori yang sedang dipakai saat ini (memakai kalung leher berwarna putih)."
+        },
+        {
+          "promptJa": "ジョンを [5]、電話をお願いします。",
+          "options": [
+            "見たら",
+            "見れば",
+            "見るなら",
+            "見るとき"
+          ],
+          "correctAnswer": "見たら",
+          "explanationId": "「～たら」 paling alami untuk kalimat syarat yang diikuti permintaan/ajakan di masa depan ('jika/kalau melihat John, tolong telepon')."
+        }
+      ]
+    }
+  ]
+}

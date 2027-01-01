@@ -1,0 +1,555 @@
+{
+  "titleJa": "文法ふくしゅうテスト",
+  "titleId": "Tes Ulang Komprehensif Tata Bahasa N4",
+  "sections": [
+    {
+      "part": "問題I",
+      "titleId": "Bagian I: Memilih Bentuk Tata Bahasa yang Tepat",
+      "instructionId": "Pilihlah salah satu dari 1, 2, 3, atau 4 yang paling tepat untuk mengisi bagian ( ).",
+      "questions": [
+        {
+          "number": 1,
+          "promptJa": "あしたは 雨が （　　） なので、うちに いよう。",
+          "options": [
+            "ふりよう",
+            "ふりそう",
+            "ふるよう",
+            "ふるそう"
+          ],
+          "correctAnswer": "ふりそう",
+          "explanationId": "Pola 「V(bentuk masu) + そう」 menyatakan perkiraan berdasarkan tanda atau pengamatan (\"kelihatannya akan turun hujan\"). Karena diikuti 「なので」, kata sifat-na 「そう」 menggunakan 「な」 menjadi 「ふりそうなので」."
+        },
+        {
+          "number": 2,
+          "promptJa": "A「あさって みんなで 映画を 見に 行くんですけど、いっしょに どうですか。」\nB「すみません。あさっては ちょっと ようじが （　　）。」",
+          "options": [
+            "あるらしいんです",
+            "ありそうなんです",
+            "あるんです",
+            "あるようです"
+          ],
+          "correctAnswer": "あるんです",
+          "explanationId": "Pola 「〜んです」 digunakan untuk menjelaskan alasan atau situasi saat menolak ajakan dengan sopan (\"maaf, lusa saya ada urusan\")."
+        },
+        {
+          "number": 3,
+          "promptJa": "ここに ごみを （　　）。",
+          "options": [
+            "すててはいけません",
+            "すてなくてもいいです",
+            "すててはいいです",
+            "すてないほうがいいです"
+          ],
+          "correctAnswer": "すててはいけません",
+          "explanationId": "Pola 「〜てはいけません」 digunakan untuk menyatakan larangan (\"dilarang membuang sampah di sini\")."
+        },
+        {
+          "number": 4,
+          "promptJa": "もう 4月に （　　）、きょうは とても さむいですね。",
+          "options": [
+            "なったら",
+            "なるのに",
+            "なってから",
+            "なったのに"
+          ],
+          "correctAnswer": "なったのに",
+          "explanationId": "Pola 「〜のに」 menyatakan pertentangan antara kenyataan dan harapan (\"padahal sudah bulan April, hari ini sangat dingin ya\"). Karena sudah memasuki bulan April, digunakan bentuk lampau 「なったのに」."
+        },
+        {
+          "number": 5,
+          "promptJa": "とても かるいですね。これなら 小さい 子ども （　　） 持てますね。",
+          "options": [
+            "だけ",
+            "でも",
+            "しか",
+            "から"
+          ],
+          "correctAnswer": "でも",
+          "explanationId": "Partikel 「でも」 digunakan untuk menyebutkan contoh ekstrem guna menekankan kemudahan (\"bahkan anak kecil pun bisa membawanya\")."
+        },
+        {
+          "number": 6,
+          "promptJa": "今、えきに （　　） です。これから そちらへ 向かいます。",
+          "options": [
+            "つく ところ",
+            "ついた ところ",
+            "ついて いる ところ",
+            "ついた ばかり"
+          ],
+          "correctAnswer": "ついた ところ",
+          "explanationId": "Pola 「Vた + ところです」 menyatakan suatu tindakan yang baru saja selesai dilakukan tepat saat berbicara (\"saya baru saja tiba di stasiun\")."
+        },
+        {
+          "number": 7,
+          "promptJa": "あそこに 田中さんが いますよ。ちょっと （　　）。",
+          "options": [
+            "呼んで みます",
+            "呼んで おきます",
+            "呼んで しまいます",
+            "呼んで きます"
+          ],
+          "correctAnswer": "呼んで きます",
+          "explanationId": "Pola 「〜てきます」 menyatakan pergi melakukan sesuatu lalu kembali lagi ke tempat semula (\"saya panggilkan sebentar [lalu kembali]\")."
+        },
+        {
+          "number": 8,
+          "promptJa": "田中さん、ちょっと （　　） んじゃ ありませんか。かおが 赤いですよ。",
+          "options": [
+            "ねつが ある",
+            "ねつが あり",
+            "ねつが あった",
+            "ねつが あるの"
+          ],
+          "correctAnswer": "ねつが ある",
+          "explanationId": "Pola 「〜んじゃありませんか」 digunakan untuk menyampaikan dugaan kuat kepada lawan bicara (\"bukankah Anda demam?\"). Diikuti kata kerja bentuk biasa 「ねつがある」."
+        },
+        {
+          "number": 9,
+          "promptJa": "きょうは いつも （　　） さむくないですね。",
+          "options": [
+            "ごろ",
+            "より",
+            "だけ",
+            "ほど"
+          ],
+          "correctAnswer": "ほど",
+          "explanationId": "Pola 「Aは Bほど 〜ない」 digunakan untuk membandingkan dalam kalimat negatif (\"hari ini tidak sedingin biasanya\")."
+        },
+        {
+          "number": 10,
+          "promptJa": "めがねを （　　） ねて しまいました。",
+          "options": [
+            "かけながら",
+            "かけた まま",
+            "かけないで",
+            "かけて いて"
+          ],
+          "correctAnswer": "かけた まま",
+          "explanationId": "Pola 「Vた + まま」 menyatakan melakukan tindakan lain sambil membiarkan suatu keadaan tetap berlangsung (\"tertidur dalam keadaan masih memakai kacamata\")."
+        },
+        {
+          "number": 11,
+          "promptJa": "あしたの 朝は 早いので、きょうは 早く （　　） と思います。",
+          "options": [
+            "ねる",
+            "ねた",
+            "ねよう",
+            "ねます"
+          ],
+          "correctAnswer": "ねよう",
+          "explanationId": "Pola 「V(bentuk maksud/volitional) + と思います」 menyatakan niat pembicara (\"hari ini saya berniat tidur cepat\")."
+        },
+        {
+          "number": 12,
+          "promptJa": "この にもつ、おもそうですね。ひとつ （　　） か。",
+          "options": [
+            "もらいます",
+            "もちましょう",
+            "もちます",
+            "もらいました"
+          ],
+          "correctAnswer": "もちましょう",
+          "explanationId": "Pola 「V(bentuk masu) + ましょうか」 digunakan untuk menawarkan bantuan kepada lawan bicara (\"maukah saya bawakan satu?\")."
+        },
+        {
+          "number": 13,
+          "promptJa": "子どもにも よく （　　）、大きい 字で かきました。",
+          "options": [
+            "読める ように",
+            "読む ように",
+            "読める ために",
+            "読む ために"
+          ],
+          "correctAnswer": "読める ように",
+          "explanationId": "Pola 「〜ように」 menyatakan tujuan menggunakan kata kerja potensial/keadaan 「読める」 (\"agar anak-anak pun bisa membacanya dengan baik\")."
+        },
+        {
+          "number": 14,
+          "promptJa": "てんきよほうに （　　）、あしたは 雨が ふるそうです。",
+          "options": [
+            "ついて",
+            "よると",
+            "対して",
+            "くらべて"
+          ],
+          "correctAnswer": "よると",
+          "explanationId": "Pola 「〜によると、〜そうです」 digunakan untuk mengutip sumber informasi (\"menurut prakiraan cuaca, katanya besok akan turun hujan\")."
+        },
+        {
+          "number": 15,
+          "promptJa": "田中さんは 会社を やめて、新しい 仕事を （　　）。",
+          "options": [
+            "はじめる つもり",
+            "はじめる そうです",
+            "はじめた そうです",
+            "はじめる らしい"
+          ],
+          "correctAnswer": "はじめる そうです",
+          "explanationId": "Pola 「V(bentuk biasa) + そうです」 (kabar/hearsay) digunakan untuk menyampaikan informasi yang didengar dari orang lain secara sopan (\"kabarnya Tanaka-san berhenti dari perusahaan dan akan memulai pekerjaan baru\")."
+        }
+      ]
+    },
+    {
+      "part": "問題II",
+      "titleId": "Bagian II: Menyusun Kalimat (Tanda Bintang ★)",
+      "instructionId": "Pilihlah salah satu dari 1, 2, 3, atau 4 yang paling tepat untuk menempati posisi ★.",
+      "questions": [
+        {
+          "number": 16,
+          "promptJa": "今年、 ★ ＿＿＿ ＿＿＿ ＿＿＿ しました。",
+          "options": [
+            "受ける",
+            "ことに",
+            "を",
+            "試験"
+          ],
+          "correctAnswer": "試験",
+          "explanationId": "Susunan yang benar adalah: 試験 (4) → を (3) → 受ける (1) → ことに (2). Kalimat lengkap: 「今年、試験を 受ける ことに しました。」 (\"Tahun ini, saya memutuskan untuk mengikuti ujian\"). Jadi posisi ★ adalah 「試験」."
+        },
+        {
+          "number": 17,
+          "promptJa": "わたしは ＿＿＿ ★ ＿＿＿ ＿＿＿ います。",
+          "options": [
+            "１時間",
+            "毎日",
+            "勉強して",
+            "日本語を"
+          ],
+          "correctAnswer": "１時間",
+          "explanationId": "Susunan yang benar adalah: 毎日 (2) → １時間 (1) → 日本語を (4) → 勉強して (3). Kalimat lengkap: 「わたしは 毎日 １時間 日本語を 勉強して います。」 (\"Saya belajar bahasa Jepang satu jam setiap hari\"). Jadi posisi ★ adalah 「１時間」."
+        },
+        {
+          "number": 18,
+          "promptJa": "ゆうべ ＿＿＿ ＿＿＿ ★ ＿＿＿ しまいました。",
+          "options": [
+            "食べすぎて",
+            "なって",
+            "いたく",
+            "おなかが"
+          ],
+          "correctAnswer": "いたく",
+          "explanationId": "Susunan yang benar adalah: 食べすぎて (1) → おなかが (4) → いたく (3) → なって (2). Kalimat lengkap: 「ゆうべ 食べすぎて おなかが いたく なって しまいました。」 (\"Tadi malam saya terlalu banyak makan sehingga perut saya jadi sakit\"). Jadi posisi ★ adalah 「いたく」."
+        },
+        {
+          "number": 19,
+          "promptJa": "きょうは ＿＿＿ ★ ＿＿＿ ＿＿＿ かえります。",
+          "options": [
+            "から",
+            "ある",
+            "ようじが",
+            "すぐに"
+          ],
+          "correctAnswer": "ある",
+          "explanationId": "Susunan yang benar adalah: ようじが (3) → ある (2) → から (1) → すぐに (4). Kalimat lengkap: 「きょうは ようじが ある から すぐに かえります。」 (\"Hari ini karena ada urusan, saya akan segera pulang\"). Jadi posisi ★ adalah 「ある」."
+        },
+        {
+          "number": 20,
+          "promptJa": "この にもつは ＿＿＿ ＿＿＿ ★ ＿＿＿ おいて ください。",
+          "options": [
+            "ひつようだから",
+            "すぐに",
+            "つかうのに",
+            "そこに"
+          ],
+          "correctAnswer": "ひつようだから",
+          "explanationId": "Susunan yang benar adalah: すぐに (2) → つかうのに (3) → ひつようだから (1) → そこに (4). Kalimat lengkap: 「この にもつは すぐに つかうのに ひつようだから そこに おいて ください。」 (\"Barang ini diperlukan untuk segera dipakai, jadi tolong letakkan di sana\"). Jadi posisi ★ adalah 「ひつようだから」."
+        }
+      ]
+    },
+    {
+      "part": "問題III",
+      "titleId": "Bagian III: Tata Bahasa dalam Bacaan",
+      "instructionId": "Pilihlah salah satu dari 1, 2, 3, atau 4 yang paling tepat untuk mengisi bagian [1] hingga [5] pada setiap bacaan.",
+      "questions": [
+        {
+          "number": 1,
+          "promptJa": "【問題1 - [1]】\nつぎの 文章は、留学生が 先生に 送った メールです。\n\n先生、こんにちは。きのうは ありがとうございました。先生に おみやげを ［1］、本当に ありがとう ございました。とても きれいですね。国の 母にも 見せて やりました。母も よろこんで います。\nおそく なりましたが、日本の 生活にも なれて、毎日 たのしく ［2］。来月から 学校の 近くの アルバイトを ［3］ と 思って います。先生に もらった おみやげを たいせつに 使って、日本語の 勉強も がんばりたいと 思います。\nそれでは、［4］。\n9月10日\nリー",
+          "options": [
+            "いただいて",
+            "さしあげて",
+            "くださって",
+            "くれて"
+          ],
+          "correctAnswer": "くださって",
+          "explanationId": "「くださる」 adalah bentuk hormat dari 「くれる」 (memberi kepada pembicara/pihak pembicara). Karena pemberinya adalah guru (orang yang lebih tinggi), digunakan 「くださって」."
+        },
+        {
+          "number": 2,
+          "promptJa": "【問題1 - [2]】\n先生、こんにちは。きのうは ありがとうございました。先生に おみやげを ［1］、本当に ありがとう ございました。とても きれいですね。国の 母にも 見せて やりました。母も よろこんで います。\nおそく なりましたが、日本の 生活にも なれて、毎日 たのしく ［2］。来月から 学校の 近くの アルバイトを ［3］ と 思って います。",
+          "options": [
+            "くらす ところ です",
+            "くらして います",
+            "くらして みました",
+            "くらす ようです"
+          ],
+          "correctAnswer": "くらして います",
+          "explanationId": "Pola 「〜ています」 digunakan untuk menyatakan keadaan kehidupan sehari-hari yang sedang berlangsung saat ini (\"setiap hari hidup dengan menyenangkan\")."
+        },
+        {
+          "number": 3,
+          "promptJa": "【問題1 - [3]】\n来月から 学校の 近くの アルバイトを ［3］ と 思って います。先生に もらった おみやげを たいせつに 使って、日本語の 勉強も がんばりたいと 思います。",
+          "options": [
+            "はじめよう",
+            "はじめます",
+            "はじめた",
+            "はじめる"
+          ],
+          "correctAnswer": "はじめよう",
+          "explanationId": "Pola 「V(bentuk maksud/volitional) + と思っています」 digunakan untuk menyatakan niat atau rencana yang sudah dipikirkan pembicara (\"berencana untuk memulai kerja paruh waktu\")."
+        },
+        {
+          "number": 4,
+          "promptJa": "【問題1 - [4]】\n先生に もらった おみやげを たいせつに 使って、日本語の 勉強も がんばりたいと 思います。\nそれでは、［4］。\n9月10日\nリー",
+          "options": [
+            "おげんきで",
+            "さようなら",
+            "ごめんください",
+            "おじゃましました"
+          ],
+          "correctAnswer": "おげんきで",
+          "explanationId": "「おげんきで」 adalah ungkapan penutup yang tepat dalam surat atau email untuk mendoakan kesehatan penerima (\"semoga sehat selalu\")."
+        },
+        {
+          "number": 5,
+          "promptJa": "【問題2 - [1]】\nここは 海の 近くの ホテルです。\nこの ホテルの 前には、きれいな 海が あります。海から ホテルへ 帰る ときは、まず 入り口の 横の シャワーで すなを ［1］。\n夏の あいだは 夜の 10時まで 海の 中で 泳ぐ ことが できます。しかし、9月から 5月までは 海が つめたくて、［2］から、［3］。\nまた、冬は かぜが 強くて 波が ［4］ あぶないです。ですから、ぜったいに 海に ［5］。",
+          "options": [
+            "あらわないで ください",
+            "あらって しまってください",
+            "あらって おいてください",
+            "あらって ください"
+          ],
+          "correctAnswer": "あらって ください",
+          "explanationId": "Kalimat ini memberikan instruksi sopan kepada tamu hotel yang kembali dari pantai (\"pertama-tama, tolong cuci pasir di pancuran sebelah pintu masuk\")."
+        },
+        {
+          "number": 6,
+          "promptJa": "【問題2 - [2]】\n夏の あいだは 夜の 10時まで 海の 中で 泳ぐ ことが できます。しかし、9月から 5月までは 海が つめたくて、［2］から、［3］。",
+          "options": [
+            "およぎにくい",
+            "およぎやすい",
+            "およぎたがる",
+            "およぎたい"
+          ],
+          "correctAnswer": "およぎにくい",
+          "explanationId": "Pola 「V(bentuk masu) + にくい」 berarti \"sulit untuk...\". Karena air laut dingin dari bulan September sampai Mei, maka sulit untuk berenang."
+        },
+        {
+          "number": 7,
+          "promptJa": "【問題2 - [3]】\n夏の あいだは 夜の 10時まで 海の 中で 泳ぐ ことが できます。しかし、9月から 5月までは 海が つめたくて、［2］から、［3］。",
+          "options": [
+            "泳げれます",
+            "泳がれます",
+            "泳がせます",
+            "泳げます"
+          ],
+          "correctAnswer": "泳げます",
+          "explanationId": "Bentuk potensial dari 「泳ぐ」 adalah 「泳げる」 (bentuk sopan: 「泳げます」). Pilihan lainnya (泳げれます, 泳がれます, 泳がせます) merupakan bentuk yang salah secara tata bahasa untuk konteks kemampuan."
+        },
+        {
+          "number": 8,
+          "promptJa": "【問題2 - [4]】\nまた、冬は かぜが 強くて 波が ［4］ あぶないです。ですから、ぜったいに 海に ［5］。",
+          "options": [
+            "高いで",
+            "高かって",
+            "高くて",
+            "高そうな"
+          ],
+          "correctAnswer": "高くて",
+          "explanationId": "Untuk menghubungkan kata sifat-i 「高い」 dengan 「あぶないです」 sebagai sebab, digunakan bentuk-te yaitu 「高くて」."
+        },
+        {
+          "number": 9,
+          "promptJa": "【問題2 - [5]】\nまた、冬は かぜが 強くて 波が ［4］ あぶないです。ですから、ぜったいに 海に ［5］。",
+          "options": [
+            "入りて ください",
+            "入らないで ください",
+            "入るのが いいです",
+            "入らないが いいです"
+          ],
+          "correctAnswer": "入らないで ください",
+          "explanationId": "Karena berbahaya, kalimat ini melarang keras tamu masuk ke laut dengan pola 「〜ないで ください」 (\"jangan sekali-kali masuk ke laut\")."
+        },
+        {
+          "number": 10,
+          "promptJa": "【問題3 - [1]】\nつぎの 文章は、マリアさんの スピーチ大会の 原稿です。\n\n私が 電車で 友だちの 家へ 遊び ［1］ 行ったときの ことです。電車の 中は、本を 読んでいる 人、ねている 人などで、［2］。私は、優先席の 前に 立っていました。すると、そこへ おじいさんと おばあさんが 乗って きました。おじいさんは、優先席に すわって ゲームを している 高校生に、「すまないけど、代わって くれないかね。」と 言いました。高校生は、おじいさんの 声が 聞こえない ようです。おじいさんは、高校生の 肩を 軽く たたいて、「おばあさんは、足が 悪いんだよ。」と 言いました。［3］ 高校生は、ゲームを しつづけて います。私は、いやな 気持ちで 電車に 乗っていました。優先席は ［4］ すわっても いいところです。でも、すわったら、周りに 優先席が 必要な 人が いないか どうか、いつも ［5］ と 思います。",
+          "options": [
+            "に",
+            "で",
+            "へ",
+            "を"
+          ],
+          "correctAnswer": "に",
+          "explanationId": "Pola 「V(bentuk masu) + に 行く」 menyatakan tujuan pergerakan (\"pergi untuk bermain ke rumah teman\")."
+        },
+        {
+          "number": 11,
+          "promptJa": "【問題3 - [2]】\n私が 電車で 友だちの 家へ 遊び ［1］ 行ったときの ことです。電車の 中は、本を 読んでいる 人、ねている 人などで、［2］。",
+          "options": [
+            "こんでいません",
+            "こんでいた ようです",
+            "こんでいました",
+            "こんでいた らしいです"
+          ],
+          "correctAnswer": "こんでいました",
+          "explanationId": "Karena penulis menceritakan pengalaman yang dialaminya sendiri secara langsung di dalam kereta, digunakan bentuk lampau langsung 「こんでいました」 (\"penuh sesak\")."
+        },
+        {
+          "number": 12,
+          "promptJa": "【問題3 - [3]】\nおじいさんは、高校生の 肩を 軽く たたいて、「おばあさんは、足が 悪いんだよ。」と 言いました。［3］ 高校生は、ゲームを しつづけて います。",
+          "options": [
+            "だから",
+            "すると",
+            "ところが",
+            "たとえば"
+          ],
+          "correctAnswer": "ところが",
+          "explanationId": "Kata penghubung 「ところが」 menyatakan hasil yang berlawanan dari yang diharapkan (\"padahal sudah ditegur, tetapi siswa SMA itu tetap terus bermain game\")."
+        },
+        {
+          "number": 13,
+          "promptJa": "【問題3 - [4]】\n私は、いやな 気持ちで 電車に 乗っていました。優先席は ［4］ すわっても いいところです。",
+          "options": [
+            "だれか",
+            "だれが",
+            "だれも",
+            "だれは"
+          ],
+          "correctAnswer": "だれも",
+          "explanationId": "「だれも」（di sini bermakna \"siapa pun\", setara dengan だれでも）digunakan dalam kalimat positif untuk menyatakan bahwa siapa saja boleh duduk di kursi prioritas."
+        },
+        {
+          "number": 14,
+          "promptJa": "【問題3 - [5]】\nでも、すわったら、周りに 優先席が 必要な 人が いないか どうか、いつも ［5］ と 思います。",
+          "options": [
+            "気をつけないでも いい",
+            "気をつけられなければ ならない",
+            "気をつけなくても いい",
+            "気をつけなければ ならない"
+          ],
+          "correctAnswer": "気をつけなければ ならない",
+          "explanationId": "Pola 「〜なければならない」 menyatakan keharusan (\"harus selalu memperhatikan apakah ada orang di sekitar yang membutuhkan kursi prioritas\")."
+        },
+        {
+          "number": 15,
+          "promptJa": "【問題4 - [1]】\nつぎの 文章は 東京の ガイドブックに ある 花火大会の 紹介です。\n\n日本では、夏に あちらこちらで 花火大会が あります。東京では、隅田川の 花火大会が 有名で、毎年 7月の 4番目の 土曜日に ［1］。380年前に 20発の 花火で ［2］が、今は 20,000発 以上の 花火が 上がって、100万人くらいの 人が ［3］ そうです。その日、花火大会の ある 場所の 近くは、車は 通れません。橋の 上からは よく 見えるので、たくさんの 人が 集まります。橋の 上で 止まって 花火を 見ると、通れなく なります。［4］、止まる ことは できません。花火には、「花」「風」など 名前が ついて いて、［5］ 決めたり します。\nテレビでも 見られますが、近くで 見ると、空から 星が 降って くる ようで、とても きれいです。ぜひ、皆さん、お出かけ ください。",
+          "options": [
+            "開かれます",
+            "開かれました",
+            "開きましょう",
+            "開きそうです"
+          ],
+          "correctAnswer": "開かれます",
+          "explanationId": "Karena menjelaskan acara yang rutin diadakan setiap tahun (「毎年」), digunakan bentuk pasif masa kini/kebiasaan 「開かれます」 (\"diadakan\")."
+        },
+        {
+          "number": 16,
+          "promptJa": "【問題4 - [2]】\n380年前に 20発の 花火で ［2］が、今は 20,000発 以上の 花火が 上がって、100万人くらいの 人が ［3］ そうです。",
+          "options": [
+            "始まる ところです",
+            "始まった そうです",
+            "始まります",
+            "始まる ようです"
+          ],
+          "correctAnswer": "始まった そうです",
+          "explanationId": "Menyampaikan informasi sejarah yang didengar atau diketahui dari sumber lain (380 tahun yang lalu) menggunakan pola 「〜たそうです」 (\"konon dimulai dengan 20 tembakan kembang api\")."
+        },
+        {
+          "number": 17,
+          "promptJa": "【問題4 - [3]】\n380年前に 20発の 花火で ［2］が、今は 20,000発 以上の 花火が 上がって、100万人くらいの 人が ［3］ そうです。",
+          "options": [
+            "見に 行った",
+            "見に 行こう",
+            "見に 行かない",
+            "見に 行く"
+          ],
+          "correctAnswer": "見に 行く",
+          "explanationId": "Karena diikuti oleh 「そうです」 (kabar) dan menjelaskan kebiasaan saat ini (「今は」), digunakan bentuk kamus 「見に 行く」 (\"kabarnya sekitar 1 juta orang pergi menonton\")."
+        },
+        {
+          "number": 18,
+          "promptJa": "【問題4 - [4]】\n橋の 上で 止まって 花火を 見ると、通れなく なります。［4］、止まる ことは できません。",
+          "options": [
+            "それに",
+            "すると",
+            "だから",
+            "それでも"
+          ],
+          "correctAnswer": "だから",
+          "explanationId": "Kata penghubung 「だから」 menyatakan sebab-akibat (\"jika berhenti di atas jembatan untuk menonton kembang api, jalan tidak bisa dilewati. Oleh karena itu, tidak boleh berhenti\")."
+        },
+        {
+          "number": 19,
+          "promptJa": "【問題4 - [5]】\n花火には、「花」「風」など 名前が ついて いて、［5］ 決めたり します。",
+          "options": [
+            "どの 花火も 一番 きれいだ",
+            "どの 花火も 一番 きれいか",
+            "どの 花火は 一番 きれいだ",
+            "どの 花火が 一番 きれいか"
+          ],
+          "correctAnswer": "どの 花火が 一番 きれいか",
+          "explanationId": "Kalimat tanya yang disematkan dalam kalimat menggunakan pola 「kata tanya + が 〜か」 (\"menentukan kembang api mana yang paling indah\")."
+        },
+        {
+          "number": 20,
+          "promptJa": "【問題5 - [1]】\nつぎの 文章は、アパートに 住んでいる 人たちへの お知らせです。\n\nアパートの 皆さんへ\n最近、ごみの 捨て方が とても 悪くなって きました。［1］ 分別しないで、何でも いっしょに 捨てる 人が います。アパートの 近所の 人に 迷惑です。\nきれいで 住みやすい アパートに する ［2］、つぎの ことを 守りましょう。\n1. ごみは、決められた 日に 出しましょう。\n2. 燃えるごみは、決められた 袋に 入れて 出しましょう。\n3. プラスチックは、洗って から、袋に 入れて 出しましょう。［3］ 出しては いけません。\n4. 粗大ごみ（家具、電気製品など）は、市役所 ［4］ 連絡してから 出しましょう。\n5. 本や 雑誌、段ボールなどは、燃えるごみの 日には 出さないで ください。資源ごみの 日に 出してください。\n6. 料理で 使った 油は、プラスチックなどの 入れ物に 入れて 出しましょう。\n7. ごみを 出すときは、［5］ 曜日、時間、場所を 守ってください。\nサクラアパート 管理人",
+          "options": [
+            "すると",
+            "たとえば",
+            "しかし",
+            "だから"
+          ],
+          "correctAnswer": "たとえば",
+          "explanationId": "「たとえば」 digunakan untuk memberikan contoh konkret mengenai cara membuang sampah yang buruk (\"misalnya, ada orang yang membuang semuanya bersama-sama tanpa memilah\")."
+        },
+        {
+          "number": 21,
+          "promptJa": "【問題5 - [2]】\nきれいで 住みやすい アパートに する ［2］、つぎの ことを 守りましょう。",
+          "options": [
+            "のでは",
+            "ために",
+            "からに",
+            "ならば"
+          ],
+          "correctAnswer": "ために",
+          "explanationId": "Pola 「V(bentuk kamus) + ために」 menyatakan tujuan (\"untuk menjadikan apartemen yang bersih dan nyaman ditinggali\")."
+        },
+        {
+          "number": 22,
+          "promptJa": "【問題5 - [3]】\n3. プラスチックは、洗って から、袋に 入れて 出しましょう。［3］ 出しては いけません。",
+          "options": [
+            "汚れた まま",
+            "汚れる まま",
+            "汚れて まま",
+            "汚られた まま"
+          ],
+          "correctAnswer": "汚れた まま",
+          "explanationId": "Pola 「Vた + まま」 menyatakan melakukan sesuatu dalam keadaan sebelumnya tidak berubah (\"tidak boleh mengeluarkannya dalam keadaan masih kotor\")."
+        },
+        {
+          "number": 23,
+          "promptJa": "【問題5 - [4]】\n4. 粗大ごみ（家具、電気製品など）は、市役所 ［4］ 連絡してから 出しましょう。",
+          "options": [
+            "が",
+            "を",
+            "に",
+            "は"
+          ],
+          "correctAnswer": "に",
+          "explanationId": "Kata kerja 「連絡する」 (menghubungi) menggunakan partikel 「に」 untuk menandai tujuan/pihak yang dihubungi (「市役所に 連絡する」)."
+        },
+        {
+          "number": 24,
+          "promptJa": "【問題5 - [5]】\n7. ごみを 出すときは、［5］ 曜日、時間、場所を 守ってください。",
+          "options": [
+            "決められた",
+            "決める",
+            "決められて",
+            "決めて"
+          ],
+          "correctAnswer": "決められた",
+          "explanationId": "Bentuk pasif 「決められた」 berfungsi sebagai modifikator kata benda (\"hari, waktu, dan tempat yang telah ditentukan\")."
+        }
+      ]
+    }
+  ]
+}
