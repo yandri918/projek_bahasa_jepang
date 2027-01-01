@@ -3,11 +3,47 @@ import { describe, expect, it } from "vitest";
 import packs from "../data/jftPersiapan.json";
 import simulations from "../data/jftSimulasi.json";
 import basicSets from "../data/jftDasar.json";
+import intermediateSets from "../data/jftIntermediate.json";
+
+describe("JFT Intermediate", () => {
+  it.each([
+    [1, "cbadcbbbababddbabbacbcdac"],
+    [2, "bddbbaccaaddacccccabbdcb"],
+    [3, "baadacacddaccccbbdacabcac"],
+  ] as const)("memeriksa kunci, gambar, dan bacaan paket %i", (level, key) => {
+    const items = intermediateSets[level - 1];
+    expect(items.map(q => "abcd"[q.choices.indexOf(q.correct)]).join("")).toBe(key);
+    for (const [i, q] of items.entries()) {
+      expect(q.prompt.trim()).toBeTruthy();
+      expect(q.note.trim()).toBeTruthy();
+      expect(q.choices).toHaveLength(4);
+      expect(new Set(q.choices.map(s => s.trim())).size).toBe(4);
+      expect(q.choices.every(s => s.trim().length > 0)).toBe(true);
+      expect(q.choices).toContain(q.correct);
+      if (i < 5) {
+        expect(q.image).toBeTruthy();
+        expect(existsSync("public" + q.image)).toBe(true);
+      } else if (i < 20) {
+        expect(q.prompt).toMatch(/＿|【.+】/);
+      } else {
+        expect("passage" in q && q.passage?.trim()).toBeTruthy();
+      }
+    }
+  });
+
+  it("tidak mengulang teks soal paket sebelumnya", () => {
+    const seen = new Set([...packs, ...simulations, ...basicSets].flat().map(q => q.prompt));
+    for (const q of intermediateSets.flat()) {
+      expect(seen.has(q.prompt)).toBe(false);
+      seen.add(q.prompt);
+    }
+  });
+});
 
 describe("JFT Level Dasar", () => {
-  it("memuat sembilan paket unik dengan ilustrasi dan empat pilihan lengkap", () => {
-    expect(basicSets.map(items => items.length)).toEqual([25, 20, 21, 20, 20, 20, 20, 20, 20]);
-    expect(new Set(basicSets.flat().map(q => q.prompt)).size).toBe(186);
+  it("memuat sepuluh paket unik dengan ilustrasi dan empat pilihan lengkap", () => {
+    expect(basicSets.map(items => items.length)).toEqual([25, 20, 21, 20, 20, 20, 20, 20, 20, 20]);
+    expect(new Set(basicSets.flat().map(q => q.prompt)).size).toBe(206);
     for (const items of basicSets) {
       for (const [i, q] of items.entries()) {
         expect(q.choices).toHaveLength(4);
@@ -32,6 +68,7 @@ describe("JFT Level Dasar", () => {
     [7, "cadbdaccaacccabbccaa"],
     [8, "dcacaacbcabdcbbaadac"],
     [9, "bddaacbddaaaccbbbbca"],
+    [10, "aabccdadcbaacccdabcd"],
   ] as const)("menjaga urutan jawaban Level Dasar %i", (level, key) => {
     expect(basicSets[level - 1].map(q => "abcd"[q.choices.indexOf(q.correct)]).join("")).toBe(key);
   });

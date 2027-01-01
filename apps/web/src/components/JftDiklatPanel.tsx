@@ -5,6 +5,7 @@ import Image from "next/image";
 import packs from "@/data/jftPersiapan.json";
 import simulations from "@/data/jftSimulasi.json";
 import basicSets from "@/data/jftDasar.json";
+import intermediateSets from "@/data/jftIntermediate.json";
 import sheets from "@/data/jftDiklat.json";
 import questions from "@/data/jftEkspresi.json";
 
@@ -25,7 +26,12 @@ const sections = [
     title: "Level Dasar " + (index + 1),
     items,
     source: "Soal JFT Basic Level Dasar " + (index + 1) +
-      ([2, 5, 6, 7, 8, 9].includes(index + 1) ? " (bagian tertulis, kunci diadaptasi dari PDF)" : " (kunci disusun berdasarkan konteks soal)"),
+      ([2, 5, 6, 7, 8, 9, 10].includes(index + 1) ? " (bagian tertulis, kunci diadaptasi dari PDF)" : " (kunci disusun berdasarkan konteks soal)"),
+  })),
+  ...intermediateSets.map((items, index) => ({
+    title: "Intermediate " + (index + 1),
+    items,
+    source: "Soal JFT Basic Level Intermediate " + (index + 1) + " (bagian tertulis, bacaan diringkas)",
   })),
   ...simulations.map((items, index) => ({
     title: "Simulasi " + (index + 2) + " · Tertulis",
@@ -104,20 +110,28 @@ function Cards() {
   );
 }
 
-function Quiz({ items, source }: { items: typeof packs[number]; source: string }) {
+type QuizItem = (typeof packs)[number][number] & { passage?: string };
+
+function Quiz({ items, source }: { items: QuizItem[]; source: string }) {
   const [answers, setAnswers] = useState<string[]>([]);
   const [index, setIndex] = useState(0);
   const score = answers.filter((answer, i) => answer === items[i].correct).length;
-  const { prompt, correct, choices, note, image } = items[index];
+  const { prompt, correct, choices, note, image, passage } = items[index];
   const answer = answers[index];
   return (
     <div className="space-y-4">
       <p className="text-sm">Soal {index + 1} dari {items.length} · Benar {score} dari {answers.length} dijawab</p>
       <p className="text-sm text-slate-600">
-        {image ? (index >= 15 ? prompt : "Pilih kosakata yang sesuai dengan gambar.") : prompt.includes("【")
+        {passage ? "Baca teks berikut, lalu pilih jawaban yang sesuai." :
+          image ? (index >= 15 ? prompt : "Pilih kosakata yang sesuai dengan gambar.") : prompt.includes("【")
           ? "Pilih cara membaca kata di dalam tanda 【 】."
           : "Pilih jawaban yang paling sesuai untuk melengkapi kalimat."}
       </p>
+      {passage && (
+        <p lang="ja" className="whitespace-pre-line rounded-xl border-l-4 border-teal-600 bg-teal-50 p-4 text-lg leading-loose">
+          {passage.replace(/／/g, "\n")}
+        </p>
+      )}
       {image ? (
         <Image src={image} alt={prompt} width={240} height={200} unoptimized className="mx-auto h-48 w-full object-contain" />
       ) : (

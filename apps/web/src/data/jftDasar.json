@@ -2248,5 +2248,247 @@
       "correct": "どのぐらい",
       "image": null
     }
+  ],
+  [
+    {
+      "prompt": "Piring dan gelas pecah menjadi beberapa bagian",
+      "note": "割れます berarti pecah, misalnya untuk gelas atau piring. 破れます digunakan untuk benda yang robek.",
+      "choices": [
+        "われます",
+        "やぶれます",
+        "たおれます",
+        "おれます"
+      ],
+      "correct": "われます",
+      "image": "/jft/persiapan/dasar10-1.png"
+    },
+    {
+      "prompt": "Orang membersihkan lantai dengan penyedot debu",
+      "note": "掃除します berarti membersihkan. 食事します berarti makan.",
+      "choices": [
+        "そうじします",
+        "しょくじします",
+        "おくれます",
+        "まもります"
+      ],
+      "correct": "そうじします",
+      "image": "/jft/persiapan/dasar10-2.png"
+    },
+    {
+      "prompt": "Kolam kecil dengan bunga teratai",
+      "note": "池 dibaca いけ dan berarti kolam. 島 berarti pulau.",
+      "choices": [
+        "しま",
+        "いけ",
+        "えき",
+        "みち"
+      ],
+      "correct": "いけ",
+      "image": "/jft/persiapan/dasar10-3.png"
+    },
+    {
+      "prompt": "Pria berkacamata yang ditunjuk pada bagan keluarga",
+      "note": "父 dibaca ちち dan digunakan saat menyebut ayah sendiri.",
+      "choices": [
+        "むすこ",
+        "はは",
+        "ちち",
+        "あね"
+      ],
+      "correct": "ちち",
+      "image": "/jft/persiapan/dasar10-4.png"
+    },
+    {
+      "prompt": "Awan dengan tetesan hujan",
+      "note": "雨 berarti hujan, sedangkan 雪 berarti salju.",
+      "choices": [
+        "はれ",
+        "ゆき",
+        "あめ",
+        "かぜ"
+      ],
+      "correct": "あめ",
+      "image": "/jft/persiapan/dasar10-5.png"
+    },
+    {
+      "prompt": "そのしらせを聞いて、【安心】しました。",
+      "note": "安心しました berarti merasa lega setelah mendengar kabar itu. 心配 berarti khawatir.",
+      "choices": [
+        "しんぱい",
+        "あんぜん",
+        "あんない",
+        "あんしん"
+      ],
+      "correct": "あんしん",
+      "image": null
+    },
+    {
+      "prompt": "このパンフレットは【無料】です。",
+      "note": "無料 berarti gratis. 有料 berarti berbayar.",
+      "choices": [
+        "むりょう",
+        "ゆうりょう",
+        "りょうり",
+        "ちり"
+      ],
+      "correct": "むりょう",
+      "image": null
+    },
+    {
+      "prompt": "【風】がふいている。",
+      "note": "風 dibaca かぜ saat berarti angin. 風が吹く berarti angin bertiup.",
+      "choices": [
+        "おふろ",
+        "たいふう",
+        "あめ",
+        "かぜ"
+      ],
+      "correct": "かぜ",
+      "image": null
+    },
+    {
+      "prompt": "かのじょは【有名】なかしゅだそうです。",
+      "note": "有名 berarti terkenal. 有名な歌手 adalah penyanyi terkenal.",
+      "choices": [
+        "なまえ",
+        "ゆうりょう",
+        "ゆうめい",
+        "めいし"
+      ],
+      "correct": "ゆうめい",
+      "image": null
+    },
+    {
+      "prompt": "毎朝、【公園】に行っています。",
+      "note": "公園 berarti taman. 交番 adalah pos polisi.",
+      "choices": [
+        "こうばん",
+        "こうえん",
+        "ひろば",
+        "ひろしま"
+      ],
+      "correct": "こうえん",
+      "image": null
+    },
+    {
+      "prompt": "よしだ：もしもし、ねださん？今、どこにいますか。／ねだ：私は今、きっさてんの前に＿。／よしだ：きっさてんはどこにありますか。／ねだ：えきの前にありますよ。／よしだ：あ、わかりました。今、行きます。",
+      "note": "います menyatakan keberadaan orang. Gunakan に untuk menandai lokasi seseorang.",
+      "choices": [
+        "います",
+        "あります",
+        "かいます",
+        "ねます"
+      ],
+      "correct": "います",
+      "image": null
+    },
+    {
+      "prompt": "ジュン：エスターさん、日本語、上手ですね。／エスター：いいえ、＿。",
+      "note": "そんなことないです berarti tidak begitu, jawaban rendah hati atas pujian.",
+      "choices": [
+        "そんなことないです",
+        "よくいらっしゃいました",
+        "どうぞ",
+        "どういたしまして"
+      ],
+      "correct": "そんなことないです",
+      "image": null
+    },
+    {
+      "prompt": "くの：マークさんの部屋は広いですか。／カレン：いいえ、＿。",
+      "note": "狭い berarti sempit, lawan kata 広い yang berarti luas.",
+      "choices": [
+        "あたらしいです",
+        "くらいです",
+        "せまいです",
+        "ふるいです"
+      ],
+      "correct": "せまいです",
+      "image": null
+    },
+    {
+      "prompt": "このアイロンは軽くて、＿やすいと思います。",
+      "note": "使います tanpa ます menjadi 使い. 使いやすい berarti mudah digunakan.",
+      "choices": [
+        "わかり",
+        "たべ",
+        "つかい",
+        "あるき"
+      ],
+      "correct": "つかい",
+      "image": null
+    },
+    {
+      "prompt": "マリス：山田さんはどこにいますか。／モン：あそこで、＿いる人です。",
+      "note": "食べている berarti sedang makan. Frasa ini menerangkan orang yang dimaksud.",
+      "choices": [
+        "食べた",
+        "食べる",
+        "食べて",
+        "食べない"
+      ],
+      "correct": "食べて",
+      "image": null
+    },
+    {
+      "prompt": "A：ご飯をもう少しいかがですか。／B：ありがとうございます。でも、＿ですから、もうけっこうです。",
+      "note": "おなかがいっぱい berarti kenyang. Dalam konteks ini, もうけっこうです dipakai untuk menolak tambahan makanan.",
+      "choices": [
+        "おなかがちいさい",
+        "おなかがかゆい",
+        "おなかがすいた",
+        "おなかがいっぱい"
+      ],
+      "correct": "おなかがいっぱい",
+      "image": null
+    },
+    {
+      "prompt": "リス：このトマトはいくらですか。／ケイト：＿です。安いですね。",
+      "note": "いくら menanyakan harga, sehingga jawabannya memakai satuan uang 円.",
+      "choices": [
+        "100円",
+        "100冊",
+        "100枚",
+        "100回"
+      ],
+      "correct": "100円",
+      "image": null
+    },
+    {
+      "prompt": "このかばんは大きいですが、＿です。",
+      "note": "軽い berarti ringan. が menunjukkan kontras antara ukuran tas yang besar dan bobotnya yang ringan.",
+      "choices": [
+        "くらい",
+        "かるい",
+        "ぬるい",
+        "だるい"
+      ],
+      "correct": "かるい",
+      "image": null
+    },
+    {
+      "prompt": "私はあの人をデートに＿。",
+      "note": "人をデートに誘います berarti mengajak seseorang berkencan. を menandai orang yang diajak.",
+      "choices": [
+        "うえます",
+        "しょくじします",
+        "さそいます",
+        "ごうかくします"
+      ],
+      "correct": "さそいます",
+      "image": null
+    },
+    {
+      "prompt": "なかむら：アンさん、＿。／アン：はい、ちょっと待ってください。……何ですか。／なかむら：あのう、このコピー機の使い方、教えてもらえませんか。／アン：はい、いいですよ。",
+      "note": "ちょっといいですか digunakan untuk meminta waktu sebentar sebelum meminta bantuan.",
+      "choices": [
+        "がんばってください",
+        "いくらですか",
+        "おだいじに",
+        "ちょっといいですか"
+      ],
+      "correct": "ちょっといいですか",
+      "image": null
+    }
   ]
 ]
