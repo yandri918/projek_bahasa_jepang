@@ -9,6 +9,7 @@ import {
   Circle,
   ClipboardCheck,
   GraduationCap,
+  Headphones,
   MessageCircle,
   PenTool,
   Search,
@@ -17,6 +18,7 @@ import {
 import { KanaCanvasStudio } from "@/components/KanaCanvasStudio";
 import { PemulaChapterWorkspace } from "@/components/PemulaChapterWorkspace";
 import { PemulaFukushuuPanel } from "@/components/PemulaFukushuuPanel";
+import { PemulaChoukai } from "@/components/PemulaChoukai";
 import { PEMULA_CHAPTERS, PEMULA_MODULE_GROUPS } from "@/data/pemulaCurriculum";
 import type { PemulaModuleGroup } from "@/types/pemula";
 
@@ -24,7 +26,7 @@ const STORAGE_KEY = "ai_sensei_pemula_completed_v1";
 
 export default function PaketPemulaPage() {
   const learning = useLearning();
-  const [activeSection, setActiveSection] = useState<"kana" | "chapters" | "fukushuu">("kana");
+  const [activeSection, setActiveSection] = useState<"kana" | "chapters" | "fukushuu" | "choukai">("kana");
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(1);
   const [mobileView, setMobileView] = useState<"list" | "detail">("list");
   const [groupFilter, setGroupFilter] = useState<"ALL" | PemulaModuleGroup>("ALL");
@@ -32,8 +34,12 @@ export default function PaketPemulaPage() {
   const [completedChapters, setCompletedChapters] = useState<number[]>([]);
 
   useEffect(() => {
-    const chapter = Number(new URLSearchParams(window.location.search).get("bab"));
-    if (PEMULA_CHAPTERS.some(c=>c.chapter===chapter)) {
+    const params = new URLSearchParams(window.location.search);
+    const chapter = Number(params.get("bab"));
+    if (params.get("tab") === "choukai") {
+      setActiveSection("choukai");
+      requestAnimationFrame(() => document.getElementById("contoh-choukai")?.scrollIntoView({block:"center"}));
+    } else if (PEMULA_CHAPTERS.some(c=>c.chapter===chapter)) {
       setActiveSection("chapters");
       setSelectedChapterNum(chapter);
       setMobileView("detail");
@@ -171,8 +177,7 @@ export default function PaketPemulaPage() {
         </div>
       </section>
 
-      {/* Top Feature Menu Switcher: Hiragana/Katakana vs Bab 1–25 vs Ujian Fukushuu */}
-      <section className="grid gap-2.5 sm:grid-cols-3">
+      <section className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
         <button
           type="button"
           onClick={() => setActiveSection("kana")}
@@ -271,6 +276,15 @@ export default function PaketPemulaPage() {
             </p>
           </div>
         </button>
+        <button type="button" aria-pressed={activeSection === "choukai"}
+          onClick={() => setActiveSection("choukai")}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${activeSection === "choukai"
+            ? "border-[#08665B] bg-[#08665B] text-white"
+            : "border-[#192741]/10 bg-white text-[#192741] hover:border-[#08665B]/45"}`}>
+          <Headphones className={`h-11 w-11 shrink-0 rounded-2xl p-2.5 ${activeSection === "choukai" ? "bg-white/15 text-[#F6C48B]" : "bg-teal-50 text-teal-800"}`} />
+          <span><span className="block text-sm font-extrabold">Choukai · 聴解</span>
+            <span className="mt-1 block text-xs opacity-80">Coba 5 soal menyimak dengan transkrip dan pembahasan.</span></span>
+        </button>
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 text-sm">
@@ -287,7 +301,9 @@ export default function PaketPemulaPage() {
           <Link className="font-bold text-teal-800" href="/belajar?level=5">Latihan N5 →</Link>}
         <Link href="/progres" className="font-bold text-teal-800 underline">Lihat Kanban</Link>
       </div>
-      {activeSection === "kana" ? (
+      {activeSection === "choukai" ? (
+        <PemulaChoukai />
+      ) : activeSection === "kana" ? (
         <KanaCanvasStudio />
       ) : activeSection === "fukushuu" ? (
         <PemulaFukushuuPanel />
