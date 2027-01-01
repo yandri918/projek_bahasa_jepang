@@ -25,6 +25,7 @@ import {
   BelajarLevelMaterials,
   type MaterialTab,
 } from "@/components/BelajarLevelMaterials";
+import { FocusWorkspaceModal } from "@/components/FocusWorkspaceModal";
 import { BELAJAR_LEVEL_META, BELAJAR_UNITS } from "@/data/belajarCurriculum";
 import { BUNPOU_LEVEL_TOTALS, KANJI_LEVEL_TOTALS, KOTOBA_LEVEL_TOTALS } from "@/data/jlptCounts";
 import { recordMistake } from "@/lib/mistakeNotebook";
@@ -48,6 +49,7 @@ export default function BelajarMultiLevelPage() {
   const [level, setLevel] = useState<JlptLevel>(5);
   const [activeTab, setActiveTab] = useState<"units" | MaterialTab>("units");
   const [selectedUnitId, setSelectedUnitId] = useState<string>("n5-u1");
+  const [unitModalOpen, setUnitModalOpen] = useState(false);
   const [completedUnits, setCompletedUnits] = useState<string[]>([]);
 
   const [index, setIndex] = useState(0);
@@ -122,7 +124,7 @@ export default function BelajarMultiLevelPage() {
   };
 
   const handleSelectUnit = (unitId: string) => {
-    requestAnimationFrame(()=>document.getElementById("materi-unit")?.scrollIntoView());
+    setUnitModalOpen(true);
     if (unitId === activeUnit.id) return;
     setSelectedUnitId(unitId);
     resetSession();
@@ -402,7 +404,30 @@ export default function BelajarMultiLevelPage() {
           showFurigana={showFurigana}
         />
       ) : (
-        <>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#08665B]/25 bg-white px-5 py-3.5 shadow-xs">
+            <div className="text-xs">
+              <span className="font-bold text-[#08665B]">{activeUnit.code}</span>{" "}
+              <span className="font-bold text-[#141413]">· {activeUnit.titleId}</span>
+              <span className="ml-2 text-[#192741]/60">({activeUnit.exercises.length} soal latihan)</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setUnitModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#08665B] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#065249] active:scale-[0.97]"
+            >
+              <Sparkles className="h-3.5 w-3.5" /> Buka Unit di Pop-Up Fokus
+            </button>
+          </div>
+
+          <FocusWorkspaceModal
+            open={unitModalOpen}
+            onClose={() => setUnitModalOpen(false)}
+            title={`${activeUnit.code} · ${activeUnit.titleId}`}
+            badge={`JLPT N${activeUnit.jlptLevel} · Mode Fokus Unit`}
+            fullHref={`/belajar?level=${activeUnit.jlptLevel}&unit=${activeUnit.id}`}
+          >
+            <div className="space-y-5">
           {/* Mini-Cheat Sheet (Ringkasan Materi Unit) */}
       <section id="materi-unit" className="scroll-mt-20 rounded-3xl border border-[#192741]/10 bg-white p-5 shadow-xs">
         <div className="flex items-center justify-between gap-2">
@@ -729,7 +754,9 @@ export default function BelajarMultiLevelPage() {
           </div>
         </div>
       )}
-        </>
+            </div>
+          </FocusWorkspaceModal>
+        </div>
       )}
     </div>
   );
