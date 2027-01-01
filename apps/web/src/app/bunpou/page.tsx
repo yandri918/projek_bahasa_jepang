@@ -309,6 +309,13 @@ export default function BunpouPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Link
+            href="/jft-basic?tab=challenge"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#E77960]/40 bg-[#E77960]/12 px-3 py-1.5 text-xs font-semibold text-[#c9563c] transition hover:bg-[#E77960] hover:text-white"
+          >
+            <Sparkles className="h-3.5 w-3.5" />
+            Nihongo Challenge N4 (32 Bab)
+          </Link>
+          <Link
             href={`/belajar?level=${level}&tab=bunpou`}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#08665B]/30 bg-[#08665B]/8 px-3 py-1.5 text-xs font-semibold text-[#08665B] transition hover:bg-[#08665B] hover:text-white"
           >

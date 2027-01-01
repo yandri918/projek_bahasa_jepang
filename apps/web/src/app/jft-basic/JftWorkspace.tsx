@@ -50,6 +50,25 @@ function speakJapanese(text: string) {
 export default function JftWorkspace({packCount, questionCount}: {packCount:number; questionCount:number}) {
   const learning = useLearning();
   const [mode, setMode] = useState<"adaptive" | "diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt" | "diklat">("irodori");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const tab = new URLSearchParams(window.location.search).get("tab");
+    if (
+      tab === "adaptive" ||
+      tab === "diagnostic" ||
+      tab === "irodori" ||
+      tab === "challenge" ||
+      tab === "marugoto" ||
+      tab === "materi" ||
+      tab === "latihan" ||
+      tab === "trial_irodori" ||
+      tab === "cbt" ||
+      tab === "diklat"
+    ) {
+      setMode(tab);
+    }
+  }, []);
   const {user, isLoaded} = useUser();
   const account = user?.id ?? "guest";
   const [lessonQuestion, setLessonQuestion] = useState("");
@@ -249,7 +268,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
                   [
                     { id: "diagnostic", label: "Tes Diagnostik", icon: ClipboardList },
                     { id: "irodori", label: "Irodori A2", icon: BookOpen },
-                    { id: "challenge", label: "310 Kanji", icon: Layers },
+                    { id: "challenge", label: "Nihongo Challenge", icon: Layers },
                     { id: "diklat", label: "Diklat & Ekspresi", icon: BookOpen },
                     { id: "marugoto", label: "494 Marugoto", icon: Sparkles },
                     { id: "materi", label: "Strategi & Sesi 2", icon: Compass },
