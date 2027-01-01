@@ -796,5 +796,1457 @@
       "correct": "おかげさまで",
       "image": null
     }
+  ],
+  [
+    {
+      "prompt": "Gerbang torii merah",
+      "note": "鳥居 adalah gerbang khas 神社, kuil Shinto.",
+      "choices": [
+        "しろ",
+        "じんじゃ",
+        "きょうかい",
+        "てら"
+      ],
+      "correct": "じんじゃ",
+      "image": "/jft/persiapan/dasar4-1.png"
+    },
+    {
+      "prompt": "Anak mengenakan celana",
+      "note": "はきます digunakan untuk memakai celana atau alas kaki.",
+      "choices": [
+        "はきます",
+        "きます",
+        "かけます",
+        "かぶります"
+      ],
+      "correct": "はきます",
+      "image": "/jft/persiapan/dasar4-2.png"
+    },
+    {
+      "prompt": "Gambar telinga",
+      "note": "耳 dibaca みみ, artinya telinga.",
+      "choices": [
+        "め",
+        "はな",
+        "くち",
+        "みみ"
+      ],
+      "correct": "みみ",
+      "image": "/jft/persiapan/dasar4-3.png"
+    },
+    {
+      "prompt": "Matahari bersinar tanpa awan",
+      "note": "晴れ berarti cuaca cerah.",
+      "choices": [
+        "くもり",
+        "あめ",
+        "はれ",
+        "ゆき"
+      ],
+      "correct": "はれ",
+      "image": "/jft/persiapan/dasar4-4.png"
+    },
+    {
+      "prompt": "Tindakan memakai kacamata hitam",
+      "note": "サングラスをかけます berarti memakai kacamata hitam.",
+      "choices": [
+        "はきます",
+        "きます",
+        "かけます",
+        "かぶります"
+      ],
+      "correct": "かけます",
+      "image": "/jft/persiapan/dasar4-5.png"
+    },
+    {
+      "prompt": "私の＿食べ物はラーメンです。",
+      "note": "好き adalah kata sifat な. Sebelum 食べ物 bentuknya menjadi 好きな.",
+      "choices": [
+        "すきだ",
+        "すきです",
+        "すきな",
+        "すき"
+      ],
+      "correct": "すきな",
+      "image": null
+    },
+    {
+      "prompt": "今日は台風ですから、風が強く＿。",
+      "note": "風が吹きます berarti angin bertiup.",
+      "choices": [
+        "ふきます",
+        "ひきます",
+        "かぶります",
+        "だします"
+      ],
+      "correct": "ふきます",
+      "image": null
+    },
+    {
+      "prompt": "私のノートに「山田」と＿。",
+      "note": "書いてあります menunjukkan hasil tindakan menulis yang masih terlihat.",
+      "choices": [
+        "かいています",
+        "かいた",
+        "かいてあります",
+        "かきます"
+      ],
+      "correct": "かいてあります",
+      "image": null
+    },
+    {
+      "prompt": "私は東京に＿。",
+      "note": "東京に住んでいます berarti tinggal di Tokyo. Aktivitas seperti bekerja biasanya memakai で.",
+      "choices": [
+        "働いています",
+        "仕事します",
+        "住んでいます",
+        "運動しています"
+      ],
+      "correct": "住んでいます",
+      "image": null
+    },
+    {
+      "prompt": "カリナさんは料理を＿。",
+      "note": "料理を作ります berarti membuat masakan.",
+      "choices": [
+        "作ります",
+        "旅行します",
+        "おります",
+        "住んでいます"
+      ],
+      "correct": "作ります",
+      "image": null
+    },
+    {
+      "prompt": "きのうの【午前】は洗濯しました。",
+      "note": "午前 berarti sebelum tengah hari. 午後 berarti setelah tengah hari.",
+      "choices": [
+        "ごぜん",
+        "ごご",
+        "ぎゅうにく",
+        "なまえ"
+      ],
+      "correct": "ごぜん",
+      "image": null
+    },
+    {
+      "prompt": "【秋祭り】はとても楽しかったですね。",
+      "note": "秋 dibaca あき dan 祭り dibaca まつり. Gabungannya berarti festival musim gugur.",
+      "choices": [
+        "ふゆまつり",
+        "なつまつり",
+        "あきまつり",
+        "はるまつり"
+      ],
+      "correct": "あきまつり",
+      "image": null
+    },
+    {
+      "prompt": "あなたの【発音】はいいですね。教えてください。",
+      "note": "発音 berarti pelafalan. Perhatikan っ sebelum おん.",
+      "choices": [
+        "おんがく",
+        "こえ",
+        "しゅっぱつ",
+        "はつおん"
+      ],
+      "correct": "はつおん",
+      "image": null
+    },
+    {
+      "prompt": "田中さんは【頭】がいたいと言いました。",
+      "note": "頭が痛い berarti sakit kepala.",
+      "choices": [
+        "かお",
+        "みみ",
+        "あたま",
+        "かみ"
+      ],
+      "correct": "あたま",
+      "image": null
+    },
+    {
+      "prompt": "家族は【野菜】が好きです。",
+      "note": "野菜 berarti sayuran, berbeda dengan 野球 yang berarti bisbol.",
+      "choices": [
+        "やきゅう",
+        "やさい",
+        "りょうり",
+        "おちゃ"
+      ],
+      "correct": "やさい",
+      "image": null
+    },
+    {
+      "prompt": "何のお祝いですか。／ユミ：明けましておめでとうございます。／ジョン：今年もよろしくお願いします。／答え：＿。",
+      "note": "明けましておめでとうございます adalah ucapan selamat Tahun Baru atau お正月.",
+      "choices": [
+        "クリスマス",
+        "たんじょうび",
+        "しょうがつ",
+        "バレンタインデー"
+      ],
+      "correct": "しょうがつ",
+      "image": null
+    },
+    {
+      "prompt": "マキ：あきさん、日本語が上手ですね。／あき：＿。",
+      "note": "それほどではないです berarti tidak sehebat itu, jawaban rendah hati atas pujian.",
+      "choices": [
+        "それほどではないです",
+        "いいですね",
+        "じょうずですよ",
+        "いいえ、いません"
+      ],
+      "correct": "それほどではないです",
+      "image": null
+    },
+    {
+      "prompt": "ベン：サイさん、日本に来て一年になりますね。日本にもう慣れましたか。／サイ：＿。",
+      "note": "はい、おかげさまで menyatakan bahwa sudah terbiasa sambil mengungkapkan rasa terima kasih.",
+      "choices": [
+        "はい、きました",
+        "はい、おかげさまで",
+        "はい、わかりました",
+        "はい、こちらこそ"
+      ],
+      "correct": "はい、おかげさまで",
+      "image": null
+    },
+    {
+      "prompt": "カット：明日何時にしますか。／ロナ：７時はどうですか。／カット：ちょっと早いです。８時でもいいですか。／ロナ：＿。",
+      "note": "いいですよ berarti boleh, sebagai persetujuan atas usulan pukul delapan.",
+      "choices": [
+        "いいですよ",
+        "よかったですね",
+        "またです",
+        "なんですか"
+      ],
+      "correct": "いいですよ",
+      "image": null
+    },
+    {
+      "prompt": "ジョイ：＿で日本語を勉強しましたか。／アミ：日本語学校で勉強しました。／ジョイ：そうですか。",
+      "note": "どこで menanyakan tempat berlangsungnya kegiatan.",
+      "choices": [
+        "いつ",
+        "だれ",
+        "どの",
+        "どこ"
+      ],
+      "correct": "どこ",
+      "image": null
+    }
+  ],
+  [
+    {
+      "prompt": "Telur mata sapi",
+      "note": "卵 berarti telur. Telur mata sapi disebut 目玉焼き.",
+      "choices": [
+        "パン",
+        "たまご",
+        "パソコン",
+        "おゆ"
+      ],
+      "correct": "たまご",
+      "image": "/jft/persiapan/dasar5-1.png"
+    },
+    {
+      "prompt": "Bentuk ban mobil",
+      "note": "丸い berarti bulat.",
+      "choices": [
+        "まるい",
+        "さんかく",
+        "しかく",
+        "だいがく"
+      ],
+      "correct": "まるい",
+      "image": "/jft/persiapan/dasar5-2.png"
+    },
+    {
+      "prompt": "Ibu menggendong bayi",
+      "note": "母 dibaca はは, sebutan untuk ibu sendiri.",
+      "choices": [
+        "ちち",
+        "おっと",
+        "おじ",
+        "はは"
+      ],
+      "correct": "はは",
+      "image": "/jft/persiapan/dasar5-3.png"
+    },
+    {
+      "prompt": "Orang melakukan pose yoga",
+      "note": "ヨガ berarti yoga.",
+      "choices": [
+        "すいえい",
+        "ヨガ",
+        "ジョギング",
+        "さんぽ"
+      ],
+      "correct": "ヨガ",
+      "image": "/jft/persiapan/dasar5-4.png"
+    },
+    {
+      "prompt": "Alat dengar berkabel",
+      "note": "イヤホン adalah alat dengar yang dipasang di telinga.",
+      "choices": [
+        "パソコン",
+        "スマホ",
+        "イヤホン",
+        "コンピューター"
+      ],
+      "correct": "イヤホン",
+      "image": "/jft/persiapan/dasar5-5.png"
+    },
+    {
+      "prompt": "私は彼とハイキングをして＿。",
+      "note": "Bentuk て diikuti みたいです menyatakan keinginan mencoba sesuatu.",
+      "choices": [
+        "みたいです",
+        "ほうがいいです",
+        "ことができます",
+        "ばいいです"
+      ],
+      "correct": "みたいです",
+      "image": null
+    },
+    {
+      "prompt": "とても暗い＿、私は本を読めません。",
+      "note": "ので menunjukkan sebab. Karena sangat gelap, saya tidak bisa membaca.",
+      "choices": [
+        "のに",
+        "ので",
+        "ように",
+        "ために"
+      ],
+      "correct": "ので",
+      "image": null
+    },
+    {
+      "prompt": "私は試験に合格する＿、毎日がんばります。",
+      "note": "ために menyatakan tujuan. 合格するために berarti agar lulus ujian.",
+      "choices": [
+        "ながら",
+        "ので",
+        "たびに",
+        "ために"
+      ],
+      "correct": "ために",
+      "image": null
+    },
+    {
+      "prompt": "ミラー：＿は山田さんの車ですか。／田中：うん、そうです。",
+      "note": "これ bisa berdiri sendiri sebelum は. この harus diikuti kata benda.",
+      "choices": [
+        "この",
+        "ここ",
+        "その",
+        "これ"
+      ],
+      "correct": "これ",
+      "image": null
+    },
+    {
+      "prompt": "今週は仕事が多いですから、来週の日曜日に＿たいです。",
+      "note": "休みます menjadi 休みたいです untuk menyatakan ingin beristirahat.",
+      "choices": [
+        "休んでいる",
+        "休んで",
+        "休む",
+        "休み"
+      ],
+      "correct": "休み",
+      "image": null
+    },
+    {
+      "prompt": "トム：あきさん、【水】をとっていただけませんか。／あき：はい。",
+      "note": "水 dibaca みず saat berarti air sebagai kata mandiri.",
+      "choices": [
+        "ひ",
+        "あき",
+        "すい",
+        "みず"
+      ],
+      "correct": "みず",
+      "image": null
+    },
+    {
+      "prompt": "天気予報によると、明日は【雪】が降るそうです。",
+      "note": "雪 berarti salju. 雪が降る berarti salju turun.",
+      "choices": [
+        "ゆき",
+        "あめ",
+        "かみなり",
+        "かぜ"
+      ],
+      "correct": "ゆき",
+      "image": null
+    },
+    {
+      "prompt": "今日は【暑い】ので、友達といっしょにプールで泳ぎたいです。",
+      "note": "暑い menyatakan cuaca panas.",
+      "choices": [
+        "あつい",
+        "あかい",
+        "さむい",
+        "おもい"
+      ],
+      "correct": "あつい",
+      "image": null
+    },
+    {
+      "prompt": "家に駅が【近い】ので、とても便利です。",
+      "note": "近い berarti dekat, kebalikan dari 遠い.",
+      "choices": [
+        "たかい",
+        "くらい",
+        "ちかい",
+        "とおい"
+      ],
+      "correct": "ちかい",
+      "image": null
+    },
+    {
+      "prompt": "私は車の【運転】ができます。",
+      "note": "運転 berarti mengemudi. 運動 berarti olahraga.",
+      "choices": [
+        "かいてん",
+        "うんてん",
+        "うんどう",
+        "れんしゅう"
+      ],
+      "correct": "うんてん",
+      "image": null
+    },
+    {
+      "prompt": "明日のイベントについて友達に＿。",
+      "note": "知らせます berarti memberi tahu seseorang. Penerima informasi ditandai に.",
+      "choices": [
+        "しらべます",
+        "ならべます",
+        "しらせます",
+        "およぎます"
+      ],
+      "correct": "しらせます",
+      "image": null
+    },
+    {
+      "prompt": "チャイ：もしもし、キムさん。／キム：チャイさん、＿。お元気ですか。／チャイ：はい、１年ぶりですね。",
+      "note": "久しぶりです adalah sapaan setelah lama tidak bertemu.",
+      "choices": [
+        "ひさしぶりです",
+        "おつかれさまです",
+        "しつれいします",
+        "かえりましょうか"
+      ],
+      "correct": "ひさしぶりです",
+      "image": null
+    },
+    {
+      "prompt": "さとう：先週、私はインターネットで電子レンジを買いましたよ。／ホセ：そうですか。届くまで、どのくらい＿。／さとう：１週間です。",
+      "note": "どのくらいかかりましたか menanyakan berapa lama waktu yang diperlukan.",
+      "choices": [
+        "かえりましたか",
+        "かかりましたか",
+        "のりましたか",
+        "行きましたか"
+      ],
+      "correct": "かかりましたか",
+      "image": null
+    },
+    {
+      "prompt": "すずき：お茶でも飲みませんか。／やまもと：＿。",
+      "note": "はい、いただきます menerima tawaran minuman dengan sopan.",
+      "choices": [
+        "いいえ、まだです",
+        "はい、どうぞ",
+        "はい、いただきます",
+        "いいえ、わかりません"
+      ],
+      "correct": "はい、いただきます",
+      "image": null
+    },
+    {
+      "prompt": "先週、旅行に行きました。でも雨がすごく降りました。旅館に一晩＿。",
+      "note": "旅館に泊まりました berarti menginap di penginapan tradisional.",
+      "choices": [
+        "取りました",
+        "通いました",
+        "泊まりました",
+        "寝ました"
+      ],
+      "correct": "泊まりました",
+      "image": null
+    }
+  ],
+  [
+    {
+      "prompt": "Orang berdiri dari kursi",
+      "note": "立ちます berarti berdiri, lawan dari 座ります.",
+      "choices": [
+        "すわります",
+        "たちます",
+        "もちます",
+        "はしります"
+      ],
+      "correct": "たちます",
+      "image": "/jft/persiapan/dasar6-1.png"
+    },
+    {
+      "prompt": "Label bertuliskan FREE",
+      "note": "無料 berarti gratis. 有料 berarti berbayar.",
+      "choices": [
+        "りょうしん",
+        "ゆうりょう",
+        "むりょう",
+        "りょうり"
+      ],
+      "correct": "むりょう",
+      "image": "/jft/persiapan/dasar6-2.png"
+    },
+    {
+      "prompt": "Roti tawar yang diiris",
+      "note": "パン berarti roti.",
+      "choices": [
+        "パン",
+        "トイレ",
+        "パソコン",
+        "たまご"
+      ],
+      "correct": "パン",
+      "image": "/jft/persiapan/dasar6-3.png"
+    },
+    {
+      "prompt": "Anak mendekatkan tangan ke telinga",
+      "note": "聞きます berarti mendengarkan dalam konteks ini.",
+      "choices": [
+        "聞きます",
+        "開きます",
+        "閉めます",
+        "質問します"
+      ],
+      "correct": "聞きます",
+      "image": "/jft/persiapan/dasar6-4.png"
+    },
+    {
+      "prompt": "Nasi kepal dengan rumput laut",
+      "note": "おにぎり adalah nasi kepal yang sering dibungkus nori.",
+      "choices": [
+        "カレー",
+        "ラーメン",
+        "たまご",
+        "おにぎり"
+      ],
+      "correct": "おにぎり",
+      "image": "/jft/persiapan/dasar6-5.png"
+    },
+    {
+      "prompt": "むすこは出かける時、いつも＿をかぶります。",
+      "note": "かぶります digunakan untuk sesuatu yang dikenakan di kepala, seperti 帽子.",
+      "choices": [
+        "ぼうし",
+        "スーツ",
+        "コート",
+        "めがね"
+      ],
+      "correct": "ぼうし",
+      "image": null
+    },
+    {
+      "prompt": "もし明日、雨が＿、外でするイベントを中止してください。",
+      "note": "降ったら berarti jika hujan turun. Bentuk たら sesuai untuk syarat yang diikuti permintaan.",
+      "choices": [
+        "ふりながら",
+        "ふったほうが",
+        "ふると",
+        "ふったら"
+      ],
+      "correct": "ふったら",
+      "image": null
+    },
+    {
+      "prompt": "二条城という城は１７世紀に、徳川家康によって＿。",
+      "note": "建てられました adalah bentuk pasif lampau dari 建てる, berarti dibangun.",
+      "choices": [
+        "たたせました",
+        "たてられました",
+        "たたなければ",
+        "たってみた"
+      ],
+      "correct": "たてられました",
+      "image": null
+    },
+    {
+      "prompt": "大雨で、どこにも＿、たいくつでした。",
+      "note": "どこにも行かないで berarti tanpa pergi ke mana pun.",
+      "choices": [
+        "行かないで",
+        "行くなら",
+        "行って",
+        "行ったら"
+      ],
+      "correct": "行かないで",
+      "image": null
+    },
+    {
+      "prompt": "練習のおかげで、子どもは一人で歩くことができるようになりました。つまり、一人で＿ようになりました。",
+      "note": "歩ける adalah bentuk potensial dari 歩く. Kalimat ini menekankan kemampuan.",
+      "choices": [
+        "歩かない",
+        "歩く",
+        "歩ける",
+        "歩くとき"
+      ],
+      "correct": "歩ける",
+      "image": null
+    },
+    {
+      "prompt": "じゃ、皆さん何か【質問】がありますか。",
+      "note": "質問 berarti pertanyaan.",
+      "choices": [
+        "もんだい",
+        "しつもん",
+        "しゅくだい",
+        "ちゅうもん"
+      ],
+      "correct": "しつもん",
+      "image": null
+    },
+    {
+      "prompt": "道でごみを【拾いました】。",
+      "note": "拾う berarti memungut. Bentuk sopan lampaunya adalah 拾いました.",
+      "choices": [
+        "ひろいました",
+        "すてました",
+        "あいました",
+        "ならいました"
+      ],
+      "correct": "ひろいました",
+      "image": null
+    },
+    {
+      "prompt": "さとうさんは【音楽】を聞くのが好きです。",
+      "note": "音楽 berarti musik.",
+      "choices": [
+        "おんがく",
+        "おんど",
+        "えいが",
+        "せんたく"
+      ],
+      "correct": "おんがく",
+      "image": null
+    },
+    {
+      "prompt": "【正しい】ものはどれですか。",
+      "note": "正しい berarti benar atau tepat.",
+      "choices": [
+        "たのしい",
+        "くるしい",
+        "おいしい",
+        "ただしい"
+      ],
+      "correct": "ただしい",
+      "image": null
+    },
+    {
+      "prompt": "【食事】の前に手を洗いましょうね。",
+      "note": "食事 berarti makan secara umum, sedangkan 昼食 khusus makan siang.",
+      "choices": [
+        "しごと",
+        "ちゅうしょく",
+        "しょくどう",
+        "しょくじ"
+      ],
+      "correct": "しょくじ",
+      "image": null
+    },
+    {
+      "prompt": "ベネス：＿。少しおくれて、すみません。／カーロ：だいじょうぶですよ。たった今来たところです。",
+      "note": "お待たせしました diucapkan kepada orang yang sudah menunggu.",
+      "choices": [
+        "ごめんください",
+        "おげんきで",
+        "おまたせしました",
+        "さようなら"
+      ],
+      "correct": "おまたせしました",
+      "image": null
+    },
+    {
+      "prompt": "エコ：休みの日は、何をしますか。／リン：休みですか。たいていバドミントンをします。／エコ：だれとしますか。／リン：＿とします。",
+      "note": "だれと menanyakan dengan siapa. 友達と berarti bersama teman.",
+      "choices": [
+        "にちようび",
+        "こうえん",
+        "ともだち",
+        "ほんとうに"
+      ],
+      "correct": "ともだち",
+      "image": null
+    },
+    {
+      "prompt": "アラン：好きな季節はいつですか。／ララ：秋がいちばん好きです。／アラン：どうしてですか。／ララ：暑いのが＿ですから。",
+      "note": "暑いのが苦手です berarti kurang tahan cuaca panas.",
+      "choices": [
+        "にがて",
+        "へた",
+        "じょうず",
+        "さむい"
+      ],
+      "correct": "にがて",
+      "image": null
+    },
+    {
+      "prompt": "ジム：富士山、もう＿。／キム：いいえ、まだです。／ジム：今度の日曜日、行きませんか。／キム：すみません。私、雨だとちょっと…。",
+      "note": "もう登りましたか menanyakan apakah sudah mendaki. まだです berarti belum.",
+      "choices": [
+        "のぼっているか",
+        "のぼりましたか",
+        "のぼってみたいか",
+        "のぼってもいいですか"
+      ],
+      "correct": "のぼりましたか",
+      "image": null
+    },
+    {
+      "prompt": "このあたりは電車やバスなどが少なくて、＿が不便です。",
+      "note": "交通が不便です berarti akses transportasi kurang praktis.",
+      "choices": [
+        "こうつう",
+        "こうさてん",
+        "ちゅうしゃじょう",
+        "しんごう"
+      ],
+      "correct": "こうつう",
+      "image": null
+    }
+  ],
+  [
+    {
+      "prompt": "Orang berkeringat di bawah terik matahari",
+      "note": "暑い berarti panas untuk cuaca. 寒い berarti dingin.",
+      "choices": [
+        "すずしい",
+        "さむい",
+        "あつい",
+        "おいしい"
+      ],
+      "correct": "あつい",
+      "image": "/jft/persiapan/dasar7-1.png"
+    },
+    {
+      "prompt": "Salju turun di atas tanah",
+      "note": "雪 dibaca ゆき dan berarti salju.",
+      "choices": [
+        "ゆき",
+        "あめ",
+        "かみなり",
+        "かぜ"
+      ],
+      "correct": "ゆき",
+      "image": "/jft/persiapan/dasar7-2.png"
+    },
+    {
+      "prompt": "Gelas berisi air",
+      "note": "水 dibaca みず dan berarti air.",
+      "choices": [
+        "コピー",
+        "たんぼ",
+        "プール",
+        "みず"
+      ],
+      "correct": "みず",
+      "image": "/jft/persiapan/dasar7-3.png"
+    },
+    {
+      "prompt": "Anak memungut sampah",
+      "note": "拾います berarti memungut sesuatu dari tanah.",
+      "choices": [
+        "わかします",
+        "ひろいます",
+        "おろします",
+        "とどけます"
+      ],
+      "correct": "ひろいます",
+      "image": "/jft/persiapan/dasar7-4.png"
+    },
+    {
+      "prompt": "Anjing dan kucing peliharaan",
+      "note": "ペット berarti hewan peliharaan.",
+      "choices": [
+        "スーツ",
+        "デート",
+        "シャツ",
+        "ペット"
+      ],
+      "correct": "ペット",
+      "image": "/jft/persiapan/dasar7-5.png"
+    },
+    {
+      "prompt": "家の前に黒い車が＿。",
+      "note": "車が止まりました berarti sebuah mobil berhenti.",
+      "choices": [
+        "とまりました",
+        "きれました",
+        "さんかしました",
+        "にゅういんしました"
+      ],
+      "correct": "とまりました",
+      "image": null
+    },
+    {
+      "prompt": "きのう、教室の電気は＿ままでしたよ。今度、気をつけてくださいね。",
+      "note": "ついたまま berarti lampu tetap menyala. Gunakan bentuk lampau sebelum まま.",
+      "choices": [
+        "つき",
+        "ついて",
+        "ついた",
+        "つける"
+      ],
+      "correct": "ついた",
+      "image": null
+    },
+    {
+      "prompt": "毎日、健康のためにりんごを＿ようにしています。",
+      "note": "食べるようにしています berarti berusaha membiasakan diri makan apel.",
+      "choices": [
+        "たべよう",
+        "たべれば",
+        "たべる",
+        "たべろ"
+      ],
+      "correct": "たべる",
+      "image": null
+    },
+    {
+      "prompt": "来週はマーウさんの誕生日ですね。マフラーを＿と思っています。",
+      "note": "あげようと思っています menyatakan niat untuk memberikan syal.",
+      "choices": [
+        "あげよう",
+        "あげれば",
+        "あげろ",
+        "あげる"
+      ],
+      "correct": "あげよう",
+      "image": null
+    },
+    {
+      "prompt": "グレスちゃん、キャンディーを＿あとで、歯をみがきなさい。",
+      "note": "食べたあとで berarti setelah makan. Gunakan bentuk た sebelum あとで.",
+      "choices": [
+        "食べた",
+        "食べて",
+        "食べる",
+        "食べない"
+      ],
+      "correct": "食べた",
+      "image": null
+    },
+    {
+      "prompt": "風は【東】からふいています。",
+      "note": "東 dibaca ひがし dan berarti timur.",
+      "choices": [
+        "きた",
+        "にし",
+        "ひがし",
+        "みなみ"
+      ],
+      "correct": "ひがし",
+      "image": null
+    },
+    {
+      "prompt": "学生は【静か】に教室を出た。",
+      "note": "静かに berarti dengan tenang atau tanpa suara.",
+      "choices": [
+        "ゆたか",
+        "かのじょ",
+        "しずか",
+        "ゆか"
+      ],
+      "correct": "しずか",
+      "image": null
+    },
+    {
+      "prompt": "毎日、できるだけ【運動】をするようにしています。",
+      "note": "運動 berarti olahraga. 運転 berarti mengemudi.",
+      "choices": [
+        "てんきん",
+        "うんてん",
+        "うんどう",
+        "かいとう"
+      ],
+      "correct": "うんどう",
+      "image": null
+    },
+    {
+      "prompt": "これを飲むと、【眠くなります】。飲んだあと、運転しないでください。",
+      "note": "眠い menjadi 眠くなる untuk menyatakan mulai mengantuk.",
+      "choices": [
+        "ねむくなります",
+        "よくなります",
+        "ふるくなります",
+        "やすくなります"
+      ],
+      "correct": "ねむくなります",
+      "image": null
+    },
+    {
+      "prompt": "すみません、家にさいふを【忘れました】。これから、取りに帰ります。",
+      "note": "忘れました berarti lupa, dalam konteks ini dompet tertinggal di rumah.",
+      "choices": [
+        "ぬれました",
+        "わすれました",
+        "たおれました",
+        "おくれました"
+      ],
+      "correct": "わすれました",
+      "image": null
+    },
+    {
+      "prompt": "エド：お子さんが生まれたそうですね。／デス：うん、きのう、生まれたんだ。／エド：＿。男の子ですか？女の子ですか？／デス：男の子です。",
+      "note": "おめでとうございます digunakan untuk memberi selamat atas kelahiran anak.",
+      "choices": [
+        "おじゃまします",
+        "おめでとうございます",
+        "もうしわけありません",
+        "まあまあです"
+      ],
+      "correct": "おめでとうございます",
+      "image": null
+    },
+    {
+      "prompt": "モン：ごめんください。／ウェンデル：いらっしゃい。どうぞ、＿。／モン：おじゃまします。",
+      "note": "上がってください berarti silakan masuk ke rumah.",
+      "choices": [
+        "いってらっしゃい",
+        "いただきます",
+        "あがってください",
+        "ごちそうさま"
+      ],
+      "correct": "あがってください",
+      "image": null
+    },
+    {
+      "prompt": "ミラー：あのう、すみません。／先生：はい。／ミラー：ちょっと飲み物を買って来てもいいですか。／先生：＿。",
+      "note": "あとにしてください berarti tolong lakukan nanti. Guru meminta murid menunda pembelian.",
+      "choices": [
+        "行ってきます",
+        "おじゃましました",
+        "あとにしてください",
+        "いらっしゃいませ"
+      ],
+      "correct": "あとにしてください",
+      "image": null
+    },
+    {
+      "prompt": "店員：いらっしゃいませ。／あきえ：すみません、Ｓサイズ、ありますか。／店員：すみません、ありません。／あきえ：＿。",
+      "note": "じゃあ、いいです berarti kalau begitu tidak usah, tanggapan saat ukuran yang dicari tidak tersedia.",
+      "choices": [
+        "じゃあ、いいです",
+        "じゃあ、おせわになります",
+        "じゃあ、きをつけて",
+        "じゃあ、いらっしゃいませ"
+      ],
+      "correct": "じゃあ、いいです",
+      "image": null
+    },
+    {
+      "prompt": "やす：この人はだれですか。／ちの：父です。／やす：え、お父さん、＿。／ちの：えっと、６５さいです。／やす：わかいですね。",
+      "note": "おいくつですか adalah cara sopan menanyakan usia.",
+      "choices": [
+        "おいくつですか",
+        "いくらですか",
+        "なん人ですか",
+        "なんセンチですか"
+      ],
+      "correct": "おいくつですか",
+      "image": null
+    }
+  ],
+  [
+    {
+      "prompt": "Orang kepedasan saat makan cabai",
+      "note": "辛い berarti pedas, sedangkan 甘い berarti manis.",
+      "choices": [
+        "よわい",
+        "あまい",
+        "くらい",
+        "からい"
+      ],
+      "correct": "からい",
+      "image": "/jft/persiapan/dasar8-1.png"
+    },
+    {
+      "prompt": "Anak membaca buku",
+      "note": "読書 berarti kegiatan membaca buku.",
+      "choices": [
+        "けしょう",
+        "じゅうしょ",
+        "どくしょ",
+        "うんどう"
+      ],
+      "correct": "どくしょ",
+      "image": "/jft/persiapan/dasar8-2.png"
+    },
+    {
+      "prompt": "Orang mengurus rumah tangga di dapur",
+      "note": "主婦 dibaca しゅふ dan berarti ibu rumah tangga.",
+      "choices": [
+        "しゅふ",
+        "おじ",
+        "そふ",
+        "むすこ"
+      ],
+      "correct": "しゅふ",
+      "image": "/jft/persiapan/dasar8-3.png"
+    },
+    {
+      "prompt": "Perempuan yang ditunjuk pada bagan keluarga",
+      "note": "母 berarti ibu. Garis pada bagan menghubungkan kedua orang tua dengan anak-anak.",
+      "choices": [
+        "むすめ",
+        "むすこ",
+        "はは",
+        "ちち"
+      ],
+      "correct": "はは",
+      "image": "/jft/persiapan/dasar8-4.png"
+    },
+    {
+      "prompt": "Kartu ucapan Tahun Baru",
+      "note": "あけましておめでとうございます berarti selamat Tahun Baru.",
+      "choices": [
+        "あけましておめでとうございます",
+        "おたんじょうびおめでとうございます",
+        "メリークリスマス",
+        "バレンタインデーおめでとう"
+      ],
+      "correct": "あけましておめでとうございます",
+      "image": "/jft/persiapan/dasar8-5.png"
+    },
+    {
+      "prompt": "今日は寒い＿、あたたかい料理が食べたいです。",
+      "note": "ので menunjukkan sebab. Cuaca dingin membuat pembicara ingin makan hidangan hangat.",
+      "choices": [
+        "ので",
+        "のが",
+        "これ",
+        "しか"
+      ],
+      "correct": "ので",
+      "image": null
+    },
+    {
+      "prompt": "試合に＿ために、練習をがんばります。",
+      "note": "勝つために berarti agar menang. Gunakan bentuk kamus sebelum ために.",
+      "choices": [
+        "かて",
+        "かって",
+        "かつ",
+        "かとう"
+      ],
+      "correct": "かつ",
+      "image": null
+    },
+    {
+      "prompt": "明日は雨が＿でしょう。",
+      "note": "降るでしょう menyatakan perkiraan bahwa besok akan hujan.",
+      "choices": [
+        "ふり",
+        "ふる",
+        "ふって",
+        "ふった"
+      ],
+      "correct": "ふる",
+      "image": null
+    },
+    {
+      "prompt": "冷蔵庫の中に、飲み物＿ありません。",
+      "note": "しか diikuti bentuk negatif untuk menyatakan hanya ada minuman.",
+      "choices": [
+        "ぐらい",
+        "ごろ",
+        "しか",
+        "たら"
+      ],
+      "correct": "しか",
+      "image": null
+    },
+    {
+      "prompt": "午前は用事がありますが、午後＿だいじょうぶです。",
+      "note": "午後なら berarti kalau sore atau setelah tengah hari. Pembicara menyatakan waktu yang cocok.",
+      "choices": [
+        "なら",
+        "では",
+        "のに",
+        "と"
+      ],
+      "correct": "なら",
+      "image": null
+    },
+    {
+      "prompt": "このまちには【慣れましたか】。",
+      "note": "慣れましたか menanyakan apakah seseorang sudah terbiasa.",
+      "choices": [
+        "おくれましたか",
+        "なれましたか",
+        "たおれましたか",
+        "のれましたか"
+      ],
+      "correct": "なれましたか",
+      "image": null
+    },
+    {
+      "prompt": "夜、【危ない】ですから、出かけないでください。",
+      "note": "危ない berarti berbahaya.",
+      "choices": [
+        "すくない",
+        "かからない",
+        "あんない",
+        "あぶない"
+      ],
+      "correct": "あぶない",
+      "image": null
+    },
+    {
+      "prompt": "【最近】、何か運動をしていますか？",
+      "note": "最近 berarti akhir-akhir ini.",
+      "choices": [
+        "さいふ",
+        "さいしょ",
+        "さいきん",
+        "さいご"
+      ],
+      "correct": "さいきん",
+      "image": null
+    },
+    {
+      "prompt": "【熱】が高くてつらい時、この薬を飲んでください。",
+      "note": "熱が高い berarti demam tinggi.",
+      "choices": [
+        "かぜ",
+        "ねつ",
+        "ひ",
+        "せき"
+      ],
+      "correct": "ねつ",
+      "image": null
+    },
+    {
+      "prompt": "【辛い】食べ物はあまり食べないでください。",
+      "note": "Dalam konteks makanan pedas, 辛い dibaca からい.",
+      "choices": [
+        "きらい",
+        "からい",
+        "あまい",
+        "おいしい"
+      ],
+      "correct": "からい",
+      "image": null
+    },
+    {
+      "prompt": "マーク：これ、プレゼントです。開けてみてください。／アリス：どうもありがとうございます。＿。",
+      "note": "大切にします menunjukkan bahwa penerima akan menjaga hadiah itu baik-baik.",
+      "choices": [
+        "たいせつにします",
+        "おじゃまします",
+        "ごめんください",
+        "またきてください"
+      ],
+      "correct": "たいせつにします",
+      "image": null
+    },
+    {
+      "prompt": "さとう：今日はごちそうさまでした。楽しかったです。／やまもと：また来てくださいね。／さとう：ありがとうございます。＿。",
+      "note": "おじゃましました diucapkan saat berpamitan setelah bertamu.",
+      "choices": [
+        "おじゃましました",
+        "おかえりなさい",
+        "いただきます",
+        "あがってください"
+      ],
+      "correct": "おじゃましました",
+      "image": null
+    },
+    {
+      "prompt": "ジョイ：りょうさん、どうしたんですか？／りょう：ふとんを運んだら、腰が痛くなって。／ジョイ：＿。お疲れでしょう。今日はゆっくり休んだほうがいいですよ。／りょう：そうですか。そのようにします。",
+      "note": "それはいけませんね menunjukkan keprihatinan saat mendengar orang lain sakit.",
+      "choices": [
+        "いいてんきですね",
+        "よかったですね",
+        "それはいいですね",
+        "それはいけませんね"
+      ],
+      "correct": "それはいけませんね",
+      "image": null
+    },
+    {
+      "prompt": "シュミット：すみません、コピー機の使い方を＿。／アナ：いいですよ。／シュミット：両面コピーしたいときは、どうすればいいですか。／アナ：このボタンを押すと、できますよ。／シュミット：わかりました。ありがとうございます。",
+      "note": "教えてもらえませんか adalah permintaan sopan agar orang lain menjelaskan caranya.",
+      "choices": [
+        "教えてもらえませんか",
+        "教えたほうがいいですよ",
+        "教えればいいですね",
+        "教えなくてもいいです"
+      ],
+      "correct": "教えてもらえませんか",
+      "image": null
+    },
+    {
+      "prompt": "フェイ：＿、この料理を食べてみてください。／キオ：ありがとうございます。いただきます。",
+      "note": "よかったら berarti kalau berkenan dan memperhalus tawaran.",
+      "choices": [
+        "ふったら",
+        "どうやったら",
+        "よかったら",
+        "どうしたら"
+      ],
+      "correct": "よかったら",
+      "image": null
+    }
+  ],
+  [
+    {
+      "prompt": "Warna kaus pada gambar",
+      "note": "黒い berarti hitam.",
+      "choices": [
+        "あかい",
+        "くろい",
+        "あおい",
+        "きいろい"
+      ],
+      "correct": "くろい",
+      "image": "/jft/persiapan/dasar9-1.png"
+    },
+    {
+      "prompt": "Pesepeda jatuh dan berteriak meminta bantuan",
+      "note": "だれか berarti seseorang. Saat meminta tolong, orang dapat berteriak だれか、助けて！",
+      "choices": [
+        "ありがとう",
+        "すみません",
+        "がんばれ",
+        "だれか"
+      ],
+      "correct": "だれか",
+      "image": "/jft/persiapan/dasar9-2.png"
+    },
+    {
+      "prompt": "Seseorang tidak sengaja menginjak kaki orang lain",
+      "note": "すみません dipakai untuk meminta maaf.",
+      "choices": [
+        "こんにちは",
+        "おじゃまします",
+        "ありがとう",
+        "すみません"
+      ],
+      "correct": "すみません",
+      "image": "/jft/persiapan/dasar9-3.png"
+    },
+    {
+      "prompt": "Peta dunia berwarna",
+      "note": "地図 berarti peta. 道 berarti jalan.",
+      "choices": [
+        "ちず",
+        "チーズ",
+        "みち",
+        "チェス"
+      ],
+      "correct": "ちず",
+      "image": "/jft/persiapan/dasar9-4.png"
+    },
+    {
+      "prompt": "Bola untuk bermain sepak bola",
+      "note": "ボール berarti bola. Perhatikan tanda panjang ー.",
+      "choices": [
+        "ボール",
+        "ホール",
+        "ペット",
+        "セット"
+      ],
+      "correct": "ボール",
+      "image": "/jft/persiapan/dasar9-5.png"
+    },
+    {
+      "prompt": "空港で飛行機に＿。",
+      "note": "飛行機に乗ります berarti naik pesawat. Kendaraan yang dinaiki ditandai に.",
+      "choices": [
+        "はなします",
+        "おります",
+        "のります",
+        "そうじします"
+      ],
+      "correct": "のります",
+      "image": null
+    },
+    {
+      "prompt": "日本語が少し＿ようになりました。",
+      "note": "話せる adalah bentuk potensial dari 話す. 話せるようになりました berarti sekarang sudah bisa berbicara.",
+      "choices": [
+        "話せ",
+        "話せる",
+        "話そう",
+        "話して"
+      ],
+      "correct": "話せる",
+      "image": null
+    },
+    {
+      "prompt": "私は、帰るのがおそくなって、両親に＿。",
+      "note": "叱られました adalah bentuk pasif lampau. Pembicara dimarahi orang tua karena pulang terlambat.",
+      "choices": [
+        "しかれ",
+        "しかる",
+        "しからない",
+        "しかられました"
+      ],
+      "correct": "しかられました",
+      "image": null
+    },
+    {
+      "prompt": "きのう、ノートを３さつ＿。",
+      "note": "きのう berarti kemarin, jadi gunakan 買いました untuk pembelian yang sudah selesai.",
+      "choices": [
+        "買わない",
+        "買っています",
+        "買います",
+        "買いました"
+      ],
+      "correct": "買いました",
+      "image": null
+    },
+    {
+      "prompt": "すずきさんはカラーさんにハンカチを＿。",
+      "note": "あげました berarti memberi. Partikel に menandai penerima saputangan.",
+      "choices": [
+        "あげました",
+        "ならいました",
+        "おしえました",
+        "はしりました"
+      ],
+      "correct": "あげました",
+      "image": null
+    },
+    {
+      "prompt": "音楽を聞きながら、【歩きます】。",
+      "note": "歩きます berarti berjalan kaki. ながら menunjukkan dua kegiatan yang dilakukan bersamaan.",
+      "choices": [
+        "あるきます",
+        "かきます",
+        "なきます",
+        "はたらきます"
+      ],
+      "correct": "あるきます",
+      "image": null
+    },
+    {
+      "prompt": "【信号】は赤にかわった。",
+      "note": "信号 berarti lampu lalu lintas dalam kalimat ini.",
+      "choices": [
+        "しんごう",
+        "こうさてん",
+        "ちゅうしゃじょう",
+        "ばんごう"
+      ],
+      "correct": "しんごう",
+      "image": null
+    },
+    {
+      "prompt": "【走る】ことはけんこうにいいです。",
+      "note": "走る berarti berlari. こと menjadikan kegiatan itu pokok kalimat.",
+      "choices": [
+        "わたる",
+        "あける",
+        "はしる",
+        "かりる"
+      ],
+      "correct": "はしる",
+      "image": null
+    },
+    {
+      "prompt": "かれは銀行で【働いています】。",
+      "note": "働いています berarti bekerja. 銀行で menunjukkan tempat bekerja.",
+      "choices": [
+        "あるいています",
+        "うごいています",
+        "はたらいています",
+        "きいています"
+      ],
+      "correct": "はたらいています",
+      "image": null
+    },
+    {
+      "prompt": "バスに【乗り】ましょう。",
+      "note": "乗る menjadi 乗ります. Bagian 乗り dibaca のり.",
+      "choices": [
+        "たり",
+        "のり",
+        "かり",
+        "ぬり"
+      ],
+      "correct": "のり",
+      "image": null
+    },
+    {
+      "prompt": "姉が病気で入院しています。姉が好きな花を持って、＿に行きます。",
+      "note": "お見舞いに行く berarti pergi menjenguk orang sakit.",
+      "choices": [
+        "おれい",
+        "おみまい",
+        "おめでとう",
+        "たいくつ"
+      ],
+      "correct": "おみまい",
+      "image": null
+    },
+    {
+      "prompt": "アレム：たいへんですね。てつだいましょうか。／ジュン：＿。",
+      "note": "すみません、ありがとうございます adalah cara sopan menerima tawaran bantuan sambil berterima kasih.",
+      "choices": [
+        "てつだいます",
+        "すみません。ありがとうございます",
+        "もうしわけありません",
+        "たいへんですか"
+      ],
+      "correct": "すみません。ありがとうございます",
+      "image": null
+    },
+    {
+      "prompt": "カミル：ごめんください。／エリカ：よくいらっしゃいました。どうぞ、＿。／カミル：おじゃまします。",
+      "note": "お上がりください adalah ungkapan sopan untuk mempersilakan tamu masuk.",
+      "choices": [
+        "しつれいします",
+        "おあがりください",
+        "ごめんください",
+        "すまない"
+      ],
+      "correct": "おあがりください",
+      "image": null
+    },
+    {
+      "prompt": "みなさん、＿。１年は、長かったけど、短かったです。エダム大学のみなさんには、とても親切にしてもらいました。ありがとうございました。",
+      "note": "お世話になりました dipakai saat berpisah untuk berterima kasih atas bantuan yang sudah diterima.",
+      "choices": [
+        "はじめまして",
+        "おせわになります",
+        "おせわになりました",
+        "ごちそうさまでした"
+      ],
+      "correct": "おせわになりました",
+      "image": null
+    },
+    {
+      "prompt": "かいと：本は何冊まで借りられますか。／司書：１人、１０冊までです。／かいと：＿借りられますか。／司書：３週間です。",
+      "note": "どのぐらい menanyakan durasi peminjaman. 何冊 menanyakan jumlah buku.",
+      "choices": [
+        "どのぐらい",
+        "だれが",
+        "けど",
+        "このあと"
+      ],
+      "correct": "どのぐらい",
+      "image": null
+    }
   ]
 ]

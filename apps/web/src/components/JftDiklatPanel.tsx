@@ -25,7 +25,7 @@ const sections = [
     title: "Level Dasar " + (index + 1),
     items,
     source: "Soal JFT Basic Level Dasar " + (index + 1) +
-      (index === 1 ? " (bagian tertulis, kunci dari PDF)" : " (kunci disusun berdasarkan konteks soal)"),
+      ([2, 5, 6, 7, 8, 9].includes(index + 1) ? " (bagian tertulis, kunci diadaptasi dari PDF)" : " (kunci disusun berdasarkan konteks soal)"),
   })),
   ...simulations.map((items, index) => ({
     title: "Simulasi " + (index + 2) + " · Tertulis",

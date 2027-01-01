@@ -5,9 +5,9 @@ import simulations from "../data/jftSimulasi.json";
 import basicSets from "../data/jftDasar.json";
 
 describe("JFT Level Dasar", () => {
-  it("memuat tiga paket unik dengan ilustrasi dan empat pilihan lengkap", () => {
-    expect(basicSets.map(items => items.length)).toEqual([25, 20, 21]);
-    expect(new Set(basicSets.flat().map(q => q.prompt)).size).toBe(66);
+  it("memuat sembilan paket unik dengan ilustrasi dan empat pilihan lengkap", () => {
+    expect(basicSets.map(items => items.length)).toEqual([25, 20, 21, 20, 20, 20, 20, 20, 20]);
+    expect(new Set(basicSets.flat().map(q => q.prompt)).size).toBe(186);
     for (const items of basicSets) {
       for (const [i, q] of items.entries()) {
         expect(q.choices).toHaveLength(4);
@@ -23,6 +23,17 @@ describe("JFT Level Dasar", () => {
         }
       }
     }
+  });
+
+  it.each([
+    [4, "badcccaccaacdcbcabad"],
+    [5, "badbcabddddaacbcabcc"],
+    [6, "bcaadadbacbaaddccaba"],
+    [7, "cadbdaccaacccabbccaa"],
+    [8, "dcacaacbcabdcbbaadac"],
+    [9, "bddaacbddaaaccbbbbca"],
+  ] as const)("menjaga urutan jawaban Level Dasar %i", (level, key) => {
+    expect(basicSets[level - 1].map(q => "abcd"[q.choices.indexOf(q.correct)]).join("")).toBe(key);
   });
 
   it("mengikuti kunci tertulis PDF Level Dasar 2", () => {
