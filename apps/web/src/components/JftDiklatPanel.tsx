@@ -9,6 +9,7 @@ import basicSets from "@/data/jftDasar.json";
 import intermediateSets from "@/data/jftIntermediate.json";
 import sheets from "@/data/jftDiklat.json";
 import hyougenIrodori from "@/data/jftHyougenIrodori.json";
+import polaKalimat from "@/data/jftPolaKalimat.json";
 import questions from "@/data/jftEkspresi.json";
 
 function expressionSection(title: string, rows: string[][]) {
@@ -64,11 +65,12 @@ const button =
   "rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-[#192741] transition hover:border-teal-600 hover:bg-teal-50/40 disabled:opacity-50";
 const selected = " !border-[#192741] !bg-[#192741] !text-white hover:!bg-[#192741]";
 
-type CategoryId = "diklat" | "hyougen" | "ekspresi" | "dasar" | "intermediate" | "persiapan";
+type CategoryId = "diklat" | "hyougen" | "pola" | "ekspresi" | "dasar" | "intermediate" | "persiapan";
 
 const CATEGORIES: { id: CategoryId; label: string; desc: string }[] = [
   { id: "diklat", label: "Kanji Diklat", desc: `${sheets.flat().length} kartu` },
   { id: "hyougen", label: "Hyougen Irodori", desc: `${hyougenIrodori.length} ungkapan` },
+  { id: "pola", label: "Pola Kalimat JFT", desc: `${polaKalimat.length} pola` },
   { id: "ekspresi", label: "Ekspresi & Tata Bahasa", desc: "3 modul" },
   { id: "dasar", label: "Level Dasar", desc: "10 paket" },
   { id: "intermediate", label: "Intermediate", desc: "10 paket" },
@@ -116,8 +118,8 @@ export default function JftDiklatPanel() {
         </div>
       </div>
 
-      {/* Kategori Utama (6 tab rapi) */}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+      {/* Kategori Utama */}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
         {CATEGORIES.map((cat) => {
           const active = category === cat.id;
           return (
@@ -189,6 +191,8 @@ export default function JftDiklatPanel() {
           hideHint="Buka kartu untuk melihat arti dan kegunaan."
           footer="Hyougen Irodori · 226 ungkapan praktis sehari-hari dan tempat kerja beserta arti dan kegunaannya."
         />
+      ) : category === "pola" ? (
+        <PolaKalimatGrid />
       ) : (
         <Quiz key={activeSectionIdx} {...sections[activeSectionIdx]} />
       )}
@@ -279,6 +283,112 @@ function CardGrid({
         ))}
       </div>
       <p className="text-xs text-slate-500">{footer}</p>
+    </div>
+  );
+}
+
+const POLA_GROUPS = Array.from(new Set(polaKalimat.map((p) => p.group)));
+
+function PolaKalimatGrid() {
+  const [group, setGroup] = useState("all");
+  const [query, setQuery] = useState("");
+  const [hide, setHide] = useState(false);
+
+  const q = query.trim().toLowerCase();
+  const rows = polaKalimat.filter((item) => {
+    if (group !== "all" && item.group !== group) return false;
+    if (!q) return true;
+    return (
+      item.pattern.toLowerCase().includes(q) ||
+      item.meaning.toLowerCase().includes(q) ||
+      item.examples.some((ex) => ex.ja.toLowerCase().includes(q) || ex.id.toLowerCase().includes(q))
+    );
+  });
+
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 text-sm">
+        <select
+          aria-label="Kelompok pola kalimat"
+          className={button}
+          value={group}
+          onChange={(e) => setGroup(e.target.value)}
+        >
+          <option value="all">Semua kelompok ({polaKalimat.length})</option>
+          {POLA_GROUPS.map((g) => (
+            <option key={g} value={g}>
+              {g} ({polaKalimat.filter((p) => p.group === g).length})
+            </option>
+          ))}
+        </select>
+        <input
+          type="search"
+          aria-label="Cari pola kalimat, arti atau contoh"
+          placeholder="Cari pola kalimat, arti atau contoh"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          className="min-w-0 flex-1 basis-56 rounded-xl border border-slate-200 bg-white px-4 py-2 focus:border-teal-600 focus:outline-none"
+        />
+        <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700">
+          <input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} className="accent-teal-700" />
+          Sembunyikan arti &amp; contoh
+        </label>
+      </div>
+      <p className="text-sm font-medium text-slate-600">
+        {rows.length ? `${rows.length} pola kalimat ditampilkan` : "Tidak ada pola kalimat yang cocok."}{" "}
+        {hide && "Buka kartu untuk melihat arti dan contoh kalimat."}
+      </p>
+      <div className="grid max-h-[60vh] gap-3 overflow-y-auto pr-1 sm:grid-cols-2">
+        {rows.map((item, i) => (
+          <details
+            key={[item.group, item.pattern, i, hide].join("-")}
+            open={!hide}
+            className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 transition hover:border-teal-600/40 hover:bg-white"
+          >
+            <summary className="flex cursor-pointer list-none items-start justify-between gap-2">
+              <div>
+                <span className="inline-block rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-800">
+                  {item.group}
+                </span>
+                <p className="mt-1 text-lg font-bold leading-snug text-[#192741]" lang="ja">
+                  {item.pattern}
+                </p>
+              </div>
+              {item.examples[0] && (
+                <button
+                  type="button"
+                  aria-label={`Putar contoh ${item.pattern}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    speakJa(item.examples[0].ja);
+                  }}
+                  className="shrink-0 rounded-lg border border-slate-200 bg-white p-1.5 text-slate-500 transition hover:border-teal-600 hover:text-teal-700"
+                  title="Dengarkan contoh kalimat"
+                >
+                  <Volume2 className="h-4 w-4" />
+                </button>
+              )}
+            </summary>
+            <div className="mt-2.5 space-y-2 border-t border-slate-200/70 pt-2.5">
+              <p className="text-sm font-semibold text-teal-800">Arti: {item.meaning}</p>
+              {item.notes.length > 0 && (
+                <p className="text-xs text-slate-500">{item.notes.join(" · ")}</p>
+              )}
+              <div className="space-y-1.5">
+                {item.examples.map((ex, idx) => (
+                  <div key={idx} className="rounded-lg bg-white p-2.5 text-xs border border-slate-100">
+                    <p lang="ja" className="font-medium text-[#192741]">{ex.ja}</p>
+                    <p className="mt-0.5 text-slate-600">{ex.id}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        ))}
+      </div>
+      <p className="text-xs text-slate-500">
+        Pola Kalimat JFT 1 · Ringkasan pola kalimat bentuk kamus, ない, た, て, ます, dan bentuk biasa beserta contoh.
+      </p>
     </div>
   );
 }

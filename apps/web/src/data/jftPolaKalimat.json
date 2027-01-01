@@ -1,0 +1,1203 @@
+[
+  {
+    "group": "Vる (Bentuk Kamus)",
+    "pattern": "Ｖると",
+    "meaning": "Jika/Kalau (Sebab, Akibat, konstan dan berurutan)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "このボタンを押すと、ドアがしまるんです。",
+        "id": "Jika tombol ini ditekan, pintunya tertutup."
+      }
+    ]
+  },
+  {
+    "group": "Vる (Bentuk Kamus)",
+    "pattern": "Vるつもりです",
+    "meaning": "Berencana",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "とうきょうにいくつもりです。",
+        "id": "Saya berencana pergi ke Tokyo."
+      }
+    ]
+  },
+  {
+    "group": "Vる (Bentuk Kamus)",
+    "pattern": "Ｖることができます",
+    "meaning": "Bisa",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "バドミントンをすることができます。",
+        "id": "Bisa bermain Bulutangkis."
+      }
+    ]
+  },
+  {
+    "group": "Vる (Bentuk Kamus)",
+    "pattern": "Vるまえに / KBのまえに",
+    "meaning": "Sebelum",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべるまえにおいのりしましょう。",
+        "id": "Sebelum makan, mari berdoa."
+      }
+    ]
+  },
+  {
+    "group": "Vる (Bentuk Kamus)",
+    "pattern": "Ｖるといいです",
+    "meaning": "Bagusnya (Menyarankan)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "おなかがすくとき、たべるといいです。",
+        "id": "Ketika perut lapar, bagusnya makan."
+      }
+    ]
+  },
+  {
+    "group": "Vない",
+    "pattern": "Ｖないでください",
+    "meaning": "Tolong jangan.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ここにすわらないでください。",
+        "id": "Tolong jangan duduk disini."
+      }
+    ]
+  },
+  {
+    "group": "Vない",
+    "pattern": "なかなか～ません・ない",
+    "meaning": "Tak kunjung~",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "なかなかバスがきません。",
+        "id": "Busnya tak kunjung datang."
+      },
+      {
+        "ja": "なかなかあのひとがいかないよ。",
+        "id": "Orang itu tak kunjung pergi"
+      }
+    ]
+  },
+  {
+    "group": "Vない",
+    "pattern": "Vなければなりません・ならない / Ｖなくちゃならない / Ｖなくちゃ / Ｖないといけません / Ｖなきゃ / Ｖなくてはいけません",
+    "meaning": "Harus.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべなければなりませんたべなくちゃならないたべなきゃ",
+        "id": "Harus makan."
+      }
+    ]
+  },
+  {
+    "group": "Vない",
+    "pattern": "しか＋ません・ない",
+    "meaning": "Hanya (Ada rasa penyesalan)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "私は200 漢字しかしりません。",
+        "id": "Saya hanya mengetahui 200 Kanji."
+      },
+      {
+        "ja": "けんさんはやさいしかたべません。",
+        "id": "Sdr Ken hanya makan sayur-sayuran."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Ｖたことがあります",
+    "meaning": "Pernah",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "とうきょうにいたことがあります",
+        "id": "Saya pernah pergi ke Tokyo."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Vたばかりです",
+    "meaning": "Baru saja",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべたばかりです。",
+        "id": "Baru makan."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Ｖたら",
+    "meaning": "Kalau (Pengandaian, kejadian secara terbatas)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "とうきょうにいったらおかしをかってください。",
+        "id": "Kalau pergi ke Tokyo, tolong beli cemilan."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Vたり、Ｖたりします",
+    "meaning": "Saya melakukan, melakukan",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "きょうはサワーをあびたり、ごはんをたべたりしました。",
+        "id": "Hari ini saya mandi, dan makan."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Ｖたあとで / ＫＢのあとで",
+    "meaning": "Setelah",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ごはんをたべたあとで、てをあらってください",
+        "id": "Setelah makan, tolong cuci tangan."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Vたまま",
+    "meaning": "Dibiarkan begitu saja",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "このでんきはすいたままです。",
+        "id": "Lampu ini dibiarkan menyala begitu saja."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Ｖたらいいです",
+    "meaning": "bagusnya",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "とうきょうにいったらいいです。",
+        "id": "Bagusnya pergi ke Tokyo."
+      }
+    ]
+  },
+  {
+    "group": "Vた",
+    "pattern": "Ｖたちゃだめ / Ｖだじゃだめ",
+    "meaning": "Jangan",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "このたべものはたべちゃだめです。",
+        "id": "Jangan makan makanan ini"
+      },
+      {
+        "ja": "あぶないですから、このかわでおよいじゃでめです。",
+        "id": "Karena berbahaya, jangan berenang di sungai ini."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてください",
+    "meaning": "Tolong",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "このたべものはてべてください。",
+        "id": "Tolong makan makanan ini."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Vてもいいですか",
+    "meaning": "Bolehkah?",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "このたべものはたべてもいいですか。",
+        "id": "Bolehkah saya makan makanan ini?"
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖています",
+    "meaning": "Sedang",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ラメンをたべています。",
+        "id": "Saya sedang makan ramen."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Vてから",
+    "meaning": "Setelah",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべてから、わたしはともだちとあそびます。",
+        "id": "Setelah makan, saya dan teman bermain."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖても / KSい+くても / KSな+でも / KB +でも",
+    "meaning": "Meskipun",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべても、まだおなかがすいています。",
+        "id": "Meskipun makan, masih lapar."
+      },
+      {
+        "ja": "たかくても、あのかばんをかいました。",
+        "id": "Meskipun mahal, saya tetap membeli tas itu."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてあげます",
+    "meaning": "Memberikan+KK tambahan",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "わたしはさとうさんにほんをかしてあげます",
+        "id": "Saya meminjamkan (Memberi) buku kepada Sdr Sato"
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてもらいます",
+    "meaning": "Menerima+KK tambahan",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "わたしはさとうさんにほんをかりてもらいます。",
+        "id": "Saya meminjam (menerima) buku dari Sdr Satou."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてくれます",
+    "meaning": "Memberikan + KK tambahan (Untuk saya)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "さとうさんはわたしにほんをかりてくれます。",
+        "id": "Sdr Satou meminjamkan (Memberi) buku kepada saya"
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖて / KSい+くて / KSな+ で / KB + で",
+    "meaning": "Karena",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべて、おなかがいっぱいです。",
+        "id": "Karena makan, saya kenyang."
+      },
+      {
+        "ja": "からくて、たべられません。",
+        "id": "Karena pedas, saya tidak bisa makan."
+      },
+      {
+        "ja": "じこで、このでんしゃがうごかない。",
+        "id": "Karena kecelakaan, Kereta ini tidak bergerak."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてもらえませんか。",
+    "meaning": "Sudikah",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "わたしにおしえてもらえませんか。",
+        "id": "Sudikah/maukah memberitahu saya?"
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてみます",
+    "meaning": "mencoba",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "とうきょうにいってみたいです。",
+        "id": "Ingin mencoba pergi ke Tokyo."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてはいけません",
+    "meaning": "Dilarang",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "きょうしつにはいてはいけません",
+        "id": "Dilarang masuk ke kelas."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖていきます",
+    "meaning": "Pergi, dengan (Proses menuju tempat “Pergi”)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ここから、あるいていきます。",
+        "id": "Pergi dari sini dengan berjalan kaki"
+      },
+      {
+        "ja": "ジャカルタからスラバヤまででんしゃにのっていきます。",
+        "id": "Pergi dari Jakarta sampai Surabaya dengan Kereta Api."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖていきます",
+    "meaning": "Pergi, dengan (Pakaian atau penyerta)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "かわいふくをきていきます。",
+        "id": "Pergi dengan memakai pakaian cantik."
+      },
+      {
+        "ja": "ぼうしをかぶっていきます。",
+        "id": "Pergi dengan memakai topi."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖていきます",
+    "meaning": "Pergi melakukan KK.1",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "おなかがすきました。レストランでたべていきます。",
+        "id": "Saya lapar. Akan pergi makan di Restaurant."
+      },
+      {
+        "ja": "としょかんでべんきょうしていきます。",
+        "id": "Akan pergi belajar di Perpustakaan."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてきます",
+    "meaning": "Datang, dengan (Proses menuju tempat “Datang”)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ここまであるいてきました。",
+        "id": "Datang sampai di sini dengan berjalan kaki."
+      },
+      {
+        "ja": "デポクからジャカルタまででんしゃにのってきました。",
+        "id": "Datang Dari Depok sampai Jakarta dengan Kereta api."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてきます",
+    "meaning": "Datang, dengan (Pakaian atau penyerta)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "かわいふくをきてきました。",
+        "id": "Datang dengan memakai pakaian cantik."
+      },
+      {
+        "ja": "ぼうしをかぶってきました。",
+        "id": "Datang dengan memakai topi."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてきます",
+    "meaning": "Melakukan KK1 dan akan datang kembali",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ラメンをかってきます。",
+        "id": "Membeli ramen dan Kembali lagi."
+      },
+      {
+        "ja": "トイレにいってきてもいいですか。",
+        "id": "Bolehkah saya pergi ke toilet (datang kembali)"
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖているひと",
+    "meaning": "Orang yang sedang melakukan sesuatu.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "やまださんはあのコピーしているひとです。",
+        "id": "Sdr Yamada adalah orang yang sedang mengkopi itu."
+      },
+      {
+        "ja": "グプタさんはあのすわっているひとです。",
+        "id": "Sdr Gupta adalah orang yang sedang duduk itu."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "まだＶています",
+    "meaning": "Masih",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "わたしはまだたべていますね。",
+        "id": "Saya masih makan."
+      },
+      {
+        "ja": "きのこさんはまだこのほんをよんでいます。",
+        "id": "Sdr Kinoko masih membaca buku ini."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "まだＶていません",
+    "meaning": "Belum",
+    "notes": [
+      "A:"
+    ],
+    "examples": [
+      {
+        "ja": "もうたべましたか",
+        "id": "B:"
+      },
+      {
+        "ja": "いいえ、まだたべていません。",
+        "id": "A: Apakah sudah makan? B: Belum."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてしまいました・しまった",
+    "meaning": "Disayangkan (Penyesalan dan penderitaan)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "わたしのさいふをわすれてしまいました。",
+        "id": "Saya lupa (ketinggalan) dompet saya. (Menyesal)"
+      },
+      {
+        "ja": "さいふをなくしてしまいました",
+        "id": "Kehilangan dompet (Menyesal)"
+      },
+      {
+        "ja": "みちにまよってしまいました。",
+        "id": "Tersesat di jalan (Menyatakan penderitaan dan rasa kesal)"
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖておきます",
+    "meaning": "Terlebih dahulu.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべるまえにてをあらっておきます。",
+        "id": "Sebelum makan mencuci tangan terlebih dahulu."
+      },
+      {
+        "ja": "あそんだあとで、サワーをあびておいてください",
+        "id": "Setelah bermain, tolong mandi terlebih dahulu."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてありがとう",
+    "meaning": "Terimakasih karena",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ここにきてありがとう。",
+        "id": "Terimakasih karena (sudah) datang kesini."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてすみません",
+    "meaning": "Maaf karena",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "おくれてすみません。",
+        "id": "Maaf karena terlambat."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてよかった",
+    "meaning": "Syukurlah karena",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ごうかくしてよかったね。",
+        "id": "Syukurlah karena lulus."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "Ｖてあります",
+    "meaning": "Ter~.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "つくえのうえにパソコンがおいてあります。",
+        "id": "Komputer terletak di atas meja."
+      },
+      {
+        "ja": "ドアがあけてあります。",
+        "id": "Pintu terbuka."
+      }
+    ]
+  },
+  {
+    "group": "Vて",
+    "pattern": "どんなに/いくら",
+    "meaning": "Bagaimana pun / Berapapun",
+    "notes": [
+      "Syarat:",
+      "Vくても",
+      "KSいくても",
+      "KSなでも",
+      "KB でも"
+    ],
+    "examples": [
+      {
+        "ja": "いくらたべてもおなかがいっぱいになりません。",
+        "id": "Sebanyak apapun yang saya makan, perutku sama sekali tidak kenyang."
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi たい",
+    "meaning": "Ingin.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "とうきょうにいきたいです。",
+        "id": "Saya ingin pergi ke Tokyo."
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi ながら",
+    "meaning": "Sambil",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "たべながらきいてください。",
+        "id": "Sambil makan, tolong dengarkan."
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi やすい",
+    "meaning": "Mudah di~ | Sulit di~",
+    "notes": [
+      "ますMenjadi にくい"
+    ],
+    "examples": [
+      {
+        "ja": "このまちはすみやすいですね。",
+        "id": "Kota ini mudah ditinggali (Nyaman)."
+      },
+      {
+        "ja": "このはしはつかいにくいです。",
+        "id": "Sumpit ini sulit digunakan."
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi すぎる",
+    "meaning": "Terlalu/Berlebihan.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "タバコをすいすぎます。",
+        "id": "Terlalu banyak merokok."
+      },
+      {
+        "ja": "KS-い+すぎるKS-な+すぎるあますぎる。",
+        "id": "Terlalu manis"
+      },
+      {
+        "ja": "きれいすぎる。",
+        "id": "Terlalu bersih."
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi そうです",
+    "meaning": "Kelihatannya~",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "あめがふりそうですね。",
+        "id": "Kelihatannya akan turun hujan"
+      },
+      {
+        "ja": "KS-い+そうですKS-な+そうですこのほんはおもしろそうですね",
+        "id": "Kelihatannya buku ini menarik."
+      },
+      {
+        "ja": "かのじょはしんせつそうですね。",
+        "id": "Kelihatannya dia ramah."
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi かた",
+    "meaning": "Cara.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "このコピーきのすかいかたはおしえてもらえませんか。",
+        "id": "Maukah anda memberitahu cara menggunakan mesin fotocopy ini?"
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi つづける",
+    "meaning": "Terus-menerus。",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "あきちゃんはテレビをみつづけますね。",
+        "id": "Aki-Chan terus menerus menonton Televisi."
+      }
+    ]
+  },
+  {
+    "group": "Vます",
+    "pattern": "ますMenjadi にいきます / ますMenjadi にきます / ますMenjadi にかえります",
+    "meaning": "Pergi untuk, Pulang untuk, Datang Untuk.",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "きのう、レストランにたべにいきました。",
+        "id": "Kemarin, saya pergi makan ke Restaurant."
+      },
+      {
+        "ja": "ともだちはにほんからわたしにおみまいしにきます。",
+        "id": "Teman datang dari Jepang untuk menjenguk saya."
+      },
+      {
+        "ja": "いえにシャツをせんたくしにかえります。",
+        "id": "Pulang ke rumah untuk mencuci Baju."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "ＶBentuk Biasa とおもいます",
+    "meaning": "Saya rasa, saya kira.",
+    "notes": [
+      "Syarat:",
+      "Ｖる",
+      "Ｖない",
+      "Ｖた",
+      "Ｖている",
+      "Sifat い",
+      "Sifat な+ だ",
+      "KB + だ"
+    ],
+    "examples": [
+      {
+        "ja": "すねおさんはおもしろいひとだとおもいます。",
+        "id": "Saya rasa Sdr Suneo adalah orang yang ramah."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "ＶBentuk Biasa といいます",
+    "meaning": "Katanya/Berkata.",
+    "notes": [
+      "Syarat:",
+      "Ｖる",
+      "Ｖない",
+      "Ｖた",
+      "Ｖている",
+      "Sifat い",
+      "Sifat な+ だ",
+      "KB + だ"
+    ],
+    "examples": [
+      {
+        "ja": "かのじょはきれいだといいます。",
+        "id": "Katanya, Pacar (perempuan) nya cantik."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "ＶBentuk Biasa とき",
+    "meaning": "Ketika.",
+    "notes": [
+      "Syarat:",
+      "Ｖる",
+      "Ｖない",
+      "Ｖた",
+      "Ｖている",
+      "Sifat い",
+      "Sifat な（な）",
+      "KB + の"
+    ],
+    "examples": [
+      {
+        "ja": "ハンサムなとき、じしんがあるよ。",
+        "id": "Ketika ganteng, jadi percaya diri."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖる+ KB",
+    "meaning": "Suatu hal yang di~",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "つくるりょうりです。",
+        "id": "Masakan yang dibuat/akan dibuat."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖた+KB",
+    "meaning": "Suatu hal yang sudah di~",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "つくったりょうりです。",
+        "id": "Masakan yang sudah dibuat."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "V Bentuk Biasa かもしれません。",
+    "meaning": "Mungkin",
+    "notes": [
+      "Syarat:",
+      "Ｖる",
+      "Ｖない",
+      "Ｖた",
+      "Ｖている"
+    ],
+    "examples": [
+      {
+        "ja": "まろこちゃんはあびているかもしれません。",
+        "id": "Mungkin Maroko sedang mandi."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖる＋のに",
+    "meaning": "Untuk",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "JFTにごうかくするのに、ずっとべんきょうしなきゃ。",
+        "id": "Untuk lulus JFT, harus belajar terus menerus."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖた＋のに",
+    "meaning": "Padahal~Tetapi~",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "いっしょうけんめいべんきょうしたのに、ごうかくしませんでしたね。",
+        "id": "Padahal sudah belajar dengan sungguh, tetapi tidak lulus."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "KS い / KS な(な) / ＋のに / KB+な",
+    "meaning": "Padahal~Tetapi~",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "にちようびなのに、がっこうにいきました。",
+        "id": "Padahal hari minggu, tetapi saya berangkat ke sekolah."
+      },
+      {
+        "ja": "すきなのに、“すき” といえません。",
+        "id": "Padahal suka, tapi tidak bisa bilang suka."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "V Bentuk Biasa + ため(に)、Kalimat Akibat.",
+    "meaning": "Karena (Sebab akibat)",
+    "notes": [
+      "Syarat:",
+      "Ｖた",
+      "KSい",
+      "KSな(な)",
+      "KB+の"
+    ],
+    "examples": [
+      {
+        "ja": "こうつじこにあったため、かいしゃをやすみました。",
+        "id": "Karena mengalami kecelakaan, tidak masuk kerja."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖる＋ために",
+    "meaning": "Untuk",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "けっこんするためにおかねをためています。",
+        "id": "Saya sedang menabung untuk menikah."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "KB のために",
+    "meaning": "Untuk",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "けんこうのために、はやくねましょう。",
+        "id": "Mari tidur cepat untuk kesehatan. Kata Kerja bertemu Kata Sifat"
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖる/Ｖない＋のが+ KS Spesial",
+    "meaning": "Melakukan KK tersebut adalah hal yang (Sesuai KS)",
+    "notes": [
+      "KS Spesial: すき、きらい、じょうず、へた、おそい、はやい"
+    ],
+    "examples": [
+      {
+        "ja": "にほんごをべんきょうするのがすきです。",
+        "id": "Belajar Bahasa Jepang adalah hal yang saya suka."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖる/Ｖない＋のは+ KS Tidak Spesial",
+    "meaning": "Melakukan KK tersebut adalah hal yang (Sesuai KS)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "にほんごをべんきょうするのがすきです。",
+        "id": "Belajar Bahasa Jepang adalah hal yang saya suka."
+      },
+      {
+        "ja": "にほんごをべんきょうするのはおもしろいです。",
+        "id": "Belajar Bahasa Jepang adalah hal yang menarik."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖた/Ｖない+ ほうがいいです。",
+    "meaning": "Bagusnya",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "くすりをのんだほうがいいです。",
+        "id": "Lebih baik / Bagusnya minum obat."
+      },
+      {
+        "ja": "いえにかえったほうがいいです。",
+        "id": "Lebih baik / Bagusnya pulang ke rumah."
+      },
+      {
+        "ja": "ひらがなでかかないほうがいいですが、かんじでかいたほうがいいです。",
+        "id": "Lebih baik tidak ditulis dengan Romaji, tetapi bagusnya ditulis dengan Kanji."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Vられる/Vられない+ ように＋なる。",
+    "meaning": "Menjadi",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "いもうとはじてんしゃにのれるようになります。",
+        "id": "Adik perempuan menjadi bisa naik sepeda."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "~ように、～",
+    "meaning": "Agar (Terdapat dua kalimat terhubung berupa upaya)",
+    "notes": [
+      "Syarat:",
+      "Vられる/Ｖられない",
+      "Ｖる",
+      "Ｖない"
+    ],
+    "examples": [
+      {
+        "ja": "にほんごがはなせるように、まいにちれんしゅうします。",
+        "id": "Agar bisa berbicara Bahasa Jepang, Setiap hari latihan."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖる/Ｖない+ ように+します",
+    "meaning": "Membiasakan / Berusaha",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "からだはどんどんふとったので、ダイエットをするようにします。",
+        "id": "Karena badan bertambah besar, berusaha diet."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖる/ Ｖない＋ように＋しています。",
+    "meaning": "Sedang Membiasakan / Berusaha",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "けんこうのために、タバコをすわないようにしています。",
+        "id": "Untuk Kesehatan, sedang berusaha untuk tidak merokok"
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖ＋おう＋とおもいます",
+    "meaning": "Bermaksud / Berniat / Berencana (Belum tentu)",
+    "notes": [
+      "Ketentuan",
+      "Golongan I: Vokal “U” diubah menjadi “OU”",
+      "かくmenjadi かこう",
+      "Golongan II: Vokal “RU” diubah menjadi “You”",
+      "たべるmenjadi たべよう",
+      "Golongan III",
+      "するmenjadi しよう",
+      "くるmenjadi こよう"
+    ],
+    "examples": [
+      {
+        "ja": "にほんにいこうとおもっています。",
+        "id": "Saya sedang berencana/bermaksud pergi Ke Jepang"
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "V Bentuk Biasa + Sou desu. / KSい＋そうです / KSな＋だ＋そうです / KB+だ＋そうです",
+    "meaning": "Katanya",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "チャチャさんはせんせいだそうです。",
+        "id": "Katanya, Sdri Chacha adalah seorang guru."
+      },
+      {
+        "ja": "にほんのまちではきれいだそうです。",
+        "id": "Katanya, Kota di Jepang Bersih."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Vる＋ところです",
+    "meaning": "Baru mau",
+    "notes": [
+      "KK Waktu: いまから、これから"
+    ],
+    "examples": [
+      {
+        "ja": "いまからしゃちょうさまはたべるところです。",
+        "id": "Mulai sekarang, Shachou baru aja mau makan."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Vている＋ところです",
+    "meaning": "Pas banget / Sedang berlangsung",
+    "notes": [
+      "KK Waktu: いま"
+    ],
+    "examples": [
+      {
+        "ja": "いま、しゃちょうさまはたべているんです。",
+        "id": "Sekarang, Shachou sedang makan."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "Ｖた＋ところです。",
+    "meaning": "Baru saja dilakukan (Lebih baru dari Vたばかり)",
+    "notes": [
+      "KK Waktu: さっき、たったいま"
+    ],
+    "examples": [
+      {
+        "ja": "たったいま、けんさんはいえにかえったところです。",
+        "id": "Baru saja, Sdr Ken pulang ke rumah."
+      }
+    ]
+  },
+  {
+    "group": "Bentuk Biasa (ふつう)",
+    "pattern": "ＶBentuk biasa＋でしょう/だろう。",
+    "meaning": "kemungkinan / Perkiraan > dari かも",
+    "notes": [
+      "Syarat:",
+      "Ｖる",
+      "Ｖない",
+      "Ｖた",
+      "KSい",
+      "KSな",
+      "KB"
+    ],
+    "examples": [
+      {
+        "ja": "ごごからあめがふるでしょう。",
+        "id": "Mulai siang ini, mungkin akan turun hujan."
+      }
+    ]
+  },
+  {
+    "group": "Pola Tambahan",
+    "pattern": "Vえば / KSい＋ければ",
+    "meaning": "Jika/Kalau (Pengandaian secara logis)",
+    "notes": [
+      "Semua Golongan Vokal “U” menjadi “えば”",
+      "いくmenjadi いけば",
+      "たべるmenjadi たべれば",
+      "するmenjadi すれば",
+      "くるmenjadi くれば"
+    ],
+    "examples": [
+      {
+        "ja": "がんばれば、きっとできる。",
+        "id": "Kalau bersungguh-sungguh, pasti bisa."
+      }
+    ]
+  },
+  {
+    "group": "Pola Tambahan",
+    "pattern": "V Bentuk Biasa +ので / KSい＋ので / KSな(な)＋ので / KB+な＋ので",
+    "meaning": "Karena (Lembut dan sopan /Penulisan dan Percakapan)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "じこなので、じてんしゃがうごきませんでした。がんばれば、きっとできる。",
+        "id": "Kalau bersungguh-sungguh, Pasti bisa. Karena Kecelakaan, Kereta Apinya tidak berjalan."
+      }
+    ]
+  },
+  {
+    "group": "Pola Tambahan",
+    "pattern": "V Bentuk Biasa+なら / KS+なら / KB+なら",
+    "meaning": "Jika/Kalau (Pendapat pembicara)",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "ジャカルタにいくなら、べんりだそうです。",
+        "id": "Kalau pergi ke Jakarta, katanya Praktis."
+      },
+      {
+        "ja": "べんきょうしないので、にぶくなります。",
+        "id": "Karena tidak belajar, menjadi bodoh."
+      }
+    ]
+  },
+  {
+    "group": "Pola Tambahan",
+    "pattern": "KS Bertemu KK (します)",
+    "meaning": "KS yang dijadikan KK",
+    "notes": [],
+    "examples": [
+      {
+        "ja": "KS い+ く+ します。KS な+ に+ します。このかみはみじかくしてください。",
+        "id": "Tolong pendekin rambut ini."
+      },
+      {
+        "ja": "このきょうしつがきれいにしてください。",
+        "id": "Tolong bersihkan ruang kelas ini."
+      }
+    ]
+  }
+]

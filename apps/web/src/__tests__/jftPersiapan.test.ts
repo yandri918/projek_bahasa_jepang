@@ -5,6 +5,7 @@ import simulations from "../data/jftSimulasi.json";
 import basicSets from "../data/jftDasar.json";
 import intermediateSets from "../data/jftIntermediate.json";
 import hyougenIrodori from "../data/jftHyougenIrodori.json";
+import polaKalimat from "../data/jftPolaKalimat.json";
 
 describe("JFT Intermediate", () => {
   it.each([
@@ -195,6 +196,22 @@ describe("Hyougen Irodori", () => {
     for (const row of hyougenIrodori) {
       expect(row).toHaveLength(3);
       expect(row.every((cell) => cell.trim().length > 0)).toBe(true);
+    }
+  });
+});
+
+describe("Pola Kalimat JFT 1", () => {
+  it("memuat 82 pola kalimat dengan arti dan contoh kalimat", () => {
+    expect(polaKalimat).toHaveLength(82);
+    for (const item of polaKalimat) {
+      expect(item.group.trim()).toBeTruthy();
+      expect(item.pattern.trim()).toBeTruthy();
+      expect(item.meaning.trim()).toBeTruthy();
+      expect(item.examples.length).toBeGreaterThan(0);
+      for (const ex of item.examples) {
+        expect(ex.ja.trim()).toBeTruthy();
+        expect(ex.id.trim()).toBeTruthy();
+      }
     }
   });
 });
