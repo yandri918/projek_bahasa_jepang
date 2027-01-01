@@ -2,6 +2,7 @@
 
 import { useLearning } from "@/components/LearningProvider";
 import React, { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
   BookOpen,
@@ -21,6 +22,15 @@ import {
 import { loadKanjiLevel } from "@/lib/jlptDataLoader";
 import type { KanjiEntry } from "@/types/learning";
 
+const NihongoChallengeBunpoView = dynamic(
+  () => import("@/components/NihongoChallengeBunpoView").then((m) => m.NihongoChallengeBunpoView),
+  { loading: () => <p className="p-4 text-sm text-[#192741]/70">Memuat Bunpo N4…</p> }
+);
+const NihongoChallengeYomuView = dynamic(
+  () => import("@/components/NihongoChallengeYomuView").then((m) => m.NihongoChallengeYomuView),
+  { loading: () => <p className="p-4 text-sm text-[#192741]/70">Memuat Yomu N4…</p> }
+);
+
 const NC_DONE_KEY = "ai_sensei_nihongo_challenge_done_v1";
 
 function speakJa(text: string) {
@@ -36,6 +46,7 @@ let cachedKanjiMap: Map<string, KanjiEntry> | null = null;
 
 export function NihongoChallengePanel() {
   const learning = useLearning();
+  const [bookMode, setBookMode] = useState<"kanji" | "bunpo" | "yomu">("bunpo");
   const [part, setPart] = useState<"N5" | "N4">("N4");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string>("nc-n4-01");
@@ -149,6 +160,36 @@ export function NihongoChallengePanel() {
 
   return (
     <div className="space-y-5">
+      {/* Book Mode Switcher: Kanji / Bunpo N4 / Yomu N4 */}
+      <div className="flex flex-wrap gap-2 rounded-2xl border border-[#192741]/10 bg-white p-2 shadow-sm">
+        {[
+          { id: "bunpo" as const, label: "Bunpo N4 · Tata Bahasa (32 Bab · 119 Pola)" },
+          { id: "yomu" as const, label: "Yomu N4 · Bacaan (15 Bab · 32 Soal)" },
+          { id: "kanji" as const, label: "Kanji N5 & N4 (31 Bab · 310 Kanji)" },
+        ].map((tab) => {
+          const active = bookMode === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setBookMode(tab.id)}
+              className={`flex-1 min-w-[200px] rounded-xl px-4 py-2.5 text-xs font-extrabold transition ${
+                active
+                  ? "bg-[#192741] text-white shadow-sm"
+                  : "bg-[#FAF8F3] text-[#192741]/75 hover:text-[#192741]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {bookMode === "bunpo" && <NihongoChallengeBunpoView />}
+      {bookMode === "yomu" && <NihongoChallengeYomuView />}
+
+      {bookMode === "kanji" && (
+        <div className="space-y-5">
       {/* Top Bar */}
       <div className="rounded-2xl border border-[#192741]/10 bg-white p-4 shadow-sm space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -507,6 +548,8 @@ export function NihongoChallengePanel() {
           </div>
         </div>
       </div>
+        </div>
+      )}
     </div>
   );
 }

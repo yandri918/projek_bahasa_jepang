@@ -1,0 +1,981 @@
+[
+  {
+    "lessonNumber": 1,
+    "titleJa": "バレンタインデー",
+    "titleId": "Hari Valentine",
+    "readingStrategyId": "Perhatikan kata tanya「だれがだれに何を」dan lokasi negara (「ブラジルでは」) agar tidak tertukar antara kebiasaan di Jepang dan di Brasil.",
+    "passageJa": "2月14日は、日本ではバレンタインデーです。キリスト教の特別な日ですが、日本では、女の人が好きな人にチョコレートなどのプレゼントをする日になりました。世界にも同じような日があります。ブラジルでは、6月12日が「恋人の日」と呼ばれる日です。その日は、男の人も女の人もプレゼントを用意して、恋人におくります。\nブラジルでは、日本のようにチョコレートではなく、写真立てに写真を入れて、プレゼントするそうです。",
+    "passageId": "Tanggal 14 Februari di Jepang adalah Hari Valentine. Meskipun merupakan hari istimewa dalam agama Kristen, di Jepang hari ini menjadi hari di mana perempuan memberikan hadiah seperti cokelat kepada orang yang disukainya. Di dunia juga ada hari yang serupa. Di Brasil, tanggal 12 Juni adalah hari yang disebut \"Hari Kekasih\". Pada hari itu, baik laki-laki maupun perempuan menyiapkan hadiah dan memberikannya kepada kekasihnya.\nDi Brasil, kabarnya bukan cokelat seperti di Jepang, melainkan foto yang dimasukkan ke dalam bingkai foto untuk dihadiahkan.",
+    "vocabulary": [
+      {
+        "word": "特別な日",
+        "reading": "とくべつなひ",
+        "meaningId": "hari istimewa"
+      },
+      {
+        "word": "恋人",
+        "reading": "こいびと",
+        "meaningId": "kekasih / pacar"
+      },
+      {
+        "word": "用意する",
+        "reading": "よういする",
+        "meaningId": "menyiapkan"
+      },
+      {
+        "word": "おくる",
+        "reading": "おくる",
+        "meaningId": "memberikan (hadiah)"
+      },
+      {
+        "word": "写真立て",
+        "reading": "しゃしんたて",
+        "meaningId": "bingkai foto"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "ブラジルでは、だれがだれに何をおくりますか。",
+        "promptId": "Di Brasil, siapa memberikan apa kepada siapa?",
+        "options": [
+          "女の人が好きな男の人にチョコレートをおくります。",
+          "男の人が好きな女の人にチョコレートをおくります。",
+          "恋人が恋人に写真立てをおくります。",
+          "恋人がみんなに写真立てをおくります。"
+        ],
+        "correctAnswer": "恋人が恋人に写真立てをおくります。",
+        "explanationId": "Karena pertanyaan menanyakan kebiasaan di Brasil (「ブラジルでは」), baca bagian setelah「ブラジルでは」. Di teks tertulis bahwa baik laki-laki maupun perempuan memberikan hadiah kepada kekasihnya (恋人におくります), yaitu bingkai foto berisi foto (写真立て)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 2,
+    "titleJa": "フィリピンのお正月",
+    "titleId": "Tahun Baru di Filipina",
+    "readingStrategyId": "Perhatikan penanda waktu「12月31日の12時になったら」dan cari kata kerja yang mengikuti penanda waktu tersebut di dalam teks.",
+    "passageJa": "フィリピンのお正月はとてもにぎやかです。12月31日は、家族みんなが集まって、12時になるのを待ちます。12時になったら、いろいろなところで花火をします。たくさんの人が、大声で歌います。太鼓など楽器をならして、さわぐ人もいます。\nパーティーが大好きなフィリピンの人たちは、12月のクリスマスから1月のお正月まで、毎日さわぎます。一年のはじめにパーティーをたくさんして、これから、一年がんばろうという気持ちになります。",
+    "passageId": "Tahun Baru di Filipina sangat meriah. Pada tanggal 31 Desember, seluruh keluarga berkumpul dan menunggu hingga pukul 12. Ketika pukul 12 tiba, mereka menyalakan kembang api di berbagai tempat. Banyak orang bernyanyi dengan suara keras. Ada juga orang yang membunyikan alat musik seperti gendang dan bersenang-senang dengan meriah.\nOrang Filipina yang sangat menyukai pesta bersenang-senang setiap hari dari Natal bulan Desember hingga Tahun Baru bulan Januari. Dengan banyak berpesta di awal tahun, muncul semangat untuk berusaha keras selama satu tahun ke depan.",
+    "vocabulary": [
+      {
+        "word": "お正月",
+        "reading": "おしょうがつ",
+        "meaningId": "Tahun Baru"
+      },
+      {
+        "word": "にぎやかだ",
+        "reading": "にぎやかだ",
+        "meaningId": "meriah / ramai"
+      },
+      {
+        "word": "花火",
+        "reading": "はなび",
+        "meaningId": "kembang api"
+      },
+      {
+        "word": "大声で",
+        "reading": "おおごえで",
+        "meaningId": "dengan suara keras"
+      },
+      {
+        "word": "楽器をならす",
+        "reading": "がっきをならす",
+        "meaningId": "membunyikan alat musik"
+      },
+      {
+        "word": "さわぐ",
+        "reading": "さわぐ",
+        "meaningId": "bersorak ramai / berpesta meriah"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "フィリピンでは12月31日の12時になったら、何をしますか。",
+        "promptId": "Di Filipina, apa yang dilakukan ketika pukul 12 pada tanggal 31 Desember tiba?",
+        "options": [
+          "みんなが集まります。",
+          "太鼓の音を待ちます。",
+          "花火をしたり歌ったりします。",
+          "パーティーをします。"
+        ],
+        "correctAnswer": "花火をしたり歌ったりします。",
+        "explanationId": "Baca bagian setelah「12時になったら」. Tertulis: 「12時になったら、いろいろなところで花火をします。たくさんの人が、大声で歌います。」(menyalakan kembang api dan bernyanyi)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 3,
+    "titleJa": "けいたいメール",
+    "titleId": "Email Ponsel",
+    "readingStrategyId": "Berdasarkan「読むときに大切なこと・1 & 2」: (1) Temukan kata kunci penting dengan cepat seperti kata tanya (いつ, どこ, だれ, なに, どんな, どうして, どうした) dan kata hubung (でも, しかし, けれど, また, そして), serta perhatikan nama orang dan angka. (2) Baca pertanyaan terlebih dahulu sebelum membaca teks agar dapat mencari jawabannya sambil membaca.",
+    "passageJa": "日本語教室を休んでいるカルロスに、のり子からメールが届きました。\n\nカルロスさん、こんにちは。今日、どうして休んだの？ ずっと待っていました。今月は、3回休みましたね。\n来週は、ゲームをしたり、お茶を飲んだりします。\nみんなで待っているから、来てください。\nのり子\n\nピーターからもメールが届きました。\n\nカルロス、さびしいです。どうして日本語教室を3回も休みましたか？\n仕事がいそがしいですか？ 病気ですか？ 心配です…。\nピーター",
+    "passageId": "Carlos yang sedang absen dari kelas bahasa Jepang menerima email dari Noriko.\n\n\"Halo, Carlos. Hari ini kenapa tidak masuk? Aku terus menunggumu. Bulan ini kamu sudah absen 3 kali, ya.\nMinggu depan kita akan bermain game, minum teh, dan lain-lain.\nSemuanya menunggu, jadi datanglah ya.\nNoriko\"\n\nEmail juga datang dari Peter.\n\n\"Carlos, aku kesepian. Kenapa kamu sampai absen 3 kali dari kelas bahasa Jepang?\nApakah pekerjaanmu sibuk? Apakah kamu sakit? Aku khawatir...\nPeter\"",
+    "vocabulary": [
+      {
+        "word": "届く",
+        "reading": "とどく",
+        "meaningId": "sampai / diterima"
+      },
+      {
+        "word": "心配だ",
+        "reading": "しんぱいだ",
+        "meaningId": "khawatir"
+      },
+      {
+        "word": "返事",
+        "reading": "へんじ",
+        "meaningId": "balasan"
+      },
+      {
+        "word": "（仕事を）代わる",
+        "reading": "（しごとを）かわる",
+        "meaningId": "menggantikan (pekerjaan)"
+      },
+      {
+        "word": "ごめんなさい",
+        "reading": "ごめんなさい",
+        "meaningId": "maaf (bentuk kasual)"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "どうして、ピーターは、さびしいと言っていますか。",
+        "promptId": "Mengapa Peter mengatakan bahwa ia kesepian?",
+        "options": [
+          "カルロスが、ピーターの家に来ないから",
+          "カルロスの仕事が、いそがしいから",
+          "カルロスが、日本語教室を3回も休んだから",
+          "カルロスが、病気で国へ帰るから"
+        ],
+        "correctAnswer": "カルロスが、日本語教室を3回も休んだから",
+        "explanationId": "Tepat setelah「さびしいです」pada email dari Peter, tertulis「どうして日本語教室を3回も休みましたか」."
+      },
+      {
+        "promptJa": "カルロスから届いた返事はどれですか。",
+        "promptId": "Manakah balasan yang diterima dari Carlos?",
+        "options": [
+          "メール、ありがとう。来週は行きます。",
+          "メール、ありがとう。今月は休まないで、ごめんなさい。",
+          "メール、ありがとう。仕事を代わってくれて、ありがとう。",
+          "メール、ありがとう。工場を休んで、ごめんなさい。"
+        ],
+        "correctAnswer": "メール、ありがとう。来週は行きます。",
+        "explanationId": "Dalam email Noriko tertulis kegiatan kelas bahasa Jepang minggu depan dan ajakan「来てください」. Pilihan 2–4 tidak sesuai dengan isi email Noriko maupun Peter."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 4,
+    "titleJa": "アルバイトのチラシ",
+    "titleId": "Selebaran Kerja Paruh Waktu",
+    "readingStrategyId": "Saat membaca teks yang berisi selebaran atau iklan, perhatikan alasan tindakan tokoh (pola sebab-akibat seperti「〜ので」dan「〜から」) serta informasi utama pada selebaran seperti jenis pekerjaan, jam kerja, dan nama tempat.",
+    "passageJa": "マリアは、駅前でアルバイトのチラシをもらいました。チラシは漢字が多くて、よくわからなかったので、日本語教室に持っていきました。「万福」だけわかりました。いつもその店の前を通っていたからです。\n\n急募\nまじめで明るい人\nホール\n11：00 ～ 15：00\n16：00 ～ 20：00\n時間、時給、応相談\n中国料理 万福\n電話 123-4567\n\n「『急募』は急いで探していること、『時給』は1時間働いたときにもらうお金のこと、『応相談』は働く時間や時給のことなどは相談して決めるということよ。」と、のり子が教えてくれました。「万福」は家から近いし、働く時間も短いので、マリアは明日、電話しようと思いました。",
+    "passageId": "Maria menerima selebaran kerja paruh waktu di depan stasiun. Karena selebaran itu banyak kanjinya dan ia kurang memahaminya, ia membawanya ke kelas bahasa Jepang. Ia hanya tahu \"Manpuku\", karena ia selalu melewati depan toko itu.\n\nDibutuhkan Segera\nOrang yang serius dan ceria\nPelayan ruang makan (Hall)\n11:00 ~ 15:00\n16:00 ~ 20:00\nJam kerja dan upah per jam dapat dibicarakan\nMasakan Tiongkok Manpuku\nTelepon 123-4567\n\n\"'Kyuubo' artinya sedang mencari dengan segera, 'jikyuu' artinya uang yang diterima saat bekerja 1 jam, dan 'ousoudan' artinya hal seperti jam kerja dan upah per jam diputuskan dengan berdiskusi,\" jelas Noriko kepada Maria. Karena \"Manpuku\" dekat dari rumah dan jam kerjanya juga singkat, Maria berpikir untuk menelepon besok.",
+    "vocabulary": [
+      {
+        "word": "アルバイト",
+        "reading": "アルバイト",
+        "meaningId": "kerja paruh waktu"
+      },
+      {
+        "word": "チラシ",
+        "reading": "チラシ",
+        "meaningId": "selebaran / brosur"
+      },
+      {
+        "word": "まじめ（な）",
+        "reading": "まじめ（な）",
+        "meaningId": "serius / tekun"
+      },
+      {
+        "word": "時給",
+        "reading": "じきゅう",
+        "meaningId": "upah per jam"
+      },
+      {
+        "word": "相談する",
+        "reading": "そうだんする",
+        "meaningId": "berkonsultasi / berdiskusi"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "マリアは、どうしてチラシを日本語教室に持っていきましたか。",
+        "promptId": "Mengapa Maria membawa selebaran itu ke kelas bahasa Jepang?",
+        "options": [
+          "漢字を練習するためです。",
+          "アルバイトができるかどうか、相談するためです。",
+          "チラシには、読めない漢字が多かったからです。",
+          "いい仕事か悪い仕事か、のり子に聞くためです。"
+        ],
+        "correctAnswer": "チラシには、読めない漢字が多かったからです。",
+        "explanationId": "Pertanyaan menanyakan alasan (「どうして…」), jadi cari ungkapan sebab-akibat. Di teks tertulis: 「チラシは漢字が多くて、よくわからなかったので、日本語教室に持っていきました。」"
+      },
+      {
+        "promptJa": "どうしてマリアは「万福」に電話しようと思いましたか。",
+        "promptId": "Mengapa Maria berpikir untuk menelepon \"Manpuku\"?",
+        "options": [
+          "アルバイトの話をしたいからです。",
+          "のり子がいい店だと言ったからです。",
+          "急いで探しているからです。",
+          "働く時間が短くて、時給がいいからです。"
+        ],
+        "correctAnswer": "働く時間が短くて、時給がいいからです。",
+        "explanationId": "Cari ungkapan alasan sebelum「電話しようと思いました」. Di teks tertulis bahwa toko dekat dari rumah dan jam kerjanya singkat (「家から近いし、働く時間も短いので」). Dari pilihan yang tersedia, pilihan 4 yang paling sesuai."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 5,
+    "titleJa": "料理教室",
+    "titleId": "Kelas Memasak",
+    "readingStrategyId": "Dalam teks resep atau instruksi memasak, perhatikan kata penunjuk urutan seperti「まず…」「つぎに…」「〜まえに…」「〜てから…」「〜たら…」untuk memahami langkah-langkah secara tepat.",
+    "passageJa": "先生：今日は、簡単でおいしい「牛丼」を作ってみましょう。\n生徒：はい。よろしくお願いします。\n先生：材料は牛肉と玉ねぎ、グリーンピース、それと、さとう、しょうゆ、お酒です。まず、材料を適当な大きさに切ります。つぎに、油で肉と野菜をいためます。いためる前にフライパンを熱くしておきましょう。\n生徒：全部いっしょに入れてもいいですか。\n先生：いいえ、肉と玉ねぎだけです。牛肉は長い時間いためると、かたくなっておいしくありません。いためたら、さとう、しょうゆ、お酒を入れます。このあと、長い時間にてはいけません。\n生徒：先生、グリーンピースを入れてもいいですか。\n先生：はい、火を止めてから入れてください。\n生徒：おいしそうですね。",
+    "passageId": "Guru: Hari ini, mari kita coba membuat \"Gyudon\" yang mudah dan lezat.\nMurid: Baik. Mohon bimbingannya.\nGuru: Bahan-bahannya adalah daging sapi, bawang bombai, kacang polong hijau, lalu gula, kecap asin, dan sake. Pertama, potong bahan-bahan menjadi ukuran yang sesuai. Berikutnya, tumis daging dan sayuran dengan minyak. Sebelum menumis, panaskan wajan terlebih dahulu.\nMurid: Bolehkah memasukkan semuanya sekaligus?\nGuru: Tidak, hanya daging dan bawang bombai saja. Jika daging sapi ditumis terlalu lama, dagingnya menjadi keras dan tidak enak. Setelah ditumis, masukkan gula, kecap asin, dan sake. Setelah ini, tidak boleh direbus terlalu lama.\nMurid: Guru, bolehkah memasukkan kacang polong hijau?\nGuru: Ya, silakan masukkan setelah mematikan api.\nMurid: Kelihatannya lezat ya.",
+    "vocabulary": [
+      {
+        "word": "材料",
+        "reading": "ざいりょう",
+        "meaningId": "bahan-bahan"
+      },
+      {
+        "word": "牛肉",
+        "reading": "ぎゅうにく",
+        "meaningId": "daging sapi"
+      },
+      {
+        "word": "玉ねぎ",
+        "reading": "たまねぎ",
+        "meaningId": "bawang bombai"
+      },
+      {
+        "word": "いためる",
+        "reading": "いためる",
+        "meaningId": "menumis"
+      },
+      {
+        "word": "にる",
+        "reading": "にる",
+        "meaningId": "merebus / memasak dengan kuah"
+      },
+      {
+        "word": "火を止める",
+        "reading": "ひをとめる",
+        "meaningId": "mematikan api"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "「牛丼」はどう作りますか。",
+        "promptId": "Bagaimana cara membuat \"Gyudon\"?",
+        "options": [
+          "フライパンを熱くする→肉と野菜を切る→いためる→さとうやしょうゆを入れる→火を止める→グリーンピースを入れる",
+          "肉と野菜をいためる→フライパンを熱くする→いためる→グリーンピースを入れる→さとうやしょうゆを入れる→火を止める",
+          "肉と野菜を切る→フライパンを熱くする→いためる→さとうやしょうゆを入れる→火を止める→グリーンピースを入れる",
+          "肉と野菜を切る→フライパンを熱くする→さとうやしょうゆを入れる→いためる→グリーンピースを入れる→火を止める"
+        ],
+        "correctAnswer": "肉と野菜を切る→フライパンを熱くする→いためる→さとうやしょうゆを入れる→火を止める→グリーンピースを入れる",
+        "explanationId": "Perhatikan kata penunjuk urutan seperti「まず…」「つぎに…」「〜まえに…」「〜てから…」「〜たら…」. Pertama potong bahan, panaskan wajan sebelum menumis, tumis, masukkan bumbu setelah ditumis, lalu masukkan kacang polong setelah mematikan api."
+      },
+      {
+        "promptJa": "どうして牛肉は長い時間いためてはいけませんか。",
+        "promptId": "Mengapa daging sapi tidak boleh ditumis terlalu lama?",
+        "options": [
+          "グリーンピースを入れるから",
+          "さとう、しょうゆ、お酒を入れるから",
+          "かたくなっておいしくなくなるから",
+          "玉ねぎをにすぎてしまうから"
+        ],
+        "correctAnswer": "かたくなっておいしくなくなるから",
+        "explanationId": "Di teks tertulis: 「牛肉は長い時間いためると、かたくなっておいしくありません。」Pola「〜と、…になる」menyatakan perubahan."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 6,
+    "titleJa": "温泉が大好き",
+    "titleId": "Sangat Suka Onsen (Pemandian Air Panas)",
+    "readingStrategyId": "Perhatikan pola cakupan「[tempat]＋中」(seperti「日本中に」) dan cari kalimat di sekitar kata kunci pertanyaan seperti「体にいい」untuk menemukan manfaatnya.",
+    "passageJa": "ぼくは、一度、温泉に行ってみたいと思っていました。\n日本は、火山が多い国です。その火山の下、土の中で25℃以上になったお湯ができることがあります。それが温泉です。北から南まで日本中にあります。\n温泉には、体にいい成分が入っているそうです。昔から、人々は一日に何回も入って、体を温めながら、つかれをとったり病気を治したりしました。これは、自然からもらう大切なおくり物です。\n去年、親が日本に来たとき、いっしょに行きました。はじめは、42℃のお湯の熱さにおどろきました。でも、ぼくたちは、がんばってお湯の中に入りました。\nぼくは、それから何回か温泉に行きました。今では温泉が大好きになりました。広い温泉に入って外の景色を見るのは気分がいいです。",
+    "passageId": "Saya pernah berpikir ingin pergi ke onsen sekali saja.\nJepang adalah negara yang memiliki banyak gunung berapi. Di bawah gunung berapi tersebut, di dalam tanah, terkadang terbentuk air panas yang suhunya mencapai 25°C atau lebih. Itulah onsen. Onsen ada di seluruh Jepang dari utara hingga selatan.\nKabarnya, onsen mengandung komponen yang baik untuk tubuh. Sejak zaman dahulu, orang-orang berendam berkali-kali dalam sehari; sambil menghangatkan tubuh, mereka menghilangkan rasa lelah dan menyembuhkan penyakit. Ini adalah hadiah berharga yang diterima dari alam.\nTahun lalu, ketika orang tua saya datang ke Jepang, kami pergi bersama. Awalnya, saya terkejut dengan panasnya air yang bersuhu 42°C. Namun, kami berusaha masuk ke dalam air panas itu.\nSejak saat itu, saya pergi ke onsen beberapa kali. Sekarang saya menjadi sangat menyukai onsen. Masuk ke onsen yang luas dan melihat pemandangan di luar rasanya sangat menyenangkan.",
+    "vocabulary": [
+      {
+        "word": "温泉",
+        "reading": "おんせん",
+        "meaningId": "pemandian air panas (onsen)"
+      },
+      {
+        "word": "火山",
+        "reading": "かざん",
+        "meaningId": "gunung berapi"
+      },
+      {
+        "word": "成分",
+        "reading": "せいぶん",
+        "meaningId": "komponen / kandungan"
+      },
+      {
+        "word": "（体を）温める",
+        "reading": "（からだを）あたためる",
+        "meaningId": "menghangatkan (tubuh)"
+      },
+      {
+        "word": "つかれをとる",
+        "reading": "つかれをとる",
+        "meaningId": "menghilangkan rasa lelah"
+      },
+      {
+        "word": "景色",
+        "reading": "けしき",
+        "meaningId": "pemandangan"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "温泉はどこにありますか。",
+        "promptId": "Di manakah onsen berada?",
+        "options": [
+          "日本の南の方にあります。",
+          "日本のいろいろなところにあります。",
+          "日本の北の方にあります。",
+          "日本の真ん中あたりにあります。"
+        ],
+        "correctAnswer": "日本のいろいろなところにあります。",
+        "explanationId": "Di teks tertulis: 「北から南まで日本中にあります。」Pola「[tempat]＋中」menunjukkan cakupan yang berarti di seluruh tempat tersebut (berbagai tempat di Jepang)."
+      },
+      {
+        "promptJa": "温泉に入ると、体にどんないいことがありますか。",
+        "promptId": "Jika masuk ke onsen, kebaikan apa yang didapatkan bagi tubuh?",
+        "options": [
+          "つかれがとれます。",
+          "景色が見られます。",
+          "親がよろこびます。",
+          "がんばれるようになります。"
+        ],
+        "correctAnswer": "つかれがとれます。",
+        "explanationId": "Baca kalimat di sekitar「体にいい」. Tertulis: 「昔から、人々は……体を温めながら、つかれをとったり病気を治したりしました。」"
+      }
+    ]
+  },
+  {
+    "lessonNumber": 7,
+    "titleJa": "インフルエンザ",
+    "titleId": "Influenza",
+    "readingStrategyId": "Pada teks percakapan, perhatikan siapa yang berbicara (ピーター, カルロス, のり子) dan apa saran atau informasi yang disampaikan masing-masing tokoh.",
+    "passageJa": "ピーター：カルロス、どうしたの？ 顔が赤いよ。\nカルロス：頭とのどが少しいたいんだ。\nのり子　：今、インフルエンザがはやっているから、気をつけないといけないよ。\nカルロス：会社の人が二人、休んでる。インフルエンザみたい。\nピーター：どうして熱があるのに、日本語教室に来たの？\nカルロス：ピーターに借りたCDを返そうと思ったんだ。これ、返すよ。ありがとう。\nのり子　：もう家に帰ったらどう？ 家に着いたら、すぐに手を洗って、うがいをしたほうがいいよ。\nピーター：インフルエンザになると、高い熱が1週間くらいつづいて、頭がとてもいたくなるらしいよ。だいじょうぶ？\n…\nカルロスは、家に帰って、手を洗ってうがいをしました。そして、明日は病院へ行こうと思いながら、ねました。",
+    "passageId": "Peter: Carlos, ada apa? Wajahmu merah, lho.\nCarlos: Kepala dan tenggorokanku agak sakit.\nNoriko: Sekarang influenza sedang mewabah, jadi kamu harus berhati-hati.\nCarlos: Dua orang di perusahaanku sedang tidak masuk. Sepertinya influenza.\nPeter: Kenapa kamu datang ke kelas bahasa Jepang padahal sedang demam?\nCarlos: Aku bermaksud mengembalikan CD yang kupinjam dari Peter. Ini, kukembalikan ya. Terima kasih.\nNoriko: Bagaimana kalau kamu pulang saja sekarang? Setelah sampai di rumah, sebaiknya segera cuci tangan dan berkumur.\nPeter: Katanya kalau terkena influenza, demam tinggi berlangsung sekitar 1 minggu dan kepala menjadi sangat sakit, lho. Kamu tidak apa-apa?\n...\nCarlos pulang ke rumah, mencuci tangan dan berkumur. Lalu, sambil berpikir besok akan pergi ke rumah sakit, ia pun tidur.",
+    "vocabulary": [
+      {
+        "word": "のどがいたい",
+        "reading": "のどがいたい",
+        "meaningId": "tenggorokan sakit"
+      },
+      {
+        "word": "（かぜが）はやる",
+        "reading": "（かぜが）はやる",
+        "meaningId": "mewabah / sedang musim (flu)"
+      },
+      {
+        "word": "借りる",
+        "reading": "かりる",
+        "meaningId": "meminjam"
+      },
+      {
+        "word": "返す",
+        "reading": "かえす",
+        "meaningId": "mengembalikan"
+      },
+      {
+        "word": "うがいをする",
+        "reading": "うがいをする",
+        "meaningId": "berkumur (tenggorokan)"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "カルロスはどうして日本語教室に来ましたか。",
+        "promptId": "Mengapa Carlos datang ke kelas bahasa Jepang?",
+        "options": [
+          "教室のみんなに会うためです。",
+          "ピーターにCDを返すためです。",
+          "日本語を勉強するためです。",
+          "会社の人が二人休んでいるためです。"
+        ],
+        "correctAnswer": "ピーターにCDを返すためです。",
+        "explanationId": "Atas pertanyaan Peter「どうして…日本語教室に来たの？」, Carlos menjawab「ピーターに借りたCDを返そうと思ったんだ」."
+      },
+      {
+        "promptJa": "のり子はカルロスに何を話しましたか。",
+        "promptId": "Apa yang dikatakan Noriko kepada Carlos?",
+        "options": [
+          "日本語教室をやめたほうがいい。",
+          "家に帰ったら、手を洗ってうがいをしたほうがいい。",
+          "熱が下がったら、病院に行ったほうがいい。",
+          "会社を休んだほうがいい。"
+        ],
+        "correctAnswer": "家に帰ったら、手を洗ってうがいをしたほうがいい。",
+        "explanationId": "Baca bagian yang diucapkan Noriko: 「家に着いたら、すぐに手を洗って、うがいをしたほうがいいよ。」"
+      },
+      {
+        "promptJa": "インフルエンザの人はどうなりますか。",
+        "promptId": "Bagaimana kondisi orang yang terkena influenza?",
+        "options": [
+          "体が赤くなります。",
+          "頭が少しいたくなります。",
+          "一年中病気になります。",
+          "高い熱が1週間くらいつづきます。"
+        ],
+        "correctAnswer": "高い熱が1週間くらいつづきます。",
+        "explanationId": "Peter menyampaikan informasi tentang influenza dengan berkata: 「インフルエンザになると、高い熱が1週間くらいつづいて、頭がとてもいたくなるらしいよ。」"
+      }
+    ]
+  },
+  {
+    "lessonNumber": 8,
+    "titleJa": "レジ袋の有料化",
+    "titleId": "Pemberlakuan Biaya untuk Kantong Belanja",
+    "readingStrategyId": "Pada teks pengumuman toko, perhatikan siapa pengirim dan penerimanya, serta catat dengan teliti tanggal berlaku dan angka harga untuk masing-masing barang (kantong plastik vs. tas ramah lingkungan).",
+    "passageJa": "レジ袋有料化のご案内\nいつも、ABCスーパーをご利用いただき、ありがとうございます。\n「環境にやさしく」をキーワードに、ABCスーパーは、社会のためにがんばっています。\n今まで、レジ袋はお金をいただいていませんでしたが、10月1日から1枚5円いただくことになりました。たくさんのレジ袋が、そのまま捨てられて、ゴミになっています。捨てられるレジ袋を少なくするために、環境にやさしいエコバッグをお使いください。\n7月1日から9月30日までエコバッグを特別に200円で売ります。赤、青、黄色の3色がございます。10月1日から1枚500円になります。エコバッグは軽くてじょうぶなので、何度でも使えます。\n環境にやさしく、社会のためにがんばっているABCスーパーを、これからもよろしくお願いします。\n2009年6月1日\nABCスーパー",
+    "passageId": "Pemberitahuan Pemberlakuan Biaya Kantong Belanja\nTerima kasih telah selalu berbelanja di ABC Super.\nDengan kata kunci \"Ramah Lingkungan\", ABC Super berusaha keras demi masyarakat.\nSelama ini kami tidak memungut biaya untuk kantong belanja, namun mulai tanggal 1 Oktober kami akan mengenakan biaya 5 yen per lembar. Banyak kantong belanja yang langsung dibuang begitu saja dan menjadi sampah. Untuk mengurangi kantong belanja yang dibuang, silakan gunakan tas ramah lingkungan (eco-bag).\nDari tanggal 1 Juli hingga 30 September, kami menjual eco-bag secara khusus seharga 200 yen. Tersedia 3 warna: merah, biru, dan kuning. Mulai tanggal 1 Oktober harganya menjadi 500 yen per buah. Karena eco-bag ringan dan kuat, dapat digunakan berkali-kali.\nMohon terus dukung ABC Super yang ramah lingkungan dan berusaha demi masyarakat.\n1 Juni 2009\nABC Super",
+    "vocabulary": [
+      {
+        "word": "レジ袋",
+        "reading": "レジぶくろ",
+        "meaningId": "kantong plastik belanja"
+      },
+      {
+        "word": "有料化",
+        "reading": "ゆうりょうか",
+        "meaningId": "pemberlakuan biaya / berbayar"
+      },
+      {
+        "word": "環境にやさしい",
+        "reading": "かんきょうにやさしい",
+        "meaningId": "ramah lingkungan"
+      },
+      {
+        "word": "捨てる",
+        "reading": "すてる",
+        "meaningId": "membuang"
+      },
+      {
+        "word": "じょうぶ（な）",
+        "reading": "じょうぶ（な）",
+        "meaningId": "kuat / tahan lama"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "だれがだれに書いた文ですか。",
+        "promptId": "Siapa yang menulis teks ini kepada siapa?",
+        "options": [
+          "ABCスーパーがお客さんに書いた文",
+          "お客さんがABCスーパーに書いた文",
+          "ABCスーパーが社会の人に書いた文",
+          "ABCスーパーが店員に書いた文"
+        ],
+        "correctAnswer": "ABCスーパーがお客さんに書いた文",
+        "explanationId": "「ご利用いただきありがとうございます」adalah ungkapan sopan yang digunakan oleh pihak toko (ABCスーパー) kepada pelanggan (お客さん)."
+      },
+      {
+        "promptJa": "8月1日のレジ袋とエコバッグの値段はいくらですか。",
+        "promptId": "Berapakah harga kantong belanja dan eco-bag pada tanggal 1 Agustus?",
+        "options": [
+          "0円／5円",
+          "0円／200円",
+          "5円／200円",
+          "5円／500円"
+        ],
+        "correctAnswer": "0円／200円",
+        "explanationId": "Kantong belanja (レジ袋) baru dikenakan 5 yen mulai 1 Oktober (sebelumnya 0 yen), sedangkan eco-bag dijual 200 yen dari 1 Juli sampai 30 September. Jadi pada 1 Agustus harganya 0 yen / 200 yen."
+      },
+      {
+        "promptJa": "ABCスーパーがレジ袋を有料化する理由は何ですか。",
+        "promptId": "Apa alasan ABC Super memberlakukan biaya untuk kantong belanja?",
+        "options": [
+          "エコバッグがふえると世界の環境が悪くなるから",
+          "ABCスーパーのレジ袋が少なくなったから",
+          "ゴミになったレジ袋が世界の環境を悪くするから",
+          "みんながエコバッグを持っているから"
+        ],
+        "correctAnswer": "ゴミになったレジ袋が世界の環境を悪くするから",
+        "explanationId": "Dalam pengumuman tertulis: 「たくさんのレジ袋が、そのまま捨てられて、ゴミになっています。捨てられるレジ袋を少なくするために、環境にやさしいエコバッグをお使いください。」"
+      }
+    ]
+  },
+  {
+    "lessonNumber": 9,
+    "titleJa": "七夕に願いごとを",
+    "titleId": "Menuliskan Harapan pada Tanabata",
+    "readingStrategyId": "Untuk pertanyaan \"yang tidak sesuai\" (〜と合わないのはどれですか), periksa setiap pilihan satu per satu terhadap teks dan coret hal-hal yang memang disebutkan dalam cerita.",
+    "passageJa": "カルロス：あれは何ですか。\nのり子　：「笹」よ。\nカルロス：笹？ ああ、見たことがあります。\nのり子　：今日は、「七夕」の飾りつけをするのよ。\nカルロス：七夕って何ですか。\nのり子　：私もはっきりわからないけど、中国の古い話よ。……むかし、むかし、星の世界に「ひこぼし」と「おりひめ」という恋人がいたそうです。二人は仕事もしないで、デートばかりしていたそうです。\nカルロス：恋人ですからねえ。\nのり子　：お父さんはおこって、毎日会ってはいけない、仕事をしなくてはいけないと言いました。そして、二人の間に大きい川を作って、会えないようにしました。でも、がんばって働いたら、一年に1回デートしてもいいと、言いました。二人は「会えますように」と祈りながら、働きました。\nカルロス：かわいそうですね。恋人は、毎日会いたいと思います。\nのり子　：一年に1回、デートできる日が7月7日の夜だけなの。私が子どものころは、7月6日の夜、「〜したい」とか「〜ように」と願いごとを書いて、笹に飾って、7月7日の朝、川に流したのよ。\nカルロス：ぼくも願いごとを書きます。\nのり子　：私は「みんながN4の試験に合格しますように」と書くけど、カルロスは？\nカルロス：ぼくは二人のために書きます。\n「お父さん許してあげてください。二人を毎日会わせてください。」",
+    "passageId": "Carlos: Itu apa?\nNoriko: Itu \"Sasa\" (daun bambu).\nCarlos: Sasa? Oh, aku pernah melihatnya.\nNoriko: Hari ini kita akan membuat hiasan \"Tanabata\", lho.\nCarlos: Tanabata itu apa?\nNoriko: Aku juga tidak tahu pasti, tapi itu cerita kuno dari Tiongkok. ...Dahulu kala, di dunia bintang ada sepasang kekasih bernama \"Hikoboshi\" dan \"Orihime\". Katanya mereka berdua tidak bekerja dan hanya berkencan saja.\nCarlos: Karena mereka sepasang kekasih ya.\nNoriko: Sang ayah marah, dan berkata bahwa mereka tidak boleh bertemu setiap hari dan harus bekerja. Lalu, ia membuat sungai besar di antara mereka berdua agar tidak bisa bertemu. Namun, ia berkata jika mereka bekerja keras, mereka boleh berkencan setahun sekali. Mereka berdua bekerja sambil berdoa \"Semoga bisa bertemu\".\nCarlos: Kasihan sekali ya. Kekasih kan ingin bertemu setiap hari.\nNoriko: Hari di mana mereka bisa berkencan setahun sekali hanyalah malam tanggal 7 Juli. Waktu aku masih kecil, pada malam 6 Juli, kami menulis harapan seperti \"ingin ~\" atau \"semoga ~\", menghiasnya di daun bambu, lalu pada pagi 7 Juli menghanyutkannya ke sungai.\nCarlos: Aku juga akan menulis harapan.\nNoriko: Aku akan menulis \"Semoga semuanya lulus ujian N4\", kalau Carlos?\nCarlos: Aku akan menulis untuk mereka berdua.\n\"Ayah, maafkanlah mereka. Biarkanlah mereka berdua bertemu setiap hari.\"",
+    "vocabulary": [
+      {
+        "word": "七夕",
+        "reading": "たなばた",
+        "meaningId": "Tanabata (festival bintang)"
+      },
+      {
+        "word": "願いごと",
+        "reading": "ねがいごと",
+        "meaningId": "harapan / permohonan"
+      },
+      {
+        "word": "笹",
+        "reading": "ささ",
+        "meaningId": "ranting/daun bambu"
+      },
+      {
+        "word": "祈る",
+        "reading": "いのる",
+        "meaningId": "berdoa"
+      },
+      {
+        "word": "合格する",
+        "reading": "ごうかくする",
+        "meaningId": "lulus (ujian)"
+      },
+      {
+        "word": "許す",
+        "reading": "ゆるす",
+        "meaningId": "memaafkan / mengizinkan"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "七夕の話と合わないのはどれですか。",
+        "promptId": "Manakah yang tidak sesuai dengan cerita Tanabata?",
+        "options": [
+          "笹に願いごとを飾る",
+          "むかしの中国の話",
+          "「ひこぼし」と「おりひめ」の話",
+          "川でデートをする"
+        ],
+        "correctAnswer": "川でデートをする",
+        "explanationId": "Pada penjelasan Noriko disebutkan「中国の古い話」「「ひこぼし」と「おりひめ」という恋人」「願いごとを書いて笹に飾る」. Sungai dibuat untuk memisahkan mereka, bukan tempat berkencan."
+      },
+      {
+        "promptJa": "どうして二人は、一年に1回しか会えないのですか。",
+        "promptId": "Mengapa mereka berdua hanya bisa bertemu sekali dalam setahun?",
+        "options": [
+          "仕事がとてもいそがしいから",
+          "二人の間に大きい川ができてしまったから",
+          "もう好きじゃなくなってしまったから",
+          "毎日会わなかったから"
+        ],
+        "correctAnswer": "二人の間に大きい川ができてしまったから",
+        "explanationId": "Di teks tertulis: 「お父さんはおこって、……二人の間に大きい川を作って、会えないようにしました。」"
+      },
+      {
+        "promptJa": "カルロスは、どうして二人のことを願いごとに書いたのですか。",
+        "promptId": "Mengapa Carlos menuliskan harapan tentang mereka berdua?",
+        "options": [
+          "二人がお父さんに仕事ばかりさせられているから",
+          "恋人は毎日会うことができるから",
+          "一年に1回しか会えないことをかわいそうに思ったから",
+          "二人がカルロスに相談したから"
+        ],
+        "correctAnswer": "一年に1回しか会えないことをかわいそうに思ったから",
+        "explanationId": "Carlos berkata: 「かわいそうですね。恋人は、毎日会いたいと思います。」Carlos sangat bersimpati kepada kedua kekasih yang hanya bisa bertemu setahun sekali."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 10,
+    "titleJa": "「今度、遊びに来てください」ってどういう意味？",
+    "titleId": "Apa Arti \"Kapan-kapan Silakan Main ke Rumah Saya\"?",
+    "readingStrategyId": "Perhatikan kata tunjuk seperti「そのとき」untuk mengetahui situasi apa yang dirujuk, dan pahami hubungan sebab-akibat dari kesalahpahaman tokoh dalam cerita.",
+    "passageJa": "これは、チャン・スウォンさんが書いたスピーチの文章です。\n\n私は日本へ来て、1年になります。日本へ来る前、兄が日本についていろいろ話してくれました。私の兄は、3年前まで日本に住んでいました。\n今日は、私のとてもはずかしい失敗を話します。\n日本に来て3、4か月のある日、日本語教室でYさんが「今度休みに遊びに来てください。」と言いました。そのとき、私は兄が「日本語は助詞がむずかしい。でも日本人はよく助詞を使わないで話す」と言ったことを思い出しました。「今度休み…」は「今度の休み…」だと考えました。そして、「はい、行きます。何時ごろですか。」と言いました。Yさんは、「そうねえ、いつも夜はいそがしいけど、お昼ごろならだいじょうぶかな…。」と言いました。\nつぎの日曜日、私はお土産を駅前で買って、Yさんに電話しました。Yさんの娘さんが、「母はいません。夕方帰ります。約束をわすれたのかもしれません。」と言いました。私はとてもがっかりして、うちに帰りました。帰ってからも、そのことを思い出していました。\nつぎの日本語教室の日、Yさんは「ごめんなさい。」とあやまってから、どうして私が間違ったのかを説明してくれました。\n「今度、遊びに来てください」というのは、日にちや時間ではなくて、「いつか、遊びに来てください。」という意味です。そのときは、「さそってくれてありがとう。」という気持ちを伝えるといいそうです。\nチャン・スウォン",
+    "passageId": "Ini adalah teks pidato yang ditulis oleh Chan Suwon.\n\nSudah 1 tahun sejak saya datang ke Jepang. Sebelum saya datang ke Jepang, kakak laki-laki saya menceritakan berbagai hal tentang Jepang. Kakak laki-laki saya tinggal di Jepang sampai 3 tahun yang lalu.\nHari ini, saya akan menceritakan kegagalan saya yang sangat memalukan.\nSuatu hari sekitar 3 atau 4 bulan setelah datang ke Jepang, di kelas bahasa Jepang, Ibu/Bapak Y berkata, \"Kapan-kapan (pada hari libur) silakan main ke rumah.\" Saat itu, saya teringat kakak saya pernah berkata, \"Partikel dalam bahasa Jepang itu sulit. Tetapi orang Jepang sering berbicara tanpa menggunakan partikel.\" Saya berpikir \"kondo yasumi...\" maksudnya adalah \"kondo no yasumi...\" (libur berikutnya). Lalu saya berkata, \"Ya, saya akan datang. Sekitar jam berapa?\" Y berkata, \"Hmm, biasanya malam sibuk, tapi kalau sekitar siang mungkin tidak apa-apa ya...\"\nHari Minggu berikutnya, saya membeli oleh-oleh di depan stasiun, lalu menelepon Y. Putri Y berkata, \"Ibu tidak ada. Pulangnya sore. Mungkin beliau lupa janji.\" Saya merasa sangat kecewa dan pulang ke rumah. Setelah pulang pun, saya terus memikirkan hal itu.\nPada hari kelas bahasa Jepang berikutnya, setelah meminta maaf dengan berkata \"Maaf\", Y menjelaskan mengapa saya salah paham.\n\"Kondo, asobi ni kite kudasai\" bukan berarti tanggal atau waktu tertentu, melainkan berarti \"Kapan-kapan, silakan main ke rumah.\" Pada saat seperti itu, katanya sebaiknya menyampaikan perasaan \"Terima kasih sudah mengundang.\"",
+    "vocabulary": [
+      {
+        "word": "失敗",
+        "reading": "しっぱい",
+        "meaningId": "kegagalan / kesalahan"
+      },
+      {
+        "word": "助詞",
+        "reading": "じょし",
+        "meaningId": "partikel (tata bahasa)"
+      },
+      {
+        "word": "お土産",
+        "reading": "おみやげ",
+        "meaningId": "oleh-oleh / buah tangan"
+      },
+      {
+        "word": "がっかりする",
+        "reading": "がっかりする",
+        "meaningId": "kecewa"
+      },
+      {
+        "word": "あやまる",
+        "reading": "あやまる",
+        "meaningId": "meminta maaf"
+      },
+      {
+        "word": "さそう",
+        "reading": "さそう",
+        "meaningId": "mengajak / mengundang"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "チャンさんは、「今度の休み」はいつだと思いましたか。",
+        "promptId": "Menurut Chan, kapan \"libur berikutnya\" itu?",
+        "options": [
+          "つぎの土曜日",
+          "つぎの日曜日",
+          "つぎの仕事の休みの日",
+          "つぎの日本語教室の休みの日"
+        ],
+        "correctAnswer": "つぎの日曜日",
+        "explanationId": "Di teks tertulis: 「つぎの日曜日、私はお土産を駅前で買って、Yさんに電話しました。」Jadi Chan mengira waktunya adalah hari Minggu berikutnya."
+      },
+      {
+        "promptJa": "どうしてチャンさんは、間違ってしまったのでしょうか。",
+        "promptId": "Mengapa Chan bisa melakukan kesalahan tersebut?",
+        "options": [
+          "日本に来てから、日本語教室で教えてもらったから",
+          "日本に来る前、兄からお土産について聞いていたから",
+          "「日本人は助詞を使わない」という兄の話を覚えていたから",
+          "自分の国のやり方と違うから"
+        ],
+        "correctAnswer": "「日本人は助詞を使わない」という兄の話を覚えていたから",
+        "explanationId": "Chan teringat ucapan kakaknya bahwa orang Jepang sering tidak memakai partikel, sehingga ia mengira「今度休み」adalah「今度の休み」."
+      },
+      {
+        "promptJa": "「今度遊びに来てください」と言われたら、どう答えたらいいですか。",
+        "promptId": "Jika dikatakan \"Kapan-kapan silakan main ke rumah\", bagaimana sebaiknya menjawabnya?",
+        "options": [
+          "いいえ、都合が悪いです。",
+          "いつですか。",
+          "行けるかどうか、わかりません。",
+          "ありがとうございます。"
+        ],
+        "correctAnswer": "ありがとうございます。",
+        "explanationId": "Di akhir teks dijelaskan bahwa saat diajak seperti itu, sebaiknya menyampaikan perasaan「さそってくれてありがとう」(terima kasih sudah mengundang)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 11,
+    "titleJa": "工場での健康診断",
+    "titleId": "Pemeriksaan Kesehatan di Pabrik",
+    "readingStrategyId": "Berdasarkan「読むときに大切なこと・3」: Baca pertanyaan dan pilihan jawaban terlebih dahulu, cari baris grup yang sesuai pada tabel, serta jangan lupa membaca bagian「注意」(Perhatian) di bawah tabel.",
+    "passageJa": "お知らせ：健康診断について\n6月10日、11日に、工場で健康診断をします。\n全員、受けてください。\n\nグループ | 月日 | 検査の順番\nA1グループ | 6月10日 | ①⇒②⇒③⇒④⇒⑤\nA2グループ | 6月11日 | ①⇒②⇒③⇒④⇒⑤\nB1グループ | 6月10日 | ②⇒③⇒①⇒⑤⇒④\nB2グループ | 6月11日 | ②⇒③⇒①⇒⑤⇒④\nC1グループ | 6月10日 | ③⇒①⇒②⇒④⇒⑤\nC2グループ | 6月11日 | ③⇒①⇒②⇒④⇒⑤\nABCグループ | 6月17日 | ①⇒②⇒③⇒④⇒⑤\n\n検査の種類\n①身長、体重　②血圧　③目の検査　④X線　⑤内科\n\n注意：6月10日と11日に出張や病気で休んだ人は、17日に受けてください。",
+    "passageId": "Pemberitahuan: Tentang Pemeriksaan Kesehatan\nPada tanggal 10 dan 11 Juni, akan diadakan pemeriksaan kesehatan di pabrik.\nSemua orang harap mengikutinya.\n\nGrup | Tanggal | Urutan Pemeriksaan\nGrup A1 | 10 Juni | ①⇒②⇒③⇒④⇒⑤\nGrup A2 | 11 Juni | ①⇒②⇒③⇒④⇒⑤\nGrup B1 | 10 Juni | ②⇒③⇒①⇒⑤⇒④\nGrup B2 | 11 Juni | ②⇒③⇒①⇒⑤⇒④\nGrup C1 | 10 Juni | ③⇒①⇒②⇒④⇒⑤\nGrup C2 | 11 Juni | ③⇒①⇒②⇒④⇒⑤\nGrup ABC | 17 Juni | ①⇒②⇒③⇒④⇒⑤\n\nJenis Pemeriksaan\n① Tinggi badan, berat badan  ② Tekanan darah  ③ Pemeriksaan mata  ④ Sinar-X  ⑤ Penyakit dalam\n\nPerhatian: Bagi yang libur karena perjalanan dinas atau sakit pada tanggal 10 dan 11 Juni, harap mengikuti pemeriksaan pada tanggal 17.",
+    "vocabulary": [
+      {
+        "word": "健康診断",
+        "reading": "けんこうしんだん",
+        "meaningId": "pemeriksaan kesehatan"
+      },
+      {
+        "word": "検査",
+        "reading": "けんさ",
+        "meaningId": "pemeriksaan / tes"
+      },
+      {
+        "word": "順番",
+        "reading": "じゅんばん",
+        "meaningId": "urutan"
+      },
+      {
+        "word": "身長",
+        "reading": "しんちょう",
+        "meaningId": "tinggi badan"
+      },
+      {
+        "word": "体重",
+        "reading": "たいじゅう",
+        "meaningId": "berat badan"
+      },
+      {
+        "word": "血圧",
+        "reading": "けつあつ",
+        "meaningId": "tekanan darah"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "カルロスさんは、B2グループで働いています。いつ、何から健康診断を受けますか。",
+        "promptId": "Carlos bekerja di grup B2. Kapan dan mulai dari pemeriksaan apa ia mengikuti pemeriksaan kesehatan?",
+        "options": [
+          "6月10日、身長、体重",
+          "6月10日、血圧",
+          "6月11日、身長、体重",
+          "6月11日、血圧"
+        ],
+        "correctAnswer": "6月11日、血圧",
+        "explanationId": "Pada tabel untuk「B2グループ」, tanggalnya adalah 6月11日 dan urutan dimulai dari ②. Di bagian「検査の種類」, ② adalah「血圧」(tekanan darah)."
+      },
+      {
+        "promptJa": "ホセさんは、A2グループで働いています。家族が病気だったので、6月10日から3日間工場を休みました。いつ、何から健康診断を受けますか。",
+        "promptId": "Jose bekerja di grup A2. Karena keluarganya sakit, ia libur dari pabrik selama 3 hari mulai 10 Juni. Kapan dan mulai dari pemeriksaan apa ia mengikuti pemeriksaan kesehatan?",
+        "options": [
+          "6月11日、身長、体重",
+          "6月11日、血圧",
+          "6月17日、身長、体重",
+          "6月17日、血圧"
+        ],
+        "correctAnswer": "6月17日、身長、体重",
+        "explanationId": "Grup A2 dijadwalkan pada 11 Juni, tetapi Jose libur pada 10–12 Juni. Berdasarkan「注意」di bawah tabel, yang libur mengikuti pemeriksaan pada tanggal 17 Juni (Grup ABC), yang dimulai dari ① yaitu「身長、体重」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 12,
+    "titleJa": "クーポン・マガジン",
+    "titleId": "Majalah Kupon",
+    "readingStrategyId": "Tandai kupon yang berlaku pada tanggal yang ditanyakan, coret barang yang tidak memiliki kupon, dan buat catatan hitungan diskon (misalnya 10%引き / 20%引き) agar tidak salah.",
+    "passageJa": "クーポン・マガジン（3月号） P.5\n① 食パン 20%引き（3/1〜3/10）\n② かしパン 1個30円引き（5個まで）（3/11〜3/20）\n③ かしパン 1個30円引き（5個まで）（3/21〜3/31）\n④ たまご 30円引き（10個パック）（3/1〜3/10）\n⑤ たまご 30円引き（10個パック）（3/21〜3/31）\n⑥ 冷凍食品 30%引き（3/1〜3/10）\n⑦ 冷凍食品 30%引き（3/21〜3/31）\n⑧ ハム・ソーセージ 20%引き（3/1〜3/10）\n⑨ ハム・ソーセージ 10%引き（3/21〜3/31）\n⑩ 肉 20%引き（3/11〜3/20）\n⑪ 肉 20%引き（3/21〜3/31）\n⑫ 魚 10%引き（3/1〜3/10）\n⑬ 魚 20%引き（3/11〜3/20）\n⑭ 野菜 20%引き（3/11〜3/20）\n⑮ くだもの 20%引き（3/21〜3/31）",
+    "passageId": "Majalah Kupon (Edisi Maret) Hal. 5\n① Roti tawar diskon 20% (3/1~3/10)\n② Roti manis diskon 30 yen per buah (maks. 5 buah) (3/11~3/20)\n③ Roti manis diskon 30 yen per buah (maks. 5 buah) (3/21~3/31)\n④ Telur diskon 30 yen (isi 10 butir) (3/1~3/10)\n⑤ Telur diskon 30 yen (isi 10 butir) (3/21~3/31)\n⑥ Makanan beku diskon 30% (3/1~3/10)\n⑦ Makanan beku diskon 30% (3/21~3/31)\n⑧ Ham & sosis diskon 20% (3/1~3/10)\n⑨ Ham & sosis diskon 10% (3/21~3/31)\n⑩ Daging diskon 20% (3/11~3/20)\n⑪ Daging diskon 20% (3/21~3/31)\n⑫ Ikan diskon 10% (3/1~3/10)\n⑬ Ikan diskon 20% (3/11~3/20)\n⑭ Sayuran diskon 20% (3/11~3/20)\n⑮ Buah-buahan diskon 20% (3/21~3/31)",
+    "vocabulary": [
+      {
+        "word": "食パン",
+        "reading": "しょくパン",
+        "meaningId": "roti tawar"
+      },
+      {
+        "word": "冷凍食品",
+        "reading": "れいとうしょくひん",
+        "meaningId": "makanan beku"
+      },
+      {
+        "word": "〜引き",
+        "reading": "〜びき",
+        "meaningId": "diskon / potongan harga"
+      },
+      {
+        "word": "かご",
+        "reading": "かご",
+        "meaningId": "keranjang (belanja)"
+      },
+      {
+        "word": "レジ",
+        "reading": "レジ",
+        "meaningId": "kasir"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "今日は3月22日です。スーパーに買い物に来ました。今、レジに並んでいます。あなたのかごの中には、食パン、たまご、冷凍コロッケ、キャベツ、りんごが入っています。どのクーポンが使えますか。",
+        "promptId": "Hari ini tanggal 22 Maret. Anda datang berbelanja ke supermarket. Sekarang Anda sedang mengantre di kasir. Di dalam keranjang Anda ada roti tawar, telur, kroket beku, kubis, dan apel. Kupon mana yang dapat digunakan?",
+        "options": [
+          "①と④と⑥",
+          "②と⑤と⑭",
+          "⑤と⑦と⑮",
+          "⑥と⑨と⑭"
+        ],
+        "correctAnswer": "⑤と⑦と⑮",
+        "explanationId": "Pada tanggal 22 Maret, kupon yang berlaku adalah ③, ⑤, ⑦, ⑨, ⑪, ⑮. Untuk barang di keranjang: telur (たまご) → ⑤, kroket beku (冷凍コロッケ termasuk 冷凍食品) → ⑦, dan apel (りんご termasuk くだもの) → ⑮. Roti tawar dan kubis (sayuran) tidak memiliki kupon yang berlaku pada 22 Maret."
+      },
+      {
+        "promptJa": "今日は3月4日です。あなたは、500円の魚と300円のソーセージを買おうと思います。クーポンを使うと、いくらになりますか。",
+        "promptId": "Hari ini tanggal 4 Maret. Anda bermaksud membeli ikan seharga 500 yen dan sosis seharga 300 yen. Jika menggunakan kupon, berapa total harganya?",
+        "options": [
+          "720円",
+          "690円",
+          "670円",
+          "640円"
+        ],
+        "correctAnswer": "690円",
+        "explanationId": "Pada tanggal 4 Maret, kupon ikan adalah ⑫ (diskon 10%: 500 - 50 = 450 yen) dan kupon sosis adalah ⑧ (diskon 20%: 300 - 60 = 240 yen). Totalnya menjadi 450 + 240 = 690 yen."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 13,
+    "titleJa": "病院の薬",
+    "titleId": "Obat dari Rumah Sakit",
+    "readingStrategyId": "Bedakan antara「飲み薬」(obat minum) dan「ぬり薬」(obat oles), hitung jumlah tablet per hari dengan mengalikan frekuensi minum per hari dan dosis per kali minum, serta baca bagian「注意すること」dengan teliti.",
+    "passageJa": "マリアは、友だちと山へ行きました。家に帰ると、首がとてもかゆいです。つぎの日、病院へ行って、薬をもらいました。\n\n【飲み薬】マリア 様\n1日3回 食後　1回1錠（カプセル）\n1日2回 食後（朝・夕）　1回1錠（白い錠剤）\n1日1回 ねる前　1回1錠（赤い錠剤）\n\n注意すること\n＊薬は水で飲んでください。\n＊飲む時間や薬の量などを守ってください。\n食前　食べる30分くらい前\n食後　食べ終わって30分くらい後\nねる前　ねる30分くらい前\nアスク医院\n\n【ぬり薬】マリア 様\n1日2回　朝・夕ぬる\n\n注意すること\n＊薬をぬる所を、きれいにしてからぬってください。\n＊飲まないでください。\nアスク医院",
+    "passageId": "Maria pergi ke gunung bersama teman-temannya. Saat pulang ke rumah, lehernya terasa sangat gatal. Keesokan harinya, ia pergi ke rumah sakit dan mendapatkan obat.\n\n[Obat Minum] Yth. Maria\nSehari 3 kali setelah makan: 1 kali 1 kapsul\nSehari 2 kali setelah makan (pagi & sore): 1 kali 1 tablet (tablet putih)\nSehari 1 kali sebelum tidur: 1 kali 1 tablet (tablet merah)\n\nHal yang harus diperhatikan\n* Minumlah obat dengan air.\n* Patuhilah waktu minum dan dosis obat.\nSebelum makan: sekitar 30 menit sebelum makan\nSetelah makan: sekitar 30 menit setelah selesai makan\nSebelum tidur: sekitar 30 menit sebelum tidur\nKlinik Asuku\n\n[Obat Oles] Yth. Maria\nSehari 2 kali: oleskan pagi & sore\n\nHal yang harus diperhatikan\n* Bersihkan terlebih dahulu bagian yang akan diolesi obat sebelum mengoleskannya.\n* Jangan diminum.\nKlinik Asuku",
+    "vocabulary": [
+      {
+        "word": "かゆい",
+        "reading": "かゆい",
+        "meaningId": "gatal"
+      },
+      {
+        "word": "飲み薬",
+        "reading": "のみぐすり",
+        "meaningId": "obat minum"
+      },
+      {
+        "word": "ぬり薬",
+        "reading": "ぬりぐすり",
+        "meaningId": "obat oles / salep"
+      },
+      {
+        "word": "食後",
+        "reading": "しょくご",
+        "meaningId": "setelah makan"
+      },
+      {
+        "word": "錠剤",
+        "reading": "じょうざい",
+        "meaningId": "tablet / pil"
+      },
+      {
+        "word": "守る",
+        "reading": "まもる",
+        "meaningId": "mematuhi / menaati"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "マリアは、一日にいくつ薬を飲みますか。",
+        "promptId": "Berapa banyak obat yang diminum Maria dalam sehari?",
+        "options": [
+          "4個",
+          "5個",
+          "6個",
+          "7個"
+        ],
+        "correctAnswer": "6個",
+        "explanationId": "Lihat kantong「飲み薬」: kapsul (1日3回×1錠＝3個), tablet putih (1日2回×1錠＝2個), tablet merah (1日1回×1錠＝1個). Total dalam sehari adalah 3 + 2 + 1 = 6個."
+      },
+      {
+        "promptJa": "薬の正しい使い方は、どれですか。",
+        "promptId": "Manakah cara penggunaan obat yang benar?",
+        "options": [
+          "お茶やジュースで飲む。",
+          "飲む時間やぬる回数を守る。",
+          "ぬる所が汚くてもぬる。",
+          "治らなかったらたくさん飲む。"
+        ],
+        "correctAnswer": "飲む時間やぬる回数を守る。",
+        "explanationId": "Pada bagian「注意すること」tertulis「薬は水で飲んでください」「飲む時間や薬の量などを守ってください」「薬をぬる所を、きれいにしてからぬってください」. Jadi jawaban yang benar adalah pilihan 2."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 14,
+    "titleJa": "今日のランチ",
+    "titleId": "Makan Siang Hari Ini",
+    "readingStrategyId": "Periksa jam pemesanan, isi masing-masing paket (定食), dan catatan tambahan (tanda ＊ dan ☆) untuk menghitung total harga pesanan dengan tepat.",
+    "passageJa": "アスクレストランは、おいしくて安いので、みんながよく行きます。ピーターは、友だちと今日も行きました。\n\nMENU　今日のランチ　AM11:00 ～ PM2:00\n定食\n・焼肉＋ご飯・みそ汁 ………… ¥650\n・カレーライス＋サラダ・コーヒー …… ¥650\n・天ぷら＋ご飯・みそ汁 ………… ¥750\n\n＊3つの中から一つ選んでください。\n＊飲み物、デザート、サラダも、いっしょに注文できます。\n\n☆飲み物　＋180円\n＊コーヒー・紅茶・ジュース・コーラのどれか一つ。\n☆デザート　＋100円\n＊小さいケーキ、またはアイスクリーム\n☆サラダ　＋200円\n＊ソースが選べます。\nアスクレストラン",
+    "passageId": "Restoran Asuku enak dan murah, sehingga semua orang sering pergi ke sana. Peter hari ini juga pergi bersama temannya.\n\nMENU  Makan Siang Hari Ini  AM 11:00 ~ PM 2:00\nPaket Makanan (Teishoku)\n・Yakiniku + Nasi & Sup Miso ………… ¥650\n・Nasi Kari + Salad & Kopi …… ¥650\n・Tempura + Nasi & Sup Miso ………… ¥750\n\n* Silakan pilih satu dari ketiga menu di atas.\n* Minuman, makanan penutup, dan salad juga dapat dipesan bersama.\n\n☆ Minuman  +180 yen\n* Salah satu dari kopi, teh hitam, jus, atau kola.\n☆ Makanan Penutup  +100 yen\n* Kue kecil, atau es krim\n☆ Salad  +200 yen\n* Saus dapat dipilih.\nRestoran Asuku",
+    "vocabulary": [
+      {
+        "word": "ランチ",
+        "reading": "ランチ",
+        "meaningId": "makan siang"
+      },
+      {
+        "word": "定食",
+        "reading": "ていしょく",
+        "meaningId": "paket makanan (teishoku)"
+      },
+      {
+        "word": "注文する",
+        "reading": "ちゅうもんする",
+        "meaningId": "memesan"
+      },
+      {
+        "word": "値段",
+        "reading": "ねだん",
+        "meaningId": "harga"
+      },
+      {
+        "word": "払う",
+        "reading": "はらう",
+        "meaningId": "membayar"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "アスクレストランのメニューに書いてあることは、何ですか。",
+        "promptId": "Apa yang tertulis pada menu Restoran Asuku?",
+        "options": [
+          "どのランチメニューもいつでも注文できる。",
+          "どのランチメニューにもコーヒーがついている。",
+          "どのランチメニューでも飲み物、デザート、サラダは注文できる。",
+          "どのランチメニューも値段が同じ。"
+        ],
+        "correctAnswer": "どのランチメニューでも飲み物、デザート、サラダは注文できる。",
+        "explanationId": "Menu makan siang hanya berlaku AM11:00–PM2:00, kopi hanya ada pada paket kari, dan harganya berbeda (650 yen dan 750 yen). Di catatan menu tertulis「飲み物、デザート、サラダも、いっしょに注文できます」."
+      },
+      {
+        "promptJa": "ピーターは焼肉定食とコーヒーを注文しました。友だちはてんぷら定食とコーラとサラダを注文しました。ピーターと友だちはいくら払いますか。",
+        "promptId": "Peter memesan paket yakiniku dan kopi. Temannya memesan paket tempura, kola, dan salad. Berapa yang harus dibayar Peter dan temannya?",
+        "options": [
+          "820円と1,030円",
+          "840円と1,050円",
+          "830円と1,100円",
+          "830円と1,130円"
+        ],
+        "correctAnswer": "830円と1,130円",
+        "explanationId": "Peter: 焼肉定食 ¥650 + コーヒー (飲み物) ¥180 = 830円. Temannya: てんぷら定食 ¥750 + コーラ (飲み物) ¥180 + サラダ ¥200 = 1,130円."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 15,
+    "titleJa": "部屋探し",
+    "titleId": "Mencari Kamar / Apartemen",
+    "readingStrategyId": "Bandingkan setiap syarat pada「申込書」(formulir pendaftaran) satu per satu dengan data apartemen A–D pada bagian II, lalu eliminasi apartemen yang tidak memenuhi syarat.",
+    "passageJa": "ノーイは、今住んでいる所より静かなアパートに引っ越したいと考えています。不動産屋で、住みたい部屋を申込書に書きました。\n\nI　申込書\n名前：ノーイ・クンレート\n利用する駅：公園駅\n駅から徒歩：15分まで\n部屋代：45,000円まで\n広さ：16㎡（平方メートル）より広い\n築年数：15年まで\n必要なこと：インターネット、静かなこと\n\nII　紹介してもらった部屋\n・新しくてきれいな部屋！ Aアパート 築2年／公園駅から徒歩18分／18㎡／42,000円／インターネット○\n・買物に便利です！ Bアパート 築12年／公園駅から徒歩2分／17㎡／46,000円／インターネット○\n・明るい部屋！ Cアパート 築8年／公園駅から徒歩10分／16.5㎡／39,000円\n・となりは大きい公園！ Dアパート 築14年／公園駅から徒歩12分／16㎡／43,000円／インターネット○",
+    "passageId": "Noi berpikir ingin pindah ke apartemen yang lebih tenang daripada tempat tinggalnya sekarang. Di agen properti, ia menuliskan kamar yang ingin ditinggali pada formulir pendaftaran.\n\nI  Formulir Pendaftaran\nNama: Noi Kunrate\nStasiun yang digunakan: Stasiun Koen\nJalan kaki dari stasiun: maksimal 15 menit\nSewa kamar: maksimal 45.000 yen\nLuas: lebih dari 16 m² (meter persegi)\nUsia bangunan: maksimal 15 tahun\nHal yang dibutuhkan: internet, suasana tenang\n\nII  Kamar yang Diperkenalkan\n・Kamar baru dan bersih! Apartemen A: Usia bangunan 2 tahun / jalan kaki 18 menit dari Stasiun Koen / 18 m² / 42.000 yen / Internet ○\n・Praktis untuk berbelanja! Apartemen B: Usia bangunan 12 tahun / jalan kaki 2 menit dari Stasiun Koen / 17 m² / 46.000 yen / Internet ○\n・Kamar yang terang! Apartemen C: Usia bangunan 8 tahun / jalan kaki 10 menit dari Stasiun Koen / 16,5 m² / 39.000 yen\n・Di sebelahnya ada taman besar! Apartemen D: Usia bangunan 14 tahun / jalan kaki 12 menit dari Stasiun Koen / 16 m² / 43.000 yen / Internet ○",
+    "vocabulary": [
+      {
+        "word": "部屋探し",
+        "reading": "へやさがし",
+        "meaningId": "mencari kamar / tempat tinggal"
+      },
+      {
+        "word": "申込書",
+        "reading": "もうしこみしょ",
+        "meaningId": "formulir pendaftaran"
+      },
+      {
+        "word": "引っ越す",
+        "reading": "ひっこす",
+        "meaningId": "pindah rumah"
+      },
+      {
+        "word": "不動産屋",
+        "reading": "ふどうさんや",
+        "meaningId": "agen properti"
+      },
+      {
+        "word": "徒歩",
+        "reading": "とほ",
+        "meaningId": "jalan kaki"
+      },
+      {
+        "word": "築年数",
+        "reading": "ちくねんすう",
+        "meaningId": "usia bangunan"
+      }
+    ],
+    "questions": [
+      {
+        "promptJa": "駅からアパートまでの時間と、部屋代がノーイの申込書と合っているのはどのアパートですか。",
+        "promptId": "Apartemen manakah yang waktu tempuh dari stasiun dan sewa kamarnya sesuai dengan formulir pendaftaran Noi?",
+        "options": [
+          "AアパートとBアパート",
+          "CアパートとDアパート",
+          "DアパートとBアパート",
+          "CアパートとAアパート"
+        ],
+        "correctAnswer": "CアパートとDアパート",
+        "explanationId": "Syarat jalan kaki maksimal 15 menit (A gugur: 18 menit) dan sewa maksimal 45.000 yen (B gugur: 46.000 yen). Yang memenuhi keduanya adalah Cアパート dan Dアパート."
+      },
+      {
+        "promptJa": "ノーイが引っ越したい部屋に一番合っている部屋はどれですか。",
+        "promptId": "Kamar manakah yang paling sesuai dengan kamar yang ingin ditempati Noi?",
+        "options": [
+          "Aアパートの部屋",
+          "Bアパートの部屋",
+          "Cアパートの部屋",
+          "Dアパートの部屋"
+        ],
+        "correctAnswer": "Dアパートの部屋",
+        "explanationId": "Eliminasi berdasarkan syarat di formulir: A gugur (18 menit dari stasiun), B gugur (46.000 yen), C gugur (tidak ada internet). Jadi yang paling sesuai adalah Dアパート."
+      }
+    ]
+  }
+]

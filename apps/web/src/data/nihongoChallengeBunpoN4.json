@@ -1,0 +1,4299 @@
+[
+  {
+    "lessonNumber": 1,
+    "titleJa": "日本のお正月",
+    "titleId": "Tahun Baru di Jepang",
+    "storyJa": "お正月です。みんな何をしますか？",
+    "storyId": "Sekarang adalah Tahun Baru. Apa yang dilakukan semua orang?",
+    "patterns": [
+      {
+        "pattern": "〜ます／〜ません",
+        "connection": "Vます形 / Vます＋ません",
+        "meaningId": "Bentuk sopan kata kerja (melakukan / tidak melakukan)",
+        "explanationId": "Digunakan untuk menyatakan kebiasaan, aktivitas sehari-hari, atau kegiatan pada waktu sekarang dan masa depan secara sopan. Bentuk negatifnya adalah 「〜ません」, dan 「〜ませんか」 digunakan untuk mengajak atau menyarankan sesuatu kepada lawan bicara.",
+        "examples": [
+          {
+            "ja": "友だちと初もうでに行きます。",
+            "id": "Saya pergi ke hatsumode (kunjungan pertama ke kuil di tahun baru) bersama teman."
+          },
+          {
+            "ja": "おいしい料理をたくさん食べます。",
+            "id": "Saya makan banyak masakan yang enak."
+          },
+          {
+            "ja": "毎日、電車に乗りますか。",
+            "id": "Apakah Anda naik kereta setiap hari?"
+          },
+          {
+            "ja": "弟は、あまり勉強しません。",
+            "id": "Adik laki-laki saya tidak terlalu sering belajar."
+          }
+        ]
+      },
+      {
+        "pattern": "〜ました／〜ませんでした",
+        "connection": "Vます＋ました / Vます＋ませんでした",
+        "meaningId": "Bentuk sopan lampau kata kerja (telah melakukan / tidak melakukan)",
+        "explanationId": "Digunakan untuk menyatakan peristiwa atau tindakan yang telah terjadi di masa lalu secara sopan. Bentuk negatif lampaunya adalah 「〜ませんでした」.",
+        "examples": [
+          {
+            "ja": "おみくじを引きました。",
+            "id": "Saya menarik kertas ramalan (omikuji)."
+          },
+          {
+            "ja": "両親に手紙を書きました。",
+            "id": "Saya menulis surat kepada orang tua."
+          },
+          {
+            "ja": "お正月に着物を着ましたか。",
+            "id": "Apakah Anda mengenakan kimono saat Tahun Baru?"
+          },
+          {
+            "ja": "おみくじの漢字がわかりませんでした。",
+            "id": "Saya tidak mengerti kanji yang tertulis di omikuji."
+          }
+        ]
+      },
+      {
+        "pattern": "〜から〜まで",
+        "connection": "N1【場所/時】から N2【場所/時】まで",
+        "meaningId": "Dari ~ sampai ~ (tempat atau waktu)",
+        "explanationId": "Menunjukkan titik awal (「から」) dan titik akhir (「まで」) untuk jarak tempat maupun rentang waktu. Jika hanya menyebutkan titik awal atau titik akhir saja, bisa digunakan 「〜からです」 atau 「〜までです」.",
+        "examples": [
+          {
+            "ja": "駅から神社まで、たくさんの人がいました。",
+            "id": "Dari stasiun sampai kuil Shinto, ada banyak orang."
+          },
+          {
+            "ja": "家から学校まで歩きます。",
+            "id": "Saya berjalan kaki dari rumah sampai sekolah."
+          },
+          {
+            "ja": "9時から5時まで働きます。",
+            "id": "Saya bekerja dari pukul 9 sampai pukul 5."
+          },
+          {
+            "ja": "スーパーは、夜10時までです。",
+            "id": "Supermarket buka sampai pukul 10 malam."
+          }
+        ]
+      },
+      {
+        "pattern": "〜で",
+        "connection": "N【場所】で＋V【動作を表す動詞】",
+        "meaningId": "Di ~ (tempat berlangsungnya tindakan)",
+        "explanationId": "Partikel 「で」 menunjukkan lokasi tempat terjadinya suatu tindakan atau aktivitas. Jangan tertukar dengan 「に」 yang digunakan untuk tempat keberadaan (いる・ある) atau tujuan perpindahan.",
+        "examples": [
+          {
+            "ja": "神社でお守りを買いました。",
+            "id": "Saya membeli jimat (omamori) di kuil Shinto."
+          },
+          {
+            "ja": "家でテレビを見ます。",
+            "id": "Saya menonton TV di rumah."
+          },
+          {
+            "ja": "駅で友だちに会いました。",
+            "id": "Saya bertemu teman di stasiun."
+          },
+          {
+            "ja": "公園でお弁当を食べます。",
+            "id": "Saya makan bekal di taman."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "カラオケに ______ ます。",
+        "options": [
+          "1 行く",
+          "2 行か",
+          "3 行き",
+          "4 行こ"
+        ],
+        "correctAnswer": "3 行き",
+        "explanationId": "Sebelum 「ます」, kata kerja golongan 1 「行く」 berubah menjadi bentuk-masu yaitu 「行き」."
+      },
+      {
+        "promptJa": "明日 友だちは 行きますが、私は ______。",
+        "options": [
+          "1 行きます",
+          "2 行きません",
+          "3 行きました",
+          "4 行きますか"
+        ],
+        "correctAnswer": "2 行きません",
+        "explanationId": "Karena ada partikel kontras 「が」 (tetapi) dan keterangan waktu 「明日」 (besok), bagian kedua menggunakan bentuk negatif sekarang/masa depan 「行きません」."
+      },
+      {
+        "promptJa": "この おかしは ______ 買いましたか。",
+        "options": [
+          "1 どこに",
+          "2 どこで",
+          "3 どこも",
+          "4 どこか"
+        ],
+        "correctAnswer": "2 どこで",
+        "explanationId": "「買う」 (membeli) adalah kata kerja aksi, sehingga tempat terjadinya tindakan ditandai dengan partikel 「で」 (どこで)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 2,
+    "titleJa": "雪が降りました",
+    "titleId": "Salju Turun",
+    "storyJa": "マリアとノーイは、はじめて雪を見ました。カルロスと3人で公園で遊びます。",
+    "storyId": "Maria dan Noi melihat salju untuk pertama kalinya. Mereka bertiga bersama Carlos bermain di taman.",
+    "patterns": [
+      {
+        "pattern": "〜ながら、…",
+        "connection": "Vます＋ながら、V2",
+        "meaningId": "Sambil ~, ...",
+        "explanationId": "Digunakan ketika satu orang yang sama melakukan dua tindakan secara bersamaan. Tindakan utama ditempatkan di bagian belakang kalimat (setelah 「ながら」), sedangkan tindakan yang menyertainya berada di depan 「ながら」.",
+        "examples": [
+          {
+            "ja": "雪を見ながら、公園を歩きました。",
+            "id": "Saya berjalan-jalan di taman sambil melihat salju."
+          },
+          {
+            "ja": "音楽を聞きながら、料理します。",
+            "id": "Saya memasak sambil mendengarkan musik."
+          },
+          {
+            "ja": "辞書を引きながら、本を読みます。",
+            "id": "Saya membaca buku sambil membuka kamus."
+          },
+          {
+            "ja": "毎朝、テレビを見ながら、食事します。",
+            "id": "Setiap pagi saya makan sambil menonton TV."
+          }
+        ]
+      },
+      {
+        "pattern": "〜たい／〜たくない",
+        "connection": "Vます＋たい / Vます＋たくない / Vます＋たくありません",
+        "meaningId": "Ingin ~ / Tidak ingin ~",
+        "explanationId": "Menyatakan keinginan pembicara untuk melakukan sesuatu. Berkonjugasi seperti kata sifat-i (〜たくない・〜たかった・〜たくなかった). Catatan penting: jangan gunakan 「〜たいですか」 untuk menanyakan keinginan atasan atau orang yang lebih tinggi statusnya.",
+        "examples": [
+          {
+            "ja": "温かいお茶が飲みたいです。",
+            "id": "Saya ingin minum teh hangat."
+          },
+          {
+            "ja": "京都に住みたいです。",
+            "id": "Saya ingin tinggal di Kyoto."
+          },
+          {
+            "ja": "雨の日は仕事に行きたくないです。",
+            "id": "Pada hari hujan, saya tidak ingin pergi bekerja."
+          },
+          {
+            "ja": "毎日暑いです。あまり食べたくありません。",
+            "id": "Setiap hari panas. Saya tidak terlalu ingin makan."
+          }
+        ]
+      },
+      {
+        "pattern": "〜ることがある／〜ないことがある",
+        "connection": "Vじしょ形＋ことがある / Vない形＋ことがある",
+        "meaningId": "Terkadang ~ / Ada kalanya tidak ~",
+        "explanationId": "Menyatakan bahwa suatu hal atau situasi sesekali terjadi (tidak selalu, tetapi kadang-kadang). Sering digunakan bersama kata keterangan seperti 「ときどき」 (kadang-kadang) atau 「たまに」 (sesekali).",
+        "examples": [
+          {
+            "ja": "ブラジルの高い山では、雪が降ることがあります。",
+            "id": "Di gunung tinggi di Brasil, terkadang turun salju."
+          },
+          {
+            "ja": "ときどき日本料理を作ることがあります。",
+            "id": "Terkadang saya membuat masakan Jepang."
+          },
+          {
+            "ja": "ロベルトは、約束を忘れることがあります。",
+            "id": "Roberto terkadang lupa janji."
+          },
+          {
+            "ja": "1ヵ月、雨が降らないことがあります。",
+            "id": "Ada kalanya selama satu bulan tidak turun hujan."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "駅まで ______ ながら 話しましょう。",
+        "options": [
+          "1 歩く",
+          "2 歩き",
+          "3 歩か",
+          "4 歩け"
+        ],
+        "correctAnswer": "2 歩き",
+        "explanationId": "「ながら」 menempel pada bentuk-masu kata kerja (menghilangkan ます), sehingga 「歩く」 menjadi 「歩き」."
+      },
+      {
+        "promptJa": "だれにも ______ たくないです。",
+        "options": [
+          "1 会う",
+          "2 会え",
+          "3 会い",
+          "4 会お"
+        ],
+        "correctAnswer": "3 会い",
+        "explanationId": "「〜たくない」 menempel pada bentuk-masu kata kerja, sehingga 「会う」 menjadi 「会い」."
+      },
+      {
+        "promptJa": "ときどき この きかいを ______ ことがあります。",
+        "options": [
+          "1 使え",
+          "2 使う",
+          "3 使い",
+          "4 使って"
+        ],
+        "correctAnswer": "2 使う",
+        "explanationId": "Untuk menyatakan kebiasaan yang sesekali terjadi (「ときどき〜ことがあります」), gunakan kata kerja bentuk kamus 「使う」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 3,
+    "titleJa": "ボランティア教室へ",
+    "titleId": "Pergi ke Kelas Sukarelawan",
+    "storyJa": "カルロスは、ボランティアの日本語教室へ行きました。カルロスは、大学生ののり子さんと勉強します。",
+    "storyId": "Carlos pergi ke kelas bahasa Jepang sukarela. Carlos belajar bersama Noriko, seorang mahasiswi.",
+    "patterns": [
+      {
+        "pattern": "〜てください／〜ないでください",
+        "connection": "Vて形＋ください / Vない形＋で＋ください",
+        "meaningId": "Tolong ~ / Tolong jangan ~",
+        "explanationId": "Digunakan untuk meminta seseorang melakukan sesuatu (「〜てください」) atau melarang/meminta seseorang agar tidak melakukan sesuatu (「〜ないでください」), serta untuk memberi saran atau instruksi.",
+        "examples": [
+          {
+            "ja": "日本語を教えてください。",
+            "id": "Tolong ajari saya bahasa Jepang."
+          },
+          {
+            "ja": "仕事を手伝ってください。",
+            "id": "Tolong bantu pekerjaan ini."
+          },
+          {
+            "ja": "カタカナで名前を書いてください。",
+            "id": "Tolong tulis nama Anda dengan katakana."
+          },
+          {
+            "ja": "この薬は、ほかの薬といっしょに飲まないでください。",
+            "id": "Tolong jangan minum obat ini bersamaan dengan obat lain."
+          }
+        ]
+      },
+      {
+        "pattern": "〜てから、…",
+        "connection": "Vて形＋から",
+        "meaningId": "Setelah ~, ...",
+        "explanationId": "Menunjukkan urutan waktu dua tindakan: tindakan di bagian belakang baru dilakukan setelah tindakan di depan 「てから」 selesai.",
+        "examples": [
+          {
+            "ja": "仕事が終わってから、日本語教室へ行きます。",
+            "id": "Setelah pekerjaan selesai, saya pergi ke kelas bahasa Jepang."
+          },
+          {
+            "ja": "ノックをしてから、事務所に入りましょう。",
+            "id": "Mari masuk ke kantor setelah mengetuk pintu."
+          },
+          {
+            "ja": "カタカナを覚えてから、漢字を勉強しましょう。",
+            "id": "Mari belajar kanji setelah menghafal katakana."
+          },
+          {
+            "ja": "本を読んでから、ねました。",
+            "id": "Saya tidur setelah membaca buku."
+          }
+        ]
+      },
+      {
+        "pattern": "〜たことがある／〜たことがない",
+        "connection": "Vた形＋ことがある / Vた形＋ことがない",
+        "meaningId": "Pernah ~ / Belum pernah ~",
+        "explanationId": "Digunakan untuk menyatakan pengalaman di masa lalu. Dalam kalimat positif sering disertai kata seperti 「一度」「前に」「昔」, sedangkan dalam kalimat negatif sering disertai 「一度も」 (belum pernah sekalipun).",
+        "examples": [
+          {
+            "ja": "この日本語教室に来たことがありますか。",
+            "id": "Apakah Anda pernah datang ke kelas bahasa Jepang ini?"
+          },
+          {
+            "ja": "雪を見たことがありますか。",
+            "id": "Apakah Anda pernah melihat salju?"
+          },
+          {
+            "ja": "私はむかし、広島に行ったことがあります。",
+            "id": "Saya dulu pernah pergi ke Hiroshima."
+          },
+          {
+            "ja": "まだ一度も富士山にのぼったことがありません。",
+            "id": "Saya belum pernah sekalipun mendaki Gunung Fuji."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "来週までにカタカナを ______ ください。",
+        "options": [
+          "1 おぼえ",
+          "2 おぼえる",
+          "3 おぼいて",
+          "4 おぼえて"
+        ],
+        "correctAnswer": "4 おぼえて",
+        "explanationId": "「おぼえる」 adalah kata kerja golongan 2, sehingga bentuk-te nya adalah 「おぼえて」."
+      },
+      {
+        "promptJa": "ご飯を ______ 出かけます。",
+        "options": [
+          "1 食べてから",
+          "2 食べたから",
+          "3 食べでから",
+          "4 食べしてから"
+        ],
+        "correctAnswer": "1 食べてから",
+        "explanationId": "Untuk menyatakan urutan tindakan 'setelah makan, pergi keluar', gunakan bentuk-te + 「から」 yaitu 「食べてから」."
+      },
+      {
+        "promptJa": "今までお酒を ______ ことがありません。",
+        "options": [
+          "1 飲む",
+          "2 飲んだ",
+          "3 飲みた",
+          "4 飲んで"
+        ],
+        "correctAnswer": "2 飲んだ",
+        "explanationId": "Untuk menyatakan pengalaman (pernah/belum pernah), gunakan kata kerja bentuk-ta sebelum 「ことがあります／ありません」. Bentuk-ta dari 「飲む」 adalah 「飲んだ」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 4,
+    "titleJa": "好きな人にチョコレートを！",
+    "titleId": "Berikan Cokelat untuk Orang yang Disukai!",
+    "storyJa": "バレンタインデーです。カルロスは、のり子にチョコレートをもらいました。",
+    "storyId": "Hari Valentine. Carlos menerima cokelat dari Noriko.",
+    "patterns": [
+      {
+        "pattern": "もらう",
+        "connection": "[私]は/が [人/学校・会社など]に/から [もの]を もらう",
+        "meaningId": "Menerima ~ dari ~",
+        "explanationId": "Menyatakan bahwa pembicara (atau orang di pihak pembicara) menerima sesuatu dari orang lain atau institusi. Catatan penting (× vs ○): 「もらう」 tidak digunakan jika pemberinya adalah pembicara sendiri (×友だちは私にCDをもらった → ○私は友だちにCDをあげた).",
+        "examples": [
+          {
+            "ja": "のり子さんにチョコレートをもらいました。",
+            "id": "Saya menerima cokelat dari Noriko."
+          },
+          {
+            "ja": "マリアにフィリピンのお土産をもらいました。",
+            "id": "Saya menerima oleh-oleh Filipina dari Maria."
+          },
+          {
+            "ja": "このノートは、学校からもらいました。",
+            "id": "Buku catatan ini saya terima dari sekolah."
+          },
+          {
+            "ja": "ブラジル政府から、しょう学金をもらいました。",
+            "id": "Saya menerima beasiswa dari pemerintah Brasil."
+          }
+        ]
+      },
+      {
+        "pattern": "くれる",
+        "connection": "[人]は/が [私/私の家族]に [もの]を くれる",
+        "meaningId": "Memberi ~ kepada saya (atau keluarga saya)",
+        "explanationId": "Digunakan ketika orang lain memberikan sesuatu kepada pembicara atau keluarga pembicara. Subjek kalimatnya adalah si pemberi, dan 「私に」 sering dihilangkan karena sudah jelas.",
+        "examples": [
+          {
+            "ja": "のり子さんが、チョコレートをくれました。",
+            "id": "Noriko memberi saya cokelat."
+          },
+          {
+            "ja": "たん生日パーティーで、みんなが花をくれました。",
+            "id": "Di pesta ulang tahun, semua orang memberi saya bunga."
+          },
+          {
+            "ja": "マリアが、フィリピンのお土産をくれました。",
+            "id": "Maria memberi saya oleh-oleh Filipina."
+          },
+          {
+            "ja": "会社の友だちが、私の家族にお土産をくれました。",
+            "id": "Teman kantor memberi oleh-oleh kepada keluarga saya."
+          }
+        ]
+      },
+      {
+        "pattern": "あげる／やる",
+        "connection": "[人1]は/が [人2]に [もの]を あげる / [人]は/が [動物・植物]に [もの]を やる",
+        "meaningId": "Memberi ~ kepada ~",
+        "explanationId": "「あげる」 digunakan saat memberi kepada orang lain (atau teman/adik), sedangkan 「やる」 digunakan saat memberi kepada hewan, tumbuhan, atau terkadang anak kecil. Catatan penting (× vs ○): 「あげる」 tidak boleh dipakai jika penerimanya adalah pembicara sendiri (×友だちが私にCDをあげた → ○友だちが(私に)CDをくれた).",
+        "examples": [
+          {
+            "ja": "のり子さんは、教室のみんなにチョコレートをあげました。",
+            "id": "Noriko memberikan cokelat kepada semua orang di kelas."
+          },
+          {
+            "ja": "もう見たから、このDVDをあげるよ。",
+            "id": "Karena sudah menontonnya, DVD ini kuberikan untukmu."
+          },
+          {
+            "ja": "毎日、花に水をやります。",
+            "id": "Setiap hari saya menyiram (memberi air kepada) bunga."
+          },
+          {
+            "ja": "「もう、ねこのタマにえさをやった？」「あ、まだ。」",
+            "id": "'Sudah memberi makan kucing Tama?' 'Ah, belum.'"
+          }
+        ]
+      },
+      {
+        "pattern": "〜から、…",
+        "connection": "V/い形容詞/な形容詞/N (ていねい形・ふつう形)＋から",
+        "meaningId": "Karena ~, ...",
+        "explanationId": "Menyatakan sebab atau alasan bagi bagian kalimat setelahnya (「…」). Bisa menempel pada bentuk sopan maupun bentuk biasa.",
+        "examples": [
+          {
+            "ja": "みんなが大好きだから、チョコレートをあげます。",
+            "id": "Karena saya sangat menyukai semuanya, saya memberikan cokelat."
+          },
+          {
+            "ja": "自転車がこわれたから、歩いていきます。",
+            "id": "Karena sepedanya rusak, saya pergi berjalan kaki."
+          },
+          {
+            "ja": "パーティーをしますから、みんな来てください。",
+            "id": "Karena akan mengadakan pesta, semuanya silakan datang."
+          },
+          {
+            "ja": "明日は休みだから、遊びに行きたい。",
+            "id": "Karena besok libur, saya ingin pergi bermain."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "のり子さんは 私の たん生日に きれいな 花を ______ ました。",
+        "options": [
+          "1 やり",
+          "2 くれ",
+          "3 もらい",
+          "4 あげ"
+        ],
+        "correctAnswer": "2 くれ",
+        "explanationId": "Subjeknya adalah 「のり子さんは」 (orang lain) dan penerimanya adalah 「私」 (ulang tahun saya), maka kata kerja yang tepat adalah 「くれ(ました)」."
+      },
+      {
+        "promptJa": "昨日、工場長に ビールを ______。おいしかった。",
+        "options": [
+          "1 あげた",
+          "2 くれた",
+          "3 もらった",
+          "4 やった"
+        ],
+        "correctAnswer": "3 もらった",
+        "explanationId": "Karena pemberinya ditandai dengan partikel 「に」 (工場長に), subjek yang dihilangkan adalah 「私」, sehingga menggunakan 「もらった」 (menerima dari kepala pabrik)."
+      },
+      {
+        "promptJa": "私は カルロスに 本を ______、カルロスは 私に CDを ______。",
+        "options": [
+          "1 くれて／あげた",
+          "2 あげて／やった",
+          "3 もらって／くれた",
+          "4 あげて／くれた"
+        ],
+        "correctAnswer": "4 あげて／くれた",
+        "explanationId": "Saya memberi Carlos buku (あげる → あげて), dan Carlos memberi saya CD (くれる → くれた)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 5,
+    "titleJa": "フットサルのチームに入る",
+    "titleId": "Bergabung dengan Tim Futsal",
+    "storyJa": "カルロスは、フットサルのチームに入りました。チームメイトと日本語で話します。",
+    "storyId": "Carlos bergabung dengan tim futsal. Ia berbicara dengan rekan setimnya dalam bahasa Jepang.",
+    "patterns": [
+      {
+        "pattern": "〜ことになる／〜ないことになる",
+        "connection": "Vじしょ形＋ことになる / Vない形＋ことになる",
+        "meaningId": "Diputuskan bahwa ~ / Jadinya ~",
+        "explanationId": "Digunakan untuk menyatakan keputusan yang diambil bukan oleh kehendak pembicara sendiri, melainkan oleh orang lain atau kesepakatan bersama. Juga sering dipakai saat pembicara tidak ingin menonjolkan bahwa itu keputusannya sendiri.",
+        "examples": [
+          {
+            "ja": "毎週、日曜日、友だちのうちで日本語を勉強することになった。",
+            "id": "Diputuskan bahwa setiap hari Minggu saya akan belajar bahasa Jepang di rumah teman."
+          },
+          {
+            "ja": "明日、友だちと新宿へ行くことになった。",
+            "id": "Jadinya besok saya akan pergi ke Shinjuku bersama teman."
+          },
+          {
+            "ja": "日本の会社で働くことになりました。",
+            "id": "Saya diputuskan akan bekerja di perusahaan Jepang."
+          },
+          {
+            "ja": "来年、結婚することになりました。",
+            "id": "Diputuskan bahwa tahun depan saya akan menikah."
+          }
+        ]
+      },
+      {
+        "pattern": "〜かどうか、…",
+        "connection": "Vふつう形 / い形容詞ふつう形 / な形容詞ふつう形(だ) / Nふつう形(だ) ＋かどうか",
+        "meaningId": "Apakah ~ atau tidak, ...",
+        "explanationId": "Digunakan untuk menyematkan kalimat tanya ya/tidak ke dalam kalimat utama (sebelum kata kerja seperti 「わかる」「知っている」「聞く」「心配だ」). Catatan: untuk kata sifat-na dan kata benda, 「だ」 dihilangkan sebelum 「かどうか」.",
+        "examples": [
+          {
+            "ja": "明日、雨が降るかどうか、天気予報を見ます。",
+            "id": "Saya melihat ramalan cuaca untuk mengetahui apakah besok turun hujan atau tidak."
+          },
+          {
+            "ja": "田中さんが私のことを好きかどうか知りたいです。",
+            "id": "Saya ingin tahu apakah Pak Tanaka menyukai saya atau tidak."
+          },
+          {
+            "ja": "学校が駅から近いかどうかわかりません。",
+            "id": "Saya tidak tahu apakah sekolahnya dekat dari stasiun atau tidak."
+          },
+          {
+            "ja": "明日、ひまかどうか、カルロスに聞いてみます。",
+            "id": "Saya akan coba bertanya pada Carlos apakah besok dia senggang atau tidak."
+          }
+        ]
+      },
+      {
+        "pattern": "〜ようになる",
+        "connection": "Vじしょ形＋ようになる",
+        "meaningId": "Menjadi bisa ~ / Mulai ~ (perubahan kemampuan atau keadaan)",
+        "explanationId": "Menyatakan perubahan keadaan atau kemampuan dari tidak bisa menjadi bisa, atau munculnya kebiasaan baru. Catatan penting (× vs ○): untuk menyatakan kebalikannya (menjadi tidak lagi), bentuk yang alami adalah 「Vなくなる」 (misal: ○学校へ行かなくなった, bukan △学校へ行かないようになった).",
+        "examples": [
+          {
+            "ja": "パソコンを直したので、動くようになった。",
+            "id": "Karena komputernya sudah diperbaiki, sekarang jadi bisa menyala/berfungsi."
+          },
+          {
+            "ja": "毎日、日本語を勉強するようになりました。",
+            "id": "Saya menjadi rutin belajar bahasa Jepang setiap hari."
+          },
+          {
+            "ja": "毎朝、走るようになってから、かぜをひきません。",
+            "id": "Sejak mulai berlari setiap pagi, saya tidak pernah masuk angin."
+          },
+          {
+            "ja": "ピーターの友だちも、日本語教室へ行くようになった。",
+            "id": "Teman Peter juga jadi ikut pergi ke kelas bahasa Jepang."
+          }
+        ]
+      },
+      {
+        "pattern": "〜だす",
+        "connection": "Vます＋だす",
+        "meaningId": "Tiba-tiba mulai ~",
+        "explanationId": "Menyatakan bahwa suatu tindakan dimulai secara tiba-tiba atau mendadak (misalnya 「泣きだす」「おどりだす」). Sering digunakan bersama kata keterangan seperti 「急に」 atau 「とつぜん」.",
+        "examples": [
+          {
+            "ja": "赤ちゃんが、とつぜん、大きい声でなきだした。",
+            "id": "Bayi itu tiba-tiba mulai menangis dengan suara keras."
+          },
+          {
+            "ja": "マンガを読んでいた弟が、急にわらいだした。",
+            "id": "Adik laki-laki yang sedang membaca manga tiba-tiba mulai tertawa."
+          },
+          {
+            "ja": "音楽が始まると、カルロスは友だちとおどりだした。",
+            "id": "Begitu musik dimulai, Carlos dan temannya mulai menari."
+          },
+          {
+            "ja": "いつまでもテレビゲームをやめない子どもたちに、父親がおこりだした。",
+            "id": "Ayah mulai marah kepada anak-anak yang terus-terusan tidak berhenti main video game."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "一週間に二回、日本語教室で ______ ことになったから、いそがしい。",
+        "options": [
+          "1 勉強した",
+          "2 勉強して",
+          "3 勉強する",
+          "4 勉強"
+        ],
+        "correctAnswer": "3 勉強する",
+        "explanationId": "「〜ことになった」 menempel pada kata kerja bentuk kamus (atau bentuk-nai), sehingga jawabannya adalah 「勉強する」."
+      },
+      {
+        "promptJa": "明日、いっしょに ______ 夕方までに メールを ください。",
+        "options": [
+          "1 行ったかどうか",
+          "2 行くかどうか",
+          "3 行ってかどうか",
+          "4 行きましたかどうか"
+        ],
+        "correctAnswer": "2 行くかどうか",
+        "explanationId": "Untuk kejadian besok (belum terjadi), gunakan bentuk kamus 「行く」 sebelum 「かどうか」."
+      },
+      {
+        "promptJa": "日本人と ______ ようになってから、日本語が うまくなった。",
+        "options": [
+          "1 話し",
+          "2 話して",
+          "3 話した",
+          "4 話す"
+        ],
+        "correctAnswer": "4 話す",
+        "explanationId": "「〜ようになる」 menempel pada kata kerja bentuk kamus 「話す」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 6,
+    "titleJa": "日本料理を作りたい！",
+    "titleId": "Saya Ingin Membuat Masakan Jepang!",
+    "storyJa": "マリアは、あまり日本料理を作ったことがありません。でも、夫に作ってあげたいです。のり子に教えてもらいます。",
+    "storyId": "Maria belum banyak pengalaman membuat masakan Jepang. Namun, ia ingin membuatnya untuk suaminya. Ia diajari oleh Noriko.",
+    "patterns": [
+      {
+        "pattern": "〜てもらう",
+        "connection": "Vて形＋もらう",
+        "meaningId": "Menerima bantuan ~ / Diajari atau dibantu ~ oleh orang lain",
+        "explanationId": "Digunakan ketika pembicara menerima kebaikan atau bantuan tindakan dari orang lain (sering kali atas permintaan pembicara). Catatan penting (× vs ○): tidak digunakan jika si pemberi bantuan adalah pembicara sendiri (×友だちは私にCDを貸してもらった → ○私は友だちにCDを貸してあげた).",
+        "examples": [
+          {
+            "ja": "のり子さんに日本料理を教えてもらいました。",
+            "id": "Saya diajari masakan Jepang oleh Noriko."
+          },
+          {
+            "ja": "マリアさんの家族の写真を見せてもらいました。",
+            "id": "Saya diperlihatkan foto keluarga Maria."
+          },
+          {
+            "ja": "友だちにCDを貸してもらう。",
+            "id": "Saya dipinjami CD oleh teman."
+          },
+          {
+            "ja": "たん生日に指輪を買ってもらった。",
+            "id": "Saat ulang tahun saya dibelikan cincin."
+          }
+        ]
+      },
+      {
+        "pattern": "〜てくれる",
+        "connection": "Vて形＋くれる",
+        "meaningId": "Orang lain melakukan ~ untuk saya (dengan rasa terima kasih)",
+        "explanationId": "Digunakan ketika orang lain melakukan suatu tindakan kebaikan untuk pembicara atau keluarga pembicara, dan mengandung nuansa rasa terima kasih dari pembicara.",
+        "examples": [
+          {
+            "ja": "母が私に料理を教えてくれました。",
+            "id": "Ibu mengajari saya memasak."
+          },
+          {
+            "ja": "友だちが送ってくれました。",
+            "id": "Teman saya mengantarkan saya."
+          },
+          {
+            "ja": "子どものころ、母がよく本を読んでくれた。",
+            "id": "Waktu kecil, ibu sering membacakan buku untuk saya."
+          },
+          {
+            "ja": "のこった料理は、夫が全部食べてくれます。",
+            "id": "Masakan yang tersisa semuanya dihabiskan oleh suami saya."
+          }
+        ]
+      },
+      {
+        "pattern": "〜てあげる／〜てやる",
+        "connection": "Vて形＋あげる / Vて形＋やる",
+        "meaningId": "Melakukan ~ untuk orang lain",
+        "explanationId": "Digunakan ketika seseorang melakukan suatu tindakan kebaikan untuk orang lain. 「〜てやる」 digunakan kepada hewan, tumbuhan, atau anak kecil/bawahan secara kasual. Catatan: jangan gunakan 「〜てあげる」 kepada orang lain yang melakukan sesuatu untuk kita (×友だちが私に本を貸してあげた → ○友だちが私に本を貸してくれた).",
+        "examples": [
+          {
+            "ja": "今夜、私は夫に肉じゃがを作ってあげます。",
+            "id": "Malam ini saya akan membuatkan nikujaga untuk suami saya."
+          },
+          {
+            "ja": "引っこしするの？ じゃあ、手伝ってあげる。",
+            "id": "Mau pindahan? Kalau begitu, aku bantu ya."
+          },
+          {
+            "ja": "子どもの荷物を持ってやります。",
+            "id": "Saya membawakan barang bawaan anak."
+          },
+          {
+            "ja": "いいよ。見せてやるよ。",
+            "id": "Boleh kok. Akan kutunjukkan padamu."
+          }
+        ]
+      },
+      {
+        "pattern": "〜はじめる／〜おわる",
+        "connection": "Vます＋はじめる / Vます＋おわる",
+        "meaningId": "Mulai ~ / Selesai ~",
+        "explanationId": "「〜はじめる」 menyatakan dimulainya suatu tindakan yang berkelanjutan atau kebiasaan baru, sedangkan 「〜おわる」 menyatakan selesainya suatu tindakan.",
+        "examples": [
+          {
+            "ja": "やっと作り終わりました。すぐに食べ始めました。",
+            "id": "Akhirnya selesai memasak. Kami langsung mulai makan."
+          },
+          {
+            "ja": "先週から日本語を習い始めた。",
+            "id": "Sejak minggu lalu saya mulai belajar bahasa Jepang."
+          },
+          {
+            "ja": "去年、工場で働き始めました。",
+            "id": "Tahun lalu saya mulai bekerja di pabrik."
+          },
+          {
+            "ja": "この本は、もう読み終わった。",
+            "id": "Buku ini sudah selesai saya baca."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "子どもたちは 先生に サッカーを 教えて ______。",
+        "options": [
+          "1 あげた",
+          "2 もらった",
+          "3 くれた",
+          "4 やった"
+        ],
+        "correctAnswer": "2 もらった",
+        "explanationId": "Subjeknya adalah 「子どもたちは」 (penerima pelajaran) dan guru ditandai dengan 「先生に」, sehingga menggunakan 「もらった」."
+      },
+      {
+        "promptJa": "マリアは 私に すき焼きを 作って ______。",
+        "options": [
+          "1 あげた",
+          "2 もらった",
+          "3 くれた",
+          "4 やった"
+        ],
+        "correctAnswer": "3 くれた",
+        "explanationId": "Subjeknya adalah 「マリアは」 (orang lain) dan penerimanya adalah 「私に」, sehingga wajib menggunakan 「くれた」."
+      },
+      {
+        "promptJa": "夜になって、やっと 試験勉強を ______ 始めた。",
+        "options": [
+          "1 した",
+          "2 する",
+          "3 し",
+          "4 して"
+        ],
+        "correctAnswer": "3 し",
+        "explanationId": "「〜始める」 menempel pada bentuk-masu kata kerja. Bentuk-masu dari 「する」 adalah 「し」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 7,
+    "titleJa": "けがをした！",
+    "titleId": "Terluka!",
+    "storyJa": "カルロスは、フットサルをします。楽しいです。でも、けがをしました。",
+    "storyId": "Carlos bermain futsal. Menyenangkan. Namun, ia terluka.",
+    "patterns": [
+      {
+        "pattern": "〜たり（…たり）する",
+        "connection": "Vた形＋り Vた形＋り する",
+        "meaningId": "Melakukan ~ dan ~ (menyebutkan beberapa contoh kegiatan)",
+        "explanationId": "Digunakan untuk menyebutkan beberapa contoh tindakan secara acak atau berulang kali di antara berbagai aktivitas lainnya. Bentuk waktu dan kesopanan ditentukan oleh 「する」 di akhir kalimat.",
+        "examples": [
+          {
+            "ja": "練習では、ボールをけったり、走ったりします。",
+            "id": "Dalam latihan, kami menendang bola, berlari, dan lain-lain."
+          },
+          {
+            "ja": "日本のCDを聞いたり、テレビを見たりして、日本語を覚えました。",
+            "id": "Saya menghafal bahasa Jepang dengan mendengarkan CD Jepang, menonton TV, dan sebagainya."
+          },
+          {
+            "ja": "休みの日は、DVDを見たりゲームをしたりします。",
+            "id": "Pada hari libur, saya menonton DVD, bermain game, dan lain-lain."
+          },
+          {
+            "ja": "駅前は大ぜいの人が行ったり来たりして、とてもにぎやかだ。",
+            "id": "Di depan stasiun banyak orang lalu-lalang (pergi dan datang), sangat ramai."
+          }
+        ]
+      },
+      {
+        "pattern": "〜たまま、…",
+        "connection": "Vた形＋まま / ままだ / ままのN",
+        "meaningId": "Dalam keadaan tetap ~, ...",
+        "explanationId": "Menyatakan bahwa suatu kondisi atau keadaan hasil tindakan sebelumnya tetap dipertahankan tanpa berubah saat tindakan lain dilakukan.",
+        "examples": [
+          {
+            "ja": "カルロスは、すわったまま動きません。",
+            "id": "Carlos tetap duduk tanpa bergerak."
+          },
+          {
+            "ja": "お父さんは、昨日、テレビをつけたままねていました。",
+            "id": "Ayah kemarin tidur dalam keadaan TV tetap menyala."
+          },
+          {
+            "ja": "雨にぬれたままだと、かぜをひくよ。",
+            "id": "Kalau tetap dalam keadaan basah kehujanan, nanti masuk angin lho."
+          },
+          {
+            "ja": "パジャマを着たまま、食事をしないで。",
+            "id": "Jangan makan sambil tetap memakai piyama."
+          }
+        ]
+      },
+      {
+        "pattern": "〜たらどう？",
+        "connection": "Vた形＋ら どう（ですか）？",
+        "meaningId": "Bagaimana kalau ~? (memberi saran)",
+        "explanationId": "Digunakan untuk memberikan saran atau anjuran secara ramah kepada lawan bicara. Tidak digunakan kepada atasan atau orang yang lebih tua/dihormati.",
+        "examples": [
+          {
+            "ja": "カルロスくん、病院に行ったらどうですか。",
+            "id": "Carlos, bagaimana kalau pergi ke rumah sakit?"
+          },
+          {
+            "ja": "N4の試験を受けたらどうですか。",
+            "id": "Bagaimana kalau mengikuti ujian N4?"
+          },
+          {
+            "ja": "日本語が上手だから、アルバイトをしたらどうですか。",
+            "id": "Karena bahasa Jepangmu bagus, bagaimana kalau bekerja paruh waktu?"
+          },
+          {
+            "ja": "熱があるの？ 薬を飲んだらどう？",
+            "id": "Demam ya? Bagaimana kalau minum obat?"
+          }
+        ]
+      },
+      {
+        "pattern": "〜ても、…",
+        "connection": "Vて形 / い形容詞て形 / な形容詞て形 / Nて形 ＋も",
+        "meaningId": "Meskipun ~, tetap ...",
+        "explanationId": "Menyatakan kondisi berlawanan atau konsesif ('meskipun A, tetap B'). Untuk kata sifat-i menggunakan 「〜くても」, sedangkan untuk kata sifat-na dan kata benda menggunakan 「〜でも」.",
+        "examples": [
+          {
+            "ja": "足がいたくても、仕事に行きます。",
+            "id": "Meskipun kaki sakit, saya tetap pergi bekerja."
+          },
+          {
+            "ja": "お金がなくても、おいしいものが食べたい。",
+            "id": "Meskipun tidak punya uang, saya tetap ingin makan makanan enak."
+          },
+          {
+            "ja": "毎日働いても、貯金がふえない。",
+            "id": "Meskipun bekerja setiap hari, tabungan tidak bertambah."
+          },
+          {
+            "ja": "日曜日でも、仕事に行きます。",
+            "id": "Meskipun hari Minggu, saya tetap pergi bekerja."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "レストランで 野菜を 洗ったり ______ しています。",
+        "options": [
+          "1 切るたり",
+          "2 切りたり",
+          "3 切ったり",
+          "4 切たり"
+        ],
+        "correctAnswer": "3 切ったり",
+        "explanationId": "「〜たり」 menempel pada kata kerja bentuk-ta. Bentuk-ta dari 「切る」 adalah 「切った」, sehingga menjadi 「切ったり」."
+      },
+      {
+        "promptJa": "一日中 立った ______ 仕事をしたから、つかれた。",
+        "options": [
+          "1 まま",
+          "2 まで",
+          "3 から",
+          "4 ながら"
+        ],
+        "correctAnswer": "1 まま",
+        "explanationId": "「立ったまま」 berarti dalam keadaan tetap berdiri (seharian bekerja sambil terus berdiri)."
+      },
+      {
+        "promptJa": "こわいから、歯が ______ 歯医者には 行きません。",
+        "options": [
+          "1 いたくても",
+          "2 いたいても",
+          "3 いたいでも",
+          "4 いたむんでも"
+        ],
+        "correctAnswer": "1 いたくても",
+        "explanationId": "「いたい」 adalah kata sifat-i, sehingga bentuk 「〜ても」 nya adalah 「いたくても」 (meskipun sakit)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 8,
+    "titleJa": "日本人は桜が大好き",
+    "titleId": "Orang Jepang Sangat Menyukai Bunga Sakura",
+    "storyJa": "お花見に行きました。みんなお酒を飲んだり歌ったり、とてもにぎやかです。",
+    "storyId": "Pergi melihat bunga sakura (hanami). Semua orang minum sake, bernyanyi, dan suasananya sangat meriah.",
+    "patterns": [
+      {
+        "pattern": "〜ておく",
+        "connection": "Vて形＋おく",
+        "meaningId": "Melakukan ~ terlebih dahulu (persiapan / membiarkan tetap demikian)",
+        "explanationId": "Menyatakan melakukan suatu tindakan lebih awal sebagai persiapan untuk sesuatu di masa depan, atau membiarkan suatu keadaan tetap seperti itu untuk sementara. Dalam percakapan kasual sering disingkat menjadi 「〜とく」.",
+        "examples": [
+          {
+            "ja": "お花見の場所をとっておきます。",
+            "id": "Saya akan memesan/mengambil tempat untuk hanami terlebih dahulu."
+          },
+          {
+            "ja": "今日のサッカーの試合、ビデオに録画しておくね。",
+            "id": "Pertandingan sepak bola hari ini akan kurekam di video dulu ya."
+          },
+          {
+            "ja": "それ、かたづけないで、そのまま出しておいてください。",
+            "id": "Itu jangan dibereskan, tolong biarkan saja tetap di luar seperti itu."
+          },
+          {
+            "ja": "「エアコン、消しましょうか。」「暑いから、つけておいて。」",
+            "id": "'AC-nya dimatikan?' 'Karena panas, biarkan saja tetap menyala.'"
+          }
+        ]
+      },
+      {
+        "pattern": "〜てもいい／〜てもかまわない",
+        "connection": "Vて形＋もいい / Vて形＋もかまわない",
+        "meaningId": "Boleh ~ / Tidak masalah jika ~",
+        "explanationId": "Digunakan untuk meminta atau memberikan izin. 「〜てもかまわない」 memiliki makna yang hampir sama dengan 「〜てもいい」 ('tidak apa-apa jika ~'), tetapi sedikit lebih formal.",
+        "examples": [
+          {
+            "ja": "お花見は、少しさわいでもいいんですね。",
+            "id": "Saat hanami, boleh agak berisik sedikit ya."
+          },
+          {
+            "ja": "あのう、これをもらってもいいですか。",
+            "id": "Permisi, bolehkah saya mengambil ini?"
+          },
+          {
+            "ja": "来週の金曜日、休んでもかまいませんか。",
+            "id": "Apakah tidak apa-apa jika saya libur Jumat depan?"
+          },
+          {
+            "ja": "部屋が広いから、大ぜい来てもかまいませんよ。",
+            "id": "Karena kamarnya luas, tidak masalah jika datang banyak orang."
+          }
+        ]
+      },
+      {
+        "pattern": "〜つづける",
+        "connection": "Vます＋つづける",
+        "meaningId": "Terus melakukan ~",
+        "explanationId": "Menyatakan bahwa suatu tindakan atau perubahan keadaan berlangsung secara terus-menerus dalam jangka waktu tertentu.",
+        "examples": [
+          {
+            "ja": "ノーイは、朝からずっと歌いつづけています。",
+            "id": "Noi terus bernyanyi sejak pagi."
+          },
+          {
+            "ja": "練習のために、日本語で日記を書きつづけています。",
+            "id": "Untuk latihan, saya terus menulis buku harian dalam bahasa Jepang."
+          },
+          {
+            "ja": "日本に住む外国人は、どんどんふえつづけています。",
+            "id": "Orang asing yang tinggal di Jepang terus bertambah pesat."
+          },
+          {
+            "ja": "足がとてもいたかった。でも、2時間歩きつづけた。",
+            "id": "Kaki saya sangat sakit. Namun, saya terus berjalan selama 2 jam."
+          }
+        ]
+      },
+      {
+        "pattern": "〜という…",
+        "connection": "N1 という N2",
+        "meaningId": "~ yang bernama / disebut ~",
+        "explanationId": "Digunakan untuk memperkenalkan nama seseorang, tempat, atau benda yang belum diketahui oleh lawan bicara, dengan menyebutkan nama spesifiknya (N1) sebelum kategori bendanya (N2).",
+        "examples": [
+          {
+            "ja": "お花見というイベントを知っていますか。",
+            "id": "Apakah Anda tahu acara yang disebut hanami?"
+          },
+          {
+            "ja": "昨日、「アロイ」というレストランに行ってきました。",
+            "id": "Kemarin saya pergi ke restoran yang bernama 'Aloi'."
+          },
+          {
+            "ja": "フットサルというスポーツがはやっています。",
+            "id": "Olahraga yang bernama futsal sedang populer."
+          },
+          {
+            "ja": "ペレというサッカー選手を知っていますか。",
+            "id": "Apakah Anda kenal pemain sepak bola yang bernama Pele?"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "明日は 早く 出かけるから、目覚まし時計を ______ おきます。",
+        "options": [
+          "1 かける",
+          "2 かけて",
+          "3 かけた",
+          "4 かけ"
+        ],
+        "correctAnswer": "2 かけて",
+        "explanationId": "「〜ておく」 menempel pada bentuk-te kata kerja, sehingga 「かける」 menjadi 「かけて」."
+      },
+      {
+        "promptJa": "このジュース、全部 ______ もいいですか。",
+        "options": [
+          "1 飲む",
+          "2 飲み",
+          "3 飲んで",
+          "4 飲んだ"
+        ],
+        "correctAnswer": "3 飲んで",
+        "explanationId": "Untuk meminta izin dengan 「〜てもいいですか」, gunakan bentuk-te kata kerja 「飲む」 yaitu 「飲んで」."
+      },
+      {
+        "promptJa": "トムヤムクン ______ タイのスープを 知っていますか。",
+        "options": [
+          "1 とか",
+          "2 という",
+          "3 の",
+          "4 や"
+        ],
+        "correctAnswer": "2 という",
+        "explanationId": "Untuk menyebut nama spesifik ('sup Thailand yang bernama Tom Yum Kung'), gunakan 「という」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 9,
+    "titleJa": "自転車に乗りたい！",
+    "titleId": "Saya Ingin Naik Sepeda!",
+    "storyJa": "マリアは、自転車に乗ったことがありません。ピーターに、乗り方を教えてもらいます。",
+    "storyId": "Maria belum pernah naik sepeda. Ia diajari cara naik sepeda oleh Peter.",
+    "patterns": [
+      {
+        "pattern": "〜かた",
+        "connection": "Vます＋かた",
+        "meaningId": "Cara melakukan ~",
+        "explanationId": "Menempel pada bentuk-masu kata kerja untuk menyatakan cara atau metode melakukan tindakan tersebut. Hasil gabungannya berfungsi sebagai kata benda, sehingga dihubungkan dengan kata benda lain menggunakan 「の」 (misal: 「自転車の乗り方」).",
+        "examples": [
+          {
+            "ja": "自転車の乗り方を教えてもらいました。",
+            "id": "Saya diajari cara naik sepeda."
+          },
+          {
+            "ja": "名前の書き方を教えてください。",
+            "id": "Tolong ajari cara menulis nama."
+          },
+          {
+            "ja": "パソコンの使い方を教えて。",
+            "id": "Ajari cara menggunakan komputer."
+          },
+          {
+            "ja": "日本語の勉強のし方が知りたい。",
+            "id": "Saya ingin tahu cara belajar bahasa Jepang."
+          }
+        ]
+      },
+      {
+        "pattern": "〜てみる",
+        "connection": "Vて形＋みる",
+        "meaningId": "Mencoba melakukan ~",
+        "explanationId": "Menyatakan mencoba melakukan suatu tindakan untuk mengetahui rasanya, hasilnya, atau pengalaman melakukannya.",
+        "examples": [
+          {
+            "ja": "こわいけれど、自転車に乗ってみます。",
+            "id": "Meskipun takut, saya akan mencoba naik sepeda."
+          },
+          {
+            "ja": "明日、大使館に行ってみます。",
+            "id": "Besok saya akan coba pergi ke kedutaan besar."
+          },
+          {
+            "ja": "かわいい女の子に話しかけてみました。",
+            "id": "Saya mencoba menyapa gadis yang manis itu."
+          },
+          {
+            "ja": "刺身を食べてみたけど、あまりおいしくなかった。",
+            "id": "Saya sudah coba makan sashimi, tapi tidak terlalu enak."
+          }
+        ]
+      },
+      {
+        "pattern": "〜やすい／〜にくい",
+        "connection": "Vます＋やすい / Vます＋にくい",
+        "meaningId": "Mudah untuk ~ / Sulit untuk ~",
+        "explanationId": "「〜やすい」 berarti suatu hal mudah dilakukan atau mudah terjadi (kecenderungan), sedangkan 「〜にくい」 berarti sulit dilakukan atau jarang terjadi. Keduanya berkonjugasi seperti kata sifat-i.",
+        "examples": [
+          {
+            "ja": "店の友だちは、みんなやさしくて話しやすい。",
+            "id": "Teman-teman di toko semuanya ramah dan mudah diajak bicara."
+          },
+          {
+            "ja": "安いカメラは、こわれやすい。",
+            "id": "Kamera yang murah mudah rusak."
+          },
+          {
+            "ja": "夏は肉がくさりやすい。",
+            "id": "Di musim panas, daging mudah membusuk."
+          },
+          {
+            "ja": "仕事がいそがしいから、休みにくい。",
+            "id": "Karena pekerjaan sibuk, sulit untuk mengambil libur."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "申込書の ______ 方が わかりません。",
+        "options": [
+          "1 書く",
+          "2 書き",
+          "3 書い",
+          "4 書いて"
+        ],
+        "correctAnswer": "2 書き",
+        "explanationId": "「〜方」 (cara) menempel pada bentuk-masu kata kerja, sehingga 「書く」 menjadi 「書き」 (書き方 = cara menulis)."
+      },
+      {
+        "promptJa": "新しい スーパーに ______ みました。",
+        "options": [
+          "1 行った",
+          "2 行って",
+          "3 行き",
+          "4 行く"
+        ],
+        "correctAnswer": "2 行って",
+        "explanationId": "「〜てみる」 menempel pada bentuk-te kata kerja 「行く」, yaitu 「行って」."
+      },
+      {
+        "promptJa": "このケータイは ______ やすいです。",
+        "options": [
+          "1 使う",
+          "2 使い",
+          "3 使わ",
+          "4 使え"
+        ],
+        "correctAnswer": "2 使い",
+        "explanationId": "「〜やすい」 menempel pada bentuk-masu kata kerja 「使う」, yaitu 「使い」 (使いやすい = mudah digunakan)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 10,
+    "titleJa": "自転車がない！",
+    "titleId": "Sepedaku Hilang!",
+    "storyJa": "マリアの自転車がなくなりました！ 交番へ行きます。",
+    "storyId": "Sepeda Maria hilang! Dia pergi ke pos polisi (koban).",
+    "patterns": [
+      {
+        "pattern": "〜が…ている",
+        "connection": "Nが V【自動詞】て形＋いる",
+        "meaningId": "Sedang dalam keadaan ~ (keadaan hasil perubahan)",
+        "explanationId": "Menyatakan keadaan suatu benda atau situasi saat ini sebagai hasil dari perubahan yang terjadi sebelumnya. Kata kerja yang digunakan adalah kata kerja intransitif (自動詞), dan subjek/benda ditandai dengan partikel 「が」.",
+        "examples": [
+          {
+            "ja": "今日は工場の電気が消えています。休みです。",
+            "id": "Hari ini lampu pabrik padam. Sedang libur."
+          },
+          {
+            "ja": "電話がつながらない。電源が切れているのかな。",
+            "id": "Telepon tidak tersambung. Apakah dayanya mati?"
+          },
+          {
+            "ja": "たくさん人が集まっています。何かあるのかな。",
+            "id": "Banyak orang sedang berkumpul. Apakah ada sesuatu?"
+          },
+          {
+            "ja": "あ、かばんが開いていますよ。本が落ちますよ。",
+            "id": "Ah, tasnya terbuka lho. Bukunya nanti jatuh."
+          }
+        ]
+      },
+      {
+        "pattern": "〜が…てある",
+        "connection": "Nが V【他動詞】て形＋ある",
+        "meaningId": "Sudah dalam keadaan ~ (hasil tindakan sengaja seseorang)",
+        "explanationId": "Menyatakan keadaan suatu benda sebagai hasil dari tindakan yang sengaja dilakukan oleh seseorang sebelumnya (biasanya untuk tujuan tertentu). Kata kerja yang digunakan adalah kata kerja transitif (他動詞), dan objeknya ditandai dengan 「が」.",
+        "examples": [
+          {
+            "ja": "たん生日のプレゼントは、もう買ってあります。",
+            "id": "Hadiah ulang tahunnya sudah dibeli (sudah tersedia)."
+          },
+          {
+            "ja": "明日は休みますが、仕事はマリアさんにたのんであります。",
+            "id": "Besok saya libur, tetapi pekerjaan sudah saya titipkan/mintakan kepada Maria."
+          },
+          {
+            "ja": "ビールが冷やしてあるから、飲みに来ない？",
+            "id": "Birnya sudah didinginkan, mau datang minum?"
+          },
+          {
+            "ja": "「明日は試験だけど、忘れ物はない？ 受験票は持った？」「もう、かばんに入れてあるよ。」",
+            "id": "'Besok ujian, tidak ada barang yang ketinggalan? Kartu ujian sudah dibawa?' 'Sudah kumasukkan ke dalam tas kok.'"
+          }
+        ]
+      },
+      {
+        "pattern": "〜のに、…",
+        "connection": "Vふつう形 / い形容詞ふつう形 / な形容詞ふつう形(だ→な) / Nふつう形(だ→な) ＋のに",
+        "meaningId": "Padahal ~, tetapi ...",
+        "explanationId": "Menyatakan hasil yang tidak sesuai dengan dugaan atau harapan dari kondisi sebelumnya (sering mengandung rasa kecewa, heran, atau tidak puas). Untuk kata sifat-na dan kata benda dalam bentuk non-lampau positif, gunakan 「な」 sebelum 「のに」.",
+        "examples": [
+          {
+            "ja": "天気予報では晴れだったのに、雨が降った。",
+            "id": "Padahal di ramalan cuaca cerah, tetapi turun hujan."
+          },
+          {
+            "ja": "毎日12時間働いているのに、給料が安いです。",
+            "id": "Padahal setiap hari bekerja 12 jam, gajinya murah."
+          },
+          {
+            "ja": "のり子さんのことが好きなのに、何も言えない。",
+            "id": "Padahal suka kepada Noriko, tetapi tidak bisa mengatakan apa-apa."
+          },
+          {
+            "ja": "18歳なのに、ビールを飲んだの？ だめだよ！",
+            "id": "Padahal masih berumur 18 tahun, minum bir? Tidak boleh!"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "彼が かってに 休んだ とき、先生は とても ______ いました。",
+        "options": [
+          "1 おこる",
+          "2 おこって",
+          "3 おこった",
+          "4 おこり"
+        ],
+        "correctAnswer": "2 おこって",
+        "explanationId": "Untuk menyatakan keadaan guru yang sedang marah pada saat itu (「〜ていました」), gunakan bentuk-te 「おこって」."
+      },
+      {
+        "promptJa": "連絡は ボードに ______ ありますから、読んで ください。",
+        "options": [
+          "1 書きて",
+          "2 書いて",
+          "3 書いた",
+          "4 書きた"
+        ],
+        "correctAnswer": "2 書いて",
+        "explanationId": "「〜てある」 menggunakan bentuk-te dari kata kerja transitif. Bentuk-te dari 「書く」 adalah 「書いて」."
+      },
+      {
+        "promptJa": "国に 帰りたい ______ 帰れません。",
+        "options": [
+          "1 のに",
+          "2 まで",
+          "3 に",
+          "4 で"
+        ],
+        "correctAnswer": "1 のに",
+        "explanationId": "Menyatakan kontras yang mengecewakan ('padahal ingin pulang ke negara asal, tetapi tidak bisa pulang'), sehingga menggunakan 「のに」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 11,
+    "titleJa": "日本人の家を訪ねる",
+    "titleId": "Mengunjungi Rumah Orang Jepang",
+    "storyJa": "みんなでのり子の家に遊びに行きます。マリアはていねいなことばが上手です。",
+    "storyId": "Semuanya pergi berkunjung ke rumah Noriko. Maria mahir menggunakan bahasa sopan.",
+    "patterns": [
+      {
+        "pattern": "いただく／〜ていただく・くださる／〜てくださる・さしあげる／〜てさしあげる",
+        "connection": "Nを いただく / Vて＋いただく | Nを くださる / Vて＋くださる | Nを さしあげる / Vて＋さしあげる",
+        "meaningId": "Bentuk hormat untuk memberi dan menerima (menerima / diberi oleh atasan / memberi kepada atasan)",
+        "explanationId": "Bentuk keigo dari 「もらう」「くれる」「あげる」. 「いただく／〜ていただく」 adalah bentuk merendah saat menerima dari orang yang dihormati. 「くださる／〜てくださる」 adalah bentuk hormat saat orang yang dihormati memberi kepada kita. 「さしあげる／〜てさしあげる」 adalah bentuk merendah saat memberi kepada orang yang lebih tinggi (namun hindari memakainya langsung ke atasan untuk menawarkan bantuan, gunakan 「お〜しましょうか」).",
+        "examples": [
+          {
+            "ja": "のり子のお友だちがくださったんですよ。",
+            "id": "Teman Noriko yang memberikannya kepada kami."
+          },
+          {
+            "ja": "隣のロベルトさんに冷蔵庫をいただきました。",
+            "id": "Saya menerima kulkas dari Roberto di sebelah."
+          },
+          {
+            "ja": "田中さんに仕事を手伝っていただきました。",
+            "id": "Saya dibantu pekerjaan oleh Pak Tanaka."
+          },
+          {
+            "ja": "先生がメッセージを書いてくださいました。",
+            "id": "Guru menuliskan pesan untuk saya."
+          }
+        ]
+      },
+      {
+        "pattern": "お／ご〜になる",
+        "connection": "お＋Vます形＋になる / ご＋N(する)＋になる",
+        "meaningId": "Bentuk hormat (sonkeigo) untuk tindakan orang yang dihormati",
+        "explanationId": "Digunakan untuk menghormati tindakan lawan bicara atau orang ketiga yang berstatus lebih tinggi (atasan, guru, tamu). Untuk kata kerja asli Jepang gunakan 「お〜になる」, sedangkan untuk kata benda kata kerja Sino-Jepang (Nする) gunakan 「ご〜になる」.",
+        "examples": [
+          {
+            "ja": "のり子さんのお母さんがお作りになったんですか。",
+            "id": "Apakah ibu Noriko yang membuatnya?"
+          },
+          {
+            "ja": "社長は、いつお帰りになりますか。",
+            "id": "Kapan direktur akan pulang?"
+          },
+          {
+            "ja": "このいすでしばらくお休みになりますか。",
+            "id": "Apakah Anda ingin beristirahat sebentar di kursi ini?"
+          },
+          {
+            "ja": "工場をご見学になりますか。",
+            "id": "Apakah Anda akan meninjau pabrik?"
+          }
+        ]
+      },
+      {
+        "pattern": "そんけい語の特別な形",
+        "connection": "食べます・飲みます→めしあがります / します→なさいます / います・行きます・来ます→いらっしゃいます / 見ます→ごらんになります / 言います→おっしゃいます",
+        "meaningId": "Bentuk khusus bahasa hormat (sonkeigo)",
+        "explanationId": "Beberapa kata kerja dasar memiliki bentuk hormat khusus yang tidak mengikuti pola 「お〜になる」 dan harus dihafal secara terpisah (seperti 「めしあがる」「なさる」「いらっしゃる」「ごらんになる」「おっしゃる」).",
+        "examples": [
+          {
+            "ja": "たくさんめしあがってください。",
+            "id": "Silakan makan/minum yang banyak."
+          },
+          {
+            "ja": "カルロスさんは、サッカーをなさいますか。",
+            "id": "Apakah Carlos bermain sepak bola?"
+          },
+          {
+            "ja": "ピーターさんは、いつ日本にいらっしゃいましたか。",
+            "id": "Kapan Peter datang ke Jepang?"
+          },
+          {
+            "ja": "のり子の小さいときの写真をごらんになりますか。",
+            "id": "Apakah Anda ingin melihat foto Noriko waktu kecil?"
+          }
+        ]
+      },
+      {
+        "pattern": "お／ご〜する",
+        "connection": "お＋Vます形＋する / ご＋N(する)＋する",
+        "meaningId": "Bentuk merendah (kenjougo) untuk tindakan pembicara",
+        "explanationId": "Digunakan untuk merendahkan tindakan pembicara sendiri ketika tindakan tersebut ditujukan kepada orang yang lebih tinggi atau dihormati. Untuk kata kerja asli Jepang gunakan 「お〜する」, dan untuk kata kerja Sino-Jepang (Nする) gunakan 「ご〜する」.",
+        "examples": [
+          {
+            "ja": "お皿をお取りします。",
+            "id": "Saya akan mengambilkan piringnya."
+          },
+          {
+            "ja": "荷物をお持ちします。",
+            "id": "Saya akan membawakan barang bawaan Anda."
+          },
+          {
+            "ja": "あとで、お名前をお呼びします。",
+            "id": "Nanti saya akan memanggil nama Anda."
+          },
+          {
+            "ja": "会場へご案内します。",
+            "id": "Saya akan mengantarkan Anda ke tempat acara."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "先生が 本を ______。",
+        "options": [
+          "1 くださいました",
+          "2 くださりました",
+          "3 もらえました",
+          "4 いただけました"
+        ],
+        "correctAnswer": "1 くださいました",
+        "explanationId": "Bentuk sopan-masu dari 「くださる」 adalah 「くださいます」 (lampau: 「くださいました」), bukan 「くださります」."
+      },
+      {
+        "promptJa": "社長、日曜日は お ______ になりますか。",
+        "options": [
+          "1 出かけ",
+          "2 出かけた",
+          "3 出かけて",
+          "4 出か"
+        ],
+        "correctAnswer": "1 出かけ",
+        "explanationId": "Pola sonkeigo 「お〜になります」 menggunakan bentuk-masu kata kerja, sehingga 「出かける」 menjadi 「お出かけになりますか」."
+      },
+      {
+        "promptJa": "課長「今日の仕事、なかなか終わらないなあ。」 田中さん「______。」",
+        "options": [
+          "1 お手伝いあげましょうか",
+          "2 お手伝いしましょうか",
+          "3 お手伝いなさいましょうか",
+          "4 お手伝いされましょうか"
+        ],
+        "correctAnswer": "2 お手伝いしましょうか",
+        "explanationId": "Saat menawarkan bantuan kepada atasan (課長), gunakan bentuk merendah (kenjougo) 「お＋Vます＋しましょうか」, yaitu 「お手伝いしましょうか」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 12,
+    "titleJa": "第12話 だいじょうぶかな？",
+    "titleId": "Pelajaran 12: Apakah tidak apa-apa ya?",
+    "storyJa": "マリアは、あしたの試験のことで心配しています。カルロスに電話で「きのうはよく寝ないで、勉強したよ。テストの問題もむずかしいし、時間も短いし…」と話しています。",
+    "storyId": "Maria merasa khawatir tentang ujian besok. Ia menelepon Carlos dan berkata, 'Kemarin aku belajar tanpa tidur nyenyak. Soal tesnya juga sulit, waktunya juga singkat...'",
+    "patterns": [
+      {
+        "pattern": "～たばかり",
+        "connection": "Vた形 + ばかり",
+        "meaningId": "Baru saja (melakukan sesuatu)",
+        "explanationId": "Menyatakan bahwa suatu tindakan atau kejadian baru saja selesai dilakukan atau terjadi. Digunakan berdasarkan perasaan pembicara bahwa waktunya masih terasa sangat dekat, meskipun secara objektif mungkin sudah beberapa hari/minggu/bulan lalu (misalnya baru datang ke Jepang bulan lalu). Berbeda dengan 「～たところ」 yang menekankan waktu yang benar-benar baru beberapa detik/menit lalu.",
+        "examples": [
+          {
+            "ja": "日本語を勉強しはじめたばかりです。",
+            "id": "Saya baru saja mulai belajar bahasa Jepang."
+          },
+          {
+            "ja": "先月、日本へ来たばかりです。",
+            "id": "Saya baru saja datang ke Jepang bulan lalu."
+          },
+          {
+            "ja": "このパソコンは、きのう買ったばかりです。",
+            "id": "Komputer ini baru saja saya beli kemarin."
+          },
+          {
+            "ja": "さっき、昼ご飯を食べたばかりなので、おなかがいっぱいです。",
+            "id": "Karena tadi baru saja makan siang, perut saya kenyang."
+          }
+        ]
+      },
+      {
+        "pattern": "～ないで、…",
+        "connection": "Vない形 + で",
+        "meaningId": "Tanpa melakukan ~, melakukan ...",
+        "explanationId": "Menyatakan bahwa seseorang melakukan tindakan kedua dalam keadaan tidak melakukan tindakan pertama (yang seharusnya atau biasanya dilakukan). Berbeda dengan 「～なくて」 yang menyatakan sebab/alasan.",
+        "examples": [
+          {
+            "ja": "よく寝ないで、勉強しました。",
+            "id": "Belajar tanpa tidur dengan nyenyak."
+          },
+          {
+            "ja": "辞書を見ないで、漢字を書きました。",
+            "id": "Menulis kanji tanpa melihat kamus."
+          },
+          {
+            "ja": "砂糖を入れないで、コーヒーを飲みます。",
+            "id": "Minum kopi tanpa memasukkan gula."
+          },
+          {
+            "ja": "かさを持たないで、出かけてしまいました。",
+            "id": "Telanjur pergi keluar tanpa membawa payung."
+          }
+        ]
+      },
+      {
+        "pattern": "～ずに、…",
+        "connection": "Vない形（ない→ずに） ※する→せずに",
+        "meaningId": "Tanpa melakukan ~ (bentuk lebih formal/tertulis dari ～ないで)",
+        "explanationId": "Memiliki arti yang sama dengan 「～ないで」 yaitu 'tanpa melakukan ~', tetapi 「～ずに」 lebih sering digunakan dalam bahasa tulis atau gaya bicara yang agak formal. Perhatikan perubahan khusus untuk kata kerja grup 3: 「する」 menjadi 「せずに」 (bukan ×しずに). Dalam kalimat percakapan sehari-hari yang santai, 「～ないで」 lebih umum digunakan.",
+        "examples": [
+          {
+            "ja": "朝ご飯を食べずに、学校へ行きました。",
+            "id": "Pergi ke sekolah tanpa makan pagi."
+          },
+          {
+            "ja": "友だちに相談せずに、自分で決めました。",
+            "id": "Memutuskan sendiri tanpa berkonsultasi dengan teman."
+          },
+          {
+            "ja": "メモを取らずに、話を聞きました。",
+            "id": "Mendengarkan pembicaraan tanpa mencatat."
+          },
+          {
+            "ja": "予約をせずに、レストランへ行きました。",
+            "id": "Pergi ke restoran tanpa melakukan reservasi."
+          }
+        ]
+      },
+      {
+        "pattern": "～し、…し",
+        "connection": "V・いA・なAだ・Nだ（ふつう形） + し",
+        "meaningId": "Sudah ~, lagi pula ... / Selain ~, juga ...",
+        "explanationId": "Digunakan untuk menyebutkan beberapa alasan atau keadaan secara berurutan (2 atau lebih) untuk mendukung suatu kesimpulan, penilaian, atau alasan kekhawatiran. Dapat juga hanya menyebutkan satu alasan dengan 「～し」 untuk menyiratkan masih ada alasan lain.",
+        "examples": [
+          {
+            "ja": "問題もむずかしいし、時間も短いし、心配です。",
+            "id": "Soalnya juga sulit, waktunya juga singkat, jadi saya khawatir."
+          },
+          {
+            "ja": "この店は安いし、おいしいし、よく来ます。",
+            "id": "Toko ini murah dan enak, jadi saya sering datang."
+          },
+          {
+            "ja": "天気もいいし、風もないし、きょうは散歩にいいですね。",
+            "id": "Cuacanya bagus dan tidak ada angin, hari ini cocok untuk jalan-jalan ya."
+          },
+          {
+            "ja": "駅からも近いし、部屋もきれいだし、このアパートに決めました。",
+            "id": "Selain dekat dari stasiun, kamarnya juga bersih, jadi saya memilih apartemen ini."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "日本へ（　　）ばかりですから、日本のことがよくわかりません。",
+        "options": [
+          "1. 来る",
+          "2. 来た",
+          "3. 来て",
+          "4. 来ない"
+        ],
+        "correctAnswer": "2. 来た",
+        "explanationId": "Pola 「～たばかり」 menggunakan kata kerja bentuk た (た形) untuk menyatakan 'baru saja ~'. Jadi 「来たばかり」 adalah jawaban yang tepat."
+      },
+      {
+        "promptJa": "今朝は時間がなくて、朝ご飯を（　　）学校へ行きました。",
+        "options": [
+          "1. 食べずに",
+          "2. 食べなくて",
+          "3. 食べないでい",
+          "4. 食べないに"
+        ],
+        "correctAnswer": "1. 食べずに",
+        "explanationId": "Untuk menyatakan 'pergi ke sekolah tanpa sarapan', digunakan 「Vない形（ない→ずに）」 yaitu 「食べずに」."
+      },
+      {
+        "promptJa": "このレストランは料理はおいしい（　　）、ねだんも安いです。",
+        "options": [
+          "1. から",
+          "2. ので",
+          "3. し",
+          "4. が"
+        ],
+        "correctAnswer": "3. し",
+        "explanationId": "Untuk menyebutkan dua hal positif yang sejajar ('masakannya enak, dan harganya juga murah'), digunakan pola 「～し、～も…」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 13,
+    "titleJa": "第13話 にぎやかな町",
+    "titleId": "Pelajaran 13: Kota yang Ramai",
+    "storyJa": "カルロスとマリアは、日本人の友だちとおしゃべりをしています。日本の町について「夜になると、にぎやかになりますね」「まだ10時なのに、人が少ないですね」などと話しています。",
+    "storyId": "Carlos dan Maria sedang mengobrol dengan teman orang Jepang mereka. Mereka membicarakan tentang kota di Jepang, seperti 'Kalau sudah malam, menjadi ramai ya', 'Padahal masih jam 10, tetapi orangnya sedikit ya', dan sebagainya.",
+    "patterns": [
+      {
+        "pattern": "～と、… ＜いつも＞",
+        "connection": "Vじしょ形・Vない形 / いAい / なAだ / Nだ + と",
+        "meaningId": "Kalau ~, pasti ... (hasil alami/kebiasaan/fakta umum)",
+        "explanationId": "Menyatakan bahwa apabila kondisi pertama terjadi, maka hasil kedua selalu atau pasti terjadi (hukum alam, fungsi mesin, arah jalan, atau kebiasaan). Catatan penting (× vs ○): Di bagian belakang 「～と、…」 tidak boleh digunakan kalimat ajakan, perintah, permintaan, atau keinginan pembicara seperti 「～てください」「～たいです」「～ましょう」 (contoh: ×時間があると、映画を見たいです → ○時間があったら、映画を見たいです).",
+        "examples": [
+          {
+            "ja": "夜になると、にぎやかになります。",
+            "id": "Kalau sudah malam, menjadi ramai."
+          },
+          {
+            "ja": "このボタンを押すと、おつりが出ます。",
+            "id": "Kalau menekan tombol ini, uang kembaliannya keluar."
+          },
+          {
+            "ja": "春になると、桜が咲きます。",
+            "id": "Kalau musim semi tiba, bunga sakura mekar."
+          },
+          {
+            "ja": "右へ曲がると、郵便局があります。",
+            "id": "Kalau belok ke kanan, ada kantor pos."
+          }
+        ]
+      },
+      {
+        "pattern": "～のに ＜ぎゃくせつ＞",
+        "connection": "V・いA（ふつう形） / なAな / Nな + のに",
+        "meaningId": "Padahal ~, tetapi ... (berlawanan dengan dugaan/harapan)",
+        "explanationId": "Menyatakan rasa heran, kecewa, atau ketidakpuasan karena kenyataan yang terjadi berlawanan dengan apa yang seharusnya atau diperkirakan dari fakta sebelumnya. Perhatikan sambungan untuk kata sifat な dan kata benda: 「なAだ→なAな + のに」「Nだ→Nな + のに」 (contoh: 静かなのに, 日曜日なのに). Berbeda dengan 「～が／～けれど」 yang netral, 「～のに」 mengandung nuansa perasaan pembicara yang terkejut atau kecewa.",
+        "examples": [
+          {
+            "ja": "まだ10時なのに、人が少ないですね。",
+            "id": "Padahal masih jam 10, tetapi orangnya sedikit ya."
+          },
+          {
+            "ja": "やくそくをしたのに、彼は来ませんでした。",
+            "id": "Padahal sudah berjanji, tetapi dia tidak datang."
+          },
+          {
+            "ja": "薬を飲んだのに、まだ熱が下がりません。",
+            "id": "Padahal sudah minum obat, tetapi demamnya belum turun."
+          },
+          {
+            "ja": "日曜日なのに、仕事に行かなければなりません。",
+            "id": "Padahal hari Minggu, tetapi saya harus pergi bekerja."
+          }
+        ]
+      },
+      {
+        "pattern": "～ために ＜もくてき＞",
+        "connection": "Vじしょ形 / Nの + ために",
+        "meaningId": "Untuk ~ / Demi ~ (tujuan)",
+        "explanationId": "Menyatakan tujuan dari suatu tindakan yang dilakukan dengan sengaja/berusaha. Kata kerja sebelum 「ために」 harus kata kerja yang menunjukkan kehendak (意志動詞) dalam bentuk kamus (辞書形), bukan bentuk potensial atau kata kerja non-kehendak. Jika dihubungkan dengan kata benda, gunakan 「N + の + ために」.",
+        "examples": [
+          {
+            "ja": "会社に行くために、急いでいます。",
+            "id": "Sedang terburu-buru untuk pergi ke perusahaan."
+          },
+          {
+            "ja": "日本へ留学するために、日本語を勉強しています。",
+            "id": "Sedang belajar bahasa Jepang untuk belajar ke Jepang."
+          },
+          {
+            "ja": "家族のために、毎日一生懸命働いています。",
+            "id": "Setiap hari bekerja keras demi keluarga."
+          },
+          {
+            "ja": "健康のために、毎朝ジョギングをしています。",
+            "id": "Demi kesehatan, setiap pagi saya melakukan jogging."
+          }
+        ]
+      },
+      {
+        "pattern": "～ため（に） ＜げんいん・りゆう＞",
+        "connection": "V・いA（ふつう形） / なAな / Nの + ため（に）",
+        "meaningId": "Karena ~ / Akibat ~ (sebab/alasan)",
+        "explanationId": "Menyatakan sebab atau alasan terjadinya suatu hal, biasanya digunakan dalam situasi yang agak formal, berita, pengumuman, atau menjelaskan penyebab masalah/bencana. Berbeda dengan 「～ために」 (tujuan) yang hanya memakai V辞書形, 「～ため（に）」 (sebab) bisa memakai bentuk た, bentuk ない, kata sifat, maupun 「Nの」.",
+        "examples": [
+          {
+            "ja": "雨のために、電車が遅れました。",
+            "id": "Karena hujan, kereta terlambat."
+          },
+          {
+            "ja": "台風が来たため、飛行機が飛びませんでした。",
+            "id": "Karena topan datang, pesawat tidak terbang."
+          },
+          {
+            "ja": "事故があったために、道がこんでいます。",
+            "id": "Karena ada kecelakaan, jalanannya macet."
+          },
+          {
+            "ja": "日本語がわからないため、とても困りました。",
+            "id": "Karena tidak mengerti bahasa Jepang, saya sangat kesulitan."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "冬に（　　）と、ここはとても寒くなります。",
+        "options": [
+          "1. なった",
+          "2. なる",
+          "3. なって",
+          "4. なろう"
+        ],
+        "correctAnswer": "2. なる",
+        "explanationId": "Pola 「～と、…」 untuk fakta umum/musim menggunakan kata kerja bentuk kamus (辞書形) yaitu 「なる」."
+      },
+      {
+        "promptJa": "テストはむずかしかった（　　）、いい点が取れました。",
+        "options": [
+          "1. から",
+          "2. ので",
+          "3. ため",
+          "4. のに"
+        ],
+        "correctAnswer": "4. のに",
+        "explanationId": "Kalimat ini menyatakan hasil yang berlawanan dengan dugaan ('Padahal tesnya sulit, tetapi bisa mendapat nilai bagus'), sehingga menggunakan 「のに」."
+      },
+      {
+        "promptJa": "雪が降った（　　）、電車が止まってしまいました。",
+        "options": [
+          "1. ため",
+          "2. のに",
+          "3. と",
+          "4. ばかり"
+        ],
+        "correctAnswer": "1. ため",
+        "explanationId": "Menyatakan penyebab berhentinya kereta ('Karena turun salju'), menggunakan 「～ため」 setelah bentuk biasa (降った)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 14,
+    "titleJa": "第14話 待ち合わせはだいじょうぶ？",
+    "titleId": "Pelajaran 14: Janji Bertemunya Tidak Apa-apa?",
+    "storyJa": "カルロスはのり子と待ち合わせをしています。カルロスは地図を見ながら、「遅れないように、早く出ます」「ここはずだけど…」と約束の場所へ行きました。でも、のり子が来ません。",
+    "storyId": "Carlos membuat janji bertemu dengan Noriko. Sambil melihat peta, Carlos berpikir, 'Agar tidak terlambat, aku berangkat lebih awal', 'Seharusnya di sini sih...'. Ia pergi ke tempat janji, tetapi Noriko tidak kunjung datang.",
+    "patterns": [
+      {
+        "pattern": "～ように、… ＜目標＞",
+        "connection": "Vじしょ形・Vない形 + ように",
+        "meaningId": "Agar ~ / Supaya ~ (target/tujuan)",
+        "explanationId": "Menyatakan tujuan atau target dari tindakan yang dilakukan pada klausa berikutnya. Berbeda dengan 「～ために」 yang memakai kata kerja berkehendak dengan subjek yang sama, 「～ように」 digunakan dengan kata kerja non-kehendak, bentuk potensial (できる・聞こえる・見える), atau bentuk 「～ない」 (seperti 忘れないように, 遅れないように).",
+        "examples": [
+          {
+            "ja": "遅れないように、早く出ます。",
+            "id": "Agar tidak terlambat, saya berangkat lebih awal."
+          },
+          {
+            "ja": "忘れないように、メモをしておきます。",
+            "id": "Agar tidak lupa, saya mencatatnya terlebih dahulu."
+          },
+          {
+            "ja": "よく聞こえるように、大きい声で話します。",
+            "id": "Agar terdengar jelas, saya berbicara dengan suara keras."
+          },
+          {
+            "ja": "漢字が読めるように、毎日練習しています。",
+            "id": "Agar bisa membaca kanji, setiap hari saya berlatih."
+          }
+        ]
+      },
+      {
+        "pattern": "～はずだ ＜確信＞",
+        "connection": "V・いA（ふつう形） / なAな / Nの + はずだ",
+        "meaningId": "Seharusnya ~ / Pasti ~ (keyakinan berdasarkan alasan/fakta)",
+        "explanationId": "Menyatakan keyakinan atau dugaan kuat pembicara bahwa sesuatu pasti benar atau terjadi berdasarkan alasan, jadwal, atau bukti yang jelas. Buku ini juga menjelaskan variasi nuansa 「はず」: (1) keyakinan (確信), (2) pemahaman/masuk akal (納得: なるほど、だから～はずだ), dan (3) anggapan sendiri yang ternyata keliru (思い込み: ～はずだったのに). Perhatikan bentuk kata benda: 「N + の + はずだ」.",
+        "examples": [
+          {
+            "ja": "地図に書いてあるから、ここはずだけど…。",
+            "id": "Karena tertulis di peta, seharusnya di sini sih..."
+          },
+          {
+            "ja": "あのレストランは人気があるから、おいしいはずです。",
+            "id": "Karena restoran itu populer, seharusnya enak."
+          },
+          {
+            "ja": "彼はもう家を出たはずだから、すぐ来るでしょう。",
+            "id": "Karena dia seharusnya sudah berangkat dari rumah, sebentar lagi pasti datang."
+          },
+          {
+            "ja": "きょうは日曜日のはずなのに、道がこんでいますね。",
+            "id": "Padahal seharusnya hari Minggu, tetapi jalannya macet ya."
+          }
+        ]
+      },
+      {
+        "pattern": "～はずがない",
+        "connection": "V・いA（ふつう形） / なAな / Nの + はずがない",
+        "meaningId": "Tidak mungkin ~ (keyakinan kuat bahwa hal itu mustahil)",
+        "explanationId": "Bentuk negatif dari 「～はずだ」, digunakan untuk menyatakan bahwa sesuatu sama sekali tidak mungkin terjadi berdasarkan alasan atau fakta yang diketahui pembicara. (Catatan: hindari bentuk ×～ないはずだ jika ingin menekankan kemustahilan yang kuat; gunakan 「～はずがない／はずがありません」).",
+        "examples": [
+          {
+            "ja": "のり子さんはいつも時間を守るから、遅れるはずがありません。",
+            "id": "Karena Noriko selalu menepati waktu, tidak mungkin dia terlambat."
+          },
+          {
+            "ja": "そんな高いものを、学生が買えるはずがない。",
+            "id": "Barang semahal itu, tidak mungkin mahasiswa bisa membelinya."
+          },
+          {
+            "ja": "きのう説明したばかりだから、忘れたはずがない。",
+            "id": "Karena baru saja dijelaskan kemarin, tidak mungkin sudah lupa."
+          },
+          {
+            "ja": "まじめな彼が、うそをつくはずがありません。",
+            "id": "Dia yang serius, tidak mungkin berbohong."
+          }
+        ]
+      },
+      {
+        "pattern": "～かもしれない",
+        "connection": "V・いA・なAだ（―）・Nだ（―） + かもしれない",
+        "meaningId": "Mungkin ~ (kemungkinan sekitar 50%)",
+        "explanationId": "Menyatakan kemungkinan bahwa sesuatu terjadi atau benar, tetapi pembicara tidak yakin sepenuhnya. Perhatikan sambungannya: untuk kata sifat な dan kata benda, 「だ」 dihilangkan sebelum 「かもしれない」 (contoh: 雨かもしれない, 便利かもしれない). Untuk gaya sopan digunakan 「～かもしれません」.",
+        "examples": [
+          {
+            "ja": "場所を間違えたかもしれません。",
+            "id": "Mungkin saya salah tempat."
+          },
+          {
+            "ja": "午後は雨が降るかもしれません。",
+            "id": "Siang nanti mungkin akan turun hujan."
+          },
+          {
+            "ja": "あの人は日本人かもしれない。",
+            "id": "Orang itu mungkin orang Jepang."
+          },
+          {
+            "ja": "この道は少し暗いから、夜は危ないかもしれません。",
+            "id": "Jalan ini agak gelap, jadi malam hari mungkin berbahaya."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "名前を（　　）ように、ノートに書いておきます。",
+        "options": [
+          "1. 忘れない",
+          "2. 忘れる",
+          "3. 忘れて",
+          "4. 忘れた"
+        ],
+        "correctAnswer": "1. 忘れない",
+        "explanationId": "Agar tidak lupa, menggunakan bentuk negatif 「忘れない」 + 「ように」."
+      },
+      {
+        "promptJa": "のり子さんは「必ず行く」と言っていたから、来る（　　）です。",
+        "options": [
+          "1. ため",
+          "2. はず",
+          "3. よう",
+          "4. ばかり"
+        ],
+        "correctAnswer": "2. はず",
+        "explanationId": "Karena ada dasar perkataan Noriko ('pasti datang'), pembicara yakin dia seharusnya datang, sehingga memakai 「はず」."
+      },
+      {
+        "promptJa": "空が暗くなってきたから、雨が（　　）かもしれません。",
+        "options": [
+          "1. 降り",
+          "2. 降った",
+          "3. 降る",
+          "4. 降って"
+        ],
+        "correctAnswer": "3. 降る",
+        "explanationId": "Sebelum 「かもしれない」 untuk prediksi masa depan digunakan bentuk kamus 「降る」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 15,
+    "titleJa": "第15話 日本の大学",
+    "titleId": "Pelajaran 15: Universitas di Jepang",
+    "storyJa": "カルロスは、のり子といっしょにはじめて大学に行きました。学生たちが楽しそうに話しているのを見て、「みんな楽しそうです」「いつか大学生になりたいです」と思いました。",
+    "storyId": "Carlos pergi ke universitas untuk pertama kalinya bersama Noriko. Melihat para mahasiswa berbicara dengan gembira, ia berpikir, 'Semuanya terlihat senang', 'Suatu hari nanti aku ingin menjadi mahasiswa'.",
+    "patterns": [
+      {
+        "pattern": "～そう ＜様態＞",
+        "connection": "Vます形（ます） / いA（い） / なA（な） + そうだ・そうなN ※いい→よさそう / ～ない→～なさそう",
+        "meaningId": "Kelihatannya ~ / Tampaknya ~ (berdasarkan pengamatan visual/langsung)",
+        "explanationId": "Menyatakan kesan atau dugaan berdasarkan apa yang terlihat langsung oleh mata atau dirasakan secara langsung saat itu. Perhatian khusus: ①「いい」 berubah menjadi 「よさそうだ」, ②「ない」 berubah menjadi 「なさそうだ」, ③ Kata kerja 「います」 tidak memakai 「いそう」 melainkan 「～ているようだ」 atau ekspresi lain, ④ Jika menerangkan kata benda di belakangnya gunakan 「～そうなN」, dan jika menerangkan kata kerja gunakan 「～そうにV」.",
+        "examples": [
+          {
+            "ja": "みんな楽しそうです。",
+            "id": "Semuanya kelihatan senang."
+          },
+          {
+            "ja": "このケーキは、とてもおいしそうですね。",
+            "id": "Kue ini kelihatannya sangat enak ya."
+          },
+          {
+            "ja": "雨が降りそうだから、かさをもっていきましょう。",
+            "id": "Kelihatannya akan turun hujan, jadi mari bawa payung."
+          },
+          {
+            "ja": "このかばんは丈夫そうで、使いやすそうですね。",
+            "id": "Tas ini kelihatannya kuat dan mudah dipakai ya."
+          }
+        ]
+      },
+      {
+        "pattern": "［ぎもん詞］+ か",
+        "connection": "いつ・どこ・だれ・なに（なん） + か",
+        "meaningId": "Suatu saat / Di suatu tempat / Seseorang / Sesuatu (tidak tentu)",
+        "explanationId": "Menambahkan 「か」 setelah kata tanya (ぎもん詞) untuk menyatakan sesuatu yang tidak ditentukan atau tidak diketahui secara pasti. Contoh: 「いつか」 (kapan-kapan/suatu saat), 「どこか」 (di suatu tempat), 「だれか」 (seseorang), 「なにか」 (sesuatu). Partikel 「が」 dan 「を」 biasanya boleh dihilangkan setelahnya, tetapi partikel 「に」「へ」「で」 diletakkan setelah 「か」 (contoh: どこかへ行く).",
+        "examples": [
+          {
+            "ja": "いつか大学生になりたいです。",
+            "id": "Suatu saat nanti saya ingin menjadi mahasiswa."
+          },
+          {
+            "ja": "夏休みに、どこかへ旅行に行きたいです。",
+            "id": "Saat liburan musim panas, saya ingin pergi berwisata ke suatu tempat."
+          },
+          {
+            "ja": "のどがかわいたから、なにか飲みたいです。",
+            "id": "Karena haus, saya ingin minum sesuatu."
+          },
+          {
+            "ja": "部屋の中に、だれかいますか。",
+            "id": "Apakah ada seseorang di dalam kamar?"
+          }
+        ]
+      },
+      {
+        "pattern": "［ぎもん詞］+ でも",
+        "connection": "いつ・どこ・だれ・なん + でも",
+        "meaningId": "Kapan saja / Di mana saja / Siapa saja / Apa saja (semuanya oke)",
+        "explanationId": "Menambahkan 「でも」 setelah kata tanya untuk menyatakan bahwa tidak ada batasan atau pilihan tertentu — semuanya baik/boleh. Perhatikan: untuk 「なに」, bentuknya menjadi 「なんでも」 (bukan ×なにでも). Partikel 「に」「へ」「と」 diletakkan sebelum 「でも」 (contoh: どこにでも、だれとでも).",
+        "examples": [
+          {
+            "ja": "大学では、何でもしてみたいです。",
+            "id": "Di universitas, saya ingin mencoba melakukan apa saja."
+          },
+          {
+            "ja": "わからないことがあったら、いつでも聞いてください。",
+            "id": "Kalau ada hal yang tidak dimengerti, silakan bertanya kapan saja."
+          },
+          {
+            "ja": "この店の料理は、どれでもおいしいですよ。",
+            "id": "Masakan di toko ini, yang mana saja enak lho."
+          },
+          {
+            "ja": "その話は、だれでも知っています。",
+            "id": "Cerita itu, siapa saja tahu."
+          }
+        ]
+      },
+      {
+        "pattern": "～ようにする / ～ようにしている",
+        "connection": "Vじしょ形・Vない形 + ようにする・ようにしている",
+        "meaningId": "Berusaha untuk ~ / Membiasakan diri untuk ~",
+        "explanationId": "「～ようにする」 menyatakan usaha sadar atau keputusan untuk melakukan sesuatu (atau tidak melakukan sesuatu). 「～ようにしている」 menyatakan bahwa usaha tersebut terus dilakukan secara rutin sebagai kebiasaan sehari-hari.",
+        "examples": [
+          {
+            "ja": "毎日、漢字を覚えるようにします。",
+            "id": "Saya akan berusaha menghafal kanji setiap hari."
+          },
+          {
+            "ja": "体にいいから、毎日野菜を食べるようにしています。",
+            "id": "Karena baik untuk tubuh, saya membiasakan diri makan sayur setiap hari."
+          },
+          {
+            "ja": "遅刻しないようにしています。",
+            "id": "Saya berusaha/membiasakan diri agar tidak terlambat."
+          },
+          {
+            "ja": "寝る前に、少し日本語を読むようにしています。",
+            "id": "Sebelum tidur, saya membiasakan diri membaca bahasa Jepang sedikit."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "この本は絵が多くて、（　　）ですね。",
+        "options": [
+          "1. おもしろいそう",
+          "2. おもしろそう",
+          "3. おもしろくそう",
+          "4. おもしろそうな"
+        ],
+        "correctAnswer": "2. おもしろそう",
+        "explanationId": "Untuk kata sifat い sebelum 「そう」, huruf 「い」 dihilangkan sehingga menjadi 「おもしろそう」."
+      },
+      {
+        "promptJa": "夏休みには（　　）へ遊びに行きたいと思っています。",
+        "options": [
+          "1. どこでも",
+          "2. どこか",
+          "3. だれか",
+          "4. どれか"
+        ],
+        "correctAnswer": "2. どこか",
+        "explanationId": "Menyatakan tempat yang belum ditentukan ('ke suatu tempat'), sehingga menggunakan 「どこか」."
+      },
+      {
+        "promptJa": "食べすぎないように（　　）。",
+        "options": [
+          "1. しています",
+          "2. なります",
+          "3. なっています",
+          "4. みます"
+        ],
+        "correctAnswer": "1. しています",
+        "explanationId": "Pola kebiasaan berusaha untuk tidak makan berlebihan adalah 「～ないようにしています」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 16,
+    "titleJa": "第16話 アルバイトの面接",
+    "titleId": "Pelajaran 16: Wawancara Kerja Paruh Waktu",
+    "storyJa": "マリアは、いいアルバイトを探しています。お店の人が面接でマリアに「どんな仕事をするんですか」「夜まで働けますか」と質問しています。",
+    "storyId": "Maria sedang mencari pekerjaan paruh waktu yang bagus. Di wawancara, staf toko bertanya kepada Maria, 'Pekerjaan seperti apa yang akan dilakukan?', 'Apakah bisa bekerja sampai malam?'",
+    "patterns": [
+      {
+        "pattern": "～られる ＜かのう形＞",
+        "connection": "Vかのう形（G1: u→eru / G2: ru→rareru / G3: 来られる・できる）",
+        "meaningId": "Bisa ~ / Dapat ~ (kemampuan atau kondisi yang memungkinkan)",
+        "explanationId": "Bentuk potensial (可能形) kata kerja digunakan untuk menyatakan kemampuan seseorang atau kondisi/situasi yang memungkinkan sesuatu dilakukan. Partikel objek yang biasanya 「を」 sering berubah menjadi 「が」 pada bentuk potensial (contoh: 日本語が話せます). Catatan: 「する」 berubah menjadi 「できる」.",
+        "examples": [
+          {
+            "ja": "夜まで働けます。",
+            "id": "Saya bisa bekerja sampai malam."
+          },
+          {
+            "ja": "漢字が少しずつ読めるようになりました。",
+            "id": "Saya mulai bisa membaca kanji sedikit demi sedikit."
+          },
+          {
+            "ja": "ここではクレジットカードが使えますか。",
+            "id": "Apakah di sini bisa menggunakan kartu kredit?"
+          },
+          {
+            "ja": "あしたは都合が悪いので、行けません。",
+            "id": "Karena besok tidak ada waktu, saya tidak bisa pergi."
+          }
+        ]
+      },
+      {
+        "pattern": "～ことができる / ～ことができない",
+        "connection": "Vじしょ形 + ことができる・ことができない",
+        "meaningId": "Bisa ~ / Tidak bisa ~",
+        "explanationId": "Memiliki arti yang sama dengan bentuk potensial 「～られる」, yaitu menyatakan kemampuan atau kemungkinan melakukan suatu tindakan. Bentuk 「～ことができる」 terdengar sedikit lebih formal atau jelas dibandingkan bentuk potensial singkat. Untuk kata kerja yang sudah bermakna kemampuan (seperti わかる, 見える, 聞こえる), tidak menggunakan 「～ことができる」.",
+        "examples": [
+          {
+            "ja": "レジを打つことができます。",
+            "id": "Saya bisa mengoperasikan mesin kasir."
+          },
+          {
+            "ja": "自転車に乗ることができますか。",
+            "id": "Apakah Anda bisa naik sepeda?"
+          },
+          {
+            "ja": "ここで本を借りることができます。",
+            "id": "Di sini Anda dapat meminjam buku."
+          },
+          {
+            "ja": "まだ運転することができません。",
+            "id": "Saya masih belum bisa menyetir."
+          }
+        ]
+      },
+      {
+        "pattern": "～んです / ～んですか",
+        "connection": "V・いA（ふつう形） / なAな / Nな + んです・んですか",
+        "meaningId": "Menjelaskan alasan/situasi atau bertanya dengan nada ingin tahu lebih lanjut",
+        "explanationId": "「～んですか」 digunakan untuk menanyakan alasan, penjelasan, atau konfirmasi atas sesuatu yang dilihat/didengar pembicara. 「～んです」 digunakan untuk memberikan penjelasan atau alasan. Dalam bahasa tulis atau gaya formal digunakan 「～のです」. Perhatikan sambungan: kata sifat な dan kata benda memakai 「な」 sebelum 「んです」 (contoh: ひまなんです, 学生なんです).",
+        "examples": [
+          {
+            "ja": "どんな仕事をするんですか。",
+            "id": "Pekerjaan seperti apa yang dilakukan?"
+          },
+          {
+            "ja": "どうして遅れたんですか。―電車が止まったんです。",
+            "id": "Mengapa Anda terlambat? — Karena keretanya berhenti."
+          },
+          {
+            "ja": "日本語が上手ですね。どこで勉強したんですか。",
+            "id": "Bahasa Jepangnya pintar ya. Belajar di mana?"
+          },
+          {
+            "ja": "あしたテストがあるんです。",
+            "id": "Besok ada tes (sebagai penjelasan alasan)."
+          }
+        ]
+      },
+      {
+        "pattern": "～んですが、…",
+        "connection": "V・いA（ふつう形） / なAな / Nな + んですが（んだけど）",
+        "meaningId": "Pembuka topik sebelum bertanya, meminta tolong, atau mengajak",
+        "explanationId": "Digunakan sebagai kalimat pengantar (前置き) yang lembut sebelum menyampaikan permintaan, pertanyaan, saran, atau topik utama, agar pendengar memahami situasinya terlebih dahulu.",
+        "examples": [
+          {
+            "ja": "よくわからないんですが、もう一度教えていただけますか。",
+            "id": "Saya kurang mengerti, bisakah Anda mengajarkannya sekali lagi?"
+          },
+          {
+            "ja": "アルバイトを探しているんですが、いいところはありませんか。",
+            "id": "Saya sedang mencari kerja paruh waktu, apakah ada tempat yang bagus?"
+          },
+          {
+            "ja": "ちょっと聞きたいことがあるんですが、今いいですか。",
+            "id": "Ada hal yang ingin saya tanyakan sebentar, apakah sekarang boleh?"
+          },
+          {
+            "ja": "来週パーティーをするんですが、いっしょに行きませんか。",
+            "id": "Minggu depan akan ada pesta, mau pergi bersama?"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "わたしはピアノを（　　）ことができます。",
+        "options": [
+          "1. ひき",
+          "2. ひいて",
+          "3. ひいた",
+          "4. ひく"
+        ],
+        "correctAnswer": "4. ひく",
+        "explanationId": "Pola 「～ことができます」 selalu didahului kata kerja bentuk kamus (辞書形), yaitu 「ひく」."
+      },
+      {
+        "promptJa": "どうしたんですか。元気がない（　　）。",
+        "options": [
+          "1. です",
+          "2. んです",
+          "3. ます",
+          "4. だ"
+        ],
+        "correctAnswer": "2. んです",
+        "explanationId": "Untuk merespons pertanyaan 「どうしたんですか」 dengan menjelaskan kondisi/alasan, digunakan 「～んです」."
+      },
+      {
+        "promptJa": "すみません、駅へ（　　）んですが、どちらですか。",
+        "options": [
+          "1. 行く",
+          "2. 行き",
+          "3. 行って",
+          "4. 行きた"
+        ],
+        "correctAnswer": "1. 行く",
+        "explanationId": "Kalimat pengantar 「～んですが」 menggunakan bentuk biasa, di sini bentuk kamus 「行く」 (atau 「行きたい」)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 17,
+    "titleJa": "第17話 電話",
+    "titleId": "Pelajaran 17: Telepon",
+    "storyJa": "マリアは会社に電話をかけました。ところが、話したい人がいませんでした。マリアは「あとでもう一度かけてみます」と言い、相手の人が「今は会議中なんだ」「3時に戻るんですって」と話しています。",
+    "storyId": "Maria menelepon ke perusahaan. Namun, orang yang ingin diajak bicara tidak ada. Maria berkata, 'Nanti akan saya coba telepon sekali lagi', sementara lawan bicaranya menjelaskan, 'Oh, sekarang sedang rapat ya', 'Katanya akan kembali jam 3'.",
+    "patterns": [
+      {
+        "pattern": "～てみる",
+        "connection": "Vて形 + みる",
+        "meaningId": "Mencoba melakukan ~",
+        "explanationId": "Menyatakan mencoba melakukan suatu tindakan untuk mengetahui hasilnya atau merasakannya. Jangan tertukar dengan bentuk kamus + みる; harus selalu menggunakan bentuk て (て形).",
+        "examples": [
+          {
+            "ja": "あとでもう一度電話をかけてみます。",
+            "id": "Nanti saya akan coba menelepon sekali lagi."
+          },
+          {
+            "ja": "日本の料理を作ってみました。",
+            "id": "Saya sudah mencoba membuat masakan Jepang."
+          },
+          {
+            "ja": "このくつをはいてみてもいいですか。",
+            "id": "Bolehkah saya mencoba memakai sepatu ini?"
+          },
+          {
+            "ja": "わからないけれど、考えてみます。",
+            "id": "Saya tidak tahu, tetapi saya akan coba memikirkannya."
+          }
+        ]
+      },
+      {
+        "pattern": "～んですか ＜きもち・かくにん＞",
+        "connection": "V・いA（ふつう形） / なAな / Nな + んですか",
+        "meaningId": "Oh, apakah begitu? / Benarkah ~? (konfirmasi & perasaan kaget/penasaran)",
+        "explanationId": "Selain menanyakan alasan (seperti di Pelajaran 16), 「～んですか」 juga digunakan saat pembicara ingin mengonfirmasi sesuatu yang baru saja dilihat atau didengar dengan nuansa terkejut, heran, atau tertarik.",
+        "examples": [
+          {
+            "ja": "えっ、今、会議中なんですか。",
+            "id": "Eh, apakah sekarang sedang rapat?"
+          },
+          {
+            "ja": "きょうは帰るんですか。まだ仕事が残っていますよ。",
+            "id": "Apakah hari ini Anda pulang? Pekerjaannya masih tersisa lho."
+          },
+          {
+            "ja": "あの人、日本の歌手なんですか。",
+            "id": "Apakah orang itu penyanyi Jepang?"
+          },
+          {
+            "ja": "もうすぐ国へ帰るんですか。さびしくなりますね。",
+            "id": "Apakah sebentar lagi Anda akan pulang ke negara asal? Jadi sepi ya."
+          }
+        ]
+      },
+      {
+        "pattern": "～んだ ＜はっけん・なっとく＞",
+        "connection": "V・いA（ふつう形） / なAな / Nな + んだ",
+        "meaningId": "Oh, ternyata begitu ya! (menyadari/memahami sesuatu)",
+        "explanationId": "Digunakan ketika pembicara baru saja menyadari, menemukan, atau akhirnya mengerti (納得) alasan di balik suatu situasi. Sering diawali dengan 「ああ、そうか」「なるほど」.",
+        "examples": [
+          {
+            "ja": "ああ、きょうは休みだったんだ。",
+            "id": "Oh, ternyata hari ini libur ya."
+          },
+          {
+            "ja": "だから、人が少なかったんだ。",
+            "id": "Pantas saja orangnya sedikit."
+          },
+          {
+            "ja": "この漢字、こう読むんだ。",
+            "id": "Oh, kanji ini dibacanya begini ya."
+          },
+          {
+            "ja": "へえ、あそこに新しい店ができたんだ。",
+            "id": "Wah, ternyata di sana ada toko baru ya."
+          }
+        ]
+      },
+      {
+        "pattern": "～んですって",
+        "connection": "V・いA・なAだ・Nだ（ふつう形） + んですって",
+        "meaningId": "Katanya ~ (menyampaikan informasi yang didengar dari orang lain dalam percakapan santai)",
+        "explanationId": "Digunakan dalam percakapan santai/akrab untuk menyampaikan kabar atau informasi yang didengar dari orang lain ('Katanya sih ~'). Perhatikan: berbeda dengan 「～んです」, sebelum 「んですって」 kata sifat な dan kata benda tetap memakai 「だ」 (atau bisa juga tanpa だ dalam percakapan, namun pola buku menekankan bentuk biasa + んですって, mirip dengan 「～そうだ」 versi kasual).",
+        "examples": [
+          {
+            "ja": "課長は3時に戻るんですって。",
+            "id": "Katanya kepala bagian akan kembali jam 3."
+          },
+          {
+            "ja": "あしたは雪が降るんですって。",
+            "id": "Katanya besok akan turun salju."
+          },
+          {
+            "ja": "田中さん、来月結婚するんですって。",
+            "id": "Katanya Tanaka akan menikah bulan depan."
+          },
+          {
+            "ja": "あの映画、すごくおもしろいんですって。",
+            "id": "Katanya film itu sangat menarik lho."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "おいしそうだから、ちょっと食べて（　　）。",
+        "options": [
+          "1. います",
+          "2. きます",
+          "3. おきます",
+          "4. みます"
+        ],
+        "correctAnswer": "4. みます",
+        "explanationId": "Untuk menyatakan 'mencoba makan sedikit', digunakan pola 「Vて形 + みます」 yaitu 「食べてみます」."
+      },
+      {
+        "promptJa": "あ、きのうのテスト、100点だった（　　）。すごいね。",
+        "options": [
+          "1. んだ",
+          "2. そう",
+          "3. はず",
+          "4. ばかり"
+        ],
+        "correctAnswer": "1. んだ",
+        "explanationId": "Menunjukkan rasa kaget dan baru tahu/menyadari ('Oh, ternyata dapat nilai 100 ya!'), menggunakan 「～んだ」."
+      },
+      {
+        "promptJa": "ねえ、あしたから新しい先生が来る（　　）。",
+        "options": [
+          "1. んですって",
+          "2. ようです",
+          "3. はずです",
+          "4. んです"
+        ],
+        "correctAnswer": "1. んですって",
+        "explanationId": "Menyampaikan kabar dari orang lain kepada teman dalam percakapan akrab menggunakan 「～んですって」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 18,
+    "titleJa": "第18話 ひっこし",
+    "titleId": "Pelajaran 18: Pindahan Rumah",
+    "storyJa": "カルロスは、来月ひっこしをする予定です。友だちとアパートについて「にもつはもうかたづけておいた？」「まだ箱ばかりだよ」「机しか置いていないんだ」と話しています。",
+    "storyId": "Carlos berencana pindah rumah bulan depan. Ia berbicara dengan temannya tentang apartemen, 'Apakah barang-barangnya sudah dibereskan sebelumnya?', 'Masih penuh kotak kardus saja nih', 'Baru meja saja yang diletakkan'.",
+    "patterns": [
+      {
+        "pattern": "～ておく",
+        "connection": "Vて形 + おく",
+        "meaningId": "Melakukan ~ terlebih dahulu (sebagai persiapan) / Membiarkan tetap dalam keadaan ~",
+        "explanationId": "Memiliki dua fungsi utama: (1) Melakukan suatu tindakan terlebih dahulu sebagai persiapan untuk hal berikutnya (contoh: 予約しておく), dan (2) Membiarkan suatu keadaan tetap seperti itu untuk sementara (contoh: 電気をつけておく). Dalam percakapan sehari-hari sering disingkat menjadi 「～とく」 (contoh: 買っておく → 買っとく).",
+        "examples": [
+          {
+            "ja": "ひっこしの前に、にもつをかたづけておきます。",
+            "id": "Sebelum pindah, saya membereskan barang terlebih dahulu."
+          },
+          {
+            "ja": "あしたの会議の資料をコピーしておきました。",
+            "id": "Saya sudah memfotokopi materi rapat besok terlebih dahulu."
+          },
+          {
+            "ja": "暑いから、窓を開けておいてください。",
+            "id": "Karena panas, tolong biarkan jendelanya terbuka."
+          },
+          {
+            "ja": "旅行に行く前に、ホテルを予約しておきます。",
+            "id": "Sebelum pergi berwisata, saya memesan hotel terlebih dahulu."
+          }
+        ]
+      },
+      {
+        "pattern": "～てある",
+        "connection": "V（たどうし）て形 + ある",
+        "meaningId": "Sudah dalam keadaan ~ (hasil tindakan yang dilakukan seseorang dengan sengaja)",
+        "explanationId": "Menyatakan keadaan suatu benda sebagai hasil dari tindakan yang telah dilakukan oleh seseorang sebelumnya (biasanya ada tujuannya). Kata kerja yang digunakan adalah kata kerja transitif (他動詞), dan objek yang biasanya memakai partikel 「を」 berubah menjadi 「が」 (contoh: 机の上に花が飾ってある).",
+        "examples": [
+          {
+            "ja": "部屋に机が置いてあります。",
+            "id": "Di kamar sudah diletakkan meja."
+          },
+          {
+            "ja": "壁にカレンダーがかけてあります。",
+            "id": "Di dinding sudah digantung kalender."
+          },
+          {
+            "ja": "黒板に漢字が書いてあります。",
+            "id": "Di papan tulis sudah tertulis kanji."
+          },
+          {
+            "ja": "ビールは冷蔵庫に冷やしてあります。",
+            "id": "Bir sudah didinginkan di dalam kulkas."
+          }
+        ]
+      },
+      {
+        "pattern": "～ばかり",
+        "connection": "N + ばかり / Vて形 + ばかりいる",
+        "meaningId": "Hanya ~ saja / Melulu ~ (terlalu banyak hal yang sama)",
+        "explanationId": "「N + ばかり」 menyatakan bahwa isinya hanya hal itu saja atau melulu hal itu (sering bernuansa negatif/keluhan). 「Vて形 + ばかりいる」 menyatakan seseorang terus-menerus melakukan tindakan yang sama saja (contoh: 遊んでばかりいる = main melulu). Berbeda dengan 「～たばかり」 di Pelajaran 12 yang artinya 'baru saja'.",
+        "examples": [
+          {
+            "ja": "部屋の中は、まだ箱ばかりです。",
+            "id": "Di dalam kamar masih penuh kotak kardus saja."
+          },
+          {
+            "ja": "子どもは甘いものばかり食べています。",
+            "id": "Anak-anak makan makanan manis melulu."
+          },
+          {
+            "ja": "彼は毎日ゲームをしてばかりいます。",
+            "id": "Dia setiap hari bermain game melulu."
+          },
+          {
+            "ja": "最近、雨ばかり降っていますね。",
+            "id": "Akhir-akhir ini hujan turun terus ya."
+          }
+        ]
+      },
+      {
+        "pattern": "～しか～ない",
+        "connection": "N + しか + Vない形",
+        "meaningId": "Hanya ~ saja (menekankan jumlahnya sedikit/kurang dari harapan)",
+        "explanationId": "Digunakan bersama kata kerja bentuk negatif (～ない) untuk menyatakan 'hanya ~', dengan nuansa bahwa jumlah atau pilihannya terasa sedikit atau kurang. Berbeda dengan 「だけ」 yang bisa dipakai dalam kalimat positif dan bersifat netral, 「しか」 wajib diikuti bentuk negatif dan menekankan rasa sedikit. Partikel 「が」 dan 「を」 dihilangkan sebelum 「しか」.",
+        "examples": [
+          {
+            "ja": "部屋には机しか置いていません。",
+            "id": "Di kamar hanya diletakkan meja saja."
+          },
+          {
+            "ja": "財布に1000円しかありません。",
+            "id": "Di dompet hanya ada 1000 yen saja."
+          },
+          {
+            "ja": "ひらがなしか読めません。",
+            "id": "Hanya bisa membaca hiragana saja."
+          },
+          {
+            "ja": "時間がないので、パンしか食べられませんでした。",
+            "id": "Karena tidak ada waktu, hanya bisa makan roti saja."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "友だちが来る前に、部屋をそうじして（　　）。",
+        "options": [
+          "1. います",
+          "2. あります",
+          "3. おきます",
+          "4. みます"
+        ],
+        "correctAnswer": "3. おきます",
+        "explanationId": "Membersihkan kamar sebagai persiapan sebelum teman datang menggunakan pola 「～ておきます」."
+      },
+      {
+        "promptJa": "テーブルの上に、おさらが（　　）あります。",
+        "options": [
+          "1. ならべて",
+          "2. ならんで",
+          "3. ならぶ",
+          "4. ならべ"
+        ],
+        "correctAnswer": "1. ならべて",
+        "explanationId": "Pola 「～てあります」 menggunakan kata kerja transitif (他動詞) bentuk て, yaitu 「ならべて」 (menyusun/menata)."
+      },
+      {
+        "promptJa": "きょうは時間がなくて、コーヒー（　　）飲めませんでした。",
+        "options": [
+          "1. だけ",
+          "2. ばかり",
+          "3. しか",
+          "4. ほど"
+        ],
+        "correctAnswer": "3. しか",
+        "explanationId": "Karena kalimatnya berbentuk negatif (飲めませんでした) dan bermakna 'hanya bisa minum kopi saja', maka digunakan 「しか」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 19,
+    "titleJa": "第19話 デパートで",
+    "titleId": "Pelajaran 19: Di Department Store",
+    "storyJa": "マリアは友だちといっしょにデパートで買い物をしています。店員と話をしながら、「このくつは大きすぎます」「歩きやすそうですね」「もう少し小さくしてください」などと話しています。",
+    "storyId": "Maria sedang berbelanja di department store bersama temannya. Sambil berbicara dengan pelayan toko, mereka berkata, 'Sepatu ini terlalu besar', 'Kelihatannya mudah dipakai berjalan ya', 'Tolong buat sedikit lebih kecil'.",
+    "patterns": [
+      {
+        "pattern": "～すぎる",
+        "connection": "Vます形（ます） / いA（い） / なA（な） + すぎる",
+        "meaningId": "Terlalu ~ (melebihi batas wajar)",
+        "explanationId": "Menyatakan bahwa suatu tindakan atau keadaan melewati batas yang wajar atau diharapkan (biasanya bernuansa negatif/kurang baik). Perhatikan: kata sifat 「いい」 menjadi 「よすぎる」, dan 「ない」 menjadi 「なさすぎる」. Setelah digabung dengan 「すぎる」, kata tersebut berubah sifat menjadi kata kerja grup 2 (～すぎます, ～すぎた).",
+        "examples": [
+          {
+            "ja": "このくつは大きすぎます。",
+            "id": "Sepatu ini terlalu besar."
+          },
+          {
+            "ja": "きのう、お酒を飲みすぎてしまいました。",
+            "id": "Kemarin saya telanjur minum alkohol terlalu banyak."
+          },
+          {
+            "ja": "この部屋は静かすぎて、ちょっとさびしいです。",
+            "id": "Kamar ini terlalu sepi sehingga agak kesepian."
+          },
+          {
+            "ja": "問題がむずかしすぎて、ぜんぜんわかりません。",
+            "id": "Soalnya terlalu sulit sehingga sama sekali tidak mengerti."
+          }
+        ]
+      },
+      {
+        "pattern": "～やすい / ～にくい",
+        "connection": "Vます形（ます） + やすい・にくい",
+        "meaningId": "Mudah untuk ~ / Sulit untuk ~",
+        "explanationId": "「～やすい」 menyatakan bahwa suatu hal mudah dilakukan atau sifatnya mudah terjadi. 「～にくい」 menyatakan bahwa suatu hal sulit dilakukan atau susah terjadi. Setelah digabung dengan 「やすい／にくい」, kata tersebut berubah sifat menjadi kata sifat い.",
+        "examples": [
+          {
+            "ja": "このくつは軽くて、歩きやすいです。",
+            "id": "Sepatu ini ringan dan mudah dipakai berjalan."
+          },
+          {
+            "ja": "このペンはとても書きにくいです。",
+            "id": "Pena ini sangat sulit dipakai menulis."
+          },
+          {
+            "ja": "先生の日本語はわかりやすくて、いいです。",
+            "id": "Bahasa Jepang guru mudah dimengerti dan bagus."
+          },
+          {
+            "ja": "漢字は覚えにくいですね。",
+            "id": "Kanji sulit dihafalkan ya."
+          }
+        ]
+      },
+      {
+        "pattern": "～くする / ～にする",
+        "connection": "いA（い→く） + する / なA（な） + にする / N + にする",
+        "meaningId": "Membuat menjadi ~ / Mengubah menjadi ~",
+        "explanationId": "Menyatakan perubahan suatu keadaan yang dilakukan secara sengaja oleh seseorang (berbeda dengan 「～くなる／～になる」 yang perubahannya terjadi secara alami atau tanpa menonjolkan pelaku). Contoh: 部屋をきれいにする (membersihkan kamar), テレビの音を小さくする (mengecilkan suara TV).",
+        "examples": [
+          {
+            "ja": "すそをもう少し短くしてください。",
+            "id": "Tolong buat bagian bawah celana/roknya sedikit lebih pendek."
+          },
+          {
+            "ja": "部屋をきれいにしました。",
+            "id": "Saya membuat kamarnya menjadi bersih (membersihkan kamar)."
+          },
+          {
+            "ja": "テレビの音を大きくします。",
+            "id": "Saya membesarkan suara TV."
+          },
+          {
+            "ja": "部屋を明るくするために、大きい窓にしました。",
+            "id": "Agar kamar menjadi terang, saya memilih/membuat jendela yang besar."
+          }
+        ]
+      },
+      {
+        "pattern": "～がる",
+        "connection": "いA（い） / なA（な） / Vたい（い） + がる",
+        "meaningId": "Kelihatannya ingin ~ / Menunjukkan perasaan ~ (untuk orang ketiga)",
+        "explanationId": "Dalam bahasa Jepang, kata sifat perasaan (うれしい, かなしい, こわい, さびしい) dan bentuk keinginan (～たい) biasanya hanya digunakan untuk pembicara sendiri. Jika membicarakan perasaan atau keinginan orang ketiga (dia/mereka), digunakan 「～がる」 atau 「～がっている」 berdasarkan tingkah laku yang terlihat.",
+        "examples": [
+          {
+            "ja": "妹は新しいくつをほしがっています。",
+            "id": "Adik perempuan saya terlihat menginginkan sepatu baru."
+          },
+          {
+            "ja": "子どもが暗い部屋をこわがっています。",
+            "id": "Anak-anak terlihat takut pada kamar yang gelap."
+          },
+          {
+            "ja": "カルロスさんは日本へ行きたがっています。",
+            "id": "Carlos terlihat ingin pergi ke Jepang."
+          },
+          {
+            "ja": "彼は合格して、とてもうれしがっていました。",
+            "id": "Dia terlihat sangat senang karena lulus."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "このスープは（　　）て、飲めません。",
+        "options": [
+          "1. あついすぎ",
+          "2. あつすぎ",
+          "3. あつすぎる",
+          "4. あつくすぎ"
+        ],
+        "correctAnswer": "2. あつすぎ",
+        "explanationId": "Untuk kata sifat い sebelum 「すぎる」, huruf 「い」 dihilangkan: 「あつい」 → 「あつすぎる」. Karena diikuti 「て」, menjadi 「あつすぎて」."
+      },
+      {
+        "promptJa": "文字が小さくて、（　　）です。",
+        "options": [
+          "1. 読みやすい",
+          "2. 読むやすい",
+          "3. 読むにくい",
+          "4. 読みにくい"
+        ],
+        "correctAnswer": "4. 読みにくい",
+        "explanationId": "Karena hurufnya kecil sehingga sulit dibaca, digunakan 「Vます形 + にくい」 yaitu 「読みにくい」."
+      },
+      {
+        "promptJa": "弟は犬を（　　）います。",
+        "options": [
+          "1. ほしい",
+          "2. ほしく",
+          "3. ほしがって",
+          "4. ほしがり"
+        ],
+        "correctAnswer": "3. ほしがって",
+        "explanationId": "Membicarakan keinginan orang ketiga (adik laki-laki) menggunakan 「ほしがっている」 (bentuk て + います)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 20,
+    "titleJa": "第20話 図書館で",
+    "titleId": "Pelajaran 20: Di Perpustakaan",
+    "storyJa": "カルロスとマリアは、図書館へ来ました。図書館の人に「この本を借りたいんですが」「こちらにお名前をお書きください」など、ていねいなことば（けいご）を使って話しています。",
+    "storyId": "Carlos dan Maria datang ke perpustakaan. Mereka berbicara dengan petugas perpustakaan menggunakan bahasa yang sopan (keigo), seperti 'Saya ingin meminjam buku ini', 'Silakan tulis nama Anda di sebelah sini'.",
+    "patterns": [
+      {
+        "pattern": "そんけい語（尊敬語）",
+        "connection": "お + Vます形 + になる / Vられる / 特別なことば（いらっしゃる・おっしゃる・ご覧になる・召し上がる 等）",
+        "meaningId": "Bahasa hormat untuk meninggikan tindakan lawan bicara atau orang yang dihormati",
+        "explanationId": "Digunakan ketika membicarakan tindakan atasan, guru, pelanggan, atau orang yang dihormati. Ada 3 cara: (1) 「お + Vます形 + になる」 (contoh: お読みになる), (2) Bentuk pasif/hormat 「Vられる」 (contoh: 読まれる), dan (3) Kata kerja khusus seperti 「いらっしゃる」(行く・来る・いる), 「おっしゃる」(言う), 「ご覧になる」(見る), 「召し上がる」(食べる・飲む), 「なさる」(する).",
+        "examples": [
+          {
+            "ja": "先生はもうお帰りになりました。",
+            "id": "Guru sudah pulang."
+          },
+          {
+            "ja": "田中先生は、あした学校にいらっしゃいますか。",
+            "id": "Apakah Pak Guru Tanaka besok datang ke sekolah?"
+          },
+          {
+            "ja": "社長はコーヒーを召し上がりますか。",
+            "id": "Apakah direktur minum kopi?"
+          },
+          {
+            "ja": "この本はもうご覧になりましたか。",
+            "id": "Apakah Anda sudah melihat/membaca buku ini?"
+          }
+        ]
+      },
+      {
+        "pattern": "けんじょう語（謙譲語）",
+        "connection": "お + Vます形 + する / ご + N（漢語） + する / 特別なことば（まいる・おる・いたす・申す・拝見する・いただく 等）",
+        "meaningId": "Bahasa merendah untuk merendahkan tindakan diri sendiri demi menghormati lawan bicara",
+        "explanationId": "Digunakan saat pembicara membicarakan tindakannya sendiri yang ditujukan kepada orang yang dihormati. Ada pola 「お + Vます形 + する」 (contoh: お持ちします = saya bawakan), 「ご + N + する」 (contoh: ご案内します), serta kata kerja khusus seperti 「まいる」(行く・来る), 「おる」(いる), 「いたす」(する), 「申す」(言う), 「拝見する」(見る), 「いただく」(もらう・食べる・飲む).",
+        "examples": [
+          {
+            "ja": "重そうですね。私がお持ちしましょうか。",
+            "id": "Kelihatannya berat ya. Bagaimana kalau saya bawakan?"
+          },
+          {
+            "ja": "山田と申します。よろしくお願いします。",
+            "id": "Nama saya Yamada. Mohon bantuannya."
+          },
+          {
+            "ja": "先生が書いた本を拝見しました。",
+            "id": "Saya telah membaca buku yang ditulis oleh guru."
+          },
+          {
+            "ja": "あした、先生の家へまいります。",
+            "id": "Besok saya akan datang ke rumah guru."
+          }
+        ]
+      },
+      {
+        "pattern": "ていねい語（丁寧語）",
+        "connection": "～でございます / ～まいります / ～おります / ～いたします",
+        "meaningId": "Bahasa sopan yang memperhalus ucapan secara umum kepada pendengar",
+        "explanationId": "Digunakan untuk membuat kalimat terdengar lebih sopan dan halus terhadap pendengar (sering digunakan di toko, hotel, kantor, atau pengumuman). Contoh: 「です」 menjadi 「でございます」, 「ある」 menjadi 「ございます」, 「いる」 menjadi 「おります」, 「する」 menjadi 「いたします」.",
+        "examples": [
+          {
+            "ja": "こちらが図書館のカードでございます。",
+            "id": "Ini adalah kartu perpustakaannya."
+          },
+          {
+            "ja": "お電話ありがとうございます。さくら図書館でございます。",
+            "id": "Terima kasih telah menelepon. Ini dengan Perpustakaan Sakura."
+          },
+          {
+            "ja": "トイレは2階にございます。",
+            "id": "Toilet berada di lantai 2."
+          },
+          {
+            "ja": "ただいま、会議中でございます。",
+            "id": "Saat ini sedang rapat."
+          }
+        ]
+      },
+      {
+        "pattern": "お + Vます形 + ください",
+        "connection": "お + Vます形（ます） + ください / ご + N（漢語） + ください",
+        "meaningId": "Silakan ~ / Mohon ~ (permintaan yang sangat sopan)",
+        "explanationId": "Bentuk yang lebih sopan dan halus dari 「～てください」. Digunakan saat meminta pelanggan, tamu, atau orang yang dihormati untuk melakukan sesuatu (misalnya di papan pengumuman, resepsionis, atau toko). Untuk kata benda berakhiran する (漢語), gunakan 「ご + N + ください」 (contoh: ご利用ください, ご記入ください).",
+        "examples": [
+          {
+            "ja": "こちらにお名前をお書きください。",
+            "id": "Silakan tulis nama Anda di sebelah sini."
+          },
+          {
+            "ja": "どうぞ、こちらにお座りください。",
+            "id": "Silakan duduk di sebelah sini."
+          },
+          {
+            "ja": "返却ボックスをご利用ください。",
+            "id": "Silakan gunakan kotak pengembalian."
+          },
+          {
+            "ja": "少しお待ちください。",
+            "id": "Mohon tunggu sebentar."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "先生はいつも何時に（　　）か。",
+        "options": [
+          "1. お帰りします",
+          "2. お帰りになります",
+          "3. 帰られます",
+          "4. 帰ります"
+        ],
+        "correctAnswer": "2. お帰りになります",
+        "explanationId": "Menanyakan tindakan guru menggunakan bahasa hormat (尊敬語) 「お + Vます形 + になります」 yaitu 「お帰りになります」."
+      },
+      {
+        "promptJa": "お荷物が重そうですね。私が（　　）。",
+        "options": [
+          "1. お持ちになります",
+          "2. 持たれます",
+          "3. 持ちいただきます",
+          "4. お持ちします"
+        ],
+        "correctAnswer": "4. お持ちします",
+        "explanationId": "Membicarakan tindakan diri sendiri untuk membantu orang lain menggunakan bahasa merendah (謙譲語) 「お + Vます形 + します」."
+      },
+      {
+        "promptJa": "すみませんが、もうすぐ閉館の時間ですので、またあした（　　）。",
+        "options": [
+          "1. お越しください",
+          "2. お越しします",
+          "3. いらっしゃいます",
+          "4. おいでになります"
+        ],
+        "correctAnswer": "1. お越しください",
+        "explanationId": "Meminta pengunjung/pelanggan dengan sopan untuk datang kembali besok menggunakan 「お + Vます形 + ください」 (お越しください = silakan datang)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 21,
+    "titleJa": "第21話 日記",
+    "titleId": "Pelajaran 21: Buku Harian",
+    "storyJa": "マリアが日記を書いています。「きょうは寒かった。駅に着いたら、雨が降っていた。かさがなくても、走って帰った。でも、ぬれてしまった。」と一日の出来事を書いています。",
+    "storyId": "Maria sedang menulis buku harian. Ia menuliskan kejadian hari ini: 'Hari ini dingin. Ketika tiba di stasiun, hujan turun. Meskipun tidak ada payung, aku berlari pulang. Tetapi, akhirnya basah kuyup.'",
+    "patterns": [
+      {
+        "pattern": "～たら、… ＜じょうけん＞",
+        "connection": "Vた形 + ら / いAかった + ら / なAだった + ら / Nだった + ら",
+        "meaningId": "Kalau ~, maka ... (syarat/kondisi)",
+        "explanationId": "Menyatakan syarat atau kondisi ('Jika/kalau ~ terjadi, maka akan melakukan ...'). Berbeda dengan 「～と」 di Pelajaran 13, pada 「～たら、…」 klausa belakangnya boleh berisi ajakan, perintah, permintaan, atau keinginan pembicara (contoh: 時間があったら、映画を見たいです).",
+        "examples": [
+          {
+            "ja": "雨が降ったら、出かけません。",
+            "id": "Kalau hujan turun, saya tidak akan pergi keluar."
+          },
+          {
+            "ja": "安かったら、買います。",
+            "id": "Kalau murah, saya akan membelinya."
+          },
+          {
+            "ja": "ひまだったら、遊びに来てください。",
+            "id": "Kalau senggang, silakan datang bermain."
+          },
+          {
+            "ja": "日本へ来たら、連絡してください。",
+            "id": "Kalau sudah datang ke Jepang, tolong hubungi saya."
+          }
+        ]
+      },
+      {
+        "pattern": "～たら、… ＜とき・きっかけ＞",
+        "connection": "Vた形 + ら",
+        "meaningId": "Ketika ~ / Setelah ~, ternyata ... (kejadian di masa lampau)",
+        "explanationId": "Ketika klausa belakang berbentuk lampau (た形), 「～たら」 menyatakan bahwa setelah tindakan pertama selesai atau terjadi, ditemukan suatu fakta atau kejadian lain yang tidak terduga atau langsung menyusul (bukan syarat lagi, melainkan 'ketika/begitu ~, ternyata ...').",
+        "examples": [
+          {
+            "ja": "駅に着いたら、雨が降っていました。",
+            "id": "Ketika tiba di stasiun, ternyata hujan sedang turun."
+          },
+          {
+            "ja": "朝起きたら、雪が降っていました。",
+            "id": "Ketika bangun pagi, ternyata salju sedang turun."
+          },
+          {
+            "ja": "窓を開けたら、きれいな山が見えました。",
+            "id": "Ketika membuka jendela, terlihat gunung yang indah."
+          },
+          {
+            "ja": "友だちに電話したら、もう寝ていました。",
+            "id": "Ketika menelepon teman, ternyata dia sudah tidur."
+          }
+        ]
+      },
+      {
+        "pattern": "～ても、…",
+        "connection": "Vて形 + も / いA（い→くて） + も / なAで + も / Nで + も",
+        "meaningId": "Meskipun ~ / Walaupun ~",
+        "explanationId": "Menyatakan bahwa meskipun syarat atau kondisi pertama terjadi, hasil pada klausa kedua tetap terjadi atau tidak terpengaruh. Untuk kata benda dan kata sifat な, sambungannya menggunakan 「でも」 (contoh: 雨でも, 日曜日でも).",
+        "examples": [
+          {
+            "ja": "かさがなくても、走って帰りました。",
+            "id": "Meskipun tidak ada payung, saya berlari pulang."
+          },
+          {
+            "ja": "雨が降っても、試合はあります。",
+            "id": "Meskipun hujan turun, pertandingannya tetap ada."
+          },
+          {
+            "ja": "高くても、いいものなら買います。",
+            "id": "Meskipun mahal, kalau barangnya bagus saya akan beli."
+          },
+          {
+            "ja": "日曜日でも、仕事に行きます。",
+            "id": "Meskipun hari Minggu, saya pergi bekerja."
+          }
+        ]
+      },
+      {
+        "pattern": "～てしまう",
+        "connection": "Vて形 + しまう",
+        "meaningId": "Sudah selesai ~ / Telanjur ~ (penyesalan atau penyelesaian tuntas)",
+        "explanationId": "Memiliki dua makna: (1) Menyatakan bahwa suatu tindakan telah selesai dilakukan sepenuhnya/tuntas (contoh: 本を読んでしまった = sudah selesai membaca buku), dan (2) Menyatakan rasa penyesalan atau kekecewaan karena hal yang tidak diinginkan telanjur terjadi (contoh: 財布を忘れてしまった = telanjur lupa membawa dompet). Dalam percakapan santai sering disingkat menjadi 「～ちゃう／～じゃう」.",
+        "examples": [
+          {
+            "ja": "雨にぬれてしまいました。",
+            "id": "Saya telanjur basah kehujanan."
+          },
+          {
+            "ja": "電車の中に、かさを忘れてしまいました。",
+            "id": "Saya telanjur melupakan payung di dalam kereta."
+          },
+          {
+            "ja": "この本は、きのう全部読んでしまいました。",
+            "id": "Buku ini kemarin sudah selesai saya baca semuanya."
+          },
+          {
+            "ja": "ケーキを全部食べてしまいました。",
+            "id": "Kuenya sudah habis saya makan semuanya."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "あしたいい（　　）、ピクニックに行きましょう。",
+        "options": [
+          "1. 天気なら",
+          "2. 天気と",
+          "3. 天気だったら",
+          "4. 天気ても"
+        ],
+        "correctAnswer": "3. 天気だったら",
+        "explanationId": "Untuk ajakan (～ましょう) dengan syarat kata benda (天気), digunakan 「N + だったら」 yaitu 「天気だったら」."
+      },
+      {
+        "promptJa": "どんなに（　　）、あきらめないでください。",
+        "options": [
+          "1. むずかしくて",
+          "2. むずかしくても",
+          "3. むずかしいでも",
+          "4. むずかしかったら"
+        ],
+        "correctAnswer": "2. むずかしくても",
+        "explanationId": "Menyatakan 'meskipun sesulit apa pun', menggunakan kata sifat い bentuk 「～くても」 yaitu 「むずかしくても」."
+      },
+      {
+        "promptJa": "宿題はきのうのうちに全部やって（　　）。",
+        "options": [
+          "1. みました",
+          "2. おきました",
+          "3. しまいました",
+          "4. ありました"
+        ],
+        "correctAnswer": "3. しまいました",
+        "explanationId": "Menyatakan pekerjaan rumah sudah diselesaikan seluruhnya sejak kemarin menggunakan 「～てしまいました」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 22,
+    "titleJa": "第22話 映画館へ",
+    "titleId": "Pelajaran 22: Pergi ke Bioskop",
+    "storyJa": "カルロスとのり子は、映画館へ行く約束をしました。「音楽を聞きながら、歩いています」「映画を見る前に、ご飯を食べましょう」「映画を見たあとで、お茶を飲みませんか」と話しています。",
+    "storyId": "Carlos dan Noriko berjanji pergi ke bioskop. Mereka berkata, 'Berjalan sambil mendengarkan musik', 'Sebelum menonton film, mari kita makan dulu', 'Setelah menonton film, bagaimana kalau kita minum teh?'",
+    "patterns": [
+      {
+        "pattern": "～ながら、…",
+        "connection": "Vます形（ます） + ながら",
+        "meaningId": "Sambil ~ (melakukan dua tindakan secara bersamaan oleh subjek yang sama)",
+        "explanationId": "Menyatakan dua tindakan yang dilakukan pada waktu yang bersamaan oleh orang yang sama. Tindakan yang lebih utama diletakkan di bagian belakang kalimat (klausa kedua), sedangkan tindakan penyertanya menggunakan 「～ながら」.",
+        "examples": [
+          {
+            "ja": "音楽を聞きながら、歩いています。",
+            "id": "Berjalan sambil mendengarkan musik."
+          },
+          {
+            "ja": "テレビを見ながら、ご飯を食べます。",
+            "id": "Makan nasi sambil menonton TV."
+          },
+          {
+            "ja": "働きながら、日本語の勉強をしています。",
+            "id": "Belajar bahasa Jepang sambil bekerja."
+          },
+          {
+            "ja": "コーヒーを飲みながら、話しましょう。",
+            "id": "Mari berbicara sambil minum kopi."
+          }
+        ]
+      },
+      {
+        "pattern": "～まえに、…",
+        "connection": "Vじしょ形 / Nの / ［時間］ + まえに",
+        "meaningId": "Sebelum ~",
+        "explanationId": "Menyatakan urutan waktu bahwa tindakan kedua dilakukan sebelum tindakan pertama. Perhatian penting: meskipun kejadian seluruhnya sudah terjadi di masa lampau (klausa belakang bentuk た), kata kerja sebelum 「まえに」 HARUS selalu dalam bentuk kamus (辞書形), tidak boleh bentuk た!",
+        "examples": [
+          {
+            "ja": "映画を見る前に、ご飯を食べましょう。",
+            "id": "Sebelum menonton film, mari kita makan."
+          },
+          {
+            "ja": "寝る前に、歯をみがきます。",
+            "id": "Sebelum tidur, saya menggosok gigi."
+          },
+          {
+            "ja": "食事の前に、手を洗います。",
+            "id": "Sebelum makan, saya mencuci tangan."
+          },
+          {
+            "ja": "3年前に、日本へ来ました。",
+            "id": "Saya datang ke Jepang 3 tahun yang lalu."
+          }
+        ]
+      },
+      {
+        "pattern": "～あとで、…",
+        "connection": "Vた形 / Nの + あとで",
+        "meaningId": "Setelah ~",
+        "explanationId": "Menyatakan urutan waktu bahwa tindakan kedua dilakukan setelah tindakan pertama selesai. Kebalikan dari 「まえに」, kata kerja sebelum 「あとで」 HARUS selalu dalam bentuk た (た形), meskipun kalimatnya membicarakan rencana masa depan!",
+        "examples": [
+          {
+            "ja": "映画を見たあとで、お茶を飲みませんか。",
+            "id": "Setelah menonton film, bagaimana kalau kita minum teh?"
+          },
+          {
+            "ja": "仕事が終わったあとで、飲みに行きます。",
+            "id": "Setelah pekerjaan selesai, saya pergi minum."
+          },
+          {
+            "ja": "授業のあとで、友だちと図書館へ行きました。",
+            "id": "Setelah pelajaran, saya pergi ke perpustakaan bersama teman."
+          },
+          {
+            "ja": "晩ご飯を食べたあとで、宿題をします。",
+            "id": "Setelah makan malam, saya mengerjakan PR."
+          }
+        ]
+      },
+      {
+        "pattern": "～てから、…",
+        "connection": "Vて形 + から",
+        "meaningId": "Setelah ~, lalu ... (menekankan urutan langsung/berkesinambungan)",
+        "explanationId": "Menyatakan bahwa tindakan kedua baru dilakukan setelah tindakan pertama selesai. Mirip dengan 「～たあとで」, tetapi 「～てから」 lebih menekankan keterkaitan urutan langsung antara dua aksi yang dilakukan berturut-turut.",
+        "examples": [
+          {
+            "ja": "手を洗ってから、食べます。",
+            "id": "Setelah mencuci tangan, lalu makan."
+          },
+          {
+            "ja": "よく考えてから、答えてください。",
+            "id": "Setelah berpikir baik-baik, silakan jawab."
+          },
+          {
+            "ja": "日本へ来てから、もう1年になります。",
+            "id": "Sejak datang ke Jepang, sudah menjadi 1 tahun."
+          },
+          {
+            "ja": "宿題をしてから、遊びに行きます。",
+            "id": "Setelah mengerjakan PR, lalu pergi bermain."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "ラジオを（　　）ながら、そうじをしています。",
+        "options": [
+          "1. 聞き",
+          "2. 聞く",
+          "3. 聞いて",
+          "4. 聞いた"
+        ],
+        "correctAnswer": "1. 聞き",
+        "explanationId": "Pola 「～ながら」 menggunakan Vます形 (tanpa ます), yaitu 「聞き」."
+      },
+      {
+        "promptJa": "日本へ（　　）前に、少し日本語を勉強しました。",
+        "options": [
+          "1. 来た",
+          "2. 来て",
+          "3. 来",
+          "4. 来る"
+        ],
+        "correctAnswer": "4. 来る",
+        "explanationId": "Meskipun seluruh kalimat berbentuk lampau (勉強しました), kata kerja sebelum 「前に」 harus selalu berbentuk kamus (辞書形) yaitu 「来る」."
+      },
+      {
+        "promptJa": "映画を（　　）あとで、レストランで食事しましょう。",
+        "options": [
+          "1. 見る",
+          "2. 見て",
+          "3. 見た",
+          "4. 見"
+        ],
+        "correctAnswer": "3. 見た",
+        "explanationId": "Meskipun kalimatnya ajakan masa depan (しましょう), kata kerja sebelum 「あとで」 harus selalu berbentuk た (た形) yaitu 「見た」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 23,
+    "titleJa": "仕事と家族とどっちが大切？",
+    "titleId": "Pekerjaan dan keluarga, mana yang lebih penting?",
+    "storyJa": "マリアの夫は、毎日、遅く帰ってきます。マリアは、とても心配です。",
+    "storyId": "Suami Maria setiap hari pulang terlambat. Maria sangat khawatir.",
+    "patterns": [
+      {
+        "pattern": "①〜と…(と)、どちら〜？ / ②〜と…(と)、どちらも〜ない",
+        "connection": "①N1と N2(と) どちらが/を/に/で〜？ / ②N1と N2(と) どちらも〜ない",
+        "meaningId": "① Di antara ~ dan ..., mana yang ~?; ② Baik ~ maupun ..., keduanya tidak ~",
+        "explanationId": "① Digunakan untuk membandingkan dua hal (N1 dan N2) dan menanyakan mana yang lebih sesuai atau dipilih. Dalam percakapan kasual, 「どちら」 sering menjadi 「どっち」. Catatan penting (× vs ○): tidak boleh memakai 「なに」「どれ」「どの」「いつ」 saat membandingkan dua hal secara langsung (×肉と魚と、どれが好きですか → ○どちらが好きですか). ② 「どちらも〜ない」 digunakan ketika kedua hal yang dibandingkan sama sekali tidak memenuhi kondisi.",
+        "examples": [
+          {
+            "ja": "仕事と家族と、どちらが大切ですか。",
+            "id": "Antara pekerjaan dan keluarga, mana yang lebih penting?"
+          },
+          {
+            "ja": "肉と魚と、どちらが好きですか。",
+            "id": "Antara daging dan ikan, mana yang lebih kamu suka?"
+          },
+          {
+            "ja": "あたたかい所とすずしい所、どっちに行きたい？",
+            "id": "Tempat yang hangat atau tempat yang sejuk, kamu ingin pergi ke mana?"
+          },
+          {
+            "ja": "明日とあさって、どちらも仕事で行けません。",
+            "id": "Baik besok maupun lusa, keduanya saya tidak bisa pergi karena bekerja."
+          }
+        ]
+      },
+      {
+        "pattern": "〜より…ほうが、〜",
+        "connection": "N1より N2のほうが〜",
+        "meaningId": "Daripada ~, lebih ~ ...",
+        "explanationId": "Digunakan untuk membandingkan dua hal, menyatakan bahwa N2 memiliki tingkat/sifat lebih daripada N1. Jika menggunakan 「〜のほう」, partikel sebelum 「ほう」 adalah 「の」 untuk kata benda, dan bentuk kamus/ta untuk kata kerja (×遊ぶほうが → ○遊ぶほうが / 遊んだほうが). Catatan: boleh juga menempatkan N2のほうが di depan N1より (Contoh: サッカーのほうが野球よりずっとおもしろいです).",
+        "examples": [
+          {
+            "ja": "仕事より家族のほうが大切です。",
+            "id": "Daripada pekerjaan, keluarga lebih penting."
+          },
+          {
+            "ja": "野球よりサッカーのほうがずっとおもしろいです。",
+            "id": "Daripada bisbol, sepak bola jauh lebih menarik."
+          },
+          {
+            "ja": "フラダンスよりサルサのほうがむずかしい。",
+            "id": "Daripada tari hula, salsa lebih sulit."
+          },
+          {
+            "ja": "大阪より京都のほうがお寺が多いです。",
+            "id": "Daripada Osaka, Kyoto memiliki lebih banyak kuil."
+          }
+        ]
+      },
+      {
+        "pattern": "〜が/は…より、〜",
+        "connection": "N1が/は N2より〜",
+        "meaningId": "~ lebih ... daripada ...",
+        "explanationId": "Pola perbandingan lain yang langsung menempatkan hal yang lebih unggul/tinggi (N1) sebagai subjek dengan partikel 「が」 atau 「は」, diikuti pembandingnya dengan 「〜より」. Jika perbedaannya sangat besar, sering ditambahkan kata keterangan 「ずっと」 (jauh lebih).",
+        "examples": [
+          {
+            "ja": "マリアは仕事より大切です。",
+            "id": "Maria lebih penting daripada pekerjaan."
+          },
+          {
+            "ja": "ピーターは、ぼくより背が高い。",
+            "id": "Peter lebih tinggi daripada saya."
+          },
+          {
+            "ja": "日本は、オーストラリアより物価が高いですか。",
+            "id": "Apakah harga barang di Jepang lebih mahal daripada di Australia?"
+          },
+          {
+            "ja": "カルロスは、ロベルトよりサッカーがずっと上手です。",
+            "id": "Carlos jauh lebih pandai bermain sepak bola daripada Roberto."
+          }
+        ]
+      },
+      {
+        "pattern": "①〜ために(に)… <恩恵・利益> / ②〜ため(に)… <目的> / ③〜ため(に)… <原因>",
+        "connection": "①N【人・団体】の＋ため(に) / ②Vじしょ形・Nの＋ため(に) / ③Vふつう形・い形・な形な・Nの＋ため(に)",
+        "meaningId": "① Demi ~ (manfaat/kepentingan); ② Untuk ~ (tujuan); ③ Karena ~ (sebab/alasan)",
+        "explanationId": "Memiliki tiga fungsi utama: ① Manfaat/kepentingan (demi seseorang/organisasi, memakai Nの＋ために). ② Tujuan (untuk mencapai tujuan yang dilakukan secara sadar/volisional, memakai Vじしょ形 atau Nの＋ために; untuk kata benda suru-verb, ubah menjadi Nの, contoh: 勉強のために). Catatan (× vs ○): jangan memakai bentuk lampau atau negatif untuk tujuan (×行かないために). ③ Sebab/alasan (karena suatu peristiwa/keadaan, biasanya bernuansa agak formal atau untuk hal yang berdampak buruk/objektif). Untuk kata sifat-na pakai 「〜なために」 dan kata benda pakai 「〜のために」.",
+        "examples": [
+          {
+            "ja": "ぼくは家族のために、働いています。",
+            "id": "Saya bekerja demi keluarga saya."
+          },
+          {
+            "ja": "日本の大学に行くために、日本語を勉強しています。",
+            "id": "Saya belajar bahasa Jepang untuk masuk ke universitas di Jepang."
+          },
+          {
+            "ja": "けがをしたために、仕事を辞めました。",
+            "id": "Karena mengalami cedera, saya berhenti bekerja."
+          },
+          {
+            "ja": "テストの問題が多かったために、全部終わらなかった。",
+            "id": "Karena soal ujiannya banyak, saya tidak bisa menyelesaikan semuanya."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "あの人 ＿＿＿＿＿ 私 ＿＿＿＿＿ どっちが 好き？",
+        "options": [
+          "1 は/ば",
+          "2 が/が",
+          "3 と/と",
+          "4 に/に"
+        ],
+        "correctAnswer": "3 と/と",
+        "explanationId": "Untuk membandingkan dua hal/orang dengan 「どっち」, keduanya dihubungkan dengan partikel 「と」: 「AとBと、どっちが〜」."
+      },
+      {
+        "promptJa": "日本では だいたい 男 ＿＿＿＿＿ 女の ほう ＿＿＿＿＿ 長く 生きます。",
+        "options": [
+          "1 が/まで",
+          "2 が/より",
+          "3 から/まで",
+          "4 より/が"
+        ],
+        "correctAnswer": "4 より/が",
+        "explanationId": "Pola perbandingan adalah 「N1より N2のほうが〜」, sehingga diisi 「より」 dan 「が」."
+      },
+      {
+        "promptJa": "来週 大阪へ ＿＿＿＿＿ ために、新幹線の 時間を 調べました。",
+        "options": [
+          "1 行く",
+          "2 行き",
+          "3 行って",
+          "4 行くの"
+        ],
+        "correctAnswer": "1 行く",
+        "explanationId": "「〜ために」 yang menyatakan tujuan (untuk pergi ke Osaka) disambung langsung dengan kata kerja bentuk kamus (Vじしょ形) yaitu 「行く」."
+      },
+      {
+        "promptJa": "＿＿＿＿＿ ために、電車が 遅れて います。",
+        "options": [
+          "1 台風で",
+          "2 台風が",
+          "3 台風の",
+          "4 台風は"
+        ],
+        "correctAnswer": "3 台風の",
+        "explanationId": "Kata benda sebelum 「ために」 (yang menyatakan sebab/alasan) harus dihubungkan dengan partikel 「の」: 「台風の＋ために」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 24,
+    "titleJa": "自分の気持ちを相手に伝える",
+    "titleId": "Menyampaikan perasaan diri sendiri kepada lawan bicara",
+    "storyJa": "カルロスは、のり子に「好きだ」と言いました。でも、のり子は、カルロスを友だちだと思っていました。",
+    "storyId": "Carlos berkata kepada Noriko, \"Aku suka kamu.\" Namun, Noriko selama ini menganggap Carlos hanya sebagai teman.",
+    "patterns": [
+      {
+        "pattern": "〜(よ)う <いこう形>",
+        "connection": "Vいこう形 (Kelompok I: u→ou, Kelompok II: る→よう, Kelompok III: する→しよう, くる→こよう)",
+        "meaningId": "Ayo ~ / Mari ~ / Akan ~ (bentuk ajakan atau kemauan)",
+        "explanationId": "Bentuk maksud/ajakan (いこう形) merupakan bentuk biasa dari 「〜ましょう」. Digunakan saat mengajak lawan bicara melakukan sesuatu bersama, atau menyatakan tekad/maksud pembicara sendiri dalam hati atau percakapan akrab.",
+        "examples": [
+          {
+            "ja": "のり子さんに気持ちを伝えよう！",
+            "id": "Ayo sampaikan perasaanku kepada Noriko!"
+          },
+          {
+            "ja": "ぼくはのり子さんが好き。来週、日本語教室のあとで、告白しよう。",
+            "id": "Aku suka Noriko. Minggu depan setelah kelas bahasa Jepang, aku akan menyatakan perasaan."
+          },
+          {
+            "ja": "明日から、きらいな野菜も食べよう。",
+            "id": "Mulai besok, aku akan makan sayuran yang tidak kusuka juga."
+          },
+          {
+            "ja": "漢字テストで100点を取れるように、いっしょにがんばろう。",
+            "id": "Ayo berjuang bersama agar bisa mendapat nilai 100 di ujian kanji."
+          }
+        ]
+      },
+      {
+        "pattern": "①〜だろう / ②〜だろうと思う",
+        "connection": "Vふつう形 / い形容詞ふつう形 / な形容詞ふつう形(だ) / Nふつう形(だ) ＋ だろう / だろうと思う",
+        "meaningId": "① Mungkin ~ / Kira-kira ~; ② Menurut saya mungkin ~ / Saya rasa ~",
+        "explanationId": "Digunakan ketika pembicara memperkirakan sesuatu tanpa bukti langsung yang pasti. 「〜だろう」 merupakan bentuk biasa dari 「〜でしょう」. Untuk kata sifat-na dan kata benda, tidak memakai 「だ」 (atau langsung 「だろう」), namun dalam percakapan sering muncul 「〜なんだろう」 untuk penekanan. Sering dipakai bersama kata keterangan 「たぶん」「きっと」.",
+        "examples": [
+          {
+            "ja": "友だちの話を聞いて、のり子には恋人がいないだろうと思いました。",
+            "id": "Setelah mendengar cerita teman, saya pikir Noriko mungkin tidak punya pacar."
+          },
+          {
+            "ja": "今日の仕事は、たぶん9時に終わるだろうと思います。",
+            "id": "Saya rasa pekerjaan hari ini mungkin akan selesai jam 9."
+          },
+          {
+            "ja": "ハワイの海は、きっときれいなんだろうなあ。",
+            "id": "Laut di Hawaii pasti indah sekali, ya."
+          },
+          {
+            "ja": "たぶん、来年は時給が上がるだろうから、貯金しよう。",
+            "id": "Mungkin tahun depan upah per jam akan naik, jadi ayo menabung."
+          }
+        ]
+      },
+      {
+        "pattern": "〜と言う",
+        "connection": "「　」 / ふつう形 ＋ と言う",
+        "meaningId": "Berkata bahwa ~ / Mengatakan \"~\"",
+        "explanationId": "Digunakan untuk mengutip ucapan seseorang. Kutipan langsung menggunakan tanda kurung 「　」, sedangkan kutipan tidak langsung menggunakan bentuk biasa (ふつう形). Untuk kata sifat-na dan kata benda dalam kutipan tidak langsung, tambahkan 「だ」 sebelum 「と言う」 (Contoh: きれいだと言う). Jika menyampaikan ucapan yang terus diucapkan atau masih berlaku hingga kini, gunakan 「と言っていた」.",
+        "examples": [
+          {
+            "ja": "カルロスは、のり子に「好きです」と言いました。",
+            "id": "Carlos berkata kepada Noriko, \"Saya suka kamu.\""
+          },
+          {
+            "ja": "ゆう子さんに「ぼくとつきあってください」と言いました。",
+            "id": "Saya berkata kepada Yuko, \"Tolong berpacaranlah dengan saya.\""
+          },
+          {
+            "ja": "マリアは、納豆はあまり好きではないと言っていた。",
+            "id": "Maria mengatakan bahwa ia tidak begitu suka natto."
+          },
+          {
+            "ja": "彼女たちは、また北海道に行きたいと言っていました。",
+            "id": "Mereka mengatakan ingin pergi ke Hokkaido lagi."
+          }
+        ]
+      },
+      {
+        "pattern": "〜(よ)うとする",
+        "connection": "Vいこう形 ＋ とする",
+        "meaningId": "Hendak ~ / Hampir ~ / Mencoba untuk ~",
+        "explanationId": "Menyatakan bahwa seseorang tepat pada saat akan melakukan suatu tindakan (sebelum aksi benar-benar terjadi) atau berusaha melakukan sesuatu. Sering diikuti 「〜としたら、…」 (ketika hendak melakukan ~, ternyata terjadi ...).",
+        "examples": [
+          {
+            "ja": "カルロスがキスをしようとしたら、のり子は逃げていってしまいました。",
+            "id": "Ketika Carlos hendak menciumnya, Noriko langsung lari menjauh."
+          },
+          {
+            "ja": "お金を払おうとしたら、財布がなかった。",
+            "id": "Ketika hendak membayar uang, dompetnya tidak ada."
+          },
+          {
+            "ja": "出かけようとしたら、雨が降ってきた。",
+            "id": "Ketika hendak keluar rumah, hujan mulai turun."
+          },
+          {
+            "ja": "テストのとき、彼はいつも私の答えを見ようとする。",
+            "id": "Saat ujian, dia selalu mencoba melihat jawaban saya."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "明日は お弁当を作るから、早く ＿＿＿＿＿。",
+        "options": [
+          "1 起きよう",
+          "2 起こよう",
+          "3 起きおう",
+          "4 起きろう"
+        ],
+        "correctAnswer": "1 起きよう",
+        "explanationId": "「起きる」 adalah kata kerja kelompok II, sehingga bentuk maksud (いこう形)-nya menjadi 「起きよう」."
+      },
+      {
+        "promptJa": "彼女は、今日のパーティーには 来ない ＿＿＿＿＿ と 思います。",
+        "options": [
+          "1 だろう",
+          "2 らしい",
+          "3 そうだ",
+          "4 ようだ"
+        ],
+        "correctAnswer": "1 だろう",
+        "explanationId": "Untuk menyatakan perkiraan pembicara dengan 「〜と思います」, digunakan 「〜だろうと思います」."
+      },
+      {
+        "promptJa": "彼女は「待って！」＿＿＿＿＿ 言いました。",
+        "options": [
+          "1 は",
+          "2 が",
+          "3 と",
+          "4 に"
+        ],
+        "correctAnswer": "3 と",
+        "explanationId": "Partikel kutipan sebelum 「言いました」 adalah 「と」."
+      },
+      {
+        "promptJa": "自転車で ＿＿＿＿＿ としたら、雪が 降って きた。",
+        "options": [
+          "1 出かけろう",
+          "2 出かけて",
+          "3 出かけよう",
+          "4 出かけた"
+        ],
+        "correctAnswer": "3 出かけよう",
+        "explanationId": "Pola 「〜(よ)うとする」 menggunakan kata kerja bentuk maksud (いこう形), dan 「出かける」 (kelompok II) berubah menjadi 「出かけよう」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 25,
+    "titleJa": "ふられて悲しい…",
+    "titleId": "Sedih karena ditolak...",
+    "storyJa": "カルロスは、のり子にふられてしまいました。とても悲しそうです。",
+    "storyId": "Carlos telah ditolak oleh Noriko. Ia terlihat sangat sedih.",
+    "patterns": [
+      {
+        "pattern": "①[人1]は/が [人2]に 〜(ら)れる <直接のうけみ> / ②[人1]は/が [人2]に [もの]を 〜(ら)れる <持ち主のうけみ>",
+        "connection": "Vうけみ形 (Kelompok I: u→areru, Kelompok II: る→られる, Kelompok III: する→される, くる→こられる)",
+        "meaningId": "① [Orang 1] di-(kata kerja) oleh [Orang 2] (kalimat pasif langsung); ② [Benda] milik [Orang 1] di-(kata kerja) oleh [Orang 2] (kalimat pasif kepemilikan)",
+        "explanationId": "Bentuk pasif (うけみ形) digunakan ketika subjek (Orang 1) menerima tindakan dari Orang 2 (ditandai partikel 「に」). ① Pasif langsung: Orang 1 langsung dikenai tindakan (dipuji, dimarahi, ditolak, ditertawakan). ② Pasif kepemilikan: tindakan Orang 2 mengenai barang/bagian tubuh milik Orang 1 (ditandai 「[もの]を〜られる」) dan sering bernuansa bahwa Orang 1 merasa dirugikan/terganggu. Catatan (× vs ○): jangan memakai kalimat pasif untuk hal yang menguntungkan pembicara jika lebih tepat memakai 「〜てもらう」 (×友だちに本を貸された → ○友だちに本を貸してもらった).",
+        "examples": [
+          {
+            "ja": "朝早く、電話で友だちに起こされた。",
+            "id": "Pagi-pagi sekali, saya dibangunkan oleh teman lewat telepon."
+          },
+          {
+            "ja": "昨日、ピンクのズボンをはいていたら、彼女に笑われた。",
+            "id": "Kemarin saat memakai celana merah muda, saya ditertawakan oleh pacar."
+          },
+          {
+            "ja": "兄にパソコンのメールを見られた。",
+            "id": "Email di komputer saya dibaca oleh kakak laki-laki."
+          },
+          {
+            "ja": "ピーターはお店でだれかにコートを間違えられた。",
+            "id": "Mantel Peter tertukar oleh seseorang di toko."
+          }
+        ]
+      },
+      {
+        "pattern": "〜ので、…",
+        "connection": "Vふつう形 / い形容詞ふつう形 / な形容詞ふつう形(だ→な) / Nふつう形(だ→な) ＋ ので",
+        "meaningId": "Karena ~, maka ...",
+        "explanationId": "Menyatakan alasan atau sebab yang bersifat objektif dan lebih halus dibandingkan 「〜から」. Sering digunakan untuk meminta izin, meminta maaf, atau menjelaskan situasi. Untuk kata sifat-na dan kata benda, 「だ」 berubah menjadi 「な」 sebelum 「ので」 (Contoh: 病気なので, 静かなので).",
+        "examples": [
+          {
+            "ja": "カルロスは、のり子にふられたので、元気がありません。",
+            "id": "Karena ditolak oleh Noriko, Carlos tidak bersemangat."
+          },
+          {
+            "ja": "やさしいので、みんなののり子が好きです。",
+            "id": "Karena baik hati, semua orang menyukai Noriko."
+          },
+          {
+            "ja": "かぜをひいたので、今夜は早くねます。",
+            "id": "Karena masuk angin, malam ini saya akan tidur lebih awal."
+          },
+          {
+            "ja": "両親に電話したら、元気だったので、安心しました。",
+            "id": "Saat menelepon orang tua, karena mereka sehat, saya merasa lega."
+          }
+        ]
+      },
+      {
+        "pattern": "〜になる / 〜くなる",
+        "connection": "い形容詞(い→く) / な形容詞(な→に) / Nに ＋ なる",
+        "meaningId": "Menjadi ~",
+        "explanationId": "Menyatakan perubahan keadaan secara alami atau bertahap. Kata sifat-i mengubah akhiran 「い」 menjadi 「く」 (Contoh: 寒い→寒くなる, いい→よくなる), sedangkan kata sifat-na dan kata benda menggunakan partikel 「に」 sebelum 「なる」.",
+        "examples": [
+          {
+            "ja": "ちゃんと食事をしないと、病気になります。",
+            "id": "Jika tidak makan dengan benar, kamu akan menjadi sakit."
+          },
+          {
+            "ja": "11月になると、だんだん寒くなります。",
+            "id": "Begitu memasuki bulan November, udara perlahan menjadi dingin."
+          },
+          {
+            "ja": "10年後は、お金持ちになりたいです。",
+            "id": "10 tahun lagi, saya ingin menjadi orang kaya."
+          },
+          {
+            "ja": "結婚してから1年、妻は料理が上手になった。",
+            "id": "Satu tahun setelah menikah, istri saya menjadi pandai memasak."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "時間に 遅れると 先生 ＿＿＿＿＿ しかられます。",
+        "options": [
+          "1 へ",
+          "2 で",
+          "3 に",
+          "4 を"
+        ],
+        "correctAnswer": "3 に",
+        "explanationId": "Dalam kalimat pasif 「しかられます」 (dimarahi), pelaku tindakan ditandai dengan partikel 「に」 (先生に)."
+      },
+      {
+        "promptJa": "これから すぐ 行く ＿＿＿＿＿、待って いて ください。",
+        "options": [
+          "1 のに",
+          "2 でも",
+          "3 ので",
+          "4 で"
+        ],
+        "correctAnswer": "3 ので",
+        "explanationId": "Menyatakan alasan yang sopan saat meminta orang lain menunggu: 「すぐ行くので」 (karena saya akan segera pergi)."
+      },
+      {
+        "promptJa": "この 前髪を もう 少し 切ると、もっと ＿＿＿＿＿ なりますよ。",
+        "options": [
+          "1 かわいい",
+          "2 かわいいに",
+          "3 かわいく",
+          "4 かわいくて"
+        ],
+        "correctAnswer": "3 かわいく",
+        "explanationId": "Kata sifat-i 「かわいい」 sebelum 「なります」 harus mengubah 「い」 menjadi 「く」: 「かわいくなります」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 26,
+    "titleJa": "元気出して！",
+    "titleId": "Semangatlah!",
+    "storyJa": "カルロスは、ボランティア教室に行くのをやめました。ピーターは心配です。カルロスを連れて、バスでもみじ山公園に行きました。",
+    "storyId": "Carlos berhenti pergi ke kelas sukarelawan. Peter khawatir. Ia mengajak Carlos pergi ke Taman Momijiyama naik bus.",
+    "patterns": [
+      {
+        "pattern": "〜にする / 〜くする",
+        "connection": "い形容詞(い→く) / な形容詞(な→に) / Nに ＋ する",
+        "meaningId": "Membuat menjadi ~ / Menjadikan ~",
+        "explanationId": "Berbeda dengan 「〜なる」 yang terjadi secara alami, 「〜する」 menyatakan perubahan yang sengaja dilakukan oleh seseorang. Kata sifat-i berubah menjadi 「〜くする」, sedangkan kata sifat-na dan kata benda menggunakan 「〜にする」.",
+        "examples": [
+          {
+            "ja": "ピーターは、友だちを大切にします。",
+            "id": "Peter memperlakukan temannya dengan baik (menjadikannya berharga)."
+          },
+          {
+            "ja": "寒いですか。ストーブをつけて、あたたかくしましょうか。",
+            "id": "Apakah dingin? Bagaimana kalau kita nyalakan pemanas agar menjadi hangat?"
+          },
+          {
+            "ja": "そうじをして、部屋をきれいにしよう。",
+            "id": "Ayo bersih-bersih agar kamar menjadi rapi/bersih."
+          },
+          {
+            "ja": "聞こえないから、音を大きくして。",
+            "id": "Karena tidak terdengar, tolong besarkan suaranya."
+          }
+        ]
+      },
+      {
+        "pattern": "①〜たところ / ②〜ているところ / ③〜るところ",
+        "connection": "①Vた形＋ところ / ②Vている＋ところ / ③Vじしょ形＋ところ",
+        "meaningId": "① Baru saja selesai ~; ② Sedang tepat melakukan ~; ③ Baru akan ~ / Hendak ~",
+        "explanationId": "Menekankan titik waktu berlangsungnya suatu tindakan. ① 「〜たところ」: tindakan baru saja selesai (sering bersama 「今」「ちょうど」「たった今」). ② 「〜ているところ」: sedang tepat di tengah proses melakukan tindakan. ③ 「〜るところ」: tepat sesaat sebelum memulai tindakan (sering bersama 「今から」「これから」「ちょうど」).",
+        "examples": [
+          {
+            "ja": "今、公園に着いたところです。",
+            "id": "Saya baru saja tiba di taman."
+          },
+          {
+            "ja": "今、バスに乗ったところなので、30分後に着きます。",
+            "id": "Karena saya baru saja naik bus, saya akan tiba 30 menit lagi."
+          },
+          {
+            "ja": "今、紅葉を見ているところです。",
+            "id": "Sekarang kami sedang melihat daun musim gugur (momiji)."
+          },
+          {
+            "ja": "「あのう、まだファックスが届かないんですが……。」「すみません。今、送るところです。」",
+            "id": "\"Permisi, faksnya belum sampai...\" \"Maaf, sekarang baru akan saya kirim.\""
+          }
+        ]
+      },
+      {
+        "pattern": "①[もの]は/が [人]によって 〜(ら)れる <ものが主語のうけみ> / ②[もの]は/が [原料]から 〜(ら)れる",
+        "connection": "Vうけみ形",
+        "meaningId": "① [Benda] di-(kata kerja) oleh [Orang]; ② [Benda] terbuat/dibuat dari [Bahan baku]",
+        "explanationId": "Kalimat pasif dengan benda sebagai subjek untuk menyatakan fakta sosial, sejarah, atau hal yang diketahui umum. ① Jika menyebutkan pembuat atau pelaku tertentu (seperti arsitek, penulis, atau kelompok masyarakat), gunakan 「〜によって」 (bukan 「〜に」). ② Untuk menyebutkan bahan baku yang berubah wujudnya (seperti kayu menjadi kertas, anggur menjadi wine), gunakan 「〜から」.",
+        "examples": [
+          {
+            "ja": "この木は1800年に植えられたと書いてあります。",
+            "id": "Tertulis bahwa pohon ini ditanam pada tahun 1800."
+          },
+          {
+            "ja": "ワールドカップの優勝者にトロフィーがわたされました。",
+            "id": "Trofi diserahkan kepada pemenang Piala Dunia."
+          },
+          {
+            "ja": "この公園の花は、市民によって植えられました。",
+            "id": "Bunga-bunga di taman ini ditanam oleh warga kota."
+          },
+          {
+            "ja": "紙は、木や草だけでなく石油からも作られるそうです。",
+            "id": "Kabarnya kertas dibuat tidak hanya dari kayu dan rumput, tetapi juga dari minyak bumi."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "男の子が 生まれたら、サッカー選手 ＿＿＿＿＿ したいと 思って います。",
+        "options": [
+          "1 を",
+          "2 で",
+          "3 が",
+          "4 に"
+        ],
+        "correctAnswer": "4 に",
+        "explanationId": "Kata benda ＋ 「にする」 digunakan untuk menyatakan keinginan menjadikan seseorang/sesuatu sebagai suatu profesi/keadaan."
+      },
+      {
+        "promptJa": "3時に 友だちと 会うので、これから ＿＿＿＿＿ ところです。",
+        "options": [
+          "1 出かける",
+          "2 出かけて",
+          "3 出かけた",
+          "4 出かけている"
+        ],
+        "correctAnswer": "1 出かける",
+        "explanationId": "Karena ada keterangan 「これから」 (mulai sekarang / akan), digunakan pola Vじしょ形＋「ところです」 yaitu 「出かけるところです」."
+      },
+      {
+        "promptJa": "日本の 卒業式は、3月に ＿＿＿＿＿ ことが 多いです。",
+        "options": [
+          "1 行わる",
+          "2 行われる",
+          "3 行れる",
+          "4 行わられる"
+        ],
+        "correctAnswer": "2 行われる",
+        "explanationId": "Bentuk pasif dari kata kerja kelompok I 「行う」(おこなう) adalah 「行われる」 (u → wareru)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 27,
+    "titleJa": "ごみの捨て方、知っていますか？",
+    "titleId": "Tahukah kamu cara membuang sampah?",
+    "storyJa": "カルロスは、ごみを全部、いっしょに捨てました。すぐに小林さんが来て、「分けなさい」とおこりました。",
+    "storyId": "Carlos membuang semua sampahnya sekaligus menjadi satu. Segera Tuan Kobayashi datang dan memarahinya, \"Pisahkan!\"",
+    "patterns": [
+      {
+        "pattern": "〜なさい",
+        "connection": "Vます ＋ なさい",
+        "meaningId": "Lakukanlah ~! (bentuk perintah lembut)",
+        "explanationId": "Kalimat perintah yang lebih halus dan sopan dibandingkan bentuk perintah keras (めいれい形). Biasanya digunakan oleh orang tua kepada anak, guru kepada murid, atau dalam instruksi soal ujian.",
+        "examples": [
+          {
+            "ja": "このゴミを片付けなさい！",
+            "id": "Bereskan sampah ini!"
+          },
+          {
+            "ja": "ゴミを分けて、袋に入れなさい。",
+            "id": "Pisahkan sampahnya dan masukkan ke dalam kantong."
+          },
+          {
+            "ja": "約束を守りなさい。",
+            "id": "Tepatilah janjimu."
+          },
+          {
+            "ja": "早く起きなさい。",
+            "id": "Cepat bangun!"
+          }
+        ]
+      },
+      {
+        "pattern": "〜ように言う <間接話法>",
+        "connection": "Vじしょ形 / Vない形 ＋ ように言う",
+        "meaningId": "Mengatakan/meminta agar ~ (kalimat tidak langsung)",
+        "explanationId": "Digunakan untuk menyampaikan kembali isi perintah, instruksi, peringatan, permintaan, atau doa dalam bentuk kalimat tidak langsung. Misalnya 「片付けなさい」と言った menjadi 「片付けるように言った」. Setelah 「ように」, bisa diikuti kata kerja seperti 「言う」「書く」「頼む」「お願いする」「祈る」「伝える」.",
+        "examples": [
+          {
+            "ja": "小林さんは、カルロスにゴミを片付けるように言いました。",
+            "id": "Tuan Kobayashi menyuruh Carlos agar membereskan sampah."
+          },
+          {
+            "ja": "医者は、毎日、薬を飲むように言った。",
+            "id": "Dokter mengatakan agar minum obat setiap hari."
+          },
+          {
+            "ja": "両親の手紙には、兄弟仲よくするように書いてあった。",
+            "id": "Di surat orang tua tertulis agar kakak-beradik hidup rukun."
+          },
+          {
+            "ja": "病気が治ったばかりだから、無理をしないように言われた。",
+            "id": "Karena penyakitnya baru sembuh, saya diberitahu agar tidak memaksakan diri."
+          }
+        ]
+      },
+      {
+        "pattern": "〜(さ)せる <しえき形>",
+        "connection": "Vしえき形 (Kelompok I: u→aseru, Kelompok II: る→させる, Kelompok III: する→させる, くる→こさせる)",
+        "meaningId": "① Menyuruh/membuat [orang 2] melakukan ~; ② Membuat [orang 2] merasakan emosi ~; ③ Tolong izinkan saya melakukan ~",
+        "explanationId": "Bentuk kausatif (しえき形) memiliki tiga penggunaan utama: ① Atasan/orang tua menyuruh atau mengizinkan bawahan/anak melakukan sesuatu (pada kata kerja intransitif orang 2 ditandai 「を」 atau 「に」, pada transitif ditandai 「に」). ② Menyebabkan orang lain merasakan emosi tertentu (seperti 「おこらせる」「心配させる」「泣かせる」). ③ 「〜(さ)せてください/いただけませんか」 digunakan untuk meminta izin melakukan sesuatu dengan sopan.",
+        "examples": [
+          {
+            "ja": "小林さんは、カルロスにゴミを分別させました。",
+            "id": "Tuan Kobayashi menyuruh Carlos memilah sampah."
+          },
+          {
+            "ja": "先生は、子どもたちをすわらせた。",
+            "id": "Guru menyuruh anak-anak duduk."
+          },
+          {
+            "ja": "9時に帰ると言ったのにもう12時。あまり心配させないで。",
+            "id": "Sudah bilang pulang jam 9 tapi sekarang sudah jam 12. Jangan terlalu membuat khawatir."
+          },
+          {
+            "ja": "私に運転させてください。",
+            "id": "Tolong izinkan saya yang menyetir."
+          }
+        ]
+      },
+      {
+        "pattern": "〜(さ)せられる <しえきうけみ形>",
+        "connection": "Vしえきうけみ形 (Kelompok I: u→aserareru / asareru, Kelompok II: る→させられる, Kelompok III: する→させられる, くる→こさせられる)",
+        "meaningId": "Dipaksa / disuruh melakukan ~ oleh ~ (kausatif pasif)",
+        "explanationId": "Digunakan ketika pembicara/subjek terpaksa melakukan sesuatu karena disuruh atau didesak orang lain, tanpa punya pilihan lain (bernuansa terpaksa/tidak rela). Catatan (× vs ○): tidak digunakan jika pembicara merasa berterima kasih atas kesempatan tersebut (jika berterima kasih, gunakan 「〜(さ)せてもらった」; contoh: 塾に行かせられた = terpaksa pergi, 塾に行かせてもらった = bersyukur diizinkan pergi).",
+        "examples": [
+          {
+            "ja": "カルロスは、小林さんに袋をかえさせられました。",
+            "id": "Carlos dipaksa mengganti kantong sampah oleh Tuan Kobayashi."
+          },
+          {
+            "ja": "彼は、入り口で名前を言わせられた。（言わされた）",
+            "id": "Dia disuruh menyebutkan namanya di pintu masuk."
+          },
+          {
+            "ja": "毎日、ピアノを練習させられている。",
+            "id": "Setiap hari saya dipaksa berlatih piano."
+          },
+          {
+            "ja": "友だちに駅で30分も待たせられた。（待たされた）",
+            "id": "Saya dibuat menunggu selama 30 menit di stasiun oleh teman."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "自転車は あそこに とめ ＿＿＿＿＿。",
+        "options": [
+          "1 ください",
+          "2 さい",
+          "3 なさい",
+          "4 てさい"
+        ],
+        "correctAnswer": "3 なさい",
+        "explanationId": "Pola perintah lembut adalah Vます＋「なさい」: 「とめなさい」."
+      },
+      {
+        "promptJa": "母は 妹に、パンを ＿＿＿＿＿ ように 言った。",
+        "options": [
+          "1 買ってくる",
+          "2 買ってきた",
+          "3 買ってきて",
+          "4 買ってくて"
+        ],
+        "correctAnswer": "1 買ってくる",
+        "explanationId": "Pola kalimat tidak langsung 「〜ように言う」 menggunakan kata kerja bentuk kamus (Vじしょ形): 「買ってくるように言った」."
+      },
+      {
+        "promptJa": "昨日は 朝から ひどい 熱が ありました。すぐ 先生に 家に ＿＿＿＿＿ ました。",
+        "options": [
+          "1 帰りさせられ",
+          "2 帰るらせられ",
+          "3 帰らせられ",
+          "4 帰させられ"
+        ],
+        "correctAnswer": "3 帰らせられ",
+        "explanationId": "「帰る」 adalah kata kerja kelompok I, sehingga bentuk kausatif pasifnya adalah 「帰らせられる」 (u → aserareru)."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 28,
+    "titleJa": "秋の京都に行こう！",
+    "titleId": "Ayo pergi ke Kyoto di musim gugur!",
+    "storyJa": "ピーターは、京都に行きたいと思っています。あまりお金がないので、安い乗り物を探しています。",
+    "storyId": "Peter ingin pergi ke Kyoto. Karena tidak punya banyak uang, ia sedang mencari kendaraan yang murah.",
+    "patterns": [
+      {
+        "pattern": "〜らしい <推量>",
+        "connection": "Vふつう形 / い形容詞ふつう形 / な形容詞ふつう形(だ) / Nふつう形(だ) ＋ らしい",
+        "meaningId": "Kabarnya ~ / Sepertinya ~ (dugaan berdasarkan informasi yang didengar)",
+        "explanationId": "Digunakan ketika pembicara memperkirakan atau menyimpulkan sesuatu terutama berdasarkan informasi yang didengar atau dibaca dari sumber lain. Kata sifat-na dan kata benda langsung diikuti 「らしい」 tanpa 「だ」. Konjugasi 「らしい」 sama seperti kata sifat-i.",
+        "examples": [
+          {
+            "ja": "電車よりバスのほうが安いらしいです。",
+            "id": "Kabarnya bus lebih murah daripada kereta."
+          },
+          {
+            "ja": "ロベルトは、来年、ブラジルに帰るらしい。",
+            "id": "Kabarnya Roberto tahun depan akan pulang ke Brasil."
+          },
+          {
+            "ja": "ノーイは、タイに恋人がいるらしい。",
+            "id": "Kabarnya Noi punya pacar di Thailand."
+          },
+          {
+            "ja": "ピアスをして化粧もしているけど、あの子は、まだ中学生らしいよ。",
+            "id": "Meskipun memakai anting dan berdandan, kabarnya anak itu masih siswa SMP lho."
+          }
+        ]
+      },
+      {
+        "pattern": "〜までに、… <期限>",
+        "connection": "N【期限】 / Vじしょ形 ＋ までに",
+        "meaningId": "Paling lambat ~ / Sebelum ~ (batas waktu)",
+        "explanationId": "Menyatakan batas waktu (deadline) untuk menyelesaikan atau melakukan suatu tindakan. Berbeda dengan 「〜まで」 (terus berlangsung hingga waktu tertentu), 「〜までに」 menunjukkan bahwa aksi harus selesai sebelum waktu tersebut tiba.",
+        "examples": [
+          {
+            "ja": "明日までに、切符を予約します。",
+            "id": "Saya akan memesan tiket paling lambat besok."
+          },
+          {
+            "ja": "友だちが来るまでに、宿題を終わらせよう。",
+            "id": "Ayo selesaikan PR sebelum teman datang."
+          },
+          {
+            "ja": "5時までに、本を返してください。",
+            "id": "Tolong kembalikan bukunya paling lambat jam 5."
+          },
+          {
+            "ja": "国へ帰るまでに、もう一度富士山へ行きたいです。",
+            "id": "Sebelum pulang ke negara asal, saya ingin pergi ke Gunung Fuji sekali lagi."
+          }
+        ]
+      },
+      {
+        "pattern": "〜が見える / 〜が聞こえる",
+        "connection": "N【景色・様子など】が見える / N【音・声】が聞こえる",
+        "meaningId": "Terlihat ~ / Terdengar ~",
+        "explanationId": "Menyatakan bahwa suatu pemandangan atau suara secara alami masuk ke dalam penglihatan atau pendengaran tanpa sengaja berusaha melihat (見る) atau mendengarkan (聞く).",
+        "examples": [
+          {
+            "ja": "富士山が見えます。",
+            "id": "Gunung Fuji terlihat."
+          },
+          {
+            "ja": "このアパートから電車が通るのが見える。",
+            "id": "Dari apartemen ini terlihat kereta yang sedang lewat."
+          },
+          {
+            "ja": "遠くから、鳥の声が聞こえます。",
+            "id": "Dari kejauhan terdengar suara burung."
+          },
+          {
+            "ja": "隣の部屋から音楽が聞こえるけど、何の曲かなあ。",
+            "id": "Dari kamar sebelah terdengar musik, lagu apa ya?"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "沖縄の 1月は、雨が 多い ＿＿＿＿＿。",
+        "options": [
+          "1 らしい",
+          "2 らしく",
+          "3 らしいでした",
+          "4 らしいます"
+        ],
+        "correctAnswer": "1 らしい",
+        "explanationId": "「〜らしい」 berkonjugasi seperti kata sifat-i, sehingga bentuk biasa akhir kalimat adalah 「多いらしい」 (tidak ada bentuk 「らしいでした」)."
+      },
+      {
+        "promptJa": "出発は 2時なんですが、何時 ＿＿＿＿＿ 空港に 行ったら いいですか。",
+        "options": [
+          "1 まで",
+          "2 までに",
+          "3 までは",
+          "4 まだ"
+        ],
+        "correctAnswer": "2 までに",
+        "explanationId": "Menanyakan batas waktu paling lambat harus tiba di bandara, sehingga menggunakan 「何時までに」."
+      },
+      {
+        "promptJa": "アパートの かべが うすいので、隣の 音が ＿＿＿＿＿。",
+        "options": [
+          "1 聞く",
+          "2 聞きます",
+          "3 聞こえる",
+          "4 聞いた"
+        ],
+        "correctAnswer": "3 聞こえる",
+        "explanationId": "Suara dari sebelah terdengar secara alami karena dinding tipis, sehingga menggunakan 「音が聞こえる」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 29,
+    "titleJa": "夜は静かに！",
+    "titleId": "Malam hari harap tenang!",
+    "storyJa": "今日は、カルロスのたん生日です。夜、遅い時間にさわいでいたら、また小林さんにおこられました。",
+    "storyId": "Hari ini adalah ulang tahun Carlos. Karena ribut larut malam, mereka dimarahi lagi oleh Tuan Kobayashi.",
+    "patterns": [
+      {
+        "pattern": "〜がっている / 〜がる",
+        "connection": "Vたい(い→がり/がっている) / い形容詞(い→がり/がっている) / な形容詞(な→がり/がっている) *感情・感覚を表す形容詞",
+        "meaningId": "Ingin ~ / Merasa ~ (untuk orang ketiga)",
+        "explanationId": "Digunakan ketika pembicara mengungkapkan keinginan atau sensasi/perasaan orang ketiga (bukan diri sendiri). Hanya menempel pada kata sifat yang menyatakan emosi/sensasi seperti 「うれしい」「さびしい」「暑い」「寒い」「ほしい」「〜たい」 (tidak menempel pada 「楽しい」「心配だ」「好き」「苦手」). Bentuk 「(いつも/ふつう)〜がる」 menyatakan kecenderungan umum (contoh: 寒がり = orang yang mudah kedinginan).",
+        "examples": [
+          {
+            "ja": "カルロスはゲームをほしがっていました。",
+            "id": "Carlos terlihat menginginkan game."
+          },
+          {
+            "ja": "ブラジルのおばあさんが日本に来たがっています。",
+            "id": "Nenek di Brasil ingin datang ke Jepang."
+          },
+          {
+            "ja": "マリアは、寒がりだから、コートを着ても、まだ寒がっている。",
+            "id": "Karena Maria mudah kedinginan, meskipun sudah memakai mantel dia masih merasa kedinginan."
+          },
+          {
+            "ja": "漢字の勉強をいやがっていると、試験に合格できないよ。",
+            "id": "Kalau terus merasa enggan belajar kanji, kamu tidak akan bisa lulus ujian lho."
+          }
+        ]
+      },
+      {
+        "pattern": "〜な <きんし形>",
+        "connection": "Vじしょ形 ＋ な",
+        "meaningId": "Jangan ~! (larangan keras)",
+        "explanationId": "Bentuk larangan keras yang lebih tegas daripada 「〜てはいけない」. Sering digunakan pada papan peringatan umum (seperti 「さわるな」) atau dalam percakapan antar pria. Selain itu, bisa juga dipakai untuk menyemangati lawan bicara, seperti 「心配するな」 (Jangan khawatir!).",
+        "examples": [
+          {
+            "ja": "遅くまでさわぐな！ 何時だと思っているんだ！",
+            "id": "Jangan ribut sampai larut malam! Kalian pikir ini jam berapa?!"
+          },
+          {
+            "ja": "明日は遅れるなよ。",
+            "id": "Besok jangan terlambat ya."
+          },
+          {
+            "ja": "「さわるな」と書いてあります。",
+            "id": "Tertulis \"Dilarang menyentuh\"."
+          },
+          {
+            "ja": "心配するな。きっと受かるよ。",
+            "id": "Jangan khawatir. Kamu pasti lulus kok."
+          }
+        ]
+      },
+      {
+        "pattern": "<めいれい形>",
+        "connection": "Vめいれい形 (Kelompok I: u→e, Kelompok II: る→ろ, Kelompok III: する→しろ, くる→こい)",
+        "meaningId": "Lakukan ~! (bentuk perintah keras)",
+        "explanationId": "Menyatakan perintah yang lebih keras daripada 「〜なさい」. Umumnya digunakan oleh laki-laki dalam situasi mendesak atau akrab. Selain untuk memerintah, bentuk ini juga sering dipakai untuk memberi dukungan/sorakan seperti 「がんばれ！」 (Semangat!) dan 「走れ！」 (Lari!).",
+        "examples": [
+          {
+            "ja": "うるさいから、みんなもう帰れ！",
+            "id": "Berisik, kalian semua pulanglah sekarang!"
+          },
+          {
+            "ja": "もっとよく探せ。どこかにかくしてあるはずだ。",
+            "id": "Cari lebih teliti lagi. Pasti disembunyikan di suatu tempat."
+          },
+          {
+            "ja": "おい、まじめに仕事しろ！",
+            "id": "Hei, bekerja dengan serius!"
+          },
+          {
+            "ja": "カルロス、がんばれ！ もうすぐゴールだよ！",
+            "id": "Carlos, semangat! Sebentar lagi garis finis!"
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "ノーイは 新しい スカートを ＿＿＿＿＿ います。",
+        "options": [
+          "1 ほしい",
+          "2 ほしがる",
+          "3 ほしくて",
+          "4 ほしがって"
+        ],
+        "correctAnswer": "4 ほしがって",
+        "explanationId": "Untuk menyatakan keinginan orang ketiga (Noi), 「ほしい」 diubah menjadi 「ほしがっている」."
+      },
+      {
+        "promptJa": "「カルロス、明日は 朝早いから、遅くまで ゲームを ＿＿＿＿＿ よ。」「わかった、あと 30分で やめる。」",
+        "options": [
+          "1 するな",
+          "2 しない",
+          "3 して",
+          "4 する"
+        ],
+        "correctAnswer": "1 するな",
+        "explanationId": "Bentuk larangan keras Vじしょ形＋「な」 untuk melarang bermain game sampai larut malam adalah 「するな」."
+      },
+      {
+        "promptJa": "毎日 子どもに 「勉強 ＿＿＿＿＿」と 言っていますが、勉強しません。",
+        "options": [
+          "1 する",
+          "2 しない",
+          "3 しろ",
+          "4 するな"
+        ],
+        "correctAnswer": "3 しろ",
+        "explanationId": "Bentuk perintah keras (めいれい形) dari 「する」 adalah 「しろ」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 30,
+    "titleJa": "いい部屋を見つけるのは、むずかしい！",
+    "titleId": "Menemukan kamar yang bagus itu sulit!",
+    "storyJa": "ピーターは、引っこしたいと思っています。新しい部屋を探しています。",
+    "storyId": "Peter ingin pindah rumah. Ia sedang mencari kamar baru.",
+    "patterns": [
+      {
+        "pattern": "〜すぎる",
+        "connection": "Vます / い形容詞(い) / な形容詞(な) ＋ すぎる (*いい→よすぎる, *ない→なさすぎる)",
+        "meaningId": "Terlalu ~ / Berlebihan ~",
+        "explanationId": "Digunakan ketika tingkat atau jumlah sesuatu melewati batas wajar yang dianggap tepat oleh pembicara. Kata sifat-i membuang 「い」 (kecuali 「いい」→「よすぎる」, 「ない」→「なさすぎる」) dan kata sifat-na membuang 「な」 sebelum 「すぎる」.",
+        "examples": [
+          {
+            "ja": "1DKなのに、家賃が高すぎます。",
+            "id": "Padahal hanya 1DK, tapi harga sewanya terlalu mahal."
+          },
+          {
+            "ja": "このくつは、小さすぎて足がいたいです。",
+            "id": "Sepatu ini terlalu kecil sehingga kaki saya sakit."
+          },
+          {
+            "ja": "働きすぎて、病気になった。",
+            "id": "Karena terlalu banyak bekerja, saya jatuh sakit."
+          },
+          {
+            "ja": "漢字が多すぎて、読めない。",
+            "id": "Kanjinya terlalu banyak sehingga tidak bisa dibaca."
+          }
+        ]
+      },
+      {
+        "pattern": "〜は…ほど〜ない",
+        "connection": "N1は N2ほど 〜ない",
+        "meaningId": "~ tidak se-(kata sifat) ...",
+        "explanationId": "Menyatakan bahwa meskipun kedua hal tidak terlalu jauh berbeda, N1 tidak mencapai tingkat N2. Catatan penting (× vs ○): tidak dapat digunakan untuk membandingkan dua hal yang perbedaannya terlalu mencolok/ekstrem (×日本は中国ほど広くない).",
+        "examples": [
+          {
+            "ja": "シドニーの家賃は、東京ほど高くないです。",
+            "id": "Harga sewa di Sydney tidak semahal di Tokyo."
+          },
+          {
+            "ja": "マリアは、私ほど太っていない。",
+            "id": "Maria tidak segemuk saya."
+          },
+          {
+            "ja": "今週は、先週ほどひまじゃありません。",
+            "id": "Minggu ini tidak sesenggang minggu lalu."
+          },
+          {
+            "ja": "N4は、N3ほどむずかしくありません。",
+            "id": "N4 tidak sesulit N3."
+          }
+        ]
+      },
+      {
+        "pattern": "〜さ <名詞>",
+        "connection": "い形容詞(い) / な形容詞(な) / 〜らしい(い) ＋ さ",
+        "meaningId": "Ke-...-an (mengubah kata sifat menjadi kata benda abstrak)",
+        "explanationId": "Menempel pada kata sifat atau 「〜らしい」 untuk mengubahnya menjadi kata benda yang menyatakan tingkat/ukuran (misalnya: 広さ = luasnya, 長さ = panjangnya, 大切さ = pentingnya, 子どもらしさ = sifat kekanak-kanakan).",
+        "examples": [
+          {
+            "ja": "この部屋の広さは、どのくらいですか。",
+            "id": "Seberapa luas kamar ini?"
+          },
+          {
+            "ja": "髪を肩の長さに切りました。",
+            "id": "Saya memotong rambut sepanjang bahu."
+          },
+          {
+            "ja": "働き始めて、お金の大切さがわかるようになった。",
+            "id": "Setelah mulai bekerja, saya jadi mengerti pentingnya uang."
+          },
+          {
+            "ja": "けいたい電話のよさは、いつでもどこでも連絡できることだ。",
+            "id": "Kelebihan ponsel adalah bisa menghubungi kapan saja dan di mana saja."
+          }
+        ]
+      },
+      {
+        "pattern": "〜にする <決定>",
+        "connection": "N ＋ にする",
+        "meaningId": "Memutuskan memilih ~ / Jadi pilih ~",
+        "explanationId": "Digunakan ketika pembicara memutuskan pilihan pada satu hal di antara beberapa pilihan. Terkadang juga digunakan dalam bentuk 「N＋助詞＋にする」 (Contoh: 出張は来週からにしてください).",
+        "examples": [
+          {
+            "ja": "駅から遠いけど、この部屋にします。",
+            "id": "Meskipun jauh dari stasiun, saya memutuskan memilih kamar ini."
+          },
+          {
+            "ja": "飲み物は、何にしますか。",
+            "id": "Minumannya mau pesan apa?"
+          },
+          {
+            "ja": "「夏休みは、プールへ行く？ 海へ行く？」「近くのプールにしよう。」",
+            "id": "\"Liburan musim panas mau pergi ke kolam renang atau laut?\" \"Kita pilih kolam renang dekat sini saja.\""
+          },
+          {
+            "ja": "「歩いて行きますか。」「タクシーにしましょう。」",
+            "id": "\"Apakah kita jalan kaki?\" \"Naik taksi saja.\""
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "ビールを 飲み ＿＿＿＿＿ 頭が いたい。",
+        "options": [
+          "1 たので",
+          "2 ますで",
+          "3 すぎて",
+          "4 すきで"
+        ],
+        "correctAnswer": "3 すぎて",
+        "explanationId": "Vます＋「すぎる」 menyatakan berlebihan; bentuk te-nya menjadi 「飲みすぎて」 (terlalu banyak minum)."
+      },
+      {
+        "promptJa": "日本から 行く 場合、メキシコは ブラジル ＿＿＿＿＿ 遠くないです。",
+        "options": [
+          "1 など",
+          "2 のど",
+          "3 ほど",
+          "4 まど"
+        ],
+        "correctAnswer": "3 ほど",
+        "explanationId": "Pola perbandingan negatif 「N1は N2ほど〜ない」 menggunakan 「ほど」."
+      },
+      {
+        "promptJa": "先生は 命の ＿＿＿＿＿ を 教えて くれた。",
+        "options": [
+          "1 大切",
+          "2 大切さ",
+          "3 大切な",
+          "4 大切に"
+        ],
+        "correctAnswer": "2 大切さ",
+        "explanationId": "Setelah partikel 「の」 dan sebelum 「を」 dibutuhkan kata benda, sehingga kata sifat-na 「大切」 diubah menjadi 「大切さ」 (pentingnya)."
+      },
+      {
+        "promptJa": "昨日は カレーだったから、今日は ラーメン ＿＿＿＿＿ しよう。",
+        "options": [
+          "1 に",
+          "2 も",
+          "3 や",
+          "4 だ"
+        ],
+        "correctAnswer": "1 に",
+        "explanationId": "Untuk memutuskan memilih ramen, digunakan pola 「N＋にする」: 「ラーメンにしよう」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 31,
+    "titleJa": "お金がない！",
+    "titleId": "Tidak ada uang!",
+    "storyJa": "ノーイは、買い物が大好きです。いつもお金を使いすぎてしまいます。",
+    "storyId": "Noi sangat suka berbelanja. Ia selalu berakhir menghabiskan terlalu banyak uang.",
+    "patterns": [
+      {
+        "pattern": "①〜しか…ない / ②〜も / ③〜で",
+        "connection": "①N ＋ しか〜ない / ②N【数量】 ＋ も / ③N【数量・値段・期間】 ＋ で",
+        "meaningId": "① Hanya ~ saja (selalu diikuti bentuk negatif); ② Sebanyak ~ / Sampai ~; ③ Hanya dengan ~ / Dalam waktu ~",
+        "explanationId": "① 「〜しか…ない」 digunakan saat jumlah/hal dirasa sedikit oleh pembicara dan selalu berpasangan dengan bentuk negatif (×1,000円しかある → ○1,000円しかない). ② 「〜も」 setelah kata bilangan menunjukkan bahwa jumlahnya dirasa banyak/mengejutkan. ③ 「〜で」 setelah jumlah/harga/durasi menunjukkan batas biaya atau waktu penyelesaian.",
+        "examples": [
+          {
+            "ja": "財布の中に、あと1,000円しかない。どうしよう。",
+            "id": "Di dalam dompet tinggal 1.000 yen saja. Bagaimana ini."
+          },
+          {
+            "ja": "今、教室には、私しかいない。",
+            "id": "Sekarang di kelas hanya ada saya saja."
+          },
+          {
+            "ja": "今月は3回も映画を見に行きました。",
+            "id": "Bulan ini saya pergi menonton film sampai 3 kali."
+          },
+          {
+            "ja": "100円でできる料理を教えてもらった。",
+            "id": "Saya diajari masakan yang bisa dibuat hanya dengan 100 yen."
+          }
+        ]
+      },
+      {
+        "pattern": "〜ばかり / 〜ばかりする / 〜てばかりいる",
+        "connection": "N ＋ ばかり / N(する) ＋ ばかりする / Vて形 ＋ ばかりいる",
+        "meaningId": "Hanya ~ terus / Melulu ~",
+        "explanationId": "Menyatakan bahwa hanya satu hal/tindakan itu saja yang terus-menerus dilakukan atau ada di suatu tempat. Sering mengandung nuansa negatif atau keluhan bahwa hal lain tidak dilakukan (contoh: bermain melulu, tidak belajar).",
+        "examples": [
+          {
+            "ja": "休みの日には、買い物ばかりしています。",
+            "id": "Pada hari libur, saya hanya berbelanja melulu."
+          },
+          {
+            "ja": "勉強しないで遊んでばかりいると、いい学校にいけないよ。",
+            "id": "Kalau hanya bermain terus tanpa belajar, kamu tidak akan bisa masuk sekolah yang bagus lho."
+          },
+          {
+            "ja": "甘いものばかり食べていると、虫歯になっちゃうよ。",
+            "id": "Kalau makan makanan manis terus, nanti gigimu berlubang lho."
+          },
+          {
+            "ja": "この店の客は、若い人ばかりだ。",
+            "id": "Pelanggan toko ini isinya anak muda semua."
+          }
+        ]
+      },
+      {
+        "pattern": "〜らしい <てんけい的>",
+        "connection": "N ＋ らしい",
+        "meaningId": "Khas ~ / Seperti layaknya ~ (sifat tipikal)",
+        "explanationId": "Menunjukkan bahwa seseorang atau sesuatu memiliki sifat khas/tipikal yang memang diharapkan dari kata benda tersebut (misalnya: musim semi yang hangat, sikap khas seorang anak, atau sifat khas seseorang yang kita kenal). Berbeda dengan 「〜らしい」 (dugaan dari kabar) di Bab 28, pola ini hanya menempel pada kata benda.",
+        "examples": [
+          {
+            "ja": "その服の色、明るくてマリアらしいね。",
+            "id": "Warna baju itu cerah dan khas Maria sekali ya."
+          },
+          {
+            "ja": "最近、あたたかいですね。春らしくなってきました。",
+            "id": "Akhir-akhir ini hangat ya. Sudah mulai terasa seperti musim semi."
+          },
+          {
+            "ja": "男らしい人。やさしくて、強い心を持った人。",
+            "id": "Orang yang jantan. Orang yang baik hati dan berhati kuat."
+          },
+          {
+            "ja": "あの子はいつも子どもらしく、元気に走り回っている。",
+            "id": "Anak itu selalu ceria berlarian ke sana kemari seperti layaknya anak-anak."
+          }
+        ]
+      },
+      {
+        "pattern": "〜(よ)うと思う",
+        "connection": "Vいこう形 ＋ と思う / と思っている",
+        "meaningId": "Berencana untuk ~ / Bermaksud ~",
+        "explanationId": "Menyatakan niat atau rencana pembicara. 「〜(よ)うと思う」 dipakai untuk niat yang baru diputuskan saat itu juga, sedangkan 「〜(よ)うと思っている」 untuk niat yang sudah dipikirkan sejak sebelumnya (juga bisa digunakan untuk orang ketiga).",
+        "examples": [
+          {
+            "ja": "毎月、5,000円ずつ、貯金しようと思います。",
+            "id": "Saya berencana menabung 5.000 yen setiap bulan."
+          },
+          {
+            "ja": "日本語を勉強しようと思って、本を買った。",
+            "id": "Karena berniat belajar bahasa Jepang, saya membeli buku."
+          },
+          {
+            "ja": "夏休みに国へ帰ろうと思って、チケットを予約した。",
+            "id": "Karena berencana pulang ke negara asal saat liburan musim panas, saya memesan tiket."
+          },
+          {
+            "ja": "つかれているので、今日は早くねようと思います。",
+            "id": "Karena lelah, hari ini saya berencana tidur lebih awal."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "映画の チケットは 1枚 ＿＿＿＿＿ ないんです。",
+        "options": [
+          "1 で",
+          "2 しか",
+          "3 を",
+          "4 から"
+        ],
+        "correctAnswer": "2 しか",
+        "explanationId": "Di akhir kalimat terdapat bentuk negatif 「ないんです」, sehingga pasangannya adalah 「しか」 (hanya 1 lembar saja)."
+      },
+      {
+        "promptJa": "赤ちゃんが 泣いて ＿＿＿＿＿ いて 困って しまった。",
+        "options": [
+          "1 しか",
+          "2 だけ",
+          "3 らしく",
+          "4 ばかり"
+        ],
+        "correctAnswer": "4 ばかり",
+        "explanationId": "Pola 「Vて＋ばかりいる」 menyatakan tindakan yang terus-menerus dilakukan (menangis terus)."
+      },
+      {
+        "promptJa": "来年は 絶対 N3 を ＿＿＿＿＿ と 思います。",
+        "options": [
+          "1 受けた",
+          "2 受けて",
+          "3 受けよう",
+          "4 受けます"
+        ],
+        "correctAnswer": "3 受けよう",
+        "explanationId": "Pola niat/rencana 「〜(よ)うと思います」 menggunakan bentuk maksud (いこう形): 「受けようと思います」."
+      }
+    ]
+  },
+  {
+    "lessonNumber": 32,
+    "titleJa": "みんなと仲よくしていきたい",
+    "titleId": "Ingin terus berteman akrab dengan semuanya",
+    "storyJa": "日本では、クリスマスは、恋人や家族といっしょにいる日です。今年は、みんなでパーティーをします。",
+    "storyId": "Di Jepang, Hari Natal adalah hari untuk bersama kekasih atau keluarga. Tahun ini, kami semua akan mengadakan pesta bersama.",
+    "patterns": [
+      {
+        "pattern": "[におい]がする / [音・声]がする / [味]がする",
+        "connection": "N【におい・音・声・味】 ＋ がする",
+        "meaningId": "Tercium bau ~ / Terdengar suara/bunyi ~ / Terasa rasa ~",
+        "explanationId": "Digunakan untuk menyatakan sesuatu yang dirasakan oleh panca indra (bau, suara, rasa) secara alami. Selalu menggunakan partikel 「が」 sebelum 「する」 (bukan 「を」).",
+        "examples": [
+          {
+            "ja": "とてもおいしそうなにおいがするね。",
+            "id": "Tercium bau yang sangat lezat ya."
+          },
+          {
+            "ja": "赤ちゃんは、ミルクのにおいがする。",
+            "id": "Bayi berbau susu."
+          },
+          {
+            "ja": "だれもいないはずなのに、隣の部屋から話し声がします。",
+            "id": "Padahal seharusnya tidak ada siapa-siapa, tapi terdengar suara orang berbicara dari kamar sebelah."
+          },
+          {
+            "ja": "はじめてのビールは、苦い味がした。",
+            "id": "Bir pertama kali terasa pahit."
+          }
+        ]
+      },
+      {
+        "pattern": "[ぎもん詞]〜か、…",
+        "connection": "ぎもん詞 ＋ Vふつう形 / い形容詞ふつう形 / な形容詞ふつう形(だ) / Nふつう形(だ) ＋ か",
+        "meaningId": "(Kata tanya) ~ (klausa tanya tidak langsung)",
+        "explanationId": "Menyisipkan pertanyaan yang mengandung kata tanya (どこ, いつ, だれ, 何人, どうして, dll.) ke dalam kalimat utama seperti 「わからない」「知っている」「覚えている」「教える」. Untuk kata sifat-na dan kata benda, tidak memakai 「だ」 sebelum 「か」.",
+        "examples": [
+          {
+            "ja": "ロベルトに電話をしたけど、どこにいるかわからない。",
+            "id": "Saya sudah menelepon Roberto, tapi tidak tahu dia ada di mana."
+          },
+          {
+            "ja": "パーティーに何人来るか、わかりません。",
+            "id": "Saya tidak tahu berapa orang yang akan datang ke pesta."
+          },
+          {
+            "ja": "友だちがいつ帰ったか、はっきり覚えていない。",
+            "id": "Saya tidak ingat dengan jelas kapan teman saya pulang."
+          },
+          {
+            "ja": "どうして仕事を辞めるのか、教えてください。",
+            "id": "Tolong beri tahu mengapa kamu berhenti bekerja."
+          }
+        ]
+      },
+      {
+        "pattern": "①〜てくる / 〜ていく <移動> / ②〜てくる / 〜ていく <変化> / ③〜てくる / 〜ていく <継続>",
+        "connection": "Vて形 ＋ くる / いく",
+        "meaningId": "① Pergi lalu kembali (~てくる) / Melakukan lalu pergi (~ていく); ② Mulai menjadi ~ (~てくる) / Semakin menjadi ~ (~ていく); ③ Terus berlangsung hingga kini (~てくる) / Terus berlangsung ke depan (~ていく)",
+        "explanationId": "Memiliki tiga makna utama: ① Perpindahan tempat: 「〜てくる」 (pergi melakukan sesuatu lalu kembali ke titik awal), 「〜ていく」 (melakukan sesuatu dulu lalu pergi). ② Perubahan keadaan: 「〜てくる」 (perubahan yang mulai terasa hingga sekarang), 「〜ていく」 (perubahan yang akan terus terjadi ke masa depan). ③ Keberlanjutan tindakan: 「〜てくる」 (terus berlangsung dari masa lalu hingga kini), 「〜ていく」 (terus berlangsung dari sekarang ke masa depan).",
+        "examples": [
+          {
+            "ja": "これからも、みんなと仲よくしていきたいです。",
+            "id": "Mulai sekarang dan seterusnya, saya ingin terus berteman akrab dengan semuanya."
+          },
+          {
+            "ja": "お昼ご飯は、駅前で食べてきました。",
+            "id": "Saya sudah makan siang di depan stasiun sebelum datang ke sini."
+          },
+          {
+            "ja": "薬を飲んだら、だんだん具合がよくなってきた。",
+            "id": "Setelah minum obat, kondisi saya perlahan-lahan mulai membaik."
+          },
+          {
+            "ja": "N4になると、漢字がだんだん多くなっていきます。",
+            "id": "Begitu masuk N4, kanjinya akan semakin banyak."
+          }
+        ]
+      }
+    ],
+    "quiz": [
+      {
+        "promptJa": "いい におい ＿＿＿＿＿ する。何の 料理だろう。",
+        "options": [
+          "1 が",
+          "2 に",
+          "3 を",
+          "4 の"
+        ],
+        "correctAnswer": "1 が",
+        "explanationId": "Untuk menyatakan sensasi bau/suara/rasa, partikel yang digunakan sebelum 「する」 adalah 「が」: 「いいにおいがする」."
+      },
+      {
+        "promptJa": "フィリピン の 島 の 中で、どこが 有名 ＿＿＿＿＿ 教えて くれない？",
+        "options": [
+          "1 は",
+          "2 に",
+          "3 の",
+          "4 か"
+        ],
+        "correctAnswer": "4 か",
+        "explanationId": "Klausa tanya tidak langsung dengan kata tanya 「どこ」 ditutup dengan 「か」 (tanpa 「だ」 setelah kata sifat-na 「有名」)."
+      },
+      {
+        "promptJa": "これから もっと 車が ふえて、空気が 悪く なって ＿＿＿＿＿ でしょう。",
+        "options": [
+          "1 いって",
+          "2 いく",
+          "3 いた",
+          "4 いった"
+        ],
+        "correctAnswer": "2 いく",
+        "explanationId": "Perubahan yang akan terus terjadi di masa depan (これから) menggunakan 「〜ていく」, dan sebelum 「でしょう」 digunakan bentuk kamus 「いく」."
+      }
+    ]
+  }
+]
