@@ -151,7 +151,9 @@
         "promptJa": "＜道を歩いていて＞「あ、財布が（　）よ。」「ありがとうございます。」",
         "options": [
           "落としました",
-          "落ちました"
+          "落ちました",
+          "落とします",
+          "落とされました"
         ],
         "correctAnswer": "落ちました",
         "explanationId": "Subjeknya adalah 財布 (dompet) dengan partikel が dan jatuh dengan sendirinya tanpa menyebut pelakunya, sehingga memakai bentuk intransitif 落ちる (落ちました)."
@@ -160,7 +162,9 @@
         "promptJa": "＜野球の練習をしていたら…＞「だれだ、ガラスを割ったのは？」「すみません。ぼくが（　）。」",
         "options": [
           "割りました",
-          "割れました"
+          "割れました",
+          "割ります",
+          "割れます"
         ],
         "correctAnswer": "割りました",
         "explanationId": "Penutur (ぼく) mengakui bahwa dirinyalah pelaku yang memecahkan kaca, sehingga memakai kata kerja transitif 割る (割りました)."
@@ -169,7 +173,9 @@
         "promptJa": "＜車内のアナウンス＞ドアが（　）。ご注意ください。",
         "options": [
           "閉めます",
-          "閉まります"
+          "閉まります",
+          "閉めました",
+          "閉まっていました"
         ],
         "correctAnswer": "閉まります",
         "explanationId": "Pengumuman di dalam kereta menyatakan keadaan pintu yang akan menutup secara otomatis dengan partikel が, sehingga memakai bentuk intransitif 閉まる (閉まります)."
@@ -178,7 +184,9 @@
         "promptJa": "ビール、買ってきたから、冷蔵庫に入れて（　）おいて。",
         "options": [
           "冷やして",
-          "冷えて"
+          "冷えて",
+          "冷やさないで",
+          "冷えないで"
         ],
         "correctAnswer": "冷やして",
         "explanationId": "Meminta seseorang melakukan tindakan mendinginkan bir (～ておいて), sehingga memakai bentuk transitif 冷やす (冷やして)."
