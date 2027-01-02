@@ -201,7 +201,7 @@
   },
   {
     "group": "Vた",
-    "pattern": "Ｖたちゃだめ / Ｖだじゃだめ",
+    "pattern": "～ては → ～ちゃだめ / ～では → ～じゃだめ",
     "meaning": "Jangan",
     "notes": [],
     "examples": [
@@ -1159,12 +1159,16 @@
   {
     "group": "Pola Tambahan",
     "pattern": "V Bentuk Biasa +ので / KSい＋ので / KSな(な)＋ので / KB+な＋ので",
-    "meaning": "Karena (Lembut dan sopan /Penulisan dan Percakapan)",
+    "meaning": "Karena (menjelaskan alasan secara halus)",
     "notes": [],
     "examples": [
       {
-        "ja": "じこなので、じてんしゃがうごきませんでした。がんばれば、きっとできる。",
-        "id": "Kalau bersungguh-sungguh, Pasti bisa. Karena Kecelakaan, Kereta Apinya tidak berjalan."
+        "ja": "事故で電車が止まったので、遅れました。",
+        "id": "Saya terlambat karena kereta berhenti akibat kecelakaan."
+      },
+      {
+        "ja": "明日は休みなので、家でゆっくりします。",
+        "id": "Karena besok libur, saya akan bersantai di rumah."
       }
     ]
   },
@@ -1175,27 +1179,26 @@
     "notes": [],
     "examples": [
       {
-        "ja": "ジャカルタにいくなら、べんりだそうです。",
-        "id": "Kalau pergi ke Jakarta, katanya Praktis."
-      },
-      {
-        "ja": "べんきょうしないので、にぶくなります。",
-        "id": "Karena tidak belajar, menjadi bodoh."
+        "ja": "ジャカルタに行くなら、電車が便利です。",
+        "id": "Kalau mau ke Jakarta, naik kereta itu praktis."
       }
     ]
   },
   {
     "group": "Pola Tambahan",
-    "pattern": "KS Bertemu KK (します)",
-    "meaning": "KS yang dijadikan KK",
-    "notes": [],
+    "pattern": "～くします / ～にします",
+    "meaning": "Membuat sesuatu berubah keadaan",
+    "notes": [
+      "Kata sifat い menjadi く sebelum します.",
+      "Kata sifat な memakai に sebelum します."
+    ],
     "examples": [
       {
-        "ja": "KS い+ く+ します。KS な+ に+ します。このかみはみじかくしてください。",
-        "id": "Tolong pendekin rambut ini."
+        "ja": "髪を短くしてください。",
+        "id": "Tolong potong pendek rambut saya."
       },
       {
-        "ja": "このきょうしつがきれいにしてください。",
+        "ja": "この教室をきれいにしてください。",
         "id": "Tolong bersihkan ruang kelas ini."
       }
     ]

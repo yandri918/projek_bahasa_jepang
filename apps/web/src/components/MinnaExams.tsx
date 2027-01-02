@@ -33,13 +33,16 @@ export function MinnaExams({ advanced = false }: { advanced?: boolean }) {
     }
   }
   return (
-    <details className="space-y-4 rounded-3xl border border-teal-800/20 bg-white p-5 text-[#192741]">
+    <details open className="space-y-4 rounded-3xl border border-teal-800/20 bg-white p-5 text-[#192741]">
       <summary className="cursor-pointer font-extrabold text-teal-900">Minna no Nihongo · Ujian Bab {start * 2 + 1}–{packs.length * 2} · {groups.slice(start).flat().length} latihan</summary>
-      <div className="flex flex-wrap gap-2">
-        {packs.map((p, i) => i >= start && <button type="button" key={p.title} aria-pressed={i === pack}
-          className={button + (i === pack ? " bg-teal-800 !text-white" : "")}
-          onClick={() => { choose(i); filter(false); move(null); }}>{p.title} · {groups[i].length}</button>)}
-      </div>
+      <label className="block text-sm font-bold">Pilih paket
+        <select className="mt-1 w-full rounded-xl border p-3 font-normal" value={pack}
+          onChange={e => { choose(Number(e.target.value)); filter(false); move(null); }}>
+          {packs.map((p,i) => i >= start && <option key={p.title} value={i}>
+            {p.title} · {groups[i].filter(x => answers[x.id] === "paham").length}/{groups[i].length} dipahami
+          </option>)}
+        </select>
+      </label>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <span role="status">{count}/{all.length} dipahami · {all.length-count-todo.length} belum dinilai</span>
         <button type="button" className={button} disabled={!todo.length} onClick={() => { filter(!review); move(0); }}>

@@ -33,7 +33,7 @@ export function MinnaPractice({ book }: { book: "I" | "II" }) {
   }, []);
 
   return (
-    <details ref={panel} id="minna" className="scroll-mt-20 rounded-3xl border border-teal-800/20 bg-white p-4 text-[#192741] sm:p-6">
+    <details open ref={panel} id="minna" className="scroll-mt-20 rounded-3xl border border-teal-800/20 bg-white p-4 text-[#192741] sm:p-6">
       <summary className="cursor-pointer font-bold text-teal-900">
         Minna no Nihongo {book} · Latihan Bab {items[0].chapter}–{items[24].chapter}
         <span className="mt-1 block text-sm font-normal text-slate-600">

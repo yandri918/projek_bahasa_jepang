@@ -1,19 +1,16 @@
 "use client";
 
 import { useLearning } from "@/components/LearningProvider";
+import { PemulaFukushuuPanel } from "@/components/PemulaFukushuuPanel";
 import { MinnaPractice } from "@/components/MinnaPractice";
 import { MinnaExams } from "@/components/MinnaExams";
 import React, { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { PatternQuiz } from "@/components/StudyQuiz";
+import { StudyNavigation, paths } from "@/components/StudyNavigation";
 import {
-  Award,
-  BookOpen,
   CheckCircle2,
   Circle,
-  GraduationCap,
-  MessageCircle,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { PemulaChapterWorkspace } from "@/components/PemulaChapterWorkspace";
 import { LANJUTAN_CHAPTERS, LANJUTAN_MODULE_GROUPS } from "@/data/lanjutanCurriculum";
@@ -23,6 +20,7 @@ const STORAGE_KEY = "ai_sensei_lanjutan_completed_v1";
 
 export default function PaketLanjutanPage() {
   const learning = useLearning();
+  const [activeSection, setActiveSection] = useState("chapters");
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(26);
   const [mobileView, setMobileView] = useState<"list" | "detail">("list");
   const [groupFilter, setGroupFilter] = useState<"ALL" | LanjutanModuleGroup>("ALL");
@@ -30,12 +28,28 @@ export default function PaketLanjutanPage() {
   const [completedChapters, setCompletedChapters] = useState<number[]>([]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get("tab");
+    const chapter = Number(params.get("bab"));
+    if (window.location.hash === "#minna") setActiveSection("minna");
+    else if (tab && paths.lanjutan.some(g => g.items.some(([id]) => id === tab))) setActiveSection(tab);
+    else if (LANJUTAN_CHAPTERS.some(c => c.chapter === chapter)) {
+      setActiveSection("chapters");
+      setSelectedChapterNum(chapter);
+      setMobileView("detail");
+      requestAnimationFrame(() => document.getElementById("materi-bab")?.scrollIntoView());
+    }
     try {
       const raw = learning.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          setCompletedChapters(parsed.filter((n) => typeof n === "number"));
+          const done = LANJUTAN_CHAPTERS.filter(c => parsed.includes(c.chapter)).map(c => c.chapter);
+          setCompletedChapters(done);
+          if (done.length && !tab && !chapter && !window.location.hash) {
+            setActiveSection("chapters");
+            setSelectedChapterNum(LANJUTAN_CHAPTERS.find(c => !done.includes(c.chapter))?.chapter ?? 26);
+          }
         }
       }
     } catch {
@@ -86,83 +100,36 @@ export default function PaketLanjutanPage() {
   }, [groupFilter, search]);
 
   const activeChapter =
-    LANJUTAN_CHAPTERS.find((c) => c.chapter === selectedChapterNum) ?? LANJUTAN_CHAPTERS[0];
-
-  const completionPct = Math.round((completedChapters.length / LANJUTAN_CHAPTERS.length) * 100);
+    filteredChapters.find(c => c.chapter === selectedChapterNum) ?? filteredChapters[0] ?? LANJUTAN_CHAPTERS[0];
+  const nextChapter = LANJUTAN_CHAPTERS.find(c => !completedChapters.includes(c.chapter));
 
   const handleSelectChapter = (num: number) => {
     setSelectedChapterNum(num);
     setMobileView("detail");
+    requestAnimationFrame(() => document.getElementById("materi-bab")?.scrollIntoView({block:"start"}));
   };
+  function openChapter(num: number) {
+    setActiveSection("chapters");
+    setGroupFilter("ALL");
+    setSearch("");
+    handleSelectChapter(num);
+  }
 
   return (
-    <div className="space-y-5">
-      {/* Header Banner */}
-      <section className="rounded-3xl bg-gradient-to-br from-[#192741] via-[#124559] to-[#08665B] p-5 text-white shadow-sm sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
-              <Award className="h-3.5 w-3.5 text-[#F6C48B]" />
-              Paket Belajar Lanjutan · Kurikulum Shokyuu II Honsatsu (Bab 26–50)
-            </div>
-            <h1 className="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-3xl">
-              Jalur JLPT N4 &amp; Siap Kerja Keigo
-            </h1>
-            <p className="mt-1.5 text-xs leading-relaxed text-white/85 sm:text-sm">
-              Kurikulum 25 bab lanjutan mengikuti alur buku <strong>Minna no Nihongo II Honsatsu</strong>:
-              dari Bentuk Potensial, Pasif, Kausatif, hingga <strong>Sonkeigo &amp; Kenjougo</strong> untuk wawancara dan lingkungan kerja Jepang.
-            </p>
-          </div>
+    <div className="space-y-4">
+      <StudyNavigation path="lanjutan" active={activeSection} change={id => {
+        setActiveSection(id);
+        if (id === "chapters") setMobileView("list");
+      }} count={completedChapters.length} total={LANJUTAN_CHAPTERS.length}
+        action={nextChapter ? (completedChapters.length ? "Lanjut Bab " : "Mulai Bab ") + nextChapter.chapter : "Tes pengulangan"}
+        resume={() => nextChapter ? openChapter(nextChapter.chapter) : setActiveSection("fukushuu")} />
+      {activeSection === "patterns" && <PatternQuiz />}
 
-          <div className="w-full rounded-2xl bg-white/12 p-4 backdrop-blur-xs sm:w-64">
-            <div className="flex items-center justify-between text-xs font-bold">
-              <span>Progres Paket Lanjutan</span>
-              <span>{completionPct}%</span>
-            </div>
-            <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-white/20">
-              <div
-                className="h-full rounded-full bg-[#F6C48B] transition-all duration-300"
-                style={{ width: `${completionPct}%` }}
-              />
-            </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] text-white/80">
-              <span>{completedChapters.length} / 25 Bab selesai</span>
-              <span>325 Kata · 125 Soal N4</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Quick Navigation */}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Link
-            href="/pemula"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
-          >
-            <GraduationCap className="h-3.5 w-3.5" /> Kembali ke Paket Pemula (Bab 1–25)
-          </Link>
-          <Link
-            href="/sensei"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
-          >
-            <MessageCircle className="h-3.5 w-3.5" /> Tanya AI Sensei
-          </Link>
-          <Link
-            href="/simulasi"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
-          >
-            <BookOpen className="h-3.5 w-3.5" /> Simulasi JLPT N4
-          </Link>
-          <Link
-            href="/karier"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-white/25"
-          >
-            <Sparkles className="h-3.5 w-3.5" /> Karier &amp; Rirekisho
-          </Link>
-        </div>
-      </section>
-
-      <MinnaPractice book="II" />
-      <MinnaExams advanced />
+      <div hidden={activeSection !== "minna"}><MinnaPractice book="II" /></div>
+      <div hidden={activeSection !== "exam"}><MinnaExams advanced /></div>
+      {activeSection === "fukushuu" && <PemulaFukushuuPanel initialBook="II" />}
+      {activeSection === "chapters" && (
+        <>
       {/* Module Group Filter Chips + Search */}
       <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-xs">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -182,7 +149,7 @@ export default function PaketLanjutanPage() {
               <button
                 key={g.id}
                 type="button"
-                onClick={() => setGroupFilter(g.id)}
+                onClick={() => { setGroupFilter(g.id); setMobileView("list"); }}
                 className={`rounded-xl px-3 py-1.5 text-xs font-bold transition ${
                   groupFilter === g.id
                     ? "bg-[#08665B] text-white"
@@ -199,7 +166,7 @@ export default function PaketLanjutanPage() {
             <input
               type="text"
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              aria-label="Cari bab" onChange={(e) => { setSearch(e.target.value); setMobileView("list"); }}
               placeholder="Cari bab 26–50, keigo, pasif..."
               className="w-full rounded-xl border border-[#192741]/15 bg-[#FAF8F3] py-2 pr-3 pl-9 text-xs text-[#192741] outline-none focus:border-[#08665B]"
             />
@@ -208,17 +175,17 @@ export default function PaketLanjutanPage() {
       </section>
 
       {/* Master-Detail Grid (Responsive Mobile + Desktop) */}
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* Left: Chapter Roadmap List */}
         <aside
-          className={`space-y-2 lg:col-span-4 ${
+          className={`min-w-0 space-y-2 lg:col-span-4 ${
             mobileView === "detail" ? "hidden lg:block" : "block"
           }`}
         >
           <div className="rounded-3xl border border-[#192741]/10 bg-white p-3 shadow-xs">
             <div className="mb-2 flex items-center justify-between px-2 pt-1">
               <h2 className="text-xs font-extrabold uppercase tracking-wide text-[#192741]/65">
-                Daftar Kurikulum ({filteredChapters.length} Bab)
+                Daftar bab ({filteredChapters.length})
               </h2>
               <span className="text-[11px] font-semibold text-[#08665B]">Shokyuu II</span>
             </div>
@@ -266,7 +233,7 @@ export default function PaketLanjutanPage() {
                           {c.patterns.length} pola · {c.vocab.length} kata
                         </span>
                       </div>
-                      <div className="truncate text-xs font-bold">{c.titleId}</div>
+                      <div className="whitespace-normal break-words text-xs font-bold">{c.titleId}</div>
                       <div
                         className={`truncate text-[11px] ${
                           isActive ? "text-white/80" : "text-[#192741]/60"
@@ -288,13 +255,14 @@ export default function PaketLanjutanPage() {
           </div>
         </aside>
 
-        {/* Right: Active Chapter Workspace */}
+        {filteredChapters.length > 0 && (
         <section
-          className={`lg:col-span-8 ${
+          className={`min-w-0 lg:col-span-8 ${
             mobileView === "list" ? "hidden lg:block" : "block"
           }`}
         >
-          <PemulaChapterWorkspace
+          <div id="materi-bab" className="scroll-mt-20" />
+          <PemulaChapterWorkspace key={activeChapter.chapter}
             chapter={activeChapter}
             isCompleted={completedChapters.includes(activeChapter.chapter)}
             onToggleComplete={toggleComplete}
@@ -302,12 +270,14 @@ export default function PaketLanjutanPage() {
             hasPrev={activeChapter.chapter > 26}
             hasNext={activeChapter.chapter < 50}
             maxChapterNum={50}
-            onPrev={() => setSelectedChapterNum((n) => Math.max(26, n - 1))}
-            onNext={() => setSelectedChapterNum((n) => Math.min(50, n + 1))}
+            onPrev={() => openChapter(activeChapter.chapter - 1)}
+            onNext={() => openChapter(activeChapter.chapter + 1)}
             onBackMobile={() => setMobileView("list")}
           />
-        </section>
+        </section>)}
       </div>
+        </>
+      )}
     </div>
   );
 }

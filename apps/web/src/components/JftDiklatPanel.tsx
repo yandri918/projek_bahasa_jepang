@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useLearning } from "./LearningProvider";
-import Image from "next/image";
+import { useState } from "react";
+import { Quiz, button } from "./StudyQuiz";
 import { Volume2 } from "lucide-react";
 import packs from "@/data/jftPersiapan.json";
 import simulations from "@/data/jftSimulasi.json";
@@ -62,9 +61,8 @@ const sections = [
   { title: "Volume 20 · Tertulis", label: "Simulasi 1 · Tertulis (Vol. 20)", items: packs[18], source: "Simulasi JFT Basic 1 (Volume 20, tanpa bagian menyimak)" },
   { title: "Tobimas", items: packs[1], source: "Persiapan JFT Basic Tobimas" },
 ];
-const button =
-  "rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-[#192741] transition hover:border-teal-600 hover:bg-teal-50/40 disabled:opacity-50";
-const selected = " !border-[#192741] !bg-[#192741] !text-white hover:!bg-[#192741]";
+
+
 
 type CategoryId = "diklat" | "hyougen" | "pola" | "ekspresi" | "dasar" | "intermediate" | "persiapan";
 
@@ -146,33 +144,16 @@ export default function JftDiklatPanel() {
 
       {/* Sub-paket untuk kategori latihan */}
       {subIndices.length > 0 && (
-        <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Pilih Paket Latihan ({subIndices.length})
-          </p>
-          <div className="flex flex-wrap gap-1.5">
-            {subIndices.map((idx) => {
+        <label className="block text-sm font-bold">
+          Pilih paket latihan ({subIndices.length})
+          <select className="mt-2 block w-full rounded-lg border bg-white p-3" value={activeSectionIdx}
+            onChange={e => setSectionIndex(Number(e.target.value))}>
+            {subIndices.map(idx => {
               const s = sections[idx];
-              const active = activeSectionIdx === idx;
-              return (
-                <button
-                  type="button"
-                  key={s.title}
-                  aria-pressed={active}
-                  className={
-                    "rounded-lg border px-3 py-1.5 text-xs font-semibold transition " +
-                    (active
-                      ? "border-teal-700 bg-teal-700 text-white shadow-xs"
-                      : "border-slate-200 bg-white text-[#192741] hover:border-teal-600")
-                  }
-                  onClick={() => setSectionIndex(idx)}
-                >
-                  {"label" in s ? s.label : s.title} · {s.items.length}
-                </button>
-              );
+              return <option key={idx} value={idx}>{"label" in s ? s.label : s.title} · {s.items.length} soal</option>;
             })}
-          </div>
-        </div>
+          </select>
+        </label>
       )}
 
       {category === "diklat" ? (
@@ -390,141 +371,6 @@ function PolaKalimatGrid() {
       <p className="text-xs text-slate-500">
         Pola Kalimat JFT 1 · Ringkasan pola kalimat bentuk kamus, ない, た, て, ます, dan bentuk biasa beserta contoh.
       </p>
-    </div>
-  );
-}
-
-type QuizItem = (typeof packs)[number][number] & { passage?: string };
-
-function Quiz({ items, source, title }: { items: QuizItem[]; source: string; title: string }) {
-  const learning = useLearning();
-  const storageKey = "ai_sensei_diklat_" + title.replace(/[^a-zA-Z0-9]+/g, "_") + "_v1";
-  const [answers, setAnswers] = useState<string[]>([]);
-  const [index, setIndex] = useState(0);
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(learning.getItem(storageKey) ?? "{}")?.answers;
-      if (Array.isArray(saved) && saved.length <= items.length &&
-          saved.every((value, i) => items[i].choices.includes(value))) {
-        setAnswers(saved);
-        setIndex(Math.min(saved.length, items.length - 1));
-      }
-    } catch { /* Abaikan data lama yang rusak. */ }
-  }, [items, learning, storageKey]);
-
-  function save(next: string[]) {
-    learning.setItem(storageKey, JSON.stringify({ answers: next }));
-    setAnswers(next);
-  }
-  const score = answers.filter((answer, i) => answer === items[i].correct).length;
-  const { prompt, correct, choices, note, image, passage } = items[index];
-  const answer = answers[index];
-  const progressPct = Math.round(((index + (answer ? 1 : 0)) / items.length) * 100);
-  const isCorrect = answer === correct;
-
-  return (
-    <div className="space-y-4 rounded-xl border border-slate-200/80 bg-slate-50/40 p-4 sm:p-5">
-      <div className="space-y-2">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          <span className="font-semibold text-[#192741]">
-            Soal {index + 1} dari {items.length}
-          </span>
-          <span className="rounded-full bg-teal-50 px-3 py-0.5 text-xs font-bold text-teal-800">
-            Benar {score} / {answers.length} dijawab
-          </span>
-        </div>
-        <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200">
-          <div className="h-full rounded-full bg-teal-600 transition-all duration-300" style={{ width: `${progressPct}%` }} />
-        </div>
-      </div>
-
-      <p className="text-sm text-slate-600">
-        {passage
-          ? "Baca teks berikut, lalu pilih jawaban yang sesuai."
-          : image
-            ? index >= 15
-              ? prompt
-              : "Pilih kosakata yang sesuai dengan gambar."
-            : prompt.includes("【")
-              ? "Pilih cara membaca kata di dalam tanda 【 】."
-              : "Pilih jawaban yang paling sesuai untuk melengkapi kalimat."}
-      </p>
-
-      {passage && (
-        <p lang="ja" className="whitespace-pre-line rounded-xl border-l-4 border-teal-600 bg-teal-50 p-4 text-lg leading-loose">
-          {passage.replace(/／/g, "\n")}
-        </p>
-      )}
-
-      {image ? (
-        <div className="rounded-xl border border-slate-200 bg-white p-3">
-          <Image src={image} alt={prompt} width={240} height={200} unoptimized className="mx-auto h-48 w-full object-contain" />
-        </div>
-      ) : (
-        <p lang="ja" className="whitespace-pre-line rounded-xl border border-slate-200 bg-white p-5 text-xl leading-loose">
-          {prompt.replace(/／/g, "\n").replace("＿", answer ? correct : "（　）")}
-        </p>
-      )}
-
-      <div className="grid gap-2 sm:grid-cols-2">
-        {choices.map((choice) => {
-          const picked = answer === choice;
-          const rightChoice = answer && choice === correct;
-          let style = "border-slate-200 bg-white text-[#192741] hover:border-teal-600 hover:bg-teal-50/40";
-          if (answer) {
-            if (rightChoice) style = "border-emerald-600 bg-emerald-50 text-emerald-900";
-            else if (picked) style = "border-rose-500 bg-rose-50 text-rose-900";
-            else style = "border-slate-200 bg-white/60 text-slate-400";
-          }
-          return (
-            <button
-              type="button"
-              lang="ja"
-              key={choice}
-              aria-disabled={!!answer}
-              className={`rounded-xl border px-4 py-3 text-left text-base font-semibold transition ${style}`}
-              onClick={() => {
-                if (!answer) save([...answers, choice]);
-              }}
-            >
-              {choice}
-            </button>
-          );
-        })}
-      </div>
-
-      <div aria-live="polite">
-        {answer && (
-          <div
-            className={`space-y-3 rounded-xl border p-4 ${
-              isCorrect ? "border-emerald-200 bg-emerald-50/80 text-emerald-950" : "border-amber-200 bg-amber-50/80 text-amber-950"
-            }`}
-          >
-            <p className="font-bold">
-              {isCorrect ? "Benar!" : `Belum tepat. Jawaban yang benar adalah ${correct}.`}
-            </p>
-            <p className="text-sm leading-relaxed">{note}</p>
-            {index + 1 < items.length ? (
-              <button type="button" className={button + selected} onClick={() => setIndex(index + 1)}>
-                Soal berikutnya
-              </button>
-            ) : (
-              <button
-                type="button"
-                className={button + selected}
-                onClick={() => {
-                  setIndex(0);
-                  save([]);
-                }}
-              >
-                Ulangi latihan · {score}/{items.length}
-              </button>
-            )}
-          </div>
-        )}
-      </div>
-
-      <p className="text-xs text-slate-500">Diadaptasi dari {source}. Progres disimpan per paket.</p>
     </div>
   );
 }

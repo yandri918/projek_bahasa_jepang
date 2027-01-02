@@ -31,10 +31,10 @@ function speakJa(text: string) {
   window.speechSynthesis.speak(utter);
 }
 
-export function PemulaFukushuuPanel() {
+export function PemulaFukushuuPanel({ initialBook = "I" }: { initialBook?: FukushuuBook }) {
   const learning = useLearning();
-  const [selectedBook, setSelectedBook] = useState<FukushuuBook>("I");
-  const [selectedExamId, setSelectedExamId] = useState<FukushuuExamId>("fuk-1-8");
+  const [selectedBook, setSelectedBook] = useState<FukushuuBook>(initialBook);
+  const [selectedExamId, setSelectedExamId] = useState<FukushuuExamId>(initialBook === "I" ? "fuk-1-8" : "fuk2-26-33");
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [submitted, setSubmitted] = useState<boolean>(false);
   const [bestScores, setBestScores] = useState<Record<string, number>>({});

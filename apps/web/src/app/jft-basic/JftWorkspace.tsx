@@ -1,4 +1,6 @@
 "use client";
+import { PatternQuiz } from "@/components/StudyQuiz";
+import { StudyNavigation, paths } from "@/components/StudyNavigation";
 import dynamic from "next/dynamic";
 function LoadingPanel() {
   return <p role="status" className="p-4">Memuat materi JFT-Basic…</p>;
@@ -8,18 +10,11 @@ const JftTutor = dynamic(() => import("@/components/JftTutor").then(m => m.JftTu
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
-  Award,
-  BookOpen,
   BookOpenCheck,
   CheckCircle2,
-  ClipboardList,
-  Compass,
   Eye,
   GraduationCap,
-  Layers,
-  Monitor,
   Search,
-  Sparkles,
   Volume2,
   XCircle,
 } from "lucide-react";
@@ -49,24 +44,12 @@ function speakJapanese(text: string) {
 
 export default function JftWorkspace({packCount, questionCount}: {packCount:number; questionCount:number}) {
   const learning = useLearning();
-  const [mode, setMode] = useState<"adaptive" | "diagnostic" | "irodori" | "challenge" | "marugoto" | "materi" | "latihan" | "trial_irodori" | "cbt" | "diklat">("irodori");
-
+  type Mode = typeof paths.jft[number]["items"][number][0];
+  const [mode, setMode] = useState<Mode>("diagnostic");
   useEffect(() => {
-    if (typeof window === "undefined") return;
     const tab = new URLSearchParams(window.location.search).get("tab");
-    if (
-      tab === "adaptive" ||
-      tab === "diagnostic" ||
-      tab === "irodori" ||
-      tab === "challenge" ||
-      tab === "marugoto" ||
-      tab === "materi" ||
-      tab === "latihan" ||
-      tab === "trial_irodori" ||
-      tab === "cbt" ||
-      tab === "diklat"
-    ) {
-      setMode(tab);
+    for (const group of paths.jft) {
+      for (const [id] of group.items) if (id === tab) setMode(id);
     }
   }, []);
   const {user, isLoaded} = useUser();
@@ -214,142 +197,28 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
     }
   };
 
+  const nextLesson = IRODORI_A2_LESSONS.find(l => !doneLessons.includes(l.id));
+  function selectMode(id: string) {
+    if (id === "adaptive") {
+      setAdaptiveSection(undefined);
+      setFocusId("");
+    }
+    setMode(id as Mode);
+  }
+  function resume() {
+    if (!nextLesson) return selectMode("adaptive");
+    setIrodoriBook(nextLesson.book);
+    setIrodoriQuery("");
+    setSelectedLessonId(nextLesson.id);
+    setMode("irodori");
+    requestAnimationFrame(() => document.getElementById("irodori-detail")?.scrollIntoView());
+  }
   return (
-    <div className="space-y-6">
-      {/* Modern Editorial Hero Header */}
-      <section className="overflow-hidden rounded-3xl border border-[#E6DFD8] bg-[#FAF9F5] shadow-xs">
-        <div className="bg-white p-4 sm:p-7">
-          <div className="flex flex-wrap items-start justify-between gap-4 sm:gap-5">
-            <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#08665B]/10 px-3 py-1 text-[10.5px] font-bold tracking-wide text-[#08665B] sm:text-[11px]">
-                <Compass className="h-3.5 w-3.5 shrink-0" /> PROGRAM PERSIAPAN JFT-BASIC A2 &amp; SSW
-              </span>
-              <h1 className="mt-2.5 text-xl font-extrabold tracking-tight text-[#141413] sm:text-3xl">
-                Pusat Materi, Latihan &amp; Simulasi JFT-Basic A2
-              </h1>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#192741]/70 sm:text-sm">
-                Belajar bertahap dari kurikulum <strong>Irodori A2</strong>,{" "}
-                <strong>Kanji Challenge &amp; Marugoto</strong>, rangkuman Sesi 2,{" "}
-                <strong>{packCount} paket latihan (per 25 soal)</strong>, hingga{" "}
-                <strong>Trial Irodori &amp; Simulasi Ujian</strong>.
-              </p>
-            </div>
-
-            {/* Compact KPI Summary Strip */}
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
-              {[
-                { val: `${doneLessons.length}/${IRODORI_A2_LESSONS.length}`, label: "Bab Irodori" },
-                { val: "804", label: "Kanji & Kata" },
-                { val: `${packCount} Paket`, label: `${questionCount} Soal Latihan` },
-                { val: "2", label: "Mode Simulasi" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl border border-[#E6DFD8] bg-[#FAF9F5] px-3.5 py-2 text-center"
-                >
-                  <div className="text-sm font-black text-[#08665B]">{stat.val}</div>
-                  <div className="text-[10px] font-semibold text-[#192741]/60">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Clean 3-Group Navigation Bar */}
-        <div className="border-t border-[#E6DFD8] bg-[#FAF9F5] px-3.5 py-3.5 sm:px-7 sm:py-4">
-          <div className="grid gap-3 lg:grid-cols-[1.55fr_0.75fr_1fr]">
-            {/* Group A: Materi Belajar */}
-            <div className="rounded-2xl border border-[#E6DFD8] bg-white p-2.5">
-              <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#192741]/50 uppercase">
-                1. Materi &amp; Kurikulum
-              </p>
-              <div className="flex flex-wrap gap-1">
-                {(
-                  [
-                    { id: "diagnostic", label: "Tes Diagnostik", icon: ClipboardList },
-                    { id: "irodori", label: "Irodori A2", icon: BookOpen },
-                    { id: "challenge", label: "Nihongo Challenge", icon: Layers },
-                    { id: "diklat", label: "Diklat & Ekspresi", icon: BookOpen },
-                    { id: "marugoto", label: "494 Marugoto", icon: Sparkles },
-                    { id: "materi", label: "Strategi & Sesi 2", icon: Compass },
-                  ] as const
-                ).map((item) => {
-                  const Icon = item.icon;
-                  const active = mode === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setMode(item.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-                        active
-                          ? "bg-[#08665B] text-white shadow-xs"
-                          : "text-[#192741]/75 hover:bg-[#FAF9F5] hover:text-[#141413]"
-                      }`}
-                    >
-                      <Icon className="h-3.5 w-3.5" /> {item.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Group B: Latihan Per 25 Soal */}
-            <div className="rounded-2xl border border-[#E6DFD8] bg-white p-2.5">
-              <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#192741]/50 uppercase">
-                2. Bank Latihan
-              </p>
-              <button type="button" onClick={() => {setAdaptiveSection(undefined); setFocusId(""); setMode("adaptive");}}
-                className="mb-2 w-full rounded-xl bg-[#08665B] px-3 py-2 text-xs font-bold text-white">
-                Latihan Adaptif · 10 soal
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode("latihan")}
-                className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-                  mode === "latihan"
-                    ? "bg-[#08665B] text-white shadow-xs"
-                    : "bg-[#FAF9F5] text-[#141413] hover:bg-[#08665B]/10 hover:text-[#08665B]"
-                }`}
-              >
-                <ClipboardList className="h-3.5 w-3.5" />
-                {packCount} Paket ({questionCount} Soal)
-              </button>
-            </div>
-
-            {/* Group C: Ujian & Simulasi */}
-            <div className="rounded-2xl border border-[#CC785C]/30 bg-white p-2.5">
-              <p className="mb-1.5 px-1.5 text-[10px] font-bold tracking-wider text-[#A9583E] uppercase">
-                3. Simulasi Ujian
-              </p>
-              <div className="flex flex-wrap gap-1">
-                <button
-                  type="button"
-                  onClick={() => setMode("trial_irodori")}
-                  className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-                    mode === "trial_irodori"
-                      ? "bg-[#08665B] text-white shadow-xs"
-                      : "bg-[#08665B]/10 text-[#08665B] hover:bg-[#08665B]/18"
-                  }`}
-                >
-                  <Award className="h-3.5 w-3.5" /> Trial Irodori (60)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMode("cbt")}
-                  className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition ${
-                    mode === "cbt"
-                      ? "bg-[#CC785C] text-white shadow-xs"
-                      : "bg-[#CC785C]/12 text-[#A9583E] hover:bg-[#CC785C]/20"
-                  }`}
-                >
-                  <Monitor className="h-3.5 w-3.5" /> Simulasi Ujian
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    <div className="space-y-4">
+      <StudyNavigation path="jft" active={mode} change={selectMode} resume={resume}
+        count={doneLessons.length} total={IRODORI_A2_LESSONS.length}
+        action={nextLesson ? (doneLessons.length ? "Lanjut" : "Mulai") + " Irodori " + nextLesson.book + " · Bab " + nextLesson.lessonNumber : "Latihan adaptif"} />
+      {mode === "patterns" && <PatternQuiz />}
 
       {mode === "adaptive" && (isLoaded ?
         <JftAdaptive key={account + (adaptiveSection ?? "all") + focusId} focusId={focusId} account={account} section={adaptiveSection}
@@ -398,7 +267,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setIrodoriBook("A2-1")}
+                onClick={() => { setIrodoriBook("A2-1"); setIrodoriQuery(""); }}
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                   irodoriBook === "A2-1"
                     ? "bg-[#08665B] text-white"
@@ -409,7 +278,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
               </button>
               <button
                 type="button"
-                onClick={() => setIrodoriBook("A2-2")}
+                onClick={() => { setIrodoriBook("A2-2"); setIrodoriQuery(""); }}
                 className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
                   irodoriBook === "A2-2"
                     ? "bg-[#08665B] text-white"
@@ -435,9 +304,16 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
+          {!filteredIrodori.length ? <p role="status" className="p-4">Bab tidak ditemukan. Coba kata kunci lain.</p> : (
+          <div className="grid gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+            <select aria-label="Pilih bab Irodori" className="w-full rounded-xl border bg-white p-3 text-sm lg:hidden"
+              value={activeLesson.id} onChange={e => setSelectedLessonId(e.target.value)}>
+              {filteredIrodori.map(l => <option key={l.id} value={l.id}>
+                {doneLessons.includes(l.id) ? "✓ " : ""}Bab {l.lessonNumber} · {l.titleId}
+              </option>)}
+            </select>
             {/* Left Lesson List */}
-            <div className="flex max-h-[76vh] flex-col gap-2 overflow-y-auto pr-1">
+            <div className="hidden lg:flex max-h-[76vh] flex-col gap-2 overflow-y-auto pr-1">
               {filteredIrodori.map((lesson) => {
                 const isSelected = lesson.id === activeLesson.id;
                 const isDone = doneLessons.includes(lesson.id);
@@ -596,7 +472,7 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
                 </p>
               </div>
             </div>
-          </div>
+          </div>)}
         </div>
       )}
 
@@ -701,11 +577,10 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-base font-bold text-[#141413]">
-                  Kumpulan Latihan JFT-Basic — {packCount} Paket Berurutan (Per 25 Soal)
+                  Latihan per bagian
                 </h2>
                 <p className="text-xs text-[#192741]/70">
-                  Total <strong>{questionCount} soal</strong> dibagi rapi per{" "}
-                  <strong>25 soal</strong> sesuai bagian resmi agar fokus dan tidak membingungkan.
+                  {packCount} paket · {questionCount} soal
                 </p>
               </div>
               <span className="rounded-full bg-[#08665B]/10 px-3 py-1 text-xs font-bold text-[#08665B]">
@@ -758,47 +633,18 @@ export default function JftWorkspace({packCount, questionCount}: {packCount:numb
               ))}
             </div>
 
-            {/* Grid Pilihan Paket Berurutan (Paket 01 – Paket 17) */}
-            <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {filteredPracticePacks.map((pack) => {
-                const isSelected = pack.id === activePracticePack.id;
-                const checkedCount = pack.questions.filter((q) => revealed[q.id]).length;
-                const rightCount = pack.questions.filter(
-                  (q) => revealed[q.id] && answers[q.id] === q.correctAnswer
-                ).length;
-
-                return (
-                  <button
-                    key={pack.id}
-                    type="button"
-                    onClick={() => setSelectedPackId(pack.id)}
-                    className={`rounded-2xl border p-3 text-left transition ${
-                      isSelected
-                        ? "border-[#08665B] bg-[#08665B] text-white shadow-xs"
-                        : "border-[#E6DFD8] bg-[#FAF9F5] text-[#141413] hover:border-[#08665B]/50"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-1 text-xs font-bold">
-                      <span>{pack.title}</span>
-                    </div>
-                    <div
-                      className={`mt-1 flex items-center justify-between text-[11px] ${
-                        isSelected ? "text-white/85" : "text-[#192741]/65"
-                      }`}
-                    >
-                      <span>
-                        {pack.questions.length} soal · No. {pack.globalStart}–{pack.globalEnd}
-                      </span>
-                      {checkedCount > 0 && (
-                        <span className="font-bold">
-                          {rightCount}/{checkedCount} ✓
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
+            <label className="mt-4 block text-sm font-bold">Pilih paket
+              <select value={activePracticePack.id} onChange={e => setSelectedPackId(e.target.value)}
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white p-3 text-sm font-medium">
+                {filteredPracticePacks.map(pack => {
+                  const checked = pack.questions.filter(q => revealed[q.id]);
+                  const right = checked.filter(q => answers[q.id] === q.correctAnswer).length;
+                  return <option key={pack.id} value={pack.id}>
+                    {pack.title} · Soal {pack.globalStart}–{pack.globalEnd}{checked.length ? " · " + right + "/" + checked.length + " benar" : ""}
+                  </option>;
+                })}
+              </select>
+            </label>
           </div>
 
           {/* Active Pack Header */}
