@@ -8,6 +8,7 @@ import {
   GraduationCap,
   KeyRound,
   LogOut,
+  Printer,
   RefreshCw,
   ShieldCheck,
   Users,
@@ -276,25 +277,33 @@ export default function SenseiDashboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-slate-900 text-white">
+    <div className="min-h-screen bg-slate-50 print:bg-white">
+      <header className="border-b border-slate-200 bg-slate-900 text-white print:bg-white print:text-slate-900">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 px-3 py-1 text-xs font-bold text-teal-300">
-              <ShieldCheck className="h-3.5 w-3.5" /> Kode Kelas: {data.classInfo.class_code}
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 px-3 py-1 text-xs font-bold text-teal-300 print:border print:border-slate-300 print:bg-slate-100 print:text-slate-700">
+              <ShieldCheck className="h-3.5 w-3.5" /> Laporan Kelas UBT · {data.classInfo.class_code}
             </span>
             <h1 className="mt-2 text-2xl font-black">{data.classInfo.name}</h1>
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-slate-300 print:text-slate-600">
               Sensei: {data.classInfo.sensei_name} · Kuota: {data.students.length}/{data.classInfo.max_students} siswa
+              {" · "}Dicetak: {new Date().toLocaleDateString("id-ID", { dateStyle: "long" })}
             </p>
           </div>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 print:hidden">
             <button
               type="button"
               onClick={() => void loadDashboard()}
               className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800 px-3.5 py-2 text-xs font-bold text-white hover:bg-slate-700"
             >
               <RefreshCw className="h-3.5 w-3.5" /> Refresh
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-900 hover:bg-slate-100"
+            >
+              <Printer className="h-3.5 w-3.5" /> Cetak / PDF Laporan
             </button>
             <button
               type="button"
@@ -352,7 +361,7 @@ export default function SenseiDashboardPage() {
           </section>
         )}
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 print:hidden">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-extrabold text-slate-900">Kontrol Akses Paket Kelas</h2>
@@ -406,7 +415,7 @@ export default function SenseiDashboardPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 print:hidden">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-teal-700" />
             <h2 className="text-sm font-extrabold text-slate-900">Rekap Kemajuan Siswa</h2>
