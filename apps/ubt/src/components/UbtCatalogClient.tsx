@@ -1,18 +1,62 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Award, BookOpen, CheckCircle2, Clock, KeyRound, Play, Search, ShieldCheck } from "lucide-react";
-import type { UbtPackage } from "@/lib/types";
+import {
+  Award,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  GraduationCap,
+  KeyRound,
+  Lock,
+  LogOut,
+  Play,
+  Search,
+  ShieldCheck,
+} from "lucide-react";
+import type { UbtPackage, UbtTrack } from "@/lib/types";
+
+export interface CatalogStudentSession {
+  classId: string;
+  classCode: string;
+  className: string;
+  senseiName: string;
+  studentId: string;
+  studentName: string;
+  allowedTracks: UbtTrack[];
+  unlockedPackages: string[] | null;
+  expiresAt: string | null;
+}
 
 type FilterMode = "all" | "trial" | "pemula" | "lanjutan" | "jft";
 
-export function UbtCatalogClient({ packages }: { packages: UbtPackage[] }) {
+function isPkgUnlocked(pkg: UbtPackage, student: CatalogStudentSession | null): boolean {
+  if (pkg.isTrial) return true;
+  if (!student) return false;
+  if (student.expiresAt && new Date(student.expiresAt).getTime() <= Date.now()) return false;
+  if (!student.allowedTracks.includes(pkg.track)) return false;
+  if (student.unlockedPackages && !student.unlockedPackages.includes(pkg.id)) return false;
+  return true;
+}
+
+export function UbtCatalogClient({
+  packages,
+  initialStudent = null,
+}: {
+  packages: UbtPackage[];
+  initialStudent?: CatalogStudentSession | null;
+}) {
   const router = useRouter();
+  const classCodeInputRef = useRef<HTMLInputElement | null>(null);
+  const [student, setStudent] = useState<CatalogStudentSession | null>(initialStudent);
   const [filter, setFilter] = useState<FilterMode>("all");
   const [query, setQuery] = useState("");
-  const [examCode, setExamCode] = useState("");
+  const [classCode, setClassCode] = useState("");
+  const [fullName, setFullName] = useState("");
+  const [joinLoading, setJoinLoading] = useState(false);
+  const [joinError, setJoinError] = useState("");
 
   const fullCount = packages.filter((p) => !p.isTrial).length;
   const pemulaCount = packages.filter((p) => p.track === "pemula" && !p.isTrial).length;
@@ -35,12 +79,34 @@ export function UbtCatalogClient({ packages }: { packages: UbtPackage[] }) {
     });
   }, [packages, filter, query]);
 
-  const handleOpenCode = (e: React.FormEvent) => {
+  const handleJoinClass = async (e: React.FormEvent) => {
     e.preventDefault();
-    const code = examCode.trim().toLowerCase();
-    if (!code) return;
-    const match = packages.find((p) => p.id.toLowerCase() === code);
-    if (match) router.push(`/ujian/${match.id}`);
+    setJoinError("");
+    setJoinLoading(true);
+    try {
+      const res = await fetch("/api/class/join", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ classCode, fullName }),
+      });
+      const data = (await res.json()) as { student?: CatalogStudentSession; error?: string };
+      if (!res.ok || !data.student) {
+        setJoinError(data.error || "Gagal masuk kelas.");
+        return;
+      }
+      setStudent(data.student);
+      router.refresh();
+    } catch {
+      setJoinError("Gagal terhubung ke server.");
+    } finally {
+      setJoinLoading(false);
+    }
+  };
+
+  const handleLeaveClass = async () => {
+    await fetch("/api/class/leave", { method: "POST" });
+    setStudent(null);
+    router.refresh();
   };
 
   return (
@@ -62,24 +128,68 @@ export function UbtCatalogClient({ packages }: { packages: UbtPackage[] }) {
               </p>
             </div>
 
-            <form onSubmit={handleOpenCode} className="flex w-full max-w-sm gap-2 rounded-xl bg-slate-800 p-2">
-              <div className="relative flex-1">
-                <KeyRound className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
-                <input
-                  type="text"
-                  value={examCode}
-                  onChange={(e) => setExamCode(e.target.value)}
-                  placeholder="Kode paket LPK (misal jft-paket-01)"
-                  className="w-full rounded-lg bg-slate-900 py-1.5 pl-8 pr-3 text-xs text-white placeholder:text-slate-400 focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="rounded-lg bg-teal-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-teal-500"
-              >
-                Masuk
-              </button>
-            </form>
+            <div className="w-full max-w-md space-y-2">
+              {student ? (
+                <div className="rounded-xl border border-teal-500/40 bg-slate-800/90 p-3.5 text-xs space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 font-bold text-teal-300">
+                      <CheckCircle2 className="h-4 w-4" /> Terhubung ke Kelas Sensei
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleLeaveClass}
+                      className="inline-flex items-center gap-1 rounded-lg bg-slate-700 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-600"
+                    >
+                      <LogOut className="h-3 w-3" /> Keluar
+                    </button>
+                  </div>
+                  <div className="text-sm font-extrabold text-white">{student.studentName}</div>
+                  <div className="text-slate-300">
+                    {student.className} · Sensei {student.senseiName} (
+                    <span className="font-mono text-teal-300">{student.classCode}</span>)
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleJoinClass} className="space-y-2 rounded-xl bg-slate-800 p-3">
+                  <div className="flex items-center justify-between text-[11px] font-bold text-slate-300">
+                    <span>Masuk Kelas Sensei (Buka 60 Paket)</span>
+                    <Link href="/sensei" className="inline-flex items-center gap-1 text-teal-300 hover:underline">
+                      <GraduationCap className="h-3.5 w-3.5" /> Portal Sensei →
+                    </Link>
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <div className="relative">
+                      <KeyRound className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
+                      <input
+                        ref={classCodeInputRef}
+                        type="text"
+                        required
+                        value={classCode}
+                        onChange={(e) => setClassCode(e.target.value.toUpperCase())}
+                        placeholder="Kode Kelas (BUDI-JFT-01)"
+                        className="w-full rounded-lg bg-slate-900 py-1.5 pl-8 pr-2.5 text-xs font-bold uppercase text-white placeholder:text-slate-400 focus:outline-none"
+                      />
+                    </div>
+                    <input
+                      type="text"
+                      required
+                      value={fullName}
+                      onChange={(e) => setFullName(e.target.value)}
+                      placeholder="Nama Lengkap Siswa"
+                      className="w-full rounded-lg bg-slate-900 px-3 py-1.5 text-xs text-white placeholder:text-slate-400 focus:outline-none"
+                    />
+                  </div>
+                  {joinError && <p className="text-[11px] font-semibold text-rose-300">{joinError}</p>}
+                  <button
+                    type="submit"
+                    disabled={joinLoading}
+                    className="w-full rounded-lg bg-teal-600 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-teal-500 disabled:opacity-50"
+                  >
+                    {joinLoading ? "Memverifikasi..." : "Masuk Kelas & Buka Paket"}
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
 
           {/* Stats Strip */}
@@ -147,57 +257,80 @@ export function UbtCatalogClient({ packages }: { packages: UbtPackage[] }) {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((pkg) => (
-            <div
-              key={pkg.id}
-              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-teal-600/50"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
-                      pkg.isTrial
-                        ? "bg-emerald-100 text-emerald-800"
-                        : pkg.track === "pemula"
-                          ? "bg-sky-100 text-sky-800"
-                          : "bg-teal-100 text-teal-800"
-                    }`}
-                  >
-                    {pkg.isTrial
-                      ? "FREE TRIAL"
-                      : pkg.track === "pemula"
-                        ? "PEMULA"
-                        : pkg.track === "lanjutan"
-                          ? "LANJUTAN"
-                          : "JFT-BASIC"}
-                  </span>
-                  <span className="font-mono text-[11px] text-slate-400">{pkg.id}</span>
+          {filtered.map((pkg) => {
+            const unlocked = isPkgUnlocked(pkg, student);
+            return (
+              <div
+                key={pkg.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition hover:border-teal-600/50"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          pkg.isTrial
+                            ? "bg-emerald-100 text-emerald-800"
+                            : pkg.track === "pemula"
+                              ? "bg-sky-100 text-sky-800"
+                              : "bg-teal-100 text-teal-800"
+                        }`}
+                      >
+                        {pkg.isTrial
+                          ? "FREE TRIAL"
+                          : pkg.track === "pemula"
+                            ? "PEMULA"
+                            : pkg.track === "lanjutan"
+                              ? "LANJUTAN"
+                              : "JFT-BASIC"}
+                      </span>
+                      {!unlocked && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">
+                          <Lock className="h-3 w-3" /> Terkunci
+                        </span>
+                      )}
+                    </div>
+                    <span className="font-mono text-[11px] text-slate-400">{pkg.id}</span>
+                  </div>
+                  <h2 className="text-base font-extrabold text-slate-900">{pkg.title}</h2>
+                  <p className="text-xs text-slate-600">{pkg.subtitle}</p>
                 </div>
-                <h2 className="text-base font-extrabold text-slate-900">{pkg.title}</h2>
-                <p className="text-xs text-slate-600">{pkg.subtitle}</p>
-              </div>
 
-              <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
-                <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
-                  <span className="inline-flex items-center gap-1">
-                    <BookOpen className="h-3.5 w-3.5" /> {pkg.questions.length} Soal
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-3.5 w-3.5" /> {pkg.durationMinutes} Menit
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-teal-700">
-                    <Award className="h-3.5 w-3.5" /> Auto-Nilai
-                  </span>
+                <div className="mt-4 space-y-3 border-t border-slate-100 pt-3">
+                  <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+                    <span className="inline-flex items-center gap-1">
+                      <BookOpen className="h-3.5 w-3.5" /> {pkg.questions.length} Soal
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Clock className="h-3.5 w-3.5" /> {pkg.durationMinutes} Menit
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-teal-700">
+                      <Award className="h-3.5 w-3.5" /> Auto-Nilai
+                    </span>
+                  </div>
+                  {unlocked ? (
+                    <Link
+                      href={`/ujian/${pkg.id}`}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-teal-700"
+                    >
+                      <Play className="h-3.5 w-3.5" /> Mulai Ujian UBT
+                    </Link>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                        classCodeInputRef.current?.focus();
+                      }}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-extrabold text-amber-900 transition hover:bg-amber-100"
+                    >
+                      <Lock className="h-3.5 w-3.5" /> Buka dengan Kode Kelas
+                    </button>
+                  )}
                 </div>
-                <Link
-                  href={`/ujian/${pkg.id}`}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-extrabold text-white transition hover:bg-teal-700"
-                >
-                  <Play className="h-3.5 w-3.5" /> Mulai Ujian UBT
-                </Link>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </main>
     </div>

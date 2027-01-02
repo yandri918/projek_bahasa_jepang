@@ -1,9 +1,13 @@
 import React from "react";
 import ubtPackages from "@/data/ubtPackages.json";
 import type { UbtPackage } from "@/lib/types";
+import { getActiveStudentSession } from "@/lib/serverAuth";
 import { UbtCatalogClient } from "@/components/UbtCatalogClient";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
   const packages = ubtPackages as UbtPackage[];
-  return <UbtCatalogClient packages={packages} />;
+  const student = await getActiveStudentSession();
+  return <UbtCatalogClient packages={packages} initialStudent={student} />;
 }

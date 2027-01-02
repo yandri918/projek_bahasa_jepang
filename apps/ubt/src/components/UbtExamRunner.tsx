@@ -41,7 +41,19 @@ function formatTime(sec: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export function UbtExamRunner({ pkg }: { pkg: UbtPackage }) {
+export interface ExamRunnerStudentSession {
+  studentName: string;
+  className: string;
+  senseiName: string;
+}
+
+export function UbtExamRunner({
+  pkg,
+  studentSession = null,
+}: {
+  pkg: UbtPackage;
+  studentSession?: ExamRunnerStudentSession | null;
+}) {
   const storageKey = `ubt_attempt_v1_${pkg.id}`;
   const defaultSec = pkg.durationMinutes * 60;
 
@@ -52,11 +64,14 @@ export function UbtExamRunner({ pkg }: { pkg: UbtPackage }) {
   const [remainingSec, setRemainingSec] = useState(defaultSec);
   const [submitted, setSubmitted] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<"all" | "wrong">("wrong");
-  const [participantName, setParticipantName] = useState("");
-  const [lpkName, setLpkName] = useState("");
+  const [participantName, setParticipantName] = useState(studentSession?.studentName ?? "");
+  const [lpkName, setLpkName] = useState(
+    studentSession ? `${studentSession.className} · ${studentSession.senseiName}` : ""
+  );
   const [completedAt, setCompletedAt] = useState<string>("");
   const [loaded, setLoaded] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const [serverSaveState, setServerSaveState] = useState<"idle" | "saving" | "saved" | "local_only">("idle");
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -106,6 +121,7 @@ export function UbtExamRunner({ pkg }: { pkg: UbtPackage }) {
   }, [loaded, storageKey, answers, flags, remainingSec, audioPlays, submitted, completedAt]);
 
   const submitExam = () => {
+    stopAllAudio();
     setSubmitted(true);
     setCompletedAt(
       new Date().toLocaleString("id-ID", {
@@ -113,6 +129,22 @@ export function UbtExamRunner({ pkg }: { pkg: UbtPackage }) {
         timeStyle: "short",
       })
     );
+    if (studentSession) {
+      setServerSaveState("saving");
+      const usedSec = Math.max(0, defaultSec - remainingSec);
+      fetch("/api/attempts", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ packageId: pkg.id, answers, durationSec: usedSec }),
+      })
+        .then((r) => r.json())
+        .then((d: { saved?: boolean }) => {
+          setServerSaveState(d.saved ? "saved" : "local_only");
+        })
+        .catch(() => setServerSaveState("local_only"));
+    } else {
+      setServerSaveState("local_only");
+    }
   };
 
   useEffect(() => {
@@ -235,7 +267,17 @@ export function UbtExamRunner({ pkg }: { pkg: UbtPackage }) {
           >
             <ArrowLeft className="h-4 w-4" /> Kembali ke Katalog UBT
           </Link>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {serverSaveState === "saved" && (
+              <span className="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-800">
+                Tersimpan ke Rekap Sensei
+              </span>
+            )}
+            {serverSaveState === "saving" && (
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-600">
+                Menyimpan nilai...
+              </span>
+            )}
             <button
               type="button"
               onClick={() => window.print()}

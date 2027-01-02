@@ -1,0 +1,83 @@
+import crypto from "node:crypto";
+import { NextResponse } from "next/server";
+import ubtPackages from "@/data/ubtPackages.json";
+import { ensureUbtSchema } from "@/lib/db";
+import { getActiveStudentSession } from "@/lib/serverAuth";
+import { canAccessPackage } from "@/lib/session";
+import type { UbtPackage } from "@/lib/types";
+import { scoreUbtAttempt } from "@/lib/ubtScoring";
+
+export async function POST(req: Request) {
+  try {
+    const body = (await req.json()) as {
+      packageId?: string;
+      answers?: Record<string, string>;
+      durationSec?: number;
+    };
+
+    const packageId = String(body.packageId ?? "").trim();
+    const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
+    const durationSec = Math.max(0, Math.round(Number(body.durationSec ?? 0)));
+
+    const pkg = (ubtPackages as UbtPackage[]).find((p) => p.id === packageId);
+    if (!pkg) {
+      return NextResponse.json({ error: "Paket tidak ditemukan." }, { status: 404 });
+    }
+
+    const session = await getActiveStudentSession();
+    if (!canAccessPackage(pkg, session)) {
+      return NextResponse.json(
+        { error: "Akses paket ini memerlukan kode kelas aktif." },
+        { status: 403 }
+      );
+    }
+
+    const scored = scoreUbtAttempt(pkg.questions, answers, pkg.track);
+    if (!session) {
+      return NextResponse.json({ saved: false, reason: "trial_guest", result: scored });
+    }
+
+    const pool = await ensureUbtSchema();
+    if (!pool) {
+      return NextResponse.json({ saved: false, reason: "db_not_configured", result: scored });
+    }
+
+    const weakQuestionIds = pkg.questions
+      .filter((q) => (answers[q.id] ?? "") !== q.correctAnswer)
+      .map((q) => q.id);
+
+    const sectionBreakdown = Object.entries(scored.sectionStats)
+      .filter(([, v]) => v.total > 0)
+      .map(([section, v]) => ({ section, correct: v.correct, total: v.total }));
+
+    const attemptId = `att_${crypto.randomUUID()}`;
+    await pool.query(
+      `INSERT INTO ubt_attempts (
+        id, class_id, student_id, package_id, track, duration_sec,
+        answered_count, correct_count, total_questions, percentage,
+        scaled_score_250, cefr_band, section_breakdown, weak_question_ids
+      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14::jsonb)`,
+      [
+        attemptId,
+        session.classId,
+        session.studentId,
+        pkg.id,
+        pkg.track,
+        durationSec,
+        scored.answeredCount,
+        scored.correctCount,
+        scored.totalQuestions,
+        scored.percentage,
+        scored.scaledScore250,
+        scored.cefrBand,
+        JSON.stringify(sectionBreakdown),
+        JSON.stringify(weakQuestionIds),
+      ]
+    );
+
+    return NextResponse.json({ saved: true, attemptId, result: scored });
+  } catch (err) {
+    console.error("Save attempt error:", err);
+    return NextResponse.json({ error: "Gagal menyimpan hasil ujian." }, { status: 500 });
+  }
+}
