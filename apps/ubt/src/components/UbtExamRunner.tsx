@@ -45,6 +45,7 @@ function formatTime(sec: number): string {
 }
 
 export interface ExamRunnerStudentSession {
+  studentId?: string;
   studentName: string;
   className: string;
   senseiName: string;
@@ -57,7 +58,7 @@ export function UbtExamRunner({
   pkg: UbtPackage;
   studentSession?: ExamRunnerStudentSession | null;
 }) {
-  const storageKey = `ubt_attempt_v1_${pkg.id}`;
+  const storageKey = `ubt_attempt_v1_${pkg.id}_${studentSession?.studentId ?? "guest"}`;
   const defaultSec = pkg.durationMinutes * 60;
 
   const [idx, setIdx] = useState(0);
@@ -83,11 +84,16 @@ export function UbtExamRunner({
 
   useEffect(() => {
     try {
-      const profileRaw = localStorage.getItem("ubt_participant_profile_v1");
-      if (profileRaw) {
-        const prof = JSON.parse(profileRaw) as { name?: string; lpk?: string };
-        if (prof.name) setParticipantName(prof.name);
-        if (prof.lpk) setLpkName(prof.lpk);
+      if (studentSession) {
+        setParticipantName(studentSession.studentName);
+        setLpkName(`${studentSession.className} · ${studentSession.senseiName}`);
+      } else {
+        const profileRaw = localStorage.getItem("ubt_participant_profile_v1");
+        if (profileRaw) {
+          const prof = JSON.parse(profileRaw) as { name?: string; lpk?: string };
+          if (prof.name) setParticipantName(prof.name);
+          if (prof.lpk) setLpkName(prof.lpk);
+        }
       }
       const raw = localStorage.getItem(storageKey);
       if (raw) {
@@ -104,10 +110,10 @@ export function UbtExamRunner({
       // ignore
     }
     setLoaded(true);
-  }, [storageKey, defaultSec]);
+  }, [storageKey, defaultSec, studentSession]);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!loaded || studentSession) return;
     try {
       localStorage.setItem(
         "ubt_participant_profile_v1",
@@ -116,7 +122,7 @@ export function UbtExamRunner({
     } catch {
       // ignore
     }
-  }, [loaded, participantName, lpkName]);
+  }, [loaded, studentSession, participantName, lpkName]);
 
   useEffect(() => {
     if (!loaded) return;
