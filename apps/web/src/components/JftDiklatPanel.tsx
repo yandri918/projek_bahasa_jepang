@@ -58,8 +58,8 @@ const sections = [
   { title: "Volume 16", items: packs[14], source: "Persiapan JFT Basic Volume 16" },
   { title: "Volume 17", items: packs[15], source: "Persiapan JFT Basic Volume 17" },
   { title: "Volume 18", items: packs[16], source: "Persiapan JFT Basic Volume 18" },
-  { title: "Volume 19", items: packs[17], source: "Persiapan JFT Basic Volume 19" },
-  { title: "Volume 20 · Tertulis", items: packs[18], source: "Persiapan JFT Basic Volume 20 (tanpa bagian menyimak)" },
+  { title: "Volume 19", label: "Narabimas · Vol. 19", items: packs[17], source: "Persiapan JFT Narabimas (Volume 19)" },
+  { title: "Volume 20 · Tertulis", label: "Simulasi 1 · Tertulis (Vol. 20)", items: packs[18], source: "Simulasi JFT Basic 1 (Volume 20, tanpa bagian menyimak)" },
   { title: "Tobimas", items: packs[1], source: "Persiapan JFT Basic Tobimas" },
 ];
 const button =
@@ -167,7 +167,7 @@ export default function JftDiklatPanel() {
                   }
                   onClick={() => setSectionIndex(idx)}
                 >
-                  {s.title} · {s.items.length}
+                  {"label" in s ? s.label : s.title} · {s.items.length}
                 </button>
               );
             })}

@@ -1,6 +1,8 @@
 "use client";
 
 import { useLearning } from "@/components/LearningProvider";
+import { MinnaPractice } from "@/components/MinnaPractice";
+import { MinnaExams } from "@/components/MinnaExams";
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -159,6 +161,8 @@ export default function PaketLanjutanPage() {
         </div>
       </section>
 
+      <MinnaPractice book="II" />
+      <MinnaExams advanced />
       {/* Module Group Filter Chips + Search */}
       <section className="rounded-3xl border border-[#192741]/10 bg-white p-4 shadow-xs">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

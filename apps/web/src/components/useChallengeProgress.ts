@@ -26,5 +26,8 @@ export function useChallengeProgress(scope: string) {
     for (const id of ids) if (next[id] === answers[id]) delete next[id];
     save(next);
   }
-  return { answers, answer, retry };
+  function markUnderstanding(id: string, status: "ulang" | "paham") {
+    save({ ...read(store, key), [id]: status });
+  }
+  return { answers, answer, retry, markUnderstanding };
 }

@@ -18,6 +18,8 @@ import {
 import { KanaCanvasStudio } from "@/components/KanaCanvasStudio";
 import { PemulaChapterWorkspace } from "@/components/PemulaChapterWorkspace";
 import { PemulaFukushuuPanel } from "@/components/PemulaFukushuuPanel";
+import { MinnaPractice } from "@/components/MinnaPractice";
+import { MinnaExams } from "@/components/MinnaExams";
 import { PemulaChoukai } from "@/components/PemulaChoukai";
 import { PEMULA_CHAPTERS, PEMULA_MODULE_GROUPS } from "@/data/pemulaCurriculum";
 import type { PemulaModuleGroup } from "@/types/pemula";
@@ -177,6 +179,8 @@ export default function PaketPemulaPage() {
         </div>
       </section>
 
+      <MinnaExams />
+      <MinnaPractice book="I" />
       <section className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-4">
         <button
           type="button"
