@@ -17,10 +17,20 @@ function signSsoToken(payload: object): string {
   return `${encoded}.${sig}`;
 }
 
+function getPublicOrigin(req: Request): string {
+  const host = req.headers.get("x-forwarded-host") || req.headers.get("host");
+  const proto = (req.headers.get("x-forwarded-proto") || "https").split(",")[0].trim();
+  if (host && !host.startsWith("localhost") && !host.startsWith("127.0.0.1")) {
+    return `${proto}://${host.split(",")[0].trim()}`;
+  }
+  return new URL(req.url).origin;
+}
+
 export async function GET(req: Request) {
+  const origin = getPublicOrigin(req);
   const { userId } = await auth();
   if (!userId) {
-    return NextResponse.redirect(new URL("/sign-in", req.url));
+    return NextResponse.redirect(`${origin}/sign-in`);
   }
 
   const entitlement = await resolveUserEntitlement(userId);
@@ -30,13 +40,13 @@ export async function GET(req: Request) {
     (entitlement.isActive && TIER_RANK[entitlement.plan] >= TIER_RANK.pro_jlpt);
 
   if (!eligible) {
-    return NextResponse.redirect(new URL("/harga?upgrade=ubt", req.url));
+    return NextResponse.redirect(`${origin}/harga?upgrade=ubt`);
   }
 
   const user = await currentUser();
   const email = user?.emailAddresses?.[0]?.emailAddress?.trim().toLowerCase();
   if (!email) {
-    return NextResponse.redirect(new URL("/akun?ubt=no_email", req.url));
+    return NextResponse.redirect(`${origin}/akun?ubt=no_email`);
   }
 
   const fullName =

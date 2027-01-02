@@ -20,13 +20,24 @@ interface SsoPayload {
 
 const PLUS_CLASS_CODE = "AI-SENSEI-PLUS";
 
+function getPublicOrigin(req: Request): string {
+  const forwardedHost = req.headers.get("x-forwarded-host");
+  const host = forwardedHost || req.headers.get("host");
+  const proto = (req.headers.get("x-forwarded-proto") || "https").split(",")[0].trim();
+  if (host && !host.startsWith("localhost") && !host.startsWith("127.0.0.1")) {
+    return `${proto}://${host.split(",")[0].trim()}`;
+  }
+  return process.env.NEXT_PUBLIC_UBT_URL?.trim() || new URL(req.url).origin;
+}
+
 export async function GET(req: Request) {
+  const origin = getPublicOrigin(req);
   const url = new URL(req.url);
   const token = url.searchParams.get("token");
   const payload = verifyToken<SsoPayload>(token);
 
   if (!payload || !payload.email || !payload.exp || payload.exp < Date.now()) {
-    return NextResponse.redirect(new URL("/?sso=invalid", req.url));
+    return NextResponse.redirect(`${origin}/?sso=invalid`);
   }
 
   const email = payload.email.trim().toLowerCase();
@@ -34,7 +45,7 @@ export async function GET(req: Request) {
 
   const pool = await ensureUbtSchema();
   if (!pool) {
-    return NextResponse.redirect(new URL("/?sso=db_unavailable", req.url));
+    return NextResponse.redirect(`${origin}/?sso=db_unavailable`);
   }
 
   await pool.query(
@@ -70,7 +81,7 @@ export async function GET(req: Request) {
 
   const cls = classRows[0];
   if (!cls) {
-    return NextResponse.redirect(new URL("/?sso=class_missing", req.url));
+    return NextResponse.redirect(`${origin}/?sso=class_missing`);
   }
 
   const { rows: existing } = await pool.query<{ id: string; full_name: string }>(
@@ -106,7 +117,7 @@ export async function GET(req: Request) {
     iat: Date.now(),
   };
 
-  const res = NextResponse.redirect(new URL("/", req.url));
+  const res = NextResponse.redirect(`${origin}/`);
   res.cookies.set(STUDENT_COOKIE, signToken(session), cookieOptions());
   return res;
 }
