@@ -55,6 +55,7 @@ export default function SenseiDashboardPage() {
   const [pin, setPin] = useState("");
   const [loginError, setLoginError] = useState("");
   const [savingUnlock, setSavingUnlock] = useState(false);
+  const [selectedStudentId, setSelectedStudentId] = useState<string>("all");
 
   const loadDashboard = async () => {
     setLoading(true);
@@ -96,16 +97,28 @@ export default function SenseiDashboardPage() {
     setData(null);
   };
 
+  const selectedStudent = useMemo(() => {
+    if (!data || selectedStudentId === "all") return null;
+    return data.students.find((s) => s.id === selectedStudentId) ?? null;
+  }, [data, selectedStudentId]);
+
+  const scopedAttempts = useMemo(() => {
+    if (!data) return [];
+    if (!selectedStudent) return data.attempts;
+    return data.attempts.filter((a) => a.student_id === selectedStudent.id);
+  }, [data, selectedStudent]);
+
   const stats = useMemo(() => {
     if (!data) return null;
-    const attempts = data.attempts;
+    const attempts = scopedAttempts;
     const avgScore =
       attempts.length > 0
         ? Math.round(attempts.reduce((a, x) => a + x.scaled_score_250, 0) / attempts.length)
         : 0;
-    const passedStudents = new Set(
-      attempts.filter((a) => a.scaled_score_250 >= 200).map((a) => a.student_id)
-    ).size;
+    const bestScore = attempts.reduce((m, a) => Math.max(m, a.scaled_score_250), 0);
+    const passedCount = selectedStudent
+      ? attempts.filter((a) => a.scaled_score_250 >= 200).length
+      : new Set(attempts.filter((a) => a.scaled_score_250 >= 200).map((a) => a.student_id)).size;
 
     const secAgg: Record<string, { correct: number; total: number }> = {};
     for (const att of attempts) {
@@ -123,8 +136,8 @@ export default function SenseiDashboardPage() {
       }))
       .sort((a, b) => a.pct - b.pct);
 
-    return { avgScore, passedStudents, sectionStats };
-  }, [data]);
+    return { avgScore, bestScore, passedCount, sectionStats };
+  }, [data, scopedAttempts, selectedStudent]);
 
   const studentSummary = useMemo(() => {
     if (!data) return [];
@@ -282,11 +295,19 @@ export default function SenseiDashboardPage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-6">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 px-3 py-1 text-xs font-bold text-teal-300 print:border print:border-slate-300 print:bg-slate-100 print:text-slate-700">
-              <ShieldCheck className="h-3.5 w-3.5" /> Laporan Kelas UBT · {data.classInfo.class_code}
+              <ShieldCheck className="h-3.5 w-3.5" />{" "}
+              {selectedStudent
+                ? `Rapor Individual Siswa · ${data.classInfo.class_code}`
+                : `Laporan Kelas UBT · ${data.classInfo.class_code}`}
             </span>
-            <h1 className="mt-2 text-2xl font-black">{data.classInfo.name}</h1>
+            <h1 className="mt-2 text-2xl font-black">
+              {selectedStudent ? `${selectedStudent.full_name} — ${data.classInfo.name}` : data.classInfo.name}
+            </h1>
             <p className="text-xs text-slate-300 print:text-slate-600">
-              Sensei: {data.classInfo.sensei_name} · Kuota: {data.students.length}/{data.classInfo.max_students} siswa
+              Sensei: {data.classInfo.sensei_name} ·{" "}
+              {selectedStudent
+                ? `Total Ujian: ${scopedAttempts.length}×`
+                : `Kuota: ${data.students.length}/${data.classInfo.max_students} siswa`}
               {" · "}Dicetak: {new Date().toLocaleDateString("id-ID", { dateStyle: "long" })}
             </p>
           </div>
@@ -303,7 +324,8 @@ export default function SenseiDashboardPage() {
               onClick={() => window.print()}
               className="inline-flex items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-slate-900 hover:bg-slate-100"
             >
-              <Printer className="h-3.5 w-3.5" /> Cetak / PDF Laporan
+              <Printer className="h-3.5 w-3.5" />{" "}
+              {selectedStudent ? "Cetak / PDF Rapor Siswa" : "Cetak / PDF Laporan Kelas"}
             </button>
             <button
               type="button"
@@ -324,31 +346,71 @@ export default function SenseiDashboardPage() {
       </header>
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 print:hidden">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
+            <Users className="h-4 w-4 text-teal-700" />
+            <span>Tampilan Laporan:</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <select
+              value={selectedStudentId}
+              onChange={(e) => setSelectedStudentId(e.target.value)}
+              className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-900 focus:border-teal-600 focus:outline-none"
+            >
+              <option value="all">Semua Siswa (Laporan Kelas)</option>
+              {data.students.map((s) => (
+                <option key={s.id} value={s.id}>
+                  Rapor Siswa: {s.full_name}
+                </option>
+              ))}
+            </select>
+            {selectedStudent && (
+              <button
+                type="button"
+                onClick={() => setSelectedStudentId("all")}
+                className="rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:border-teal-600"
+              >
+                ← Kembali ke Laporan Kelas
+              </button>
+            )}
+          </div>
+        </div>
+
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="text-xs text-slate-500">Siswa Terdaftar</div>
+            <div className="text-xs text-slate-500">
+              {selectedStudent ? "Skor Terbaik Siswa" : "Siswa Terdaftar"}
+            </div>
             <div className="mt-1 text-2xl font-black text-slate-900">
-              {data.students.length} / {data.classInfo.max_students}
+              {selectedStudent
+                ? `${stats?.bestScore ?? 0} / 250`
+                : `${data.students.length} / ${data.classInfo.max_students}`}
             </div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="text-xs text-slate-500">Total Ujian Masuk</div>
-            <div className="mt-1 text-2xl font-black text-slate-900">{data.attempts.length}</div>
+            <div className="text-xs text-slate-500">
+              {selectedStudent ? "Ujian Dikerjakan" : "Total Ujian Masuk"}
+            </div>
+            <div className="mt-1 text-2xl font-black text-slate-900">{scopedAttempts.length}</div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
             <div className="text-xs text-slate-500">Rata-rata Skor UBT</div>
             <div className="mt-1 text-2xl font-black text-teal-700">{stats?.avgScore ?? 0} / 250</div>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
-            <div className="text-xs text-slate-500">Siswa Tembus A2.2 (≥200)</div>
-            <div className="mt-1 text-2xl font-black text-emerald-700">{stats?.passedStudents ?? 0}</div>
+            <div className="text-xs text-slate-500">
+              {selectedStudent ? "Kali Lulus A2.2 (≥200)" : "Siswa Tembus A2.2 (≥200)"}
+            </div>
+            <div className="mt-1 text-2xl font-black text-emerald-700">{stats?.passedCount ?? 0}</div>
           </div>
         </div>
 
         {stats && stats.sectionStats.length > 0 && (
           <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
             <h2 className="text-sm font-extrabold text-slate-900">
-              Kelemahan Kelas per Seksi (Urut dari Terendah)
+              {selectedStudent
+                ? `Kelemahan ${selectedStudent.full_name} per Seksi (Urut dari Terendah)`
+                : "Kelemahan Kelas per Seksi (Urut dari Terendah)"}
             </h2>
             <div className="grid gap-3 sm:grid-cols-4">
               {stats.sectionStats.map((s) => (
@@ -415,45 +477,104 @@ export default function SenseiDashboardPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4 print:hidden">
-          <div className="flex items-center gap-2">
-            <Users className="h-4 w-4 text-teal-700" />
-            <h2 className="text-sm font-extrabold text-slate-900">Rekap Kemajuan Siswa</h2>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="border-b border-slate-200 text-slate-500">
-                <tr>
-                  <th className="py-2 pr-4">Nama Siswa</th>
-                  <th className="py-2 pr-4">Ujian Selesai</th>
-                  <th className="py-2 pr-4">Skor Terbaik</th>
-                  <th className="py-2 pr-4">Skor Terakhir</th>
-                  <th className="py-2 pr-4">Paket Terakhir</th>
-                  <th className="py-2">Status CEFR</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100">
-                {studentSummary.map((stu) => (
-                  <tr key={stu.id}>
-                    <td className="py-2.5 pr-4 font-bold text-slate-900">{stu.full_name}</td>
-                    <td className="py-2.5 pr-4">{stu.attemptCount}×</td>
-                    <td className="py-2.5 pr-4 font-black text-teal-700">{stu.bestScore}</td>
-                    <td className="py-2.5 pr-4">{stu.latestScore ?? "-"}</td>
-                    <td className="py-2.5 pr-4 font-mono text-[11px]">{stu.latestPkg}</td>
-                    <td className="py-2.5 font-semibold">{stu.latestBand}</td>
-                  </tr>
-                ))}
-                {studentSummary.length === 0 && (
+        {selectedStudent ? (
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Users className="h-4 w-4 text-teal-700" />
+                <h2 className="text-sm font-extrabold text-slate-900">
+                  Riwayat Ujian Individual — {selectedStudent.full_name}
+                </h2>
+              </div>
+              <span className="text-xs text-slate-500">{scopedAttempts.length} percobaan</span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 text-slate-500">
                   <tr>
-                    <td colSpan={6} className="py-6 text-center text-slate-400">
-                      Belum ada siswa yang masuk dengan kode kelas {data.classInfo.class_code}.
-                    </td>
+                    <th className="py-2 pr-4">Paket</th>
+                    <th className="py-2 pr-4">Benar / Total</th>
+                    <th className="py-2 pr-4">Skor 250</th>
+                    <th className="py-2 pr-4">Status CEFR</th>
+                    <th className="py-2">Waktu Submit</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
-        </section>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {scopedAttempts.map((att) => (
+                    <tr key={att.id}>
+                      <td className="py-2.5 pr-4 font-mono font-bold text-slate-900">{att.package_id}</td>
+                      <td className="py-2.5 pr-4">
+                        {att.correct_count}/{att.total_questions} ({att.percentage}%)
+                      </td>
+                      <td className="py-2.5 pr-4 font-black text-teal-700">{att.scaled_score_250}</td>
+                      <td className="py-2.5 pr-4 font-semibold">{att.cefr_band}</td>
+                      <td className="py-2.5 text-slate-500">
+                        {new Date(att.submitted_at).toLocaleString("id-ID")}
+                      </td>
+                    </tr>
+                  ))}
+                  {scopedAttempts.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="py-6 text-center text-slate-400">
+                        Siswa ini belum mengumpulkan ujian.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ) : (
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
+            <div className="flex items-center gap-2">
+              <Users className="h-4 w-4 text-teal-700" />
+              <h2 className="text-sm font-extrabold text-slate-900">Rekap Kemajuan Siswa (Per Kelas)</h2>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="border-b border-slate-200 text-slate-500">
+                  <tr>
+                    <th className="py-2 pr-4">Nama Siswa</th>
+                    <th className="py-2 pr-4">Ujian Selesai</th>
+                    <th className="py-2 pr-4">Skor Terbaik</th>
+                    <th className="py-2 pr-4">Skor Terakhir</th>
+                    <th className="py-2 pr-4">Paket Terakhir</th>
+                    <th className="py-2 pr-4">Status CEFR</th>
+                    <th className="py-2 print:hidden">Rapor</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {studentSummary.map((stu) => (
+                    <tr key={stu.id}>
+                      <td className="py-2.5 pr-4 font-bold text-slate-900">{stu.full_name}</td>
+                      <td className="py-2.5 pr-4">{stu.attemptCount}×</td>
+                      <td className="py-2.5 pr-4 font-black text-teal-700">{stu.bestScore}</td>
+                      <td className="py-2.5 pr-4">{stu.latestScore ?? "-"}</td>
+                      <td className="py-2.5 pr-4 font-mono text-[11px]">{stu.latestPkg}</td>
+                      <td className="py-2.5 pr-4 font-semibold">{stu.latestBand}</td>
+                      <td className="py-2.5 print:hidden">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedStudentId(stu.id)}
+                          className="rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-teal-700"
+                        >
+                          Rapor &amp; PDF
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                  {studentSummary.length === 0 && (
+                    <tr>
+                      <td colSpan={7} className="py-6 text-center text-slate-400">
+                        Belum ada siswa yang masuk dengan kode kelas {data.classInfo.class_code}.
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );
