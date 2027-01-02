@@ -35,7 +35,6 @@ export function MinnaExams({ advanced = false }: { advanced?: boolean }) {
   return (
     <details className="space-y-4 rounded-3xl border border-teal-800/20 bg-white p-5 text-[#192741]">
       <summary className="cursor-pointer font-extrabold text-teal-900">Minna no Nihongo · Ujian Bab {start * 2 + 1}–{packs.length * 2} · {groups.slice(start).flat().length} latihan</summary>
-      <p className="text-sm text-slate-600">Latihan tertulis dari materi LPK Progres Inti Solusi. Jawab sendiri, bandingkan dengan contoh, lalu tandai pemahamanmu.</p>
       <div className="flex flex-wrap gap-2">
         {packs.map((p, i) => i >= start && <button type="button" key={p.title} aria-pressed={i === pack}
           className={button + (i === pack ? " bg-teal-800 !text-white" : "")}
