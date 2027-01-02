@@ -372,7 +372,7 @@ export const PEMULA_EXPANSIONS_A: Record<number, PemulaChapterExpansion> = {
       {
         wrong: "わたしは 日本語を 少し わかります。",
         right: "わたしは 日本語が 少し わかります。",
-        whyId: "わかります, あります, 好き, 上手 selalu memakai partikel が, bukan を.",
+        whyId: "Dalam pola standar seperti ini, わかります, あります, 好き, dan 上手 memakai partikel が (bukan を); dalam konteks kontras, は juga bisa digunakan.",
       },
       {
         wrong: "わたしは 歌が とても 上手です。 (terlalu sombong di budaya Jepang)",
@@ -548,7 +548,7 @@ export const PEMULA_EXPANSIONS_A: Record<number, PemulaChapterExpansion> = {
       {
         wrong: "わたしは 新しい 車を ほしいです。",
         right: "わたしは 新しい 車が ほしいです。",
-        whyId: "ほしい (ingin benda) selalu memakai partikel が, tidak pernah memakai を.",
+        whyId: "Dalam pola standar ini, ほしい (ingin benda) memakai partikel が, bukan を (dalam konteks kontras, は juga bisa dipakai).",
       },
       {
         wrong: "日本へ 経済を 勉強します に 来ました。",

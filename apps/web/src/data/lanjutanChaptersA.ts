@@ -957,7 +957,7 @@ export const LANJUTAN_CHAPTERS_A: PemulaChapter[] = [
         prompt: "Lengkapi: 朝 早く 起きる ( ___ ) 苦手です。",
         options: ["のは", "のが", "のを", "のに"],
         answerIndex: 1,
-        explanationId: "好き・上手・下手・苦手 selalu menggunakan partikel が → 起きるのが苦手です.",
+        explanationId: "Dalam kalimat ini, 好き・上手・下手・苦手 menggunakan partikel が → 起きるのが苦手です (dalam konteks kontras, のは juga bisa dipakai).",
       },
       {
         id: "b38-q2",

@@ -86,7 +86,7 @@ export const PEMULA_FUKUSHUU_EXAMS: FukushuuExam[] = [
       "Evaluasi menengah awal: kata bantu bilangan, keberadaan, perbandingan, keinginan, bentuk-te (instruksi/izin/larangan/urutan), dan bentuk-nai (kewajiban).",
     passingScore: 80,
     questions: buildQuestions([
-      ["f2-1", "Partikel", "この漢字の読み方（　）わかりますか。", "Pilih partikel sebelum わかります:", ["を", "が", "に", "で"], 1, "わかります, 好きです, 上手です selalu memakai partikel が."],
+      ["f2-1", "Partikel", "この漢字の読み方（　）わかりますか。", "Pilih partikel sebelum わかります:", ["を", "が", "に", "で"], 1, "Dalam kalimat ini, が menandai hal yang dipahami (わかります). Umumnya わかります, 好きです, dan 上手です memakai が, sedangkan dalam konteks kontras は juga bisa digunakan."],
       ["f2-2", "Keberadaan", "エレベーターの前に 女の人（　）［　］。", "Pilih partikel & kata kerja keberadaan untuk orang:", ["が / あります", "が / います", "を / います", "に / あります"], 1, "Untuk orang/makhluk hidup gunakan が います."],
       ["f2-3", "Kata Bilangan", "はがきを 10（　）と 切手を 2（　）ください。", "Pilih satuan hitung untuk kartu pos & prangko:", ["本 / 本", "枚 / 枚", "台 / 枚", "個 / 個"], 1, "Benda tipis/lembaran (kartu pos, kertas, prangko) memakai 〜枚 (まい)."],
       ["f2-4", "Kata Bilangan", "学校の前に 自転車が 6（　）あります。", "Pilih satuan hitung untuk sepeda/mesin:", ["枚", "本", "台", "人"], 2, "Kendaraan dan mesin memakai satuan 〜台 (だい)."],

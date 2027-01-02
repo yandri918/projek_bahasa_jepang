@@ -687,7 +687,7 @@ export const PEMULA_CHAPTERS_A: PemulaChapter[] = [
         prompt: "Partikel yang benar: わたしは ひらがな ( ___ ) わかります。",
         options: ["を", "が", "に", "で"],
         answerIndex: 1,
-        explanationId: "Kata kerja わかります selalu menggunakan partikel が untuk objek yang dimengerti.",
+        explanationId: "Dalam kalimat ini, kata kerja わかります memakai partikel が untuk menandai hal yang dimengerti (dalam konteks kontras, は juga bisa dipakai).",
       },
       {
         id: "b9-q2",

@@ -135,7 +135,7 @@ export const coreQuestions: JftQuestion[] = [
     options: ["Kamis jam 14.00", "Besok jam 09.00", "Kamis jam 09.00", "Jumat jam 14.00"],
     correctAnswer: "Kamis jam 14.00",
     explanationId:
-      "Jadwal awal besok jam 9 pagi dibatalkan karena kepala bagian dinas luar (出張), lalu berubah menjadi 木曜日の午後2時 (Kamis pukul 14.00) di ruang rapat 2.",
+      "Rapat yang semula dijadwalkan besok pukul 09.00 dipindahkan ke 木曜日の午後2時 (Kamis pukul 14.00) di ruang rapat 2 karena kepala bagian dinas luar (出張).",
     distractorNote: "Hati-hati jebakan waktu awal (jam 9 pagi) yang disebut pertama di audio.",
   },
   {
