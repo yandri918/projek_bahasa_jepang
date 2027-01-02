@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Clock,
   GraduationCap,
+  History,
   KeyRound,
   Lock,
   LogOut,
@@ -135,13 +136,21 @@ export function UbtCatalogClient({
                     <span className="inline-flex items-center gap-1.5 font-bold text-teal-300">
                       <CheckCircle2 className="h-4 w-4" /> Terhubung ke Kelas Sensei
                     </span>
-                    <button
-                      type="button"
-                      onClick={handleLeaveClass}
-                      className="inline-flex items-center gap-1 rounded-lg bg-slate-700 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-600"
-                    >
-                      <LogOut className="h-3 w-3" /> Keluar
-                    </button>
+                    <div className="flex items-center gap-1.5">
+                      <Link
+                        href="/riwayat"
+                        className="inline-flex items-center gap-1 rounded-lg bg-teal-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-teal-500"
+                      >
+                        <History className="h-3 w-3" /> Riwayat Nilai Saya
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={handleLeaveClass}
+                        className="inline-flex items-center gap-1 rounded-lg bg-slate-700 px-2.5 py-1 text-[11px] font-bold text-slate-200 hover:bg-slate-600"
+                      >
+                        <LogOut className="h-3 w-3" /> Keluar
+                      </button>
+                    </div>
                   </div>
                   <div className="text-sm font-extrabold text-white">{student.studentName}</div>
                   <div className="text-slate-300">
