@@ -1,123 +1,108 @@
-# AI Sensei
+# AI Sensei & UBT Sensei
 
-AI Sensei membantu pelajar berbahasa Indonesia mempersiapkan JFT-Basic. Peserta dapat mengerjakan tes awal, melihat kesalahan per kompetensi, lalu membuka bab Irodori A2 yang sesuai.
+Ekosistem pembelajaran bahasa Jepang dan persiapan kerja ke Jepang (JFT-Basic A2, SSW / Tokutei Ginou, IM Japan, dan JLPT N5–N1) berbahasa Indonesia yang terdiri dari dua aplikasi Next.js terintegrasi:
 
-[Buka aplikasi](https://web-production-e6ce1ae8.up.railway.app/) · [Masuk ke JFT-Basic](https://web-production-e6ce1ae8.up.railway.app/jft-basic) · [Status layanan](https://web-production-e6ce1ae8.up.railway.app/api/health)
+1. **AI Sensei (`apps/web`)** — [https://www.japanesesensei.online](https://www.japanesesensei.online)
+   Platform belajar lengkap: kurikulum Pemula (N5), Lanjutan (N4), Nihongo Challenge, JLPT N5–N1, JFT-Basic A2 (Tes Diagnostik, Irodori A2, Latihan Adaptif, Simulasi), SSW 6 Bidang + TG2, IM Japan, Scan Kanji, Berita NHK, AI Sensei Tutor, autentikasi Clerk, sinkronisasi progres cloud (PostgreSQL), dan pembayaran Midtrans.
+2. **UBT Sensei (`apps/ubt`)** — [https://ubt.japanesesensei.online](https://ubt.japanesesensei.online)
+   Portal simulasi ujian mode UBT (*Ubiquitous-Based Test*) khusus Pemula (N5), Lanjutan (N4), dan JFT-Basic dengan sistem kelas LPK/Sensei, pelacakan nilai terpusat di PostgreSQL, dan **Signed SSO** satu klik dari akun berbayar AI Sensei.
 
-## Status fitur
+---
 
-| Status | Fitur | Cakupan dan batasan |
-| --- | --- | --- |
-| **Ready** | Tes diagnostik JFT-Basic, rekomendasi Irodori A2, dan simulasi CBT internal | Peserta dapat melihat hasil per kompetensi dan membuka bab yang disarankan. Skor CBT hanya untuk latihan dan tidak menentukan kelulusan resmi. |
-| **Partial/Local-only** | Penyimpanan hasil diagnostik, progres bab Irodori, dan audio menyimak | Hasil tes dan progres bab tersimpan di browser yang digunakan. Ketersediaan dan kualitas suara Jepang bergantung pada browser dan perangkat. |
-| **Planned** | Jalur belajar lengkap JLPT N5–N1 dan sinkronisasi server penuh | Rencana pengembangan mencakup penyempurnaan materi JLPT yang sudah ada dan sinkronisasi seluruh progres belajar antarperangkat. |
+## Arsitektur Monorepo
 
-## Mulai belajar
+```text
+projek_bahasa_jepang/
+├── apps/
+│   ├── web/        # Platform belajar utama (www.japanesesensei.online)
+│   └── ubt/        # Portal simulasi ujian UBT (ubt.japanesesensei.online)
+├── db/             # Panduan & migrasi basis data
+└── docs/           # PRD, laporan audit bank soal, dan daftar audio Choukai
+```
 
-1. Masuk dengan akun Clerk, buka **JFT-Basic**, lalu pilih **Tes Diagnostik**.
-2. Kerjakan 20 soal tanpa batas waktu. Setiap bagian berisi lima soal. Pastikan perangkat mendukung suara Jepang untuk latihan menyimak.
-3. Di halaman hasil, buka ulasan jawaban yang salah. Pertanyaan dan pilihan jawaban menggunakan bahasa Jepang. Ulasan menjelaskan jawaban dalam bahasa Indonesia.
-4. Pilih **Pelajari bab** atau **Ulangi bab** untuk membuka materi. Gunakan **Kembali ke hasil diagnostik** untuk memilih rekomendasi lain atau latihan per bagian.
+---
 
-Contohnya, jika peserta keliru membaca 信号 atau membedakan 橋 dan 箸 dalam petunjuk arah, aplikasi menyarankan **Irodori A2-1 Bab 6**. Kedua kesalahan muncul dalam satu rekomendasi dengan tugas yang berbeda.
+## Fitur Utama
 
-### Cara kerja rekomendasi
+### 1. Platform Belajar (`apps/web`)
+- **Jalur Bahasa Bertingkat:** Pemula (Minna I / N5), Lanjutan (Minna II / N4), Nihongo Challenge N4, serta Kanji, Kotoba, Bunpou, dan Simulasi JLPT N5–N1.
+- **JFT-Basic A2 & Irodori:** Tes Diagnostik pemetaan kompetensi, rekomendasi bab Irodori A2 (36 bab), Latihan Adaptif, dan Simulasi CBT.
+- **Persiapan Kerja Jepang:** SSW / Tokutei Ginou (Kaigo, Pengolahan Makanan, Restoran, Pertanian, Peternakan, Perhotelan + TG2), IM Japan (Kyoukasho, Matematika, Fisik, Wawancara & Psikotes), serta Karier (`Mensetsu`, `Rirekisho`, `Keigo`).
+- **Alat Belajar Aktif:** Tes Awal, FSRS kosakata, Scan Kanji, Berita NHK, Tanya AI Sensei (Gemini), sinkronisasi progres lintas perangkat, serta checkout Midtrans.
 
-Tes memilih satu soal dari setiap pasangan dalam kumpulan 40 soal. Jika tes diulang, aplikasi menggunakan alternatif dari sesi sebelumnya. Progres dan hasil terakhir tersimpan di browser untuk akun tersebut. Menghapus data situs dapat menghilangkan hasil lokal.
+### 2. Portal Simulasi Ujian (`apps/ubt`)
+- **Bank Soal Terstruktur:** **63 paket** (**3.119 soal unik**: 3 paket Free Trial + 60 paket penuh @ 50 soal) di jalur Pemula, Lanjutan, dan JFT-Basic, lengkap dengan **238 soal bergambar** dan **375 audio MP3** neural Jepang (*listening* Choukai).
+- **Mode Ujian & Exam Guard:** Timer hitung mundur, navigator nomor soal, *flag* ragu-ragu, batas putar audio Choukai 2×, mode **Layar Penuh**, blokir seleksi/copy/klik kanan soal, serta deteksi pindah tab/keluar layar (`tab_switches`) yang tercatat ke PostgreSQL.
+- **Sistem Kelas Sensei & Peserta Mandiri:**
+  - **Akses Paket:** 3 paket Free Trial terbuka gratis; 60 paket penuh terkunci dengan **Kode Kelas + Nama Siswa** (`/api/class/join`) atau **Signed SSO** dari `www.japanesesensei.online/akun` (`/api/ubt/sso` → `/api/sso`).
+  - **Dashboard Sensei (`/sensei`):** Login Kode Kelas + PIN untuk melihat rekap nilai kelas, kelemahan per seksi, jumlah keluar layar per ujian, kontrol buka paket bertahap, rapor per siswa, serta **Cetak PDF Laporan Kelas / Rapor Siswa** & **Export CSV**.
+  - **Riwayat Nilai Peserta (`/riwayat`):** Rekap nilai pribadi siswa, evaluasi seksi, dan Cetak PDF Rapor.
+  - **Panel Admin (`/admin`):** Pembuatan dan manajemen kelas, kuota siswa, serta masa berlaku akses.
 
-Rekomendasi menggunakan pemetaan soal ke bab yang disusun dalam proyek. Sistem mengutamakan bagian dengan nilai terendah, lalu bab yang mencakup lebih banyak kesalahan. Jika keduanya sama, bab yang belum selesai didahulukan. Halaman menampilkan hingga tiga rekomendasi utama dan menyediakan daftar sisanya. Jika semua jawaban benar, peserta dapat langsung berlatih atau mengikuti simulasi.
+---
 
-### Latihan adaptif
+## Menjalankan Secara Lokal
 
-Pilih **Bank Latihan → Latihan Adaptif** untuk sesi campuran berisi 10 soal. Dari hasil diagnostik, pilih satu bagian untuk latihan terfokus. Jika masuk dari bab Irodori yang direkomendasikan, soal pertama mengikuti kompetensi dari kesalahan pertama yang terkait dengan bab tersebut.
+Prasyarat: **Git**, **Node.js 22+**, **npm**, dan (opsional untuk generate ulang MP3) **Python 3.12+ / `uv`**.
 
-Setiap soal utama memiliki satu dari 16 label kompetensi internal. Aplikasi menggabungkan hasil diagnostik terakhir yang tersedia dengan riwayat latihan, lalu menimbang hingga lima jawaban terbaru per kompetensi dalam tiap bagian. Kesalahan meningkatkan prioritas latihan. Aplikasi menyelingi keterampilan lain dan menghindari pengulangan naskah dalam satu sesi. Seluruh 40 alternatif soal diagnostik dikecualikan dari latihan adaptif.
-
-Riwayat latihan menyimpan hingga 500 jawaban yang sudah diperiksa di browser per akun. Sesi aktif berakhir saat peserta meninggalkan menu. Label kompetensi dan asal seri soal masih perlu ditinjau oleh pengajar.
-
-### Tanya AI Sensei
-
-Setelah memeriksa jawaban atau mengumpulkan tes, buka **Tanya AI Sensei** di ulasan diagnostik, paket latihan, latihan adaptif, Trial Irodori, atau CBT. Pilih kosakata, tata bahasa, perbandingan pilihan, contoh kalimat, atau tulis pertanyaan hingga 400 karakter.
-
-Saat peserta bertanya, server mengirim konteks soal, jawaban peserta, kunci, dan pertanyaan ke Gemini. Setiap pertanyaan diproses secara mandiri. Jika Gemini tidak tersedia, panel menampilkan pembahasan bank soal dengan label sumbernya. **Latihan serupa** memakai soal lain dari bank utama dan tidak mengubah nilai sesi.
-
-## Materi JFT-Basic
-
-| Bagian | Soal utama | Paket latihan |
-| --- | ---: | ---: |
-| 文字と語彙 · Huruf dan kosakata | 250 | 10 |
-| 会話と表現 · Percakapan dan ungkapan | 250 | 10 |
-| 聴解 · Menyimak | 250 | 10 |
-| 読解 · Membaca | 250 | 10 |
-| **Total** | **1.000** | **40** |
-
-- **Irodori A2** memuat 36 bab dalam dua buku, A2-1 dan A2-2.
-- **Trial Irodori** berisi 60 soal terpisah. Soal diagnostik dan simulasi CBT diambil dari bank utama.
-- **Simulasi CBT** menyediakan mode simulasi ujian (50 soal) dan latihan intensif (60 soal dengan navigasi bebas). Keduanya berlangsung 60 menit. Dalam simulasi ujian, bagian yang sudah ditutup terkunci. Soal menyimak dikerjakan berurutan dengan maksimal dua pemutaran per soal. Uji suara Jepang di browser sebelum mulai.
-- **Pemulihan sesi** menggunakan penyimpanan lokal per akun di browser yang sama. Waktu tetap berjalan saat halaman ditutup. Jika waktu habis saat halaman tertutup, hasil dihitung saat peserta kembali ke CBT.
-- **Skor Simulasi** menggunakan skala internal. Target 200/250 adalah target latihan internal. Skor belum dikalibrasi terhadap ujian resmi dan tidak menentukan kelulusan.
-- **Listening** memakai sintesis suara Jepang dari browser. Kualitas suara dapat berbeda antarperangkat. Beberapa pertanyaan berbagi naskah yang sama.
-
-Bank soal memadukan materi bawaan proyek dan soal pengembangan berbantuan AI. Validasi linguistik seluruh butir oleh pengajar masih diperlukan. Rujukan untuk mempelajari format ujian dan kurikulum tersedia di [Japan Foundation](https://www.jpf.go.jp/jft-basic/e/about/) dan [Irodori](https://www.irodori.jpf.go.jp/).
-
-## Menjalankan aplikasi secara lokal
-
-Gunakan Git, Node.js 22 LTS, dan npm. Aplikasi Next.js berada di `apps/web`. Jalankan perintah berikut di PowerShell.
-
+### Menjalankan `apps/web`
 ```powershell
-git clone https://github.com/yandri918/projek_bahasa_jepang.git
-Set-Location projek_bahasa_jepang/apps/web
+Set-Location apps/web
 npm ci
 if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
-```
-
-Isi `.env.local` sesuai [contoh konfigurasi](apps/web/.env.example). Gunakan kredensial pengembangan dan jangan menyimpan nilai rahasia di Git.
-
-| Fitur | Variabel lingkungan |
-| --- | --- |
-| Autentikasi halaman belajar | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL` |
-| PostgreSQL | `DATABASE_URL` |
-| Integrasi Supabase | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY` |
-| AI Sensei | `GEMINI_API_KEY` |
-| Administrasi | `ADMIN_EMAILS`, `ADMIN_API_SECRET` |
-
-Lihat [panduan basis data](db/README.md) dan [migrasi](db/migrations/) untuk fitur yang menggunakan penyimpanan server. Bank soal JFT-Basic dan pemetaan rekomendasi tersedia langsung dalam kode.
-
-```powershell
 npm run dev
 ```
+Buka [http://localhost:3000](http://localhost:3000).
 
-Buka [localhost:3000](http://localhost:3000), lalu masuk untuk mengakses [modul JFT-Basic](http://localhost:3000/jft-basic).
-
-## Pengujian dan build
-
-Jalankan dari `apps/web`.
-
+### Menjalankan `apps/ubt`
 ```powershell
-npm test -- jft
+Set-Location apps/ubt
+npm ci
+npm run dev
+```
+Buka [http://localhost:3001](http://localhost:3001).
+
+Untuk membangun ulang bank soal UBT (`apps/ubt/src/data/ubtPackages.json`) dari data terbaru di `apps/web`:
+```powershell
+Set-Location apps/ubt
+npm run build:bank
+```
+
+---
+
+## Variabel Lingkungan
+
+| Service | Variabel Utama |
+| --- | --- |
+| `apps/web` | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`, `GEMINI_API_KEY`, `MIDTRANS_SERVER_KEY`, `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY`, `UBT_SESSION_SECRET`, `NEXT_PUBLIC_UBT_URL`, `NEXT_PUBLIC_PAYWALL_ENABLED`, `ADMIN_EMAILS`, `ADMIN_API_SECRET` |
+| `apps/ubt` | `DATABASE_URL`, `UBT_SESSION_SECRET`, `UBT_ADMIN_KEY`, `NEXT_PUBLIC_UBT_URL` |
+
+> Jangan pernah menyimpan nilai kredensial atau kunci rahasia ke dalam Git. Atur seluruh variabel produksi langsung di Railway Variables.
+
+---
+
+## Pengujian & Build
+
+### `apps/web`
+```powershell
+Set-Location apps/web
 npm test
 npx tsc --noEmit
 npm run build
-npm start
 ```
 
-Untuk memeriksa alur rekomendasi, selesaikan tes dengan satu jawaban salah. Pastikan tombol rekomendasi membuka buku dan bab yang tepat. Kembali ke hasil, muat ulang halaman, lalu periksa apakah hasil tetap tersedia.
+### `apps/ubt`
+```powershell
+Set-Location apps/ubt
+npm test
+npx tsc --noEmit
+npm run build
+```
 
-## Peta kode
-
-| Kebutuhan | Berkas |
-| --- | --- |
-| Navigasi dan materi | [Halaman JFT-Basic](apps/web/src/app/jft-basic/page.tsx) |
-| Bank soal dan teks Jepang | [jftBasicData.ts](apps/web/src/data/jftBasicData.ts), [jftJapanese.ts](apps/web/src/data/jftJapanese.ts) |
-| Pemilihan soal dan hasil diagnostik | [jftDiagnostic.ts](apps/web/src/lib/jftDiagnostic.ts), [JftDiagnostic.tsx](apps/web/src/components/JftDiagnostic.tsx) |
-| Pemetaan kesalahan dan isi bab | [jftRecommendations.ts](apps/web/src/lib/jftRecommendations.ts), [irodoriA2Data.ts](apps/web/src/data/irodoriA2Data.ts) |
-| Penilaian simulasi | [jftCbtScoring.ts](apps/web/src/lib/jftCbtScoring.ts) |
-| Uji otomatis | [Direktori tes](apps/web/src/__tests__/) |
-
-Jika mengganti soal diagnostik, perbarui pasangan ID, pemetaan bab, dan pengujian rekomendasi bersama-sama. Periksa juga pilihan Jepang dan kunci setelah mengubah urutan opsi.
+---
 
 ## Deployment Railway
 
-Layanan `web` di lingkungan `production` terhubung ke cabang `main` GitHub. Push ke cabang ini memicu deployment otomatis. Atur variabel produksi di Railway. Setelah build, cocokkan commit deployment dengan GitHub dan periksa [endpoint kesehatan](https://web-production-e6ce1ae8.up.railway.app/api/health).
-
-Respons HTTP 200 dengan `status: ok` menunjukkan aplikasi merespons. Indikator Gemini dan Supabase hanya memeriksa keberadaan konfigurasi. Untuk memverifikasi fitur belajar, masuk melalui browser dan uji alur diagnostik.
+Proyek Railway `projek-bahasa-jepang` (`production`) menjalankan dua service terpisah dari branch `main` GitHub beserta satu database `Postgres`:
+- **Service `web`** (`rootDirectory: apps/web`) → `https://www.japanesesensei.online` (`/api/health`)
+- **Service `ubt`** (`rootDirectory: apps/ubt`, `targetPort: 8080`) → `https://ubt.japanesesensei.online` (`/api/health`)
