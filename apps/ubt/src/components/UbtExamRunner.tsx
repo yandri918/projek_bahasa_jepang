@@ -3,12 +3,14 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Clock,
   Download,
   Flag,
+  Maximize2,
   Printer,
   RotateCcw,
   Volume2,
@@ -22,6 +24,7 @@ interface SavedState {
   flags: Record<string, boolean>;
   remainingSec: number;
   audioPlays: Record<string, number>;
+  tabSwitches?: number;
   submitted: boolean;
   completedAt?: string;
 }
@@ -72,6 +75,10 @@ export function UbtExamRunner({
   const [loaded, setLoaded] = useState(false);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [serverSaveState, setServerSaveState] = useState<"idle" | "saving" | "saved" | "local_only">("idle");
+  const [tabSwitches, setTabSwitches] = useState(0);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [guardWarning, setGuardWarning] = useState<string | null>(null);
+  const lastViolationRef = useRef<number>(0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -88,6 +95,7 @@ export function UbtExamRunner({
         setAnswers(parsed.answers ?? {});
         setFlags(parsed.flags ?? {});
         setAudioPlays(parsed.audioPlays ?? {});
+        setTabSwitches(typeof parsed.tabSwitches === "number" ? parsed.tabSwitches : 0);
         setRemainingSec(typeof parsed.remainingSec === "number" ? parsed.remainingSec : defaultSec);
         setSubmitted(Boolean(parsed.submitted));
         if (parsed.completedAt) setCompletedAt(parsed.completedAt);
@@ -113,15 +121,75 @@ export function UbtExamRunner({
   useEffect(() => {
     if (!loaded) return;
     try {
-      const state: SavedState = { answers, flags, remainingSec, audioPlays, submitted, completedAt };
+      const state: SavedState = {
+        answers,
+        flags,
+        remainingSec,
+        audioPlays,
+        tabSwitches,
+        submitted,
+        completedAt,
+      };
       localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
       // ignore
     }
-  }, [loaded, storageKey, answers, flags, remainingSec, audioPlays, submitted, completedAt]);
+  }, [loaded, storageKey, answers, flags, remainingSec, audioPlays, tabSwitches, submitted, completedAt]);
+
+  useEffect(() => {
+    if (!loaded || submitted) return;
+
+    const recordLeave = (reason: string) => {
+      const now = Date.now();
+      if (now - lastViolationRef.current < 1200) return;
+      lastViolationRef.current = now;
+      setTabSwitches((prev) => {
+        const next = prev + 1;
+        setGuardWarning(
+          `Peringatan Pengawas UBT: Anda terdeteksi ${reason} (${next}×). Aktivitas ini tercatat ke laporan Sensei.`
+        );
+        return next;
+      });
+    };
+
+    const onVisibility = () => {
+      if (document.hidden) recordLeave("berpindah tab / aplikasi");
+    };
+    const onBlur = () => {
+      recordLeave("keluar dari jendela ujian");
+    };
+    const onFullscreenChange = () => {
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active);
+      if (!active) recordLeave("keluar dari mode layar penuh");
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("blur", onBlur);
+    document.addEventListener("fullscreenchange", onFullscreenChange);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", onBlur);
+      document.removeEventListener("fullscreenchange", onFullscreenChange);
+    };
+  }, [loaded, submitted]);
+
+  const enterFullscreen = async () => {
+    try {
+      if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+        setIsFullscreen(true);
+      }
+    } catch {
+      // ignore if browser blocks
+    }
+  };
 
   const submitExam = () => {
     stopAllAudio();
+    if (document.fullscreenElement && document.exitFullscreen) {
+      void document.exitFullscreen().catch(() => undefined);
+    }
     setSubmitted(true);
     setCompletedAt(
       new Date().toLocaleString("id-ID", {
@@ -135,7 +203,12 @@ export function UbtExamRunner({
       fetch("/api/attempts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ packageId: pkg.id, answers, durationSec: usedSec }),
+        body: JSON.stringify({
+          packageId: pkg.id,
+          answers,
+          durationSec: usedSec,
+          tabSwitches,
+        }),
       })
         .then((r) => r.json())
         .then((d: { saved?: boolean }) => {
@@ -514,7 +587,16 @@ export function UbtExamRunner({
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
+            {!isFullscreen && (
+              <button
+                type="button"
+                onClick={() => void enterFullscreen()}
+                className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-bold text-slate-200 hover:bg-slate-700"
+              >
+                <Maximize2 className="h-3.5 w-3.5" /> Layar Penuh
+              </button>
+            )}
             <div
               className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-mono font-bold ${
                 remainingSec < 300 ? "bg-rose-600 text-white" : "bg-slate-800 text-teal-300"
@@ -534,10 +616,44 @@ export function UbtExamRunner({
         </div>
       </header>
 
+      {guardWarning && (
+        <div className="border-b border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-800">
+          <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2">
+              <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600" />
+              {guardWarning}
+            </span>
+            <div className="flex items-center gap-2">
+              {!isFullscreen && (
+                <button
+                  type="button"
+                  onClick={() => void enterFullscreen()}
+                  className="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700"
+                >
+                  Kembali Layar Penuh
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setGuardWarning(null)}
+                className="text-[11px] underline"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* UBT Main Exam Workspace */}
       <main className="mx-auto grid w-full max-w-6xl flex-1 gap-5 p-4 lg:grid-cols-[1fr_290px]">
         {/* Question Card */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between space-y-5">
+        <section
+          onCopy={(e) => e.preventDefault()}
+          onCut={(e) => e.preventDefault()}
+          onContextMenu={(e) => e.preventDefault()}
+          className="select-none rounded-2xl border border-slate-200 bg-white p-5 shadow-sm flex flex-col justify-between space-y-5"
+        >
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <span className="rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800">

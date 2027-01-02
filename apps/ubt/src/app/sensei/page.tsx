@@ -44,6 +44,7 @@ interface DashboardData {
     scaled_score_250: number;
     cefr_band: string;
     section_breakdown: { section: string; correct: number; total: number }[];
+    tab_switches?: number;
     submitted_at: string;
   }[];
 }
@@ -144,11 +145,13 @@ export default function SenseiDashboardPage() {
     return data.students.map((stu) => {
       const myAttempts = data.attempts.filter((a) => a.student_id === stu.id);
       const best = myAttempts.reduce((m, a) => Math.max(m, a.scaled_score_250), 0);
+      const totalTabSwitches = myAttempts.reduce((s, a) => s + (a.tab_switches ?? 0), 0);
       const latest = myAttempts[0];
       return {
         ...stu,
         attemptCount: myAttempts.length,
         bestScore: best,
+        totalTabSwitches,
         latestScore: latest?.scaled_score_250 ?? null,
         latestBand: latest?.cefr_band ?? "-",
         latestPkg: latest?.package_id ?? "-",
@@ -496,6 +499,7 @@ export default function SenseiDashboardPage() {
                     <th className="py-2 pr-4">Benar / Total</th>
                     <th className="py-2 pr-4">Skor 250</th>
                     <th className="py-2 pr-4">Status CEFR</th>
+                    <th className="py-2 pr-4">Keluar Layar</th>
                     <th className="py-2">Waktu Submit</th>
                   </tr>
                 </thead>
@@ -508,6 +512,17 @@ export default function SenseiDashboardPage() {
                       </td>
                       <td className="py-2.5 pr-4 font-black text-teal-700">{att.scaled_score_250}</td>
                       <td className="py-2.5 pr-4 font-semibold">{att.cefr_band}</td>
+                      <td className="py-2.5 pr-4">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                            (att.tab_switches ?? 0) > 0
+                              ? "bg-rose-100 text-rose-700"
+                              : "bg-emerald-100 text-emerald-700"
+                          }`}
+                        >
+                          {(att.tab_switches ?? 0) > 0 ? `${att.tab_switches}×` : "Bersih (0×)"}
+                        </span>
+                      </td>
                       <td className="py-2.5 text-slate-500">
                         {new Date(att.submitted_at).toLocaleString("id-ID")}
                       </td>
@@ -539,6 +554,7 @@ export default function SenseiDashboardPage() {
                     <th className="py-2 pr-4">Skor Terbaik</th>
                     <th className="py-2 pr-4">Skor Terakhir</th>
                     <th className="py-2 pr-4">Paket Terakhir</th>
+                    <th className="py-2 pr-4">Keluar Layar</th>
                     <th className="py-2 pr-4">Status CEFR</th>
                     <th className="py-2 print:hidden">Rapor</th>
                   </tr>
@@ -551,6 +567,17 @@ export default function SenseiDashboardPage() {
                       <td className="py-2.5 pr-4 font-black text-teal-700">{stu.bestScore}</td>
                       <td className="py-2.5 pr-4">{stu.latestScore ?? "-"}</td>
                       <td className="py-2.5 pr-4 font-mono text-[11px]">{stu.latestPkg}</td>
+                      <td className="py-2.5 pr-4">
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                            stu.totalTabSwitches > 0
+                              ? "bg-rose-100 text-rose-700"
+                              : "bg-emerald-100 text-emerald-700"
+                          }`}
+                        >
+                          {stu.totalTabSwitches > 0 ? `${stu.totalTabSwitches}×` : "0×"}
+                        </span>
+                      </td>
                       <td className="py-2.5 pr-4 font-semibold">{stu.latestBand}</td>
                       <td className="py-2.5 print:hidden">
                         <button

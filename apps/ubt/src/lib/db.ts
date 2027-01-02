@@ -67,8 +67,12 @@ export async function ensureUbtSchema(): Promise<Pool | null> {
           cefr_band TEXT NOT NULL,
           section_breakdown JSONB NOT NULL,
           weak_question_ids JSONB NOT NULL DEFAULT '[]'::jsonb,
+          tab_switches INTEGER NOT NULL DEFAULT 0,
           submitted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
         );
+
+        ALTER TABLE ubt_attempts
+          ADD COLUMN IF NOT EXISTS tab_switches INTEGER NOT NULL DEFAULT 0;
 
         CREATE INDEX IF NOT EXISTS idx_ubt_attempts_class_submitted
           ON ubt_attempts (class_id, submitted_at DESC);

@@ -21,7 +21,7 @@ export async function GET() {
     const { rows } = await pool.query(
       `SELECT id, package_id, track, duration_sec, answered_count, correct_count,
               total_questions, percentage, scaled_score_250, cefr_band,
-              section_breakdown, submitted_at
+              section_breakdown, tab_switches, submitted_at
        FROM ubt_attempts
        WHERE student_id = $1
        ORDER BY submitted_at DESC
@@ -42,11 +42,13 @@ export async function POST(req: Request) {
       packageId?: string;
       answers?: Record<string, string>;
       durationSec?: number;
+      tabSwitches?: number;
     };
 
     const packageId = String(body.packageId ?? "").trim();
     const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
     const durationSec = Math.max(0, Math.round(Number(body.durationSec ?? 0)));
+    const tabSwitches = Math.max(0, Math.round(Number(body.tabSwitches ?? 0)));
 
     const pkg = (ubtPackages as UbtPackage[]).find((p) => p.id === packageId);
     if (!pkg) {
@@ -84,8 +86,8 @@ export async function POST(req: Request) {
       `INSERT INTO ubt_attempts (
         id, class_id, student_id, package_id, track, duration_sec,
         answered_count, correct_count, total_questions, percentage,
-        scaled_score_250, cefr_band, section_breakdown, weak_question_ids
-      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14::jsonb)`,
+        scaled_score_250, cefr_band, section_breakdown, weak_question_ids, tab_switches
+      ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13::jsonb,$14::jsonb,$15)`,
       [
         attemptId,
         session.classId,
@@ -101,6 +103,7 @@ export async function POST(req: Request) {
         scored.cefrBand,
         JSON.stringify(sectionBreakdown),
         JSON.stringify(weakQuestionIds),
+        tabSwitches,
       ]
     );
 

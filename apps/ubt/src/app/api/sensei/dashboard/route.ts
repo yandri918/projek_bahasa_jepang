@@ -26,7 +26,8 @@ export async function GET() {
     pool.query(
       `SELECT a.id, a.student_id, s.full_name AS student_name, a.package_id, a.track,
               a.duration_sec, a.answered_count, a.correct_count, a.total_questions,
-              a.percentage, a.scaled_score_250, a.cefr_band, a.section_breakdown, a.submitted_at
+              a.percentage, a.scaled_score_250, a.cefr_band, a.section_breakdown,
+              COALESCE(a.tab_switches, 0) AS tab_switches, a.submitted_at
        FROM ubt_attempts a
        JOIN ubt_students s ON s.id = a.student_id
        WHERE a.class_id = $1
