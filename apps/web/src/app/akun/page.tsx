@@ -233,6 +233,14 @@ export default function AkunPage() {
                       Buka Panel Owner →
                     </Link>
                   )}
+                  {(!paywallEnabled || isOwnerAdmin || (activeSub?.isActive && planTier !== "free")) && (
+                    <a
+                      href="/api/ubt/sso"
+                      className="mt-2 ml-3 inline-flex items-center gap-1 rounded-lg bg-[#08665B] px-2.5 py-1 text-[11px] font-bold text-white hover:bg-[#065249]"
+                    >
+                      Buka Portal UBT →
+                    </a>
+                  )}
                 </div>
                 <div className="rounded-2xl border border-[#E6DFD8] bg-white p-4">
                   <p className="text-[11px] font-bold text-[#192741]/55 uppercase">Penyimpanan Progres</p>
